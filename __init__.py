@@ -47,7 +47,7 @@ WEB_DIRECTORY = "./js"
 
 # 插件版本。改动记在 README 的「版本历史」里，health 路由也会回它 ——
 # 排查"装的是哪一版"时比翻文件可靠。
-__version__ = "6.30.0"
+__version__ = "6.42.0"
 
 # 角色缩略图目录（约 2000 张 webp）。由 tools/fetch_character_thumbs.py 生成，
 # 缺席时面板退化成首字母色块 —— 不阻塞任何功能。
