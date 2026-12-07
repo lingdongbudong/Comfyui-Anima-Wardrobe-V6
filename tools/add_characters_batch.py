@@ -48,9 +48,12 @@ def save(p, obj, backup=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
+    # v6.35.0：规格文件可换（默认仍是 20261107 那一批），方便按日期重跑不同批次
+    ap.add_argument("--spec", default=SPEC,
+                    help="规格 JSON 路径，默认 tools/new_characters_20261107.json")
     args = ap.parse_args()
 
-    spec = load(SPEC)
+    spec = load(args.spec)
     chars_doc = load(CHARS)
     outfits_doc = load(OUTFITS)
     manual_doc = load(MANUAL)

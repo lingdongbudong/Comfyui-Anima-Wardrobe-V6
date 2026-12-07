@@ -270,6 +270,28 @@ class AnimaV4RandomPrompt:
                 # ⚠️ 必须追加在 optional 末尾（控件顺序是契约）。
                 "pick_pool_mode": ("STRING", {"default": "", "multiline": False}),
                 "pick_pool_ids": ("STRING", {"default": "", "multiline": False}),
+                # ── v6.33.0：**强制纯白背景**（用户 2026-11-28）──────────────
+                # 勾上 = 清掉六个环境字段 + 场景补充标签 + 场景自然语言，
+                # 只留人物与服装，补 `white background, simple background`。
+                # 优先级最高（不看权重、不看场景），见 R.apply_white_bg()。
+                # ⚠️ 入口只有面板顶部那枚按钮（js 的 HIDDEN 表把它藏起来），
+                #    与 dry_skin / duo_role_fill 同一条房规：「同一个设置只留一个入口」。
+                # ⚠️ 必须追加在 optional 末尾（控件顺序是契约）。
+                "force_white_bg": ("BOOLEAN", {"default": False}),
+                # ── v6.35.0：**LoRA 服装触发词模式**（用户 2026-12-06）───────
+                # 勾上 = 本插件**一个字都不写服装**，服装完全交给工作流里
+                # `Lora Loader (LoraManager)` + `TriggerWord Toggle` 注入的
+                # 触发词。解决「LoRA 训练时已写死穿什么，插件又写一遍，两套
+                # 服装描述互相打架」的问题（实测：上身像 A 套、下身像 B 套）。
+                # 口径是用户拍板的「整套服装全让位」—— 衣服/袜/鞋/颜色/材质/
+                # 状态/场景自带衣物全部让位，发型瞳色等人物外貌照常。
+                #   · 引擎侧见 `R.apply_lora_outfit_mode()` 与 `draw()` 出口过滤；
+                #   · 入口只有面板「👗 服装库」页签那一个按钮（js 的 HIDDEN 表
+                #     把它藏起来），与 dry_skin / force_white_bg 同一条房规：
+                #     「同一个设置只留一个入口」。
+                # ⚠️ 必须追加在 optional 末尾：放 required 会让不带这个键的
+                #    老 API 工作流整张输出被丢弃（v6.5.0 / v6.6.0 踩过两次）。
+                "lora_outfit_mode": ("BOOLEAN", {"default": False}),
             },
             # ⚠️ hidden 输入**不是控件**、不占控件位、不进 widgets_values
             #    ⇒ 老工作流零影响，**不需要工作流迁移脚本**。
@@ -316,7 +338,10 @@ class AnimaV4RandomPrompt:
                 # v6.7.0：勾选池变了就得重抽（否则 seed>=0 时换了一套勾选
                 # 还会复用上一次的输出）
                 f"|pool:{str(kwargs.get('pick_pool_mode') or '')}"
-                f":{str(kwargs.get('pick_pool_ids') or '')}")
+                f":{str(kwargs.get('pick_pool_ids') or '')}"
+                # v6.33.0：白背景开关同理 —— 不并进指纹的话，seed>=0 时
+                # 勾上/取消会直接复用上一次的输出（与上面两个开关同源的老坑）。
+                f"|wbg:{int(bool(kwargs.get('force_white_bg')))}")
 
     def generate(self, nsfw_level, seed, tag_cap, base_prob,
                  disabled_sections, lock_fields, force_role,
@@ -329,6 +354,8 @@ class AnimaV4RandomPrompt:
                  dry_skin_filter=False, dry_skin_groups="", dry_skin_tags="",
                  duo_role_fill=True,
                  pick_pool_mode="", pick_pool_ids="",
+                 force_white_bg=False,
+                 lora_outfit_mode=False,
                  extra_pnginfo=None, prompt=None, unique_id=None):
         enabled = set(R.section_ids()) - _split_ids(disabled_sections)
         # v3.46.2：**从 weights_json 读 forced**（不改控件顺序 = 契约安全）。
@@ -389,6 +416,10 @@ class AnimaV4RandomPrompt:
             # v6.7.0：勾选池每次自动随机（空 mode / 空 ids = 关闭，零漂移）
             pick_pool_mode=str(pick_pool_mode or "").strip(),
             pick_pool_ids=str(pick_pool_ids or "").strip(),
+            # v6.33.0：强制纯白背景（面板顶部按钮 / 节点控件）
+            force_white_bg=bool(force_white_bg),
+            # v6.35.0：LoRA 服装触发词模式（默认关 = 逐字节零漂移）
+            lora_outfit_mode=bool(lora_outfit_mode),
         )
         # v3.6.0：把正文写进 PNG 元数据（不改用户工作流 —— 见 anima_v4_pngmeta）。
         # ⚠️ 永远不能因为元数据写失败而让出图挂掉，模块内部已兜住异常；
@@ -828,6 +859,13 @@ def scenes_payload() -> dict:
             "no_role": bool(sc.get("no_role")),
             # 人数钉死值（如双女条目的 `2girls, yuri`；空 = 默认单人）
             "count_lock": str(sc.get("count_lock") or ""),
+            # v6.33.0：`place`（场景写死的地点 tag，空 = 纯体式场景不锁环境）。
+            # 面板「📍 地点」页签靠它做两件事：① 与地点锁比对、给冲突卡片打角标；
+            # ② 统计"每个地点下有多少条场景"。**不进提示词** —— 正文仍由引擎
+            # 的 place 字段决定（{tag} 那条路）。
+            "place": R.scene_place(sc["id"]),
+            # v6.33.0：条目自带「套用即强制纯白背景」（新增的 3 条参考图姿势）。
+            "white_bg": bool(sc.get("white_bg")),
             # v5.0.1：推荐画幅 —— portrait=竖屏 / landscape=横屏 / both=通用。
             # 来源是 presets/anima_v4_scene_aspects.json（旁挂映射，不是 scenes.json），
             # 缺席时一律 both。前端用它画徽标 + 做「竖屏·通用 / 横屏·通用」筛选。
@@ -970,6 +1008,14 @@ def characters_payload() -> dict:
                 "user": str(c.get("src") or "") == "user",
                 # v6.29.0：这个角色有几套服装预设（卡片角标用）。
                 "outfits": _outfit_n(c.get("tag", "")),
+                # ── v6.36.0：本地角色 LoRA（用户 2026-12-06「用角色 lora 更新角色库」）──
+                # 有本地 Anima 角色 LoRA 的条目才发这两个字段（24 条），没有的
+                # 就是空串 / 空数组，前端据此决定要不要画 🎨 角标。
+                # ⚠️ 只发文件名与触发词，不发路径全称 —— 触发器串最长的一项是
+                #    Remielle 的整套 tag 串（约 500 字符），24 条加起来约 4 KB，
+                #    相比 780 KB 的载荷可以忽略。
+                "lora": c.get("lora", ""),
+                "lora_trigger": c.get("lora_trigger") or [],
             }
             for c in data.get("characters", [])
         ],

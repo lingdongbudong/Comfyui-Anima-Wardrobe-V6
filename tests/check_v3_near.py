@@ -29,7 +29,8 @@ R = _boot.load("anima_v4_rules")
 _boot.isolate_outfit_library(R)   # v6.1.0：用户启用服装库时 40 抽基线全歪（同 v5.10.0 那 6 个用例）
 
 FAILS = []
-PARTS_EXPECT = ["面部", "眼与唇", "上半身与胸", "手部", "腿部", "脚部", "臀部", "🔞 成人向"]
+PARTS_EXPECT = ["面部", "眼与唇", "上半身与胸", "手部", "手部·有脸",
+                "腿部", "脚部", "臀部", "🔞 成人向"]
 
 
 def ck(name, cond, note=""):
@@ -144,15 +145,23 @@ def main():
     ro = [s["id"] for s in near if s.get("role_ok")]
     # v5.0.6：「手指抚唇」从手部组里点名破例（用户口径：这条要手也要脸）——
     # 它原来是 extreme close-up 只拍嘴，套用后角色被清空，出来是没身份的侧脸。
-    ROLE_OK_NON_NSFW = {"sc_near_hand_lip"}
-    ck("role_ok（有脸，保留角色）恰好 12 条",
+    # v6.38.0：花特写 5 条也点名为「要脸」——「花遮一眼 / 花贴唇边 / 花别耳后 /
+    # 掌心接瓣 / 咬花茎」的动作核心就是脸，dropRole 会把它画成没身份的侧脸。
+    ROLE_OK_NON_NSFW = {"sc_near_hand_lip",
+                        "sc_near_bloom_over_eye", "sc_near_bloom_petal_lips",
+                        "sc_near_bloom_behind_ear", "sc_near_bloom_palm_petals",
+                        "sc_near_bloom_stem_mouth"}
+    ck("role_ok（有脸，保留角色）恰好 17 条",
        sorted(ro) == sorted(["sc_near_nsfw_fellatio", "sc_near_nsfw_cunnilingus",
                              "sc_near_nsfw_tongue", "sc_near_nsfw_cleavage",
                              "sc_near_nsfw_sheer", "sc_near_nsfw_breast_massage",
                              "sc_near_nsfw_nipple_suck", "sc_near_nsfw_breast_suck",
                              "sc_near_nsfw_lactation", "sc_near_soft_breast_massage",
                              "sc_near_soft_breast_hug",
-                             "sc_near_hand_lip"]), str(ro))
+                             "sc_near_hand_lip",
+                             "sc_near_bloom_over_eye", "sc_near_bloom_petal_lips",
+                             "sc_near_bloom_behind_ear", "sc_near_bloom_palm_petals",
+                             "sc_near_bloom_stem_mouth"]), str(ro))
     ck("role_ok 只出现在成人向与点名的非成人向条目上",
        not [s["id"] for s in near
             if s.get("role_ok") and s.get("theme") != "🔞 成人向"

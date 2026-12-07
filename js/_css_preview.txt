@@ -1,0 +1,484 @@
+
+/* ── 面板主题变量（v6.34.0）─────────────────────────────────────────
+   默认值 = 改造前的硬编码值，所以「夜色」与旧观感逐像素一致；
+   其余主题只覆盖这一组变量，不动任何布局与逻辑。
+   ⚠️ 本段在 const CSS 的模板字符串里，注释里**不能写反引号**。 */
+.av3-mask{
+  --av3-bg:var(--comfy-menu-bg,#1e1e1e); --av3-fg:var(--fg-color,#ddd);
+  --av3-fg2:#9a9a9a; --av3-fg3:#7d7d7d;
+  --av3-bd:var(--border-color,#444); --av3-bd2:#3a3a3a; --av3-bd3:#555;
+  --av3-inbg:var(--comfy-input-bg,#2a2a2a);
+  --av3-gold:#d9b36c; --av3-gold2:#e8c98a; --av3-gold3:#f0d9a8;
+  --av3-on-gold:#241a05; --av3-tuned:#ffd479;
+  --av3-soft:rgba(255,255,255,.04); --av3-hover:rgba(255,255,255,.06);
+  --av3-sunken:rgba(0,0,0,.32); --av3-maskbg:rgba(0,0,0,.55);
+  --av3-ok:#7ec98b; --av3-no:#e07070; --av3-wa:#e0a458; --av3-warn:#f5c451;}
+.av3-mask{position:fixed;inset:0;background:var(--av3-maskbg);z-index:10000;display:flex;align-items:center;justify-content:center;}
+/* v5.5.0（用户 2026-11-05 21:27「面板打开后再放大一点（文字不放大）」）
+   → 只放大容器，字号一个都没动。角色网格是 auto-fill minmax(96px)，
+  所以宽出来的部分会自动变成更多列，不需要改任何布局规则。
+   1180×840 → 1520×980，1080p 屏放得下。
+   ⚠️ 这条注释在 CSS 模板字符串里，**不能写反引号** —— 会把字符串截断。 */
+.av3-panel{width:min(1520px,96vw);height:min(980px,94vh);display:flex;flex-direction:column;
+  background:var(--av3-bg);color:var(--av3-fg);
+  border:1px solid var(--av3-bd);border-radius:10px;overflow:hidden;font-size:13px;}
+.av3-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--av3-bd,var(--border-color,#444));flex-wrap:wrap;}
+.av3-head h3{margin:0;font-size:14px;font-weight:600;color:var(--av3-gold2);}
+.av3-lv{display:flex;gap:0;border:1px solid var(--av3-bd,var(--border-color,#444));border-radius:7px;overflow:hidden;}
+.av3-lv button{border:0;background:transparent;color:var(--av3-fg2,var(--fg-color,#bbb));padding:6px 12px;cursor:pointer;font-size:12px;}
+.av3-lv button.on{background:var(--av3-gold);color:var(--av3-on-gold);font-weight:600;}
+.av3-btn{border:1px solid var(--av3-bd3,var(--border-color,#555));background:transparent;color:var(--av3-fg2,var(--fg-color,#ccc));
+  border-radius:7px;padding:6px 12px;cursor:pointer;font-size:12px;}
+.av3-btn:hover{border-color:var(--av3-gold);color:var(--av3-gold2);}
+.av3-btn.pri{background:var(--av3-gold);border-color:var(--av3-gold);color:var(--av3-on-gold);font-weight:600;}
+.av3-btn:disabled{opacity:.4;cursor:not-allowed;}
+.av3-body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);overflow:hidden;}
+.av3-left{overflow:auto;padding:10px 12px;border-right:1px solid var(--av3-bd,var(--border-color,#444));}
+.av3-right{overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:10px;}
+.av3-sec{border:1px solid var(--av3-bd2,var(--border-color,#3a3a3a));border-radius:8px;margin-bottom:8px;overflow:hidden;}
+.av3-sec>.hd{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--av3-soft);cursor:pointer;}
+.av3-sec>.hd .t{flex:1;font-weight:600;color:var(--av3-gold2);font-size:12.5px;}
+.av3-sec>.bd{padding:8px 10px;display:none;}
+.av3-sec.open>.bd{display:block;}
+.av3-sec.off{opacity:.45;}
+.av3-sec>.hd .th{font-size:11.5px;color:var(--av3-fg2);}
+.av3-sec>.hd .arw{font-size:10px;color:var(--av3-fg2);width:9px;}
+/* 场景卡的动作行与预览框是 .av3-sec 的**直接子元素**（不在 .bd 里）——
+   否则折叠时会把「一键套用」一起藏掉，必须展开才能套用。 */
+.av3-sceneact{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 9px;}
+.av3-sceneout{margin:0 10px 9px;max-height:220px;}
+/* ── v3.43.0：场景卡收藏星标 / 紧凑模式 / 可折叠档位标题 ──
+   星标用独立类名 .av3-sfav（不叫 .fav）—— .av3-card .fav 是**绝对定位**的
+   角标，场景卡在 flex 标题行里，除非 relative 否则会飘到面板左上角。 */
+.av3-sec>.hd .av3-sfav{font-size:14px;line-height:1;color:var(--av3-fg3);cursor:pointer;
+  padding:0 2px;user-select:none;flex:0 0 auto;}
+.av3-sec>.hd .av3-sfav:hover{color:var(--av3-gold2);}
+.av3-sec>.hd .av3-sfav.on{color:var(--av3-warn);text-shadow:0 0 6px rgba(245,196,81,.45);}
+/* v5.3.1（用户 2026-11-05 19:23「服装库浏览改为一行两列，方便浏览」）：
+   110 套单列要滚很久，改成两列网格；**展开的卡跨整行**（不然 250px 宽的卡里
+   十几个 chip 会堆成一条长柱，右边还空一大块）。
+   v6.25.1（用户 2026-11-14 17:07「服装库 UI 卡片显示改为一行 3 列方便预览」）：
+   两列 → **三列**。⚠️ 预览图**不会变小**：.av3-limg img 由 max-height:300px
+   主导（247×440 竖图恒定落在 168×300），三列只是横向多塞一张。
+   标题行本来就有 flex-wrap，229px 宽下「名称 + 分类 + 档位 + 词数」自动折两行。
+   ⚠️ 这段 CSS 在 const CSS = ... 的模板字符串里，注释里**不许出现反引号**（会截断字符串）。 */
+#av3-outfitlib-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;align-items:start;}
+#av3-outfitlib-list>.av3-sec{margin-bottom:0;}
+#av3-outfitlib-list>.av3-sec.open{grid-column:1 / -1;}
+#av3-outfitlib-list>.av3-sec>.hd{padding:6px 8px;gap:5px;flex-wrap:wrap;}
+#av3-outfitlib-list>.av3-sec>.hd .t{font-size:12px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;}
+#av3-outfitlib-list>.av3-sec>.hd .th{font-size:10.5px;}
+/* v5.0.1：推荐画幅徽标（竖 / 横 / 通）—— 与档位、字段数同排，折叠时也看得见
+   v6.28.0：徽标改成可点按钮（三态循环）。font:inherit 放在 font-size 之前 ——
+   button 默认用系统字体，不继承会让"竖/横/通"跟旁边标签不同字形。 */
+.av3-aspect{flex:0 0 auto;font:inherit;font-size:10px;line-height:1;
+  margin:0;padding:2px 5px;cursor:pointer;
+  border-radius:4px;border:1px solid var(--av3-bd);color:var(--av3-fg2);
+  background:var(--av3-soft);user-select:none;
+  transition:filter .12s,transform .12s;}
+.av3-aspect:hover{filter:brightness(1.4);}
+.av3-aspect:active{transform:translateY(1px);}
+.av3-aspect:focus-visible{outline:1px solid #6aa9e0;outline-offset:1px;}
+.av3-aspect-portrait{color:#86b7ea;border-color:#31506e;background:rgba(86,150,214,.14);}
+.av3-aspect-landscape{color:#8ed49b;border-color:#2f5238;background:rgba(90,186,120,.14);}
+.av3-aspect-both{color:var(--av3-fg2);border-color:var(--av3-bd3);background:var(--av3-soft);}
+/* v6.19.1：推荐工作流备注（目前只有艺术构图页 → 29B）。
+   一开始做成卡片徽标，结果是 **art 卡的 6 个徽标把名称压成 0 宽**
+   （用户 2026-11-13 20:47 截图：标题整个消失，只剩一排徽标）。
+   改成页面顶部一条常驻说明 —— 需求本来就是"整页推荐哪个工作流"，
+   不是"逐张判断"。 */
+.av3-tplhint{display:flex;align-items:flex-start;gap:6px;margin:0 0 8px;
+  padding:6px 9px;border-radius:6px;line-height:1.55;
+  border:1px solid #5b3f78;background:rgba(150,100,210,.13);
+  color:#c9a6ee;font-size:11.5px;}
+.av3-tplhint b{color:#e0c4ff;font-weight:600;}
+.av3-lvhead{cursor:pointer;user-select:none;}
+.av3-lvhead:hover{color:var(--av3-gold3);}
+.av3-lvhead.closed{opacity:.72;}
+.av3-favhead{margin:4px 0 6px;color:var(--av3-warn);}
+/* 紧凑模式：压间距与字号，**不藏动作行** —— 「一键套用」是这一页的主操作，
+   藏起来等于为了密度牺牲可用性。密度靠压行高与字号拿。 */
+.av3-sec.compact{margin-bottom:4px;border-radius:6px;}
+.av3-sec.compact>.hd{padding:3px 8px;gap:6px;}
+.av3-sec.compact>.hd .t{font-weight:500;font-size:12px;}
+.av3-sec.compact>.hd .th,.av3-sec.compact>.hd .av3-meta{font-size:10.5px;}
+.av3-sec.compact>.bd{padding:5px 8px;}
+.av3-sec.compact>.bd .av3-chip{font-size:11px;padding:1px 8px;}
+.av3-sec.compact .av3-sceneact{padding:0 8px 5px;gap:4px;}
+.av3-sec.compact .av3-sceneact .av3-btn{padding:2px 8px;font-size:11px;border-radius:5px;}
+/* ── v4.5.41：场景卡改成 3 列网格（用户 2026-10-31「一行显示 3 条」）──────
+   面板左栏是 minmax(0,1fr)（右侧固定 430），实际约 1100px → 每格 ≈350px；
+   窄屏（<900）退成 2 列，再窄退 1 列，避免标题被挤成一串省略号。
+   ⚠️ 展开的那一张用 grid-column:1/-1 横跨整行 —— 字段列表与预览框在 350px
+      里没法看，展开就是"我要细看这一条"的意思。 */
+/* ⚠️ 用 auto-fit + minmax(280px,1fr)，**不用 @media**：面板宽度由 litegraph 决定，
+   不是视口宽度 —— 媒体查询在这里量的是浏览器窗口，窄面板照样硬排 3 列。
+   auto-fit 按容器实际宽度算：~1100px 三列、~700px 两列、再窄一列。 */
+/* ── 场景预览图（v6.19.0）──────────────────────────────────────
+   想解决的问题：781 条场景只能靠名字猜长什么样，要套用再跑一张才知道。
+
+   ⚠️ **v6.19.1 改版**（用户 2026-11-13 看图后定）：「缩略图不裁剪，直接在
+   卡片下面展示」。首版把 44×44 的小图塞在标题行里，object-fit:cover
+   会把竖构图裁成中间一块 —— 场景最要紧的就是构图，裁掉就白做了。
+   ⚠️ 本段在模板字符串里，注释**不能出现反引号**（会把字符串截断）。
+   现在：
+     ① 图放**卡片主体**（标题行之下、动作行之上），宽度自适应、高度封顶
+        300px、**绝不裁剪**（width/height 都 auto + max 限制，浏览器等比缩）；
+        竖图显示为 168×300 居中、横图 300×169 —— 宁可两侧留空，不裁画面。
+     ② 缺图给一块虚线提示条（不是空白）—— 781 条里必然有还没出图的新场景。
+     ③ 关「▣ 预览图」或切「▦ 紧凑」时整条收起（紧凑模式本来就是多扫标题）。 */
+.av3-simg{display:flex;justify-content:center;align-items:center;
+  padding:0 8px 6px;}
+.av3-simg img{max-width:100%;max-height:300px;width:auto;height:auto;
+  border-radius:6px;display:block;cursor:zoom-in;
+  border:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.25);}
+.av3-simg.miss{margin:0 8px 6px;padding:9px 8px;border-radius:6px;
+  border:1px dashed rgba(255,255,255,.13);background:rgba(255,255,255,.02);
+  color:var(--av3-fg3);font-size:11px;text-align:center;}
+.av3-sec.notmb .av3-simg{display:none;}
+.av3-sec.compact .av3-simg{display:none;}
+
+.av3-limg{display:flex;justify-content:center;align-items:center;
+  padding:0 8px 6px;}
+.av3-limg img{max-width:100%;max-height:300px;width:auto;height:auto;
+  border-radius:6px;display:block;cursor:zoom-in;
+  border:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.25);}
+
+.av3-scenegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:8px;margin-bottom:8px;align-items:start;}
+/* v6.4.0：姿势库 / 武器场景改一行两列。
+   这两个页签的标题是「《作品名》+ 武器名」，三列时宽度不够，
+   被 .t 的 ellipsis 截成「瑜…」「⚔ 明日…」，认不出是哪条。
+   列宽翻倍后标题基本能一行显示完整。其它页签仍是 auto-fit 三列。 */
+.av3-scenegrid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+.av3-scenegrid>.av3-sec{margin-bottom:0;}
+.av3-scenegrid>.av3-sec.open{grid-column:1 / -1;}
+.av3-scenegrid>.av3-sec>.hd{padding:6px 8px;gap:5px;}
+.av3-scenegrid>.av3-sec>.hd .t{font-size:12px;min-width:0;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;}
+.av3-scenegrid>.av3-sec>.hd .th{font-size:10.5px;max-width:110px;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;}
+.av3-scenegrid .av3-sceneact{padding:0 8px 8px;gap:4px;}
+.av3-scenegrid .av3-sceneact .av3-btn{padding:3px 6px;font-size:11px;border-radius:5px;}
+/* 「套用并预演」是次级动作：3 列里塞不下，只在展开时出现（v4.5.41） */
+.av3-scenegrid>.av3-sec:not(.open) .av3-act2{display:none;}
+
+.av3-row{display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px dashed var(--av3-hover);}
+.av3-row:last-child{border-bottom:0;}
+.av3-row .lab{flex:1;font-size:12.5px;}
+.av3-row .lv{font-size:11px;color:var(--av3-fg2);min-width:52px;text-align:right;}
+.av3-w{width:58px;background:var(--av3-inbg,var(--comfy-input-bg,#2a2a2a));color:var(--av3-fg,var(--fg-color,#ddd));
+  border:1px solid var(--av3-bd3,var(--border-color,#555));border-radius:5px;padding:3px 5px;font-size:12px;text-align:center;}
+.av3-t{border:1px solid var(--av3-bd3,var(--border-color,#555));background:transparent;color:var(--av3-fg2);border-radius:5px;
+  padding:2px 7px;font-size:11.5px;cursor:pointer;}
+.av3-t.s1{color:var(--av3-wa);border-color:var(--av3-wa);}
+.av3-t.s2{color:var(--av3-ok);border-color:var(--av3-ok);}
+.av3-t:disabled{opacity:.35;cursor:not-allowed;}
+.av3-box{background:var(--av3-soft);border:1px solid var(--av3-bd2,var(--border-color,#3a3a3a));border-radius:8px;padding:9px 11px;}
+.av3-box h4{margin:0 0 7px;font-size:12.5px;color:var(--av3-gold2);font-weight:600;}
+/* v6.26.0：标题栏右侧的画幅按钮 —— 五个比例**全平铺**，点一下立刻改工作流。
+   位置就在「⚠ 免责声明」左边那片空白，任何页签下都看得见（不用翻设置框）。 */
+.av3-frames{display:flex;align-items:center;gap:4px;}
+.av3-frames-cap{font-size:11.5px;color:var(--av3-fg3);margin-right:1px;}
+.av3-frame-btn{border:1px solid var(--av3-bd3,var(--border-color,#4a4a4a));background:transparent;
+  color:var(--av3-fg,var(--fg-color,#c8c8c8));border-radius:5px;padding:3px 7px;cursor:pointer;
+  font-size:11.5px;line-height:1.45;font-variant-numeric:tabular-nums;}
+.av3-frame-btn:hover{border-color:var(--av3-gold);color:var(--av3-gold2);}
+.av3-frame-btn.on{background:var(--av3-gold);border-color:var(--av3-gold);color:var(--av3-on-gold);font-weight:600;}
+/* v6.31.0：标题栏外链（教学视频 / GitHub 仓库）—— 夹在画幅组与「⚠ 免责声明」
+   之间，和免责声明同款 av3-btn（透明底 + 细边框 + hover 泛金），不引新配色。
+   ⚠️ 本段在模板字符串里，注释**不能出现反引号**。 */
+.av3-links{display:flex;align-items:center;gap:6px;}
+.av3-links .av3-btn{white-space:nowrap;}
+.av3-out{background:var(--av3-sunken);border:1px solid var(--av3-bd2,var(--border-color,#3a3a3a));border-radius:6px;
+  padding:9px;min-height:96px;max-height:230px;overflow:auto;line-height:1.66;white-space:pre-wrap;
+  word-break:break-word;font-size:12.5px;}
+.av3-meta{font-size:11.5px;color:var(--av3-fg2);line-height:1.7;}
+.av3-sc{font-size:11.5px;line-height:1.65;}
+.av3-ok{color:var(--av3-ok);} .av3-no{color:var(--av3-no);} .av3-wa{color:var(--av3-wa);}
+.av3-fld{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px;}
+.av3-fld label{flex:1;color:var(--av3-fg2);}
+.av3-fld input[type=text],.av3-fld select{flex:1.6;background:var(--av3-inbg,var(--comfy-input-bg,#2a2a2a));
+  color:var(--av3-fg,var(--fg-color,#ddd));border:1px solid var(--av3-bd3,var(--border-color,#555));border-radius:5px;padding:4px 6px;font-size:12px;}
+.av3-sum{font-size:11.5px;color:var(--av3-fg2);line-height:1.7;max-height:112px;overflow:auto;}
+.av3-mini{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;}
+.av3-mini .card{width:min(620px,92vw);max-height:80vh;display:flex;flex-direction:column;
+  background:var(--av3-bg,var(--comfy-menu-bg,#1e1e1e));border:1px solid var(--av3-bd3,var(--border-color,#555));border-radius:10px;overflow:hidden;}
+.av3-mini .card .hd{padding:9px 12px;border-bottom:1px solid var(--av3-bd,var(--border-color,#444));display:flex;
+  align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--av3-gold2);}
+.av3-mini .card .bd{overflow:auto;padding:8px 12px;}
+.av3-mini .card .ft{padding:8px 12px;border-top:1px solid var(--av3-bd,var(--border-color,#444));display:flex;gap:8px;justify-content:flex-end;}
+/* 免责声明：比普通小弹窗更大（用户要求"可以交互展开全屏内容"） */
+.av3-mini .card.av3-disc{width:min(760px,94vw);max-height:88vh;}
+.av3-disc .bd p{margin:0 0 10px;font-size:12.5px;line-height:1.78;color:var(--av3-fg2,var(--fg-color,#ccc));}
+.av3-disc .bd p.it{color:var(--av3-fg);}
+.av3-disc .bd p.by{color:var(--av3-gold2);font-size:12px;margin-bottom:5px;}
+.av3-disc .bd p.lead{color:var(--av3-gold2);}
+.av3-oRow{display:flex;align-items:center;gap:8px;padding:3px 0;}
+.av3-oRow .n{flex:1;font-size:12.5px;}
+.av3-oRow .e{font-size:11px;color:var(--av3-fg3);max-width:270px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+/* v4.2.3：细则里调过权重的选项 —— 文字变色，一眼看出"这套权重动过谁" */
+.av3-oRow .n.av3-tuned{color:var(--av3-tuned);font-weight:600;}
+.av3-oRow .e.av3-tuned{color:var(--av3-gold);}
+.av3-oRow input.av3-tuned{color:var(--av3-tuned);font-weight:600;}
+.av3-note{font-size:11.5px;color:var(--av3-wa);line-height:1.6;margin-top:6px;}
+.av3-tabs{display:flex;flex-wrap:wrap;border:1px solid var(--av3-bd,var(--border-color,#444));border-radius:7px;overflow:hidden;}
+.av3-tabs button{border:0;background:transparent;color:var(--av3-fg2,var(--fg-color,#bbb));padding:5px 13px;cursor:pointer;font-size:12.5px;}
+.av3-tabs button.on{background:var(--av3-gold);color:var(--av3-on-gold);font-weight:600;}
+.av3-charbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:8px;}
+.av3-charbar input[type=text]{flex:1;min-width:150px;background:var(--av3-inbg,var(--comfy-input-bg,#2a2a2a));color:var(--av3-fg,var(--fg-color,#ddd));
+  border:1px solid var(--av3-bd3,var(--border-color,#555));border-radius:6px;padding:5px 8px;font-size:12.5px;}
+.av3-chips{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 9px;}
+.av3-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(217,179,108,.13);
+  border:1px solid rgba(217,179,108,.45);border-radius:14px;padding:2px 6px 2px 10px;font-size:12px;color:var(--av3-gold3);}
+.av3-chip b{font-weight:500;cursor:pointer;color:var(--av3-gold2);padding:0 3px;}
+.av3-chip b:hover{color:#fff;}
+/* ── 角色特征筛选面板（2026-10-29）──
+   横跨整宽，位于操作条与两栏主体之间；收起时整个节点不创建。 */
+.av3-traitpanel{border:1px solid rgba(217,179,108,.28);border-radius:8px;
+  background:rgba(217,179,108,.055);padding:7px 9px 8px;margin:0 0 9px;}
+.av3-trait-hd{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px;
+  padding-bottom:5px;border-bottom:1px dashed rgba(217,179,108,.2);}
+.av3-trait-hd .av3-meta{margin-right:auto;}
+.av3-trait-hd b{color:var(--av3-gold2);font-weight:600;}
+.av3-trait-hd .av3-btn{padding:1px 8px;font-size:11px;}
+.av3-traitgrp{display:flex;align-items:flex-start;gap:7px;margin:3px 0;}
+.av3-traitgrp>.gl{flex:0 0 auto;width:50px;font-size:11px;color:#9a8f7c;
+  line-height:19px;text-align:right;letter-spacing:.5px;}
+.av3-traitgrp>.items{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto;}
+.av3-tbtn{font:inherit;font-size:11px;line-height:1.55;padding:0 8px;cursor:pointer;
+  color:#cfc6b6;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.13);border-radius:11px;transition:none;}
+.av3-tbtn:hover{color:#fff;border-color:rgba(217,179,108,.55);}
+.av3-tbtn.on{color:var(--av3-on-gold);background:var(--av3-gold);border-color:var(--av3-gold);font-weight:600;}
+.av3-tbtn:disabled{opacity:.3;cursor:not-allowed;}
+.av3-tbtn:disabled:hover{color:#cfc6b6;border-color:rgba(255,255,255,.13);}
+.av3-cbody{display:grid;grid-template-columns:190px minmax(0,1fr);gap:10px;align-items:start;}
+.av3-works{max-height:520px;overflow:auto;border:1px solid var(--av3-bd2,var(--border-color,#3a3a3a));border-radius:8px;padding:5px;}
+.av3-work{display:flex;align-items:center;gap:6px;padding:4px 7px;border-radius:6px;cursor:pointer;font-size:12.5px;}
+.av3-work:hover{background:var(--av3-soft);}
+.av3-work.on{background:rgba(217,179,108,.18);color:var(--av3-gold3);}
+.av3-work .c{margin-left:auto;font-size:11px;color:var(--av3-fg2);}
+/* v5.0.4：作品 IP 收藏。收藏中的行常驻 ★（金色），未收藏的只在 hover 时
+   浮出 ☆ —— 不占常驻视觉，也不会让 284 行每一行都挂一个图标。*/
+.av3-work .wstar{flex:0 0 12px;width:12px;text-align:center;font-size:12px;
+  color:var(--av3-fg2);opacity:0;transition:opacity .12s;}
+.av3-work:hover .wstar{opacity:.75;}
+.av3-work .wstar.on{opacity:1;color:#e8c27a;}
+.av3-work.fav .c{color:#c9a86a;}
+/* ⚠️ v5.0.4：target（保底收录的目标作品）不再显示 ★ —— 用户口径是
+   「星形只归收藏」，两个星同屏会分不清哪个是"我收藏的"。数据字段保留，
+   这里只留样式不删（以后要恢复，前端加一行 class 即可）。*/
+.av3-work.tgt .n::before{content:"★";color:var(--av3-gold);margin-right:3px;}
+/* 收藏为 0 时置灰，但仍可点（点进去看空状态提示） */
+.av3-work.empty{opacity:.45;}
+.av3-preset{display:flex;gap:7px;align-items:center;margin:5px 0;}
+.av3-preset select,.av3-preset input[type=text]{flex:1;min-width:0;background:var(--av3-inbg,var(--comfy-input-bg,#2a2a2a));
+  color:var(--av3-fg,var(--fg-color,#ddd));border:1px solid var(--av3-bd3,var(--border-color,#555));border-radius:5px;
+  padding:4px 6px;font-size:12px;}
+.av3-preset .av3-btn{padding:4px 9px;}
+/* 面板底部条：目前只放「巨乳」开关。固定在最下方，不随两列滚动。 */
+.av3-foot{display:flex;align-items:center;gap:10px;padding:7px 14px;flex-wrap:wrap;
+  border-top:1px solid var(--av3-bd,var(--border-color,#444));background:rgba(255,255,255,.02);}
+.av3-foot label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  font-size:12.5px;user-select:none;}
+.av3-foot input[type=checkbox]{width:15px;height:15px;cursor:pointer;accent-color:var(--av3-gold);}
+.av3-foot .hint{font-size:11.5px;color:var(--av3-fg2);}
+.av3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px;
+  max-height:520px;overflow:auto;padding-right:2px;}
+/* v6.1.0（用户 2026-11-07）：角色库页「网格下面一大块空白」——
+   根因是 .av3-works / .av3-grid 都写死 max-height:520px，作品少的时候
+   网格 4 行就到底，下面白着。这里只给角色库页加 charmode：
+   左列变 flex 列、网格吃掉剩余高度 → 同屏多显示 1–2 行角色。
+   ⚠️ 只挂在 .av3-left.charmode 上 —— 别的页签（场景 / 服装 / 词库）
+      是整列滚动，改成 flex 会把它们的滚动条弄丢。 */
+.av3-left.charmode{display:flex;flex-direction:column;min-height:0;}
+.av3-left.charmode .av3-cbody{flex:1 1 auto;min-height:0;align-items:stretch;}
+.av3-left.charmode .av3-works{max-height:none;min-height:0;overflow:auto;}
+/* ⚠️ v6.1.1：只加 height:100% 会把卡片压成扁条（用户 2026-11-07 02:20 截图）——
+   grid 默认 align-content:stretch 会把"行"按容器高度分摊，容器被 flex 定高后
+   每行只剩几十像素，缩略图与名字一起被挤没。
+   align-content:start + grid-auto-rows:max-content 把行高钉死在内容高度，
+   超出就滚动 —— 这才是"同屏多显示几行"该有的行为。
+   ⚠️ 本段在 CSS 模板字符串里：注释里不许出现反引号，会把字符串截断成语法错误。 */
+.av3-left.charmode .av3-grid{max-height:none;min-height:0;height:100%;overflow:auto;
+  align-content:start;grid-auto-rows:max-content;align-items:start;}
+/* 场景卡勾选框（v6.1.0 · 姿势库 / 武器场景的「勾选后随机抽取」）。
+   放在标题行最左、箭头之前 —— 那个位置原本是空的。 */
+.av3-pick{flex:0 0 auto;width:15px;height:15px;margin:0 1px 0 0;cursor:pointer;
+  accent-color:var(--av3-gold);}
+/* 勾选随机工具条 */
+.av3-pickbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 7px;
+  padding:5px 9px;border:1px solid var(--av3-bd2);border-radius:7px;
+  background:rgba(217,179,108,.07);font-size:12px;}
+.av3-pickbar .cnt{font-size:11.5px;color:var(--av3-gold);font-weight:600;}
+/* 「已套用」卡片（v6.1.0）：一行一项，右侧 ✕ 一键取消 */
+.av3-applied-row{display:flex;align-items:flex-start;gap:7px;padding:3px 0;
+  font-size:12px;line-height:1.45;border-top:1px dashed rgba(255,255,255,.07);}
+.av3-applied-row:first-of-type{border-top:none;}
+.av3-applied-row .tx{flex:1;min-width:0;word-break:break-all;}
+.av3-applied-row .tx b{color:var(--av3-gold2);font-weight:600;}
+.av3-applied-x{flex:0 0 auto;padding:1px 7px;font-size:11px;line-height:1.5;}
+.av3-card{border:1px solid var(--av3-bd2,var(--border-color,#3a3a3a));border-radius:8px;overflow:hidden;cursor:pointer;
+  background:rgba(255,255,255,.03);position:relative;}
+.av3-card:hover{border-color:var(--av3-gold);}
+.av3-card.on{border:2px solid var(--av3-gold);background:rgba(217,179,108,.14);}
+.av3-card .ph{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#26262e;}
+.av3-card .ph.letter{display:flex;align-items:center;justify-content:center;font-size:26px;color:#5f5e5a;}
+.av3-card .nmRow{display:flex;align-items:center;gap:4px;padding:4px 5px 1px;}
+.av3-card .nmRow .nm{flex:1;min-width:0;padding:0;font-size:11.5px;line-height:1.3;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;}
+.av3-card .en{padding:0 5px 5px;font-size:10.5px;color:var(--av3-fg2);overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;}
+/* 人气徽标跟着名字走（原来是绝对定位在右上角，那个角要让给收藏星） */
+.av3-card .pp{flex:0 0 auto;font-size:10px;color:var(--av3-fg2);}
+/* 收藏星：卡片右上角。切到别的角都会跟「选中打勾」或人气撞车。 */
+.av3-card .fav{position:absolute;top:3px;right:3px;width:19px;height:19px;display:flex;
+  align-items:center;justify-content:center;font-size:13px;line-height:1;color:var(--av3-fg2);
+  cursor:pointer;border-radius:50%;background:var(--av3-maskbg);user-select:none;}
+.av3-card .fav:hover{color:var(--av3-gold2);background:rgba(0,0,0,.75);}
+.av3-card .fav.on{color:var(--av3-warn);}
+.av3-card .tick{position:absolute;top:3px;left:3px;background:var(--av3-gold);color:var(--av3-on-gold);
+  font-size:11px;border-radius:9px;width:16px;height:16px;display:flex;align-items:center;
+  justify-content:center;font-weight:700;}
+.av3-card .pick{position:absolute;top:3px;left:3px;background:#3b82f6;color:#fff;
+  font-size:11px;border-radius:9px;width:16px;height:16px;display:flex;align-items:center;
+  justify-content:center;font-weight:700;z-index:3;}
+.av3-more{grid-column:1/-1;text-align:center;padding:8px;}
+.av3-empty{font-size:12px;color:var(--av3-fg2);padding:14px;text-align:center;grid-column:1/-1;}
+/* v3.4.0 角色编辑 / 自定义角色 */
+.av3-card .edit{position:absolute;right:3px;bottom:3px;width:19px;height:19px;display:flex;
+  align-items:center;justify-content:center;font-size:12px;line-height:1;color:var(--av3-fg2);
+  cursor:pointer;border-radius:50%;background:var(--av3-maskbg);user-select:none;}
+.av3-card .edit:hover{color:var(--av3-gold2);background:rgba(0,0,0,.75);}
+/* v6.29.0：卡片上的「官方服装套数」（用户 2026-11-23 指定位置 —— 排在 👗 按钮左边）。
+   只显示数字，不写「套」：卡片宽度就 100 多 px，多一个汉字就把 en 行挤歪。
+   >1 套时才点亮成金色，1 套的绝大多数角色保持灰，扫视时一眼看出谁有多套。 */
+.av3-card .av3-ocount{position:absolute;right:47px;bottom:4px;font-size:9.5px;line-height:1;
+  padding:1px 3px;border-radius:3px;background:var(--av3-maskbg);color:#8f8a80;
+  user-select:none;pointer-events:none;z-index:3;}
+.av3-card .av3-ocount.multi{color:var(--av3-warn);background:rgba(0,0,0,.72);font-weight:700;}
+/* 官方预设行尾的锁（替代 ✕ 删除按钮），占位宽度与 .av3-btn 一致 */
+.av3-outfit-lock{width:19px;height:19px;display:flex;align-items:center;justify-content:center;
+  font-size:10px;line-height:1;opacity:.55;flex:0 0 auto;cursor:help;}
+.av3-outfit-lock:hover{opacity:1;}
+.av3-card .av3-badge{position:absolute;left:3px;bottom:3px;font-size:9.5px;line-height:1;
+  padding:2px 4px;border-radius:4px;background:rgba(126,201,139,.92);color:#12301c;
+  user-select:none;}
+.av3-mini .card.av3-editor{width:min(560px,94vw);}
+.av3-editor .hd .tag{margin-left:auto;font-size:11px;color:var(--av3-fg2);font-weight:400;}
+.av3-efld{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12.5px;}
+.av3-efld label{flex:0 0 72px;color:var(--av3-fg2);}
+.av3-efld input[type=text]{flex:1;min-width:0;background:var(--av3-inbg,var(--comfy-input-bg,#2a2a2a));
+  color:var(--av3-fg,var(--fg-color,#ddd));border:1px solid var(--av3-bd3,var(--border-color,#555));border-radius:5px;
+  padding:4px 6px;font-size:12.5px;}
+.av3-ethumb{display:flex;gap:10px;align-items:flex-start;margin:6px 0 4px;}
+.av3-ethumb .pv{width:84px;height:84px;flex:0 0 84px;border-radius:8px;overflow:hidden;
+  background:#26262e;display:flex;align-items:center;justify-content:center;
+  font-size:24px;color:#5f5e5a;}
+.av3-ethumb .pv img{width:100%;height:100%;object-fit:cover;display:block;}
+.av3-ethumb .ops{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;}
+.av3-ethumb .ops .row{display:flex;gap:6px;flex-wrap:wrap;}
+.av3-eerr{color:var(--av3-no);font-size:11.5px;line-height:1.5;min-height:16px;margin:2px 0 0;}
+/* v3.5.0 特征标签编辑区 */
+.av3-tagsec{border-top:1px dashed var(--av3-bd2,var(--border-color,#3a3a3a));margin-top:10px;padding-top:9px;}
+.av3-taghead{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.av3-taghead .ttl{font-size:12.5px;font-weight:600;color:var(--av3-gold2);}
+.av3-taghead .av3-btn{margin-left:auto;padding:3px 8px;font-size:11.5px;}
+.av3-tagrows{max-height:186px;overflow:auto;display:flex;flex-direction:column;gap:4px;}
+.av3-tagrow{display:flex;gap:5px;align-items:center;}
+.av3-tagrow input{flex:1;min-width:0;background:var(--av3-inbg,var(--comfy-input-bg,#2a2a2a));
+  color:var(--av3-fg,var(--fg-color,#ddd));border:1px solid var(--av3-bd3,var(--border-color,#555));border-radius:5px;
+  padding:3px 6px;font-size:12px;}
+.av3-tagrow .av3-btn{padding:2px 8px;font-size:12px;line-height:1.35;flex:0 0 auto;}
+.av3-tagfoot{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.av3-tagsec .av3-meta{font-size:11.5px;color:var(--av3-fg2);line-height:1.6;}
+
+/* ══ 面板主题（v6.34.0）：与 Comfyui-K2-Editorial 同一套四选 ═══════════════
+   只有「夜色」用宿主变量（ComfyUI 换主题它也跟），其余三套是固定配色。
+   变量全部挂在 .av3-mask 上，.av3-panel 与所有子元素继承。
+   ⚠️ 本段在模板字符串里，注释里**不许出现反引号**。 */
+.av3-mask[data-av3theme="paper"]{
+  --av3-bg:#f4f2ec; --av3-fg:#2c2c2e; --av3-fg2:#6b6b70; --av3-fg3:#8d8d92;
+  --av3-bd:#d6d1c4; --av3-bd2:#e3dfd4; --av3-bd3:#cbc5b6;
+  --av3-inbg:#fffdf8;
+  --av3-gold:#9a7428; --av3-gold2:#7d5b1c; --av3-gold3:#b8913f; --av3-on-gold:#fffdf8;
+  --av3-tuned:#8a5a00; --av3-warn:#a06c00; --av3-wa:#a86a12;
+  --av3-ok:#2f7d46; --av3-no:#a83232;
+  --av3-soft:rgba(0,0,0,.035); --av3-hover:rgba(0,0,0,.07);
+  --av3-sunken:rgba(0,0,0,.05); --av3-maskbg:rgba(58,52,42,.42);}
+.av3-mask[data-av3theme="paper"] .av3-out{background:#fffdf8;}
+.av3-mask[data-av3theme="paper"] .av3-panel{box-shadow:0 18px 50px rgba(0,0,0,.22);}
+
+.av3-mask[data-av3theme="glass"]{
+  --av3-bg:rgba(52,64,78,.66); --av3-fg:#e9f2fb; --av3-fg2:#a9bccd; --av3-fg3:#8496a7;
+  --av3-bd:rgba(168,205,238,.26); --av3-bd2:rgba(168,205,238,.16); --av3-bd3:rgba(168,205,238,.36);
+  --av3-inbg:rgba(18,26,36,.42);
+  --av3-gold:#9fd4f5; --av3-gold2:#cfe9ff; --av3-gold3:#e6f5ff; --av3-on-gold:#10202e;
+  --av3-tuned:#ffe2a3; --av3-warn:#ffd27a; --av3-wa:#ffc987;
+  --av3-ok:#8fe0a8; --av3-no:#ff9b9b;
+  --av3-soft:rgba(255,255,255,.07); --av3-hover:rgba(255,255,255,.13);
+  --av3-sunken:rgba(0,0,0,.22); --av3-maskbg:rgba(10,16,24,.42);}
+.av3-mask[data-av3theme="glass"] .av3-panel{
+  backdrop-filter:blur(18px) saturate(1.2); -webkit-backdrop-filter:blur(18px) saturate(1.2);
+  box-shadow:0 18px 60px rgba(0,0,0,.35);}
+
+.av3-mask[data-av3theme="amber"]{
+  --av3-bg:#1a1512; --av3-fg:#eadfce; --av3-fg2:#a89a86; --av3-fg3:#85796a;
+  --av3-bd:#3a3129; --av3-bd2:#2e2721; --av3-bd3:#4a4034;
+  --av3-inbg:#241d17;
+  --av3-gold:#c99155; --av3-gold2:#e0b077; --av3-gold3:#f0d0a0; --av3-on-gold:#1a1512;
+  --av3-tuned:#f2cf8a; --av3-warn:#e0b060; --av3-wa:#d9a55f;
+  --av3-ok:#8fbf86; --av3-no:#d98a7a;
+  --av3-soft:rgba(255,240,220,.05); --av3-hover:rgba(255,240,220,.1);
+  --av3-sunken:rgba(0,0,0,.3); --av3-maskbg:rgba(12,9,6,.6);}
+
+/* ── 顶部两层：第一层身份与全局操作，第二层导航（v6.34.0）───────────────
+   改造前 9 个页签和 8 个操作按钮挤在同一行，1520px 也放不下，
+   换行后第二行只剩「免责声明 / 关闭」两个按钮，左边一大片空 —— 这是用户
+   2026-12-06 00:31 圈出来的那处。现在按职责分层，两行都排满。 */
+.av3-head{flex-wrap:nowrap;padding:10px 14px 9px;gap:7px;}
+.av3-head h3{white-space:nowrap;flex:0 0 auto;}
+.av3-headsub{font-size:10.5px;color:var(--av3-fg3);border:1px solid var(--av3-bd2);
+  border-radius:5px;padding:1px 5px;margin-left:-2px;flex:0 0 auto;letter-spacing:.3px;}
+.av3-head .av3-spacer{flex:1 1 auto;min-width:8px;}
+.av3-nav{display:flex;align-items:center;gap:6px;padding:7px 14px 8px;
+  border-bottom:1px solid var(--av3-bd);overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:thin;flex:0 0 auto;}
+.av3-nav::-webkit-scrollbar{height:5px;}
+.av3-nav::-webkit-scrollbar-thumb{background:var(--av3-bd3);border-radius:3px;}
+/* 导航行里的页签组：去掉原来的外框，改成 pill；窄屏横向滚动而不是换行
+   （换行会让第二行又变高，等于把刚拆开的两层挤回去）。 */
+.av3-nav .av3-tabs{flex:1 1 auto;min-width:0;flex-wrap:nowrap;
+  border:0;border-radius:0;background:transparent;gap:2px;}
+.av3-nav .av3-tabs button{border-radius:6px;padding:5px 11px;white-space:nowrap;}
+.av3-nav .av3-tabs button:hover{background:var(--av3-hover);color:var(--av3-gold2);}
+.av3-nav .av3-tabs button.on{border-radius:6px;}
+
+/* ── 主题切换（照 K2 那套：按钮 + 下拉，四项各带三格色块）────────────── */
+.av3-theme{position:relative;flex:0 0 auto;}
+.av3-theme-btn{display:inline-flex;align-items:center;gap:5px;}
+.av3-theme-btn .sw{display:inline-flex;border-radius:3px;overflow:hidden;
+  border:1px solid var(--av3-bd3);}
+.av3-theme-btn .sw i{width:5px;height:11px;display:block;}
+.av3-theme-pop{position:absolute;right:0;top:calc(100% + 7px);width:252px;padding:6px;
+  display:none;flex-direction:column;gap:2px;z-index:40;
+  background:var(--av3-bg);border:1px solid var(--av3-bd3);border-radius:9px;
+  box-shadow:0 12px 34px rgba(0,0,0,.38);}
+.av3-theme-pop.open{display:flex;}
+.av3-theme-item{display:flex;align-items:center;gap:9px;width:100%;padding:7px 8px;
+  border:1px solid transparent;border-radius:7px;background:transparent;
+  color:var(--av3-fg);cursor:pointer;text-align:left;font:inherit;}
+.av3-theme-item:hover{background:var(--av3-hover);}
+.av3-theme-item.on{border-color:var(--av3-gold);background:var(--av3-soft);}
+.av3-theme-item .sw{display:flex;flex:none;border-radius:5px;overflow:hidden;
+  border:1px solid var(--av3-bd3);}
+.av3-theme-item .sw i{width:11px;height:20px;display:block;}
+.av3-theme-item .tx{flex:1;min-width:0;}
+.av3-theme-item .tx b{display:block;font-size:12.5px;font-weight:500;}
+.av3-theme-item .tx span{display:block;font-size:10.5px;color:var(--av3-fg2);margin-top:1px;}
+.av3-theme-item .tick{flex:0 0 auto;font-size:12px;color:var(--av3-gold);opacity:0;}
+.av3-theme-item.on .tick{opacity:1;}
+

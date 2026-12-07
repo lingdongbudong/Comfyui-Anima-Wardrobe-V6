@@ -45,6 +45,11 @@ THUMB_DIR = os.path.join(PLUGIN, "presets", "thumbs")
 
 MIRROR = "https://safebooru.donmai.us"
 
+# v6.35.0：donmai 全站 403 之后的回退源。与 MIRROR 不是同一套 API
+#（gelbooru 系 dapi，字段名 width/height 而非 image_width/image_height），
+# 所以只在 `pick_urls()` 里显式分支，不混进主路径。
+SAFEORG = "https://safebooru.org/index.php"
+
 # ⚠️ 反直觉但实测如此：safebooru 的 WAF **专门拦浏览器 UA**。
 #    同一个 URL：curl 默认 UA → 200，Python 默认 UA → 200，
 #    Chrome UA → **403 Forbidden**。所以这里刻意用 curl 的 UA。
@@ -126,6 +131,29 @@ def save_webp(raw, path):
     return "jpg", (0, 0)
 
 
+def pick_urls_safeorg(tag):
+    """`safebooru.donmai.us` 403 时的回退源（v6.35.0）。
+
+    2026-12 实测：donmai 对任何 UA 都回 403，`safebooru.org` 的 gelbooru 系
+    dapi 仍然可用。返回同样的 `[(url, 宽, 高), ...]` 契约，优先 `sample_url`
+    （约 850px，缩到 160 之后仍清晰）而不是 `preview_url`（150px 缩略图，
+    再缩一次就糊了）。
+    """
+    out = []
+    q = (f"{SAFEORG}?page=dapi&s=post&q=index&tags="
+         f"{urllib.parse.quote(tag)}&limit=8&json=1")
+    try:
+        d = http_json(q)
+    except Exception:
+        return out
+    for p in (d or []):
+        u = p.get("sample_url") or p.get("file_url") or p.get("preview_url")
+        if not u:
+            continue
+        out.append((u, int(p.get("width") or 0), int(p.get("height") or 0)))
+    return out
+
+
 def pick_urls(tag):
     """取该角色按分数排序的前几张图，返回 [(url, 宽, 高), ...]。
 
@@ -152,6 +180,8 @@ def pick_urls(tag):
                         int(p.get("image_height") or 0)))
         if out:
             break
+    if not out:
+        out = pick_urls_safeorg(tag)
     return out
 
 
@@ -233,6 +263,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="已有的也重抓")
     ap.add_argument("--only-work", default="", help="只抓某个作品（work 字段）")
+    # v6.35.0：按 tag 白名单补图（新增角色只抓那几条，不扫全库）
+    ap.add_argument("--only-tags", default="", help="只抓这些 tag，逗号分隔")
     ap.add_argument("--limit", type=int, default=0, help="最多抓几张（0 = 不限）")
     ap.add_argument("--dry", action="store_true", help="只统计不下载")
     # v3.12.0：删掉"角色库里已经没有"的缩略图。
@@ -252,6 +284,9 @@ def main():
     chars = data.get("characters", [])
     if args.only_work:
         chars = [c for c in chars if c.get("work") == args.only_work]
+    if args.only_tags:
+        want = {t.strip() for t in args.only_tags.split(",") if t.strip()}
+        chars = [c for c in chars if c.get("tag") in want]
 
     pillow = has_pillow()
     print(f"角色 {len(chars)} 条 · Pillow {'有' if pillow else '无（将存 jpg）'}")

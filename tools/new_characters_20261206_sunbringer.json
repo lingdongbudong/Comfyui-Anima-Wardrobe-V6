@@ -1,0 +1,286 @@
+{
+ "_meta": {
+  "schema": "anima-v6/character-additions@1",
+  "created": "2026-12-06",
+  "decision": "绝区零 3.4「长日终尽」（2026-12-02 上线）三合一 S 级代理人「挽昼」的三位分身，外加挽昼本尊（军用大衣形态）。用户 2026-12-06 17:58 点名要补。",
+  "source": "safebooru 精确 tag：eldreda_sunbringer 160 / lindverne_sunbringer 190 / dracaene_sunbringer 448 / sunbringer_(zenless_zone_zero) 189；外貌与服装取自 Comfyui-K2-Editorial characters.json 的人工核对 identity 文案 + 该 tag 下 solo 图词频（≥0.2 发瞳 / ≥0.5 其它）",
+  "verified": "尚未真机验收。K2 侧已有 Krea2 LoRA 并核过立绘，文案可信度高",
+  "tags_count": {
+   "eldreda_sunbringer": 160,
+   "lindverne_sunbringer": 190,
+   "dracaene_sunbringer": 448,
+   "sunbringer_(zenless_zone_zero)": 189
+  },
+  "note_zh_name": "三人同为「挽昼」分身：艾尔妲（大）、林德薇恩（中）、德蕾琪娜（小）。danbooru 用各自英文名做 tag，不带 sunbringer 以外的前缀。"
+ },
+ "works": [],
+ "characters": [
+  {
+   "tag": "eldreda_sunbringer",
+   "name": "eldreda sunbringer",
+   "zh": "艾尔妲·挽昼",
+   "work": "zenless zone zero",
+   "trigger": "eldreda sunbringer, zenless zone zero",
+   "pop": 0,
+   "hair": "silver",
+   "eyes": "heterochromia",
+   "tags": [
+    "1girl",
+    "long hair",
+    "silver hair",
+    "messy hair",
+    "antenna hair",
+    "heterochromia",
+    "yellow eyes",
+    "blue eyes",
+    "black horns",
+    "mechanical horns",
+    "hair between eyes",
+    "black coat",
+    "red-lined collar",
+    "dark blue bodysuit",
+    "high-cut leotard",
+    "gold trim",
+    "mechanical armour plate",
+    "armoured thigh-high boot",
+    "star-shaped garter band",
+    "red star emblem"
+   ],
+   "src": "manual",
+   "thumb": "eldreda_sunbringer"
+  },
+  {
+   "tag": "lindverne_sunbringer",
+   "name": "lindverne sunbringer",
+   "zh": "林德薇恩·挽昼",
+   "work": "zenless zone zero",
+   "trigger": "lindverne sunbringer, zenless zone zero",
+   "pop": 0,
+   "hair": "silver",
+   "eyes": "heterochromia",
+   "tags": [
+    "1girl",
+    "long hair",
+    "silver hair",
+    "heterochromia",
+    "yellow eyes",
+    "blue eyes",
+    "black horns",
+    "mechanical horns",
+    "pink gem accents",
+    "star-shaped markings on temples",
+    "dark blue bodysuit",
+    "high-cut bodysuit",
+    "hair between eyes"
+   ],
+   "src": "manual",
+   "thumb": "lindverne_sunbringer"
+  },
+  {
+   "tag": "dracaene_sunbringer",
+   "name": "dracaene sunbringer",
+   "zh": "德蕾琪娜·挽昼",
+   "work": "zenless zone zero",
+   "trigger": "dracaene sunbringer, zenless zone zero",
+   "pop": 0,
+   "hair": "silver",
+   "eyes": "gold",
+   "tags": [
+    "1girl",
+    "long hair",
+    "silver hair",
+    "white hair",
+    "hair over one eye",
+    "antenna hair",
+    "yellow eyes",
+    "dress",
+    "dark blue dress",
+    "black dress",
+    "blue flower pattern",
+    "armored shoulders",
+    "mechanical armour",
+    "high boots",
+    "floral pattern boots"
+   ],
+   "src": "manual",
+   "thumb": "dracaene_sunbringer"
+  },
+  {
+   "tag": "sunbringer_(zenless_zone_zero)",
+   "name": "sunbringer (zenless zone zero)",
+   "zh": "挽昼",
+   "work": "zenless zone zero",
+   "trigger": "sunbringer, zenless zone zero",
+   "pop": 0,
+   "hair": "silver",
+   "eyes": "heterochromia",
+   "tags": [
+    "1girl",
+    "long hair",
+    "silver hair",
+    "heterochromia",
+    "yellow eyes",
+    "blue eyes",
+    "black horns",
+    "mechanical horns",
+    "symbol-shaped pupils",
+    "star symbol",
+    "black coat",
+    "fur-trimmed coat",
+    "military uniform",
+    "fur trim"
+   ],
+   "src": "manual",
+   "thumb": "sunbringer_zenless_zone_zero"
+  }
+ ],
+ "outfits": {
+  "eldreda_sunbringer": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 黑大衣红衬领、深藏青高叉连体衣、髋部机械装甲、左腿装甲过膝靴",
+     "level": 0,
+     "tags": [
+      "black coat over shoulders",
+      "red-lined collar",
+      "dark navy high-cut leotard",
+      "gold-trimmed zipper",
+      "black mechanical armour plate on hip",
+      "armoured thigh-high boot",
+      "black star-shaped thigh band",
+      "red star emblem"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "来源：K2 characters.json 的 eldreda_sunbringer identity（人工核过立绘）。该造型**单腿**穿装甲靴、另一腿裸露 —— 与插件「整套服装」语义天然不兼容，袜鞋覆盖项在这位身上会破坏不对称设计。",
+     "official": true
+    }
+   ]
+  },
+  "lindverne_sunbringer": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 深蓝紧身高叉连体衣、黑角带粉色发光饰、太阳穴星形纹",
+     "level": 0,
+     "tags": [
+      "dark blue bodysuit",
+      "high-cut bodysuit",
+      "form-fitting suit",
+      "black horns with pink accents",
+      "star-shaped markings on temples"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "来源：K2 characters.json 的 lindverne identity。",
+     "official": true
+    }
+   ]
+  },
+  "dracaene_sunbringer": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 深蓝黑交替花纹连衣裙、肩臂机械装甲、花纹高靴",
+     "level": 0,
+     "tags": [
+      "dark blue and black dress",
+      "blue flower pattern",
+      "mechanical shoulder armour",
+      "armored sleeves",
+      "high boots with floral designs"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "来源：K2 characters.json 的 dracaene_sunbringer identity。萌娘百科另记「遮单眼发 / 双马尾 / 短靴 / 盾牌」，未逐项核实。",
+     "official": true
+    }
+   ]
+  },
+  "sunbringer_(zenless_zone_zero)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 军大衣毛领、异色瞳、黑角",
+     "level": 0,
+     "tags": [
+      "black coat",
+      "fur-trimmed coat",
+      "military uniform",
+      "black horns",
+      "heterochromia"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "来源：safebooru 词频（coat / fur_trim / black_coat / military 均 ≥0.5）。这是「挽昼女士」在剧情里最常见的军大衣形态，与三位分身的战斗装不同。",
+     "official": true
+    }
+   ]
+  }
+ }
+}

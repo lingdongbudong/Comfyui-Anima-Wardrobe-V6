@@ -13,18 +13,18 @@
       "`random_fields` 的候选列表**允许重复项**：套用时的抽取是「等概率取列表元素」，所以重复某一款 = 提高它的出现率（场景 schema 没有逐项权重，这是唯一手段）。`sc_sock_*` 十条用它把亮丝星点系拉到约 1/3 —— 别当成手误去重。"
     ],
     "counters": {
-      "scenes": 782,
+      "scenes": 801,
       "groups": 6,
       "by_group": {
-        "sfw": 263,
+        "sfw": 269,
         "nsfw": 107,
-        "near": 63,
-        "pose": 96,
+        "near": 68,
+        "pose": 104,
         "art": 153,
         "weapon": 100
       },
       "by_level": {
-        "0": 562,
+        "0": 581,
         "1": 76,
         "2": 55,
         "3": 59,
@@ -6419,6 +6419,81 @@
       "count_lock": "1girl, solo"
     },
     {
+      "id": "sc_near_bloom_over_eye",
+      "zh": "特写 · 花遮一眼",
+      "group": "near",
+      "theme": "面部",
+      "desc": "一朵花挡住一只眼睛，另一只眼睛从花瓣后看过来",
+      "tags": {
+        "shot_size": "close-up",
+        "eye_gaze": "one eye closed",
+        "emotion": "smug",
+        "place": "flower field"
+      },
+      "extra": "flower over eye, covering one eye with flower, peeking through flower, flower held to face, face focus, close-up on face",
+      "scene_nl": "she holds a bloom over one eye so only the other one shows. that free eye is fixed straight ahead.",
+      "manual_only": true,
+      "ban_tags": [
+        "own hands clasped"
+      ],
+      "drop_fields": [
+        "arms_hands",
+        "prop",
+        "outfit",
+        "top",
+        "bottom",
+        "socks",
+        "sock_color",
+        "shoes",
+        "accessory",
+        "cloth_color",
+        "cloth_mat",
+        "cloth_state_sfw",
+        "weather"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
+    },
+    {
+      "id": "sc_near_bloom_behind_ear",
+      "zh": "特写 · 花别耳后",
+      "group": "near",
+      "theme": "面部",
+      "desc": "侧脸，一只手正把花别到耳后",
+      "tags": {
+        "shot_size": "close-up",
+        "viewpoint": "from side",
+        "emotion": "smile",
+        "eye_gaze": "looking to the side",
+        "place": "flower field"
+      },
+      "extra": "flower behind ear, tucking flower behind ear, hand near ear, side profile, earring, face focus, close-up on face",
+      "scene_nl": "seen from the side she is tucking a flower behind her ear. her fingers are still at her hairline.",
+      "manual_only": true,
+      "ban_tags": [
+        "own hands clasped"
+      ],
+      "drop_fields": [
+        "arms_hands",
+        "prop",
+        "outfit",
+        "top",
+        "bottom",
+        "socks",
+        "sock_color",
+        "shoes",
+        "accessory",
+        "cloth_color",
+        "cloth_mat",
+        "cloth_state_sfw",
+        "weather"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
+    },
+    {
       "id": "sc_near_eye_single",
       "zh": "单眼极特写",
       "group": "near",
@@ -6514,6 +6589,77 @@
         "panorama"
       ],
       "count_lock": "1girl, solo"
+    },
+    {
+      "id": "sc_near_bloom_petal_lips",
+      "zh": "特写 · 花贴唇边",
+      "group": "near",
+      "theme": "眼与唇",
+      "desc": "把小朵花举到唇边，花瓣轻压嘴唇（原「花瓣单贴唇」2B 模型定位不稳，降级为可画的整朵花贴唇）",
+      "tags": {
+        "shot_size": "extreme close-up",
+        "emotion": "expressionless",
+        "place": "flower field"
+      },
+      "extra": "flower near mouth, small flower at lower lip, holding flower to mouth, petals touching lips, face focus, close-up on face",
+      "scene_nl": "she lifts a small flower to her mouth so its petals press lightly against her lower lip. her hand stays under the bloom.",
+      "manual_only": true,
+      "ban_tags": [],
+      "drop_fields": [
+        "arms_hands",
+        "prop",
+        "outfit",
+        "top",
+        "bottom",
+        "socks",
+        "sock_color",
+        "shoes",
+        "accessory",
+        "cloth_color",
+        "cloth_mat",
+        "cloth_state_sfw",
+        "weather"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
+    },
+    {
+      "id": "sc_near_bloom_stem_mouth",
+      "zh": "特写 · 咬花茎",
+      "group": "near",
+      "theme": "眼与唇",
+      "desc": "嘴里叼着一根花茎，花头垂在脸侧",
+      "tags": {
+        "shot_size": "close-up",
+        "emotion": "smug",
+        "eye_gaze": "looking at viewer",
+        "place": "flower field"
+      },
+      "extra": "flower in mouth, stem in mouth, holding flower stem with mouth, flower head hanging, face focus, close-up on face",
+      "scene_nl": "she holds a flower stem between her teeth. the blossom hangs down beside her cheek.",
+      "manual_only": true,
+      "ban_tags": [
+        "own hands clasped"
+      ],
+      "drop_fields": [
+        "arms_hands",
+        "prop",
+        "outfit",
+        "top",
+        "bottom",
+        "socks",
+        "sock_color",
+        "shoes",
+        "accessory",
+        "cloth_color",
+        "cloth_mat",
+        "cloth_state_sfw",
+        "weather"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
     },
     {
       "id": "sc_near_collar_top",
@@ -6711,6 +6857,43 @@
       ],
       "role_ok": true,
       "count_lock": "1girl, solo"
+    },
+    {
+      "id": "sc_near_bloom_palm_petals",
+      "zh": "特写 · 掌心接瓣",
+      "group": "near",
+      "theme": "手部·有脸",
+      "desc": "双手摊开接着落下的花瓣",
+      "tags": {
+        "shot_size": "close-up",
+        "viewpoint": "from above",
+        "emotion": "surprised",
+        "place": "flower field"
+      },
+      "extra": "petals on hand, holding petals, open palm, cupped hands, falling petals, face focus, close-up on face",
+      "scene_nl": "she cups both hands and holds them out to catch what falls. a few petals have already landed in her palms.",
+      "manual_only": true,
+      "ban_tags": [
+        "own hands clasped"
+      ],
+      "drop_fields": [
+        "arms_hands",
+        "prop",
+        "outfit",
+        "top",
+        "bottom",
+        "socks",
+        "sock_color",
+        "shoes",
+        "accessory",
+        "cloth_color",
+        "cloth_mat",
+        "cloth_state_sfw",
+        "weather"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
     },
     {
       "id": "sc_near_leg_thighhigh",
@@ -30066,6 +30249,433 @@
       "scene_nl": "She sits on the bed with both legs extended forward. Her knees stay softly bent and her feet rest near the end of the bed. The room is warm and she looks at the viewer.",
       "count_lock": "1girl, solo",
       "level": 0
+    },
+    {
+      "id": "sc_pose_ref_front",
+      "zh": "🧍 参考图 · 正面全身",
+      "group": "pose",
+      "theme": "姿势·参考图",
+      "desc": "全身站立，双手自然垂在身体两侧，正面朝向镜头，纯白背景无道具",
+      "tags": {
+        "pose_base": "standing",
+        "shot_size": "full body",
+        "eye_gaze": "looking at viewer"
+      },
+      "extra": "white background, simple background, arms at sides",
+      "manual_only": true,
+      "role_ok": true,
+      "level": 0,
+      "count_lock": "1girl, solo",
+      "white_bg": true,
+      "drop_fields": [
+        "place",
+        "prop",
+        "weather",
+        "comp",
+        "texture_fx",
+        "light_fx",
+        "device",
+        "action",
+        "arms_hands"
+      ],
+      "ban_tags": [],
+      "scene_nl": "she stands straight facing the viewer at full height. her arms hang loose at her sides and her feet rest flat on the floor."
+    },
+    {
+      "id": "sc_pose_ref_side",
+      "zh": "🧍 参考图 · 侧面全身",
+      "group": "pose",
+      "theme": "姿势·参考图",
+      "desc": "全身站立，双手自然垂在身体两侧，侧身朝向镜头，纯白背景无道具",
+      "tags": {
+        "pose_base": "standing",
+        "shot_size": "full body",
+        "viewpoint": "from side"
+      },
+      "extra": "white background, simple background, profile, arms at sides",
+      "manual_only": true,
+      "role_ok": true,
+      "level": 0,
+      "count_lock": "1girl, solo",
+      "white_bg": true,
+      "drop_fields": [
+        "place",
+        "prop",
+        "weather",
+        "comp",
+        "texture_fx",
+        "light_fx",
+        "device",
+        "action",
+        "arms_hands"
+      ],
+      "ban_tags": [],
+      "scene_nl": "she stands in profile with her body turned to the side. her arms hang straight down at her sides."
+    },
+    {
+      "id": "sc_pose_ref_back",
+      "zh": "🧍 参考图 · 背面全身",
+      "group": "pose",
+      "theme": "姿势·参考图",
+      "desc": "全身站立，双手自然垂在身体两侧，背对镜头，纯白背景无道具",
+      "tags": {
+        "pose_base": "standing",
+        "shot_size": "full body",
+        "viewpoint": "from behind"
+      },
+      "extra": "white background, simple background, arms at sides",
+      "manual_only": true,
+      "role_ok": true,
+      "level": 0,
+      "count_lock": "1girl, solo",
+      "white_bg": true,
+      "drop_fields": [
+        "place",
+        "prop",
+        "weather",
+        "comp",
+        "texture_fx",
+        "light_fx",
+        "device",
+        "action",
+        "arms_hands"
+      ],
+      "ban_tags": [],
+      "scene_nl": "she stands with her back turned to the viewer at full height. her arms hang straight down at her sides."
+    },
+    {
+      "id": "sc_bloom_peek_through",
+      "zh": "花丛 · 探头",
+      "group": "sfw",
+      "theme": "花·人物交互",
+      "desc": "蹲在高花丛后面只露出上半张脸，眼睛从花缝里看过来",
+      "tags": {
+        "place": "flower field",
+        "pose_base": "squatting",
+        "shot_size": "cowboy shot",
+        "emotion": "grin",
+        "light_fx": "soft lighting"
+      },
+      "extra": "peeking out, hiding behind flowers, only head and shoulders visible, tall flowers in front of her, flowers blocking her body, looking at viewer",
+      "scene_nl": "she hides behind a wall of tall flowers so only her head and shoulders show above the blooms. her body is completely hidden behind the stems and she grins straight ahead.",
+      "ban_tags": [
+        "own hands clasped",
+        "hands in pockets"
+      ],
+      "drop_fields": [
+        "arms_hands",
+        "prop",
+        "weather"
+      ],
+      "random_variants": {
+        "atmos": {
+          "label": "花种",
+          "items": [
+            {
+              "zh": "向日葵",
+              "extra": "sunflowers, yellow flowers",
+              "nl_extra": "heavy sunflower heads lean in around her."
+            },
+            {
+              "zh": "野雏菊",
+              "extra": "daisies, white flowers",
+              "nl_extra": "small white daisies crowd the ground."
+            },
+            {
+              "zh": "薰衣草",
+              "extra": "lavender, purple flowers",
+              "nl_extra": "rows of lavender rise past her shoulders."
+            }
+          ]
+        }
+      },
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
+    },
+    {
+      "id": "sc_bloom_offer_flower",
+      "zh": "花 · 递向镜头",
+      "group": "sfw",
+      "theme": "花·人物交互",
+      "desc": "单手把一朵花递出来，另一只手垂在身侧，等对方接",
+      "tags": {
+        "place": "flower field",
+        "pose_base": "standing",
+        "shot_size": "cowboy shot",
+        "eye_gaze": "looking at viewer",
+        "emotion": "smile",
+        "light_fx": "soft lighting"
+      },
+      "extra": "holding flower, offering flower, outstretched arm, single flower, flower stem, expecting a reaction",
+      "scene_nl": "she stretches one arm out and holds up a single flower as if asking someone to take it. her other arm hangs at her side and she watches with a small smile.",
+      "ban_tags": [
+        "own hands clasped",
+        "arms behind back"
+      ],
+      "drop_fields": [
+        "arms_hands",
+        "prop",
+        "weather"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
+    },
+    {
+      "id": "sc_bloom_armful",
+      "zh": "花 · 抱满怀",
+      "group": "sfw",
+      "theme": "花·人物交互",
+      "desc": "两只手臂抱满野花，脸埋在花束后面只露眼睛",
+      "tags": {
+        "place": "flower field",
+        "pose_base": "standing",
+        "shot_size": "cowboy shot",
+        "emotion": "smile",
+        "light_fx": "warm lighting"
+      },
+      "extra": "holding large bouquet, armful of flowers, wildflowers, both arms full, face half hidden behind flowers",
+      "scene_nl": "both her arms are full of gathered wildflowers and she holds them high enough to hide the lower half of her face. only her eyes show above the blooms.",
+      "ban_tags": [
+        "own hands clasped",
+        "hands in pockets",
+        "crossed arms"
+      ],
+      "drop_fields": [
+        "arms_hands",
+        "prop",
+        "weather"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
+    },
+    {
+      "id": "sc_bloom_flower_crown",
+      "zh": "花 · 编花环",
+      "group": "sfw",
+      "theme": "花·人物交互",
+      "desc": "坐在草地上编花环，膝前散着一堆花枝，头上已经戴了一个",
+      "tags": {
+        "place": "flower field",
+        "pose_base": "sitting",
+        "shot_size": "cowboy shot",
+        "emotion": "smile",
+        "eye_gaze": "looking down",
+        "light_fx": "warm lighting"
+      },
+      "extra": "wearing flower crown, flower wreath, making flower crown, scattered flowers on lap, flower stems",
+      "scene_nl": "she sits on the grass with a heap of flower stems in her lap and a finished crown already on her head. she is halfway through weaving another one.",
+      "ban_tags": [
+        "own hands clasped"
+      ],
+      "drop_fields": [
+        "arms_hands",
+        "prop",
+        "weather"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
+    },
+    {
+      "id": "sc_bloom_pick_bend",
+      "zh": "花田 · 俯身摘花",
+      "group": "sfw",
+      "theme": "花·人物交互",
+      "desc": "侧身俯下去摘花，一只手已经捏住花茎",
+      "tags": {
+        "place": "flower field",
+        "pose_base": "standing",
+        "viewpoint": "from side",
+        "shot_size": "full body",
+        "light_fx": "god rays",
+        "emotion": "serious"
+      },
+      "extra": "picking flowers, bending forward, reaching down, fingers on flower stem, long skirt",
+      "scene_nl": "she bends at the waist and reaches down into the flowers. her fingers are already closed around one stem. backlight comes through the petals she is about to pick.",
+      "ban_tags": [
+        "own hands clasped",
+        "hands in pockets"
+      ],
+      "drop_fields": [
+        "arms_hands",
+        "prop",
+        "weather"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
+    },
+    {
+      "id": "sc_bloom_petals_hair",
+      "zh": "花 · 落瓣仰头",
+      "group": "sfw",
+      "theme": "花·人物交互",
+      "desc": "站在花树下仰起头，花瓣落进头发和肩膀",
+      "tags": {
+        "place": "flower field",
+        "pose_base": "standing",
+        "viewpoint": "from below",
+        "shot_size": "cowboy shot",
+        "eye_gaze": "closed eyes",
+        "weather": "cherry blossoms"
+      },
+      "extra": "petals in hair, falling petals, head tilted back, wind, petals on shoulders",
+      "scene_nl": "she tips her head back under a flowering tree and lets the petals come down on her. a few catch in her hair and on her shoulders.",
+      "ban_tags": [
+        "own hands clasped"
+      ],
+      "drop_fields": [
+        "arms_hands",
+        "prop"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
+    },
+    {
+      "id": "sc_pose_bloom_smell_seiza",
+      "zh": "花 · 闻香跪坐",
+      "group": "pose",
+      "theme": "姿势·花闻香跪坐",
+      "desc": "正坐，双手把花举到鼻尖，闭眼嗅",
+      "tags": {
+        "pose_base": "seiza",
+        "shot_size": "cowboy shot",
+        "eye_gaze": "closed eyes",
+        "emotion": "smile",
+        "light_fx": "soft lighting",
+        "place": "flower field"
+      },
+      "extra": "smelling flower, holding flower to face, flower near nose, both hands holding flower, eyes closed",
+      "scene_nl": "she sits formally and lifts a flower to her nose with both hands. her eyes are closed and her shoulders have gone relaxed.",
+      "ban_tags": [
+        "own hands clasped",
+        "steepled fingers",
+        "clenched hands"
+      ],
+      "drop_fields": [
+        "arms_hands",
+        "prop",
+        "weather"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
+    },
+    {
+      "id": "sc_pose_bloom_crouch_garden",
+      "zh": "花丛 · 蹲姿",
+      "group": "pose",
+      "theme": "姿势·花丛蹲姿",
+      "desc": "蹲在花丛中间，指尖碰花瓣",
+      "tags": {
+        "pose_base": "squatting",
+        "shot_size": "full body",
+        "viewpoint": "from above",
+        "emotion": "serious",
+        "eye_gaze": "looking down",
+        "place": "flower field"
+      },
+      "extra": "crouching among flowers, surrounded by flowers, fingertip on petal, knees up",
+      "scene_nl": "she crouches down inside the flower bed with her knees drawn up. one fingertip rests on a petal and she studies it.",
+      "ban_tags": [
+        "own hands clasped"
+      ],
+      "drop_fields": [
+        "arms_hands",
+        "prop",
+        "weather"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
+    },
+    {
+      "id": "sc_pose_bloom_side_lie",
+      "zh": "花田 · 侧卧对望",
+      "group": "pose",
+      "theme": "姿势·花田侧卧",
+      "desc": "侧躺在花田里，手撑着头，正对着一朵花看",
+      "tags": {
+        "pose_base": "on side",
+        "viewpoint": "from above",
+        "place": "flower field",
+        "shot_size": "full body",
+        "emotion": "smile",
+        "eye_gaze": "looking at another"
+      },
+      "extra": "lying on side, resting head on hand, flower in front of face, looking at flower, crushed flowers",
+      "scene_nl": "she lies on her side in the flowers with her head propped on one hand. a single bloom stands right in front of her face and she looks at it.",
+      "ban_tags": [
+        "own hands clasped"
+      ],
+      "drop_fields": [
+        "arms_hands",
+        "prop",
+        "weather"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
+    },
+    {
+      "id": "sc_pose_bloom_hug_bouquet_back",
+      "zh": "花 · 抱花回头",
+      "group": "pose",
+      "theme": "姿势·抱花回头",
+      "desc": "背对镜头抱着一束花，回头",
+      "tags": {
+        "pose_base": "standing",
+        "viewpoint": "from behind",
+        "eye_gaze": "looking back",
+        "shot_size": "cowboy shot",
+        "emotion": "smile",
+        "place": "flower field"
+      },
+      "extra": "holding bouquet, looking over shoulder, back view, large bouquet, flowers behind back",
+      "scene_nl": "she stands with her back to us and both arms wrapped around a big bouquet. she turns her head to look back over her shoulder.",
+      "ban_tags": [
+        "own hands clasped",
+        "arms behind back"
+      ],
+      "drop_fields": [
+        "arms_hands",
+        "prop",
+        "weather"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
+    },
+    {
+      "id": "sc_pose_bloom_tiptoe_reach",
+      "zh": "花 · 踮脚摘枝",
+      "group": "pose",
+      "theme": "姿势·踮脚摘花",
+      "desc": "踮起脚去够高处的花枝，裙子被拉直",
+      "tags": {
+        "pose_base": "standing on one leg",
+        "arms_hands": "arms up",
+        "shot_size": "full body",
+        "viewpoint": "from below",
+        "emotion": "serious",
+        "place": "flower field"
+      },
+      "extra": "reaching up, picking flower from branch, on tiptoes, hanging flowers, hanging blossoms",
+      "scene_nl": "she rises onto the toes of one foot and stretches both arms up toward a branch of hanging blossoms. her dress pulls straight down her body.",
+      "ban_tags": [
+        "own hands clasped"
+      ],
+      "drop_fields": [
+        "prop",
+        "weather"
+      ],
+      "count_lock": "1girl, solo",
+      "level": 0,
+      "role_ok": true
     }
   ]
 }

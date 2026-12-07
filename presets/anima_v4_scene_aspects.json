@@ -3,7 +3,7 @@
   "schema": "anima-v5/scene-aspects@1",
   "note": "场景推荐画幅：portrait=竖屏 / landscape=横屏 / both=通用。由 tools/build_scene_aspects.py 生成，可手工改 a 与 why；scenes.json 重建不会覆盖本文件。",
   "generated_by": "tools/build_scene_aspects.py",
-  "count": 782
+  "count": 785
  },
  "aspects": {
   "sc_rain_street_lookback": {
@@ -3133,6 +3133,18 @@
   "sc_sink_legs_up": {
    "a": "landscape",
    "why": "场景自带 comp=landscape"
+  },
+  "sc_pose_ref_front": {
+   "a": "portrait",
+   "why": "全身参考图 → 竖幅构图"
+  },
+  "sc_pose_ref_side": {
+   "a": "portrait",
+   "why": "全身参考图 → 竖幅构图"
+  },
+  "sc_pose_ref_back": {
+   "a": "portrait",
+   "why": "全身参考图 → 竖幅构图"
   }
  }
 }

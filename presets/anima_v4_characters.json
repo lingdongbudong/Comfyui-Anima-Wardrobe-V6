@@ -25,12 +25,12 @@
   },
   "coverage": "至少覆盖到 2026-07（含该时点之前登场的全部角色）",
   "counters": {
-   "total": 2390,
-   "works": 284,
-   "with_zh": 2345,
+   "total": 2496,
+   "works": 287,
+   "with_zh": 2441,
    "with_features": 2238
   },
-  "count": 2409
+  "count": 2496
  },
  "works": [
   {
@@ -101,7 +101,7 @@
    "id": "honkai_star_rail",
    "en": "honkai: star rail",
    "zh": "崩坏：星穹铁道",
-   "count": 65,
+   "count": 64,
    "pop": 93884,
    "target": true
   },
@@ -109,9 +109,25 @@
    "id": "wuthering_waves",
    "en": "wuthering waves",
    "zh": "鸣潮",
-   "count": 64,
+   "count": 63,
    "pop": 39371,
    "target": true
+  },
+  {
+   "id": "bang_dream",
+   "en": "bang dream!",
+   "zh": "BanG Dream!",
+   "count": 59,
+   "pop": 33689,
+   "target": false
+  },
+  {
+   "id": "genshin_impact",
+   "en": "genshin impact",
+   "zh": "原神",
+   "count": 58,
+   "pop": 213991,
+   "target": false
   },
   {
    "id": "arknights",
@@ -122,18 +138,10 @@
    "target": false
   },
   {
-   "id": "genshin_impact",
-   "en": "genshin impact",
-   "zh": "原神",
-   "count": 56,
-   "pop": 213991,
-   "target": false
-  },
-  {
    "id": "zenless_zone_zero",
    "en": "zenless zone zero",
    "zh": "绝区零",
-   "count": 52,
+   "count": 57,
    "pop": 70645,
    "target": true
   },
@@ -175,6 +183,14 @@
    "zh": "火焰纹章",
    "count": 30,
    "pop": 64007,
+   "target": false
+  },
+  {
+   "id": "date_a_live",
+   "en": "date a live",
+   "zh": "约会大作战",
+   "count": 29,
+   "pop": 4607,
    "target": false
   },
   {
@@ -263,14 +279,6 @@
    "zh": "Fate 系列",
    "count": 15,
    "pop": 63550,
-   "target": false
-  },
-  {
-   "id": "bang_dream",
-   "en": "bang dream!",
-   "zh": "BanG Dream!",
-   "count": 14,
-   "pop": 21006,
    "target": false
   },
   {
@@ -1527,14 +1535,6 @@
    "zh": "黑之契约者",
    "count": 1,
    "pop": 1126,
-   "target": false
-  },
-  {
-   "id": "date_a_live",
-   "en": "date a live",
-   "zh": "约会大作战",
-   "count": 1,
-   "pop": 1927,
    "target": false
   },
   {
@@ -4306,30 +4306,6 @@
    ],
    "src": "wardrobe",
    "thumb": "shirakami_fubuki"
-  },
-  {
-   "tag": "trailblazer_(honkai:_star_rail)",
-   "name": "trailblazer (honkai: star rail)",
-   "zh": "银河球棒侠",
-   "work": "honkai: star rail",
-   "trigger": "trailblazer, honkai: star rail",
-   "pop": 10335,
-   "hair": "silver",
-   "eyes": "yellow",
-   "tags": [
-    "1girl",
-    "yellow eyes",
-    "hair between eyes",
-    "grey hair",
-    "long hair",
-    "medium hair",
-    "white shirt",
-    "black jacket",
-    "black gloves",
-    "long sleeves"
-   ],
-   "src": "wardrobe",
-   "thumb": "trailblazer_honkai_star_rail"
   },
   {
    "tag": "akatsuki_(kancolle)",
@@ -7432,7 +7408,7 @@
   {
    "tag": "paimon_(genshin_impact)",
    "name": "paimon (genshin impact)",
-   "zh": "非常食",
+   "zh": "派蒙",
    "work": "genshin impact",
    "trigger": "paimon, genshin impact",
    "pop": 6004,
@@ -7454,7 +7430,7 @@
   {
    "tag": "klee_(genshin_impact)",
    "name": "klee (genshin impact)",
-   "zh": "逃跑的太阳",
+   "zh": "可莉",
    "work": "genshin impact",
    "trigger": "klee, genshin impact",
    "pop": 5997,
@@ -9742,34 +9718,6 @@
    "thumb": "miorine_rembran"
   },
   {
-   "tag": "rover_(wuthering_waves)",
-   "name": "rover (wuthering waves)",
-   "zh": "鸣潮乙女",
-   "work": "wuthering waves",
-   "trigger": "rover, wuthering waves",
-   "pop": 4823,
-   "hair": "black",
-   "eyes": "yellow",
-   "tags": [
-    "1girl",
-    "yellow eyes",
-    "black hair",
-    "colored inner hair",
-    "long hair",
-    "two-tone hair",
-    "grey hair",
-    "low ponytail",
-    "hairclip",
-    "large breasts",
-    "black gloves",
-    "black dress",
-    "bare shoulders",
-    "eyeliner"
-   ],
-   "src": "wardrobe",
-   "thumb": "rover_wuthering_waves"
-  },
-  {
    "tag": "shirasaka_koume",
    "name": "shirasaka koume",
    "zh": "白坂小梅",
@@ -10725,7 +10673,7 @@
   {
    "tag": "nilou_(genshin_impact)",
    "name": "nilou (genshin impact)",
-   "zh": "莲光落舞筵",
+   "zh": "妮露",
    "work": "genshin impact",
    "trigger": "nilou, genshin impact",
    "pop": 4461,
@@ -11783,10 +11731,28 @@
    "tags": [
     "1girl",
     "pink hair",
-    "pink eyes"
+    "short hair",
+    "bob cut",
+    "swept bangs",
+    "pink eyes",
+    "gradient eyes",
+    "pointed ears",
+    "blue headband",
+    "hair ribbon",
+    "star-shaped hair ornament",
+    "purple neck ribbon",
+    "white wings",
+    "feathered wings"
    ],
    "src": "safebooru",
-   "thumb": "remielle_dan"
+   "thumb": "remielle_dan",
+   "lora": "Anima/角色/Remielle Dan 12138 v3.safetensors",
+   "lora_trigger": [
+    ",remielle dan,Feathered Murmurs,breasts,wings,pink hair,thighhighs,white thighhighs,cleavage,pink eyes,dress,hair ornament,large breasts,detached sleeves,white dress,feathered wings,white wings,bare shoulders,low wings,bob cut,mole on breast,long sleeves,short hair,hairband,hair intakes,medium hair,angel wings,blue wings,ring,jewelry,puffy sleeves,low wings,",
+    "remielle dan,Moonlight Whispers,breasts,wings,thighhighs,dress,pink hair,black dress,low wings,hair ornament,black wings,zipper,zipper pull tab,large breasts,long sleeves,medium hair,feathered wings,looking at viewer,cleavage,short dress,chest belt,black belt,pink eyes,zettai ryouiki,bob cut,arm belt,belt,hair intakes,bow,sleeves past wrists,see-through cleavage,pink nails,thighs,black ribbon,short hair,black thighhighs,jewelry,hairclip,nail polish,thigh belt,lace trim,",
+    ",remielle dan,Seashade Pas Seul,breasts,pink hair,wings,cleavage,jewelry,pink eyes,large breasts,medium hair,bracelet,pink nails,bare shoulders,low wings,smile,pointy ears,earrings,dress,nail polish,thighs,wing ornament,white wings,feathered wings,hairband,bob cut,"
+   ],
+   "lora_base": "Anima"
   },
   {
    "tag": "nakiri_ayame",
@@ -16613,7 +16579,7 @@
   {
    "tag": "amber_(genshin_impact)",
    "name": "amber (genshin impact)",
-   "zh": "飞行冠军",
+   "zh": "安柏",
    "work": "genshin impact",
    "trigger": "amber, genshin impact",
    "pop": 2932,
@@ -17790,7 +17756,12 @@
     "short sleeves"
    ],
    "src": "wardrobe",
-   "thumb": "robin_honkai_star_rail"
+   "thumb": "robin_honkai_star_rail",
+   "lora": "Anima/角色/星穹铁道/robinsummer_anima_v1.safetensors",
+   "lora_trigger": [
+    "robinsumerettohsr"
+   ],
+   "lora_base": "Anima"
   },
   {
    "tag": "omaru_polka",
@@ -19893,34 +19864,6 @@
    "thumb": "kochou_shinobu"
   },
   {
-   "tag": "dodoco_(genshin_impact)",
-   "name": "dodoco (genshin impact)",
-   "zh": "嘟嘟可",
-   "work": "genshin impact",
-   "trigger": "dodoco, genshin impact",
-   "pop": 2374,
-   "hair": "blonde",
-   "eyes": "red",
-   "tags": [
-    "1girl",
-    "pointy ears",
-    "hair between eyes",
-    "red eyes",
-    "orange eyes",
-    "long hair",
-    "light brown hair",
-    "blonde hair",
-    "ahoge",
-    "low twintails",
-    "sidelocks",
-    "cabbie hat",
-    "hat feather",
-    "brown gloves"
-   ],
-   "src": "wardrobe",
-   "thumb": "dodoco_genshin_impact"
-  },
-  {
    "tag": "seele_vollerei",
    "name": "seele vollerei",
    "zh": "希儿·芙乐艾",
@@ -20803,7 +20746,7 @@
   {
    "tag": "sunna_(zenless_zone_zero)",
    "name": "sunna",
-   "zh": "千夏蕾米尔",
+   "zh": "千夏",
    "work": "zenless zone zero",
    "trigger": "sunna, zenless zone zero",
    "pop": 2274,
@@ -21540,6 +21483,24 @@
    ],
    "src": "wardrobe",
    "thumb": "takanashi_rikka"
+  },
+  {
+   "tag": "misumi_uika",
+   "name": "misumi uika",
+   "zh": "三角初华",
+   "work": "bang dream!",
+   "trigger": "misumi uika, bang dream!",
+   "pop": 2215,
+   "hair": "blonde",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "hair between eyes",
+    "blonde hair",
+    "medium hair"
+   ],
+   "src": "official",
+   "thumb": "misumi_uika"
   },
   {
    "tag": "castorice_(honkai:_star_rail)",
@@ -22464,7 +22425,7 @@
   {
    "tag": "reze_(chainsaw_man)",
    "name": "reze (chainsaw man)",
-   "zh": "炸弹人",
+   "zh": "蕾塞",
    "work": "chainsaw man",
    "trigger": "reze, chainsaw man",
    "pop": 2121,
@@ -22730,28 +22691,6 @@
    "thumb": "hoshizora_miyuki"
   },
   {
-   "tag": "slime_(genshin_impact)",
-   "name": "slime (genshin impact)",
-   "zh": "",
-   "work": "genshin impact",
-   "trigger": "slime, genshin impact",
-   "pop": 2095,
-   "hair": "",
-   "eyes": "green",
-   "tags": [
-    "1girl",
-    "hair between eyes",
-    "green eyes",
-    "long hair",
-    "sidelocks",
-    "thighs",
-    "feet",
-    "bare shoulders"
-   ],
-   "src": "wardrobe",
-   "thumb": "slime_genshin_impact"
-  },
-  {
    "tag": "shima_rin",
    "name": "shima rin",
    "zh": "志摩凛",
@@ -22966,7 +22905,7 @@
   {
    "tag": "black_swan_(honkai:_star_rail)",
    "name": "black swan (honkai: star rail)",
-   "zh": "星穹铁道黑天鹅",
+   "zh": "黑天鹅",
    "work": "honkai: star rail",
    "trigger": "black swan, honkai: star rail",
    "pop": 2082,
@@ -23956,7 +23895,7 @@
   {
    "tag": "yanfei_(genshin_impact)",
    "name": "yanfei (genshin impact)",
-   "zh": "智明无邪",
+   "zh": "烟绯",
    "work": "genshin impact",
    "trigger": "yanfei, genshin impact",
    "pop": 1996,
@@ -26504,7 +26443,7 @@
   {
    "tag": "noelle_(genshin_impact)",
    "name": "noelle (genshin impact)",
-   "zh": "未授勋之花",
+   "zh": "诺艾尔",
    "work": "genshin impact",
    "trigger": "noelle, genshin impact",
    "pop": 1820,
@@ -26726,10 +26665,24 @@
    "tags": [
     "1girl",
     "white hair",
-    "orange eyes"
+    "orange eyes",
+    "hair_ornament",
+    "white_hair",
+    "jacket",
+    "ahoge",
+    "gloves",
+    "yellow_jacket",
+    "single_hair_intake",
+    "fingerless_gloves"
    ],
    "src": "safebooru",
-   "thumb": "yixuan_zenless_zone_zero"
+   "thumb": "yixuan_zenless_zone_zero",
+   "lora": "Anima/角色/绝区零/yixuan_anima_v1.safetensors",
+   "lora_trigger": [
+    "yixuanzzz, baseout",
+    "yixuanzzz, inkout"
+   ],
+   "lora_base": "Anima"
   },
   {
    "tag": "tohru_(maidragon)",
@@ -27217,23 +27170,6 @@
    "thumb": "kenzaki_makoto"
   },
   {
-   "tag": "cyrene_(philia093)_(honkai:_star_rail)",
-   "name": "cyrene (philia093)",
-   "zh": "往昔的涟漪",
-   "work": "honkai: star rail",
-   "trigger": "cyrene (philia093), honkai: star rail",
-   "pop": 1785,
-   "hair": "pink",
-   "eyes": "purple",
-   "tags": [
-    "1girl",
-    "pink hair",
-    "purple eyes"
-   ],
-   "src": "safebooru",
-   "thumb": "cyrene_philia093_honkai_star_rail"
-  },
-  {
    "tag": "changli_(wuthering_waves)",
    "name": "changli (wuthering waves)",
    "zh": "长离",
@@ -27502,10 +27438,29 @@
    "tags": [
     "1girl",
     "black hair",
-    "red eyes"
+    "red eyes",
+    "black_hair",
+    "red_eyes",
+    "ribbon",
+    "hair_ribbon",
+    "red_ribbon",
+    "long_sleeves",
+    "skirt",
+    "shirt",
+    "jacket",
+    "sailor_collar",
+    "black_skirt",
+    "hat"
    ],
    "src": "safebooru",
-   "thumb": "chisa_wuthering_waves"
+   "thumb": "chisa_wuthering_waves",
+   "lora": "Anima/角色/鸣潮/chisa_anima_v1.safetensors",
+   "lora_trigger": [
+    "chisawuwa, baseout",
+    "chisawuwa, parfaitout",
+    "chisawuwa, concertout"
+   ],
+   "lora_base": "Anima"
   },
   {
    "tag": "osaki_amana",
@@ -27767,10 +27722,22 @@
    "tags": [
     "1girl",
     "pink hair",
-    "yellow eyes"
+    "yellow eyes",
+    "pink_hair",
+    "hair_ornament",
+    "ponytail",
+    "symbol-shaped_pupils",
+    "ahoge",
+    "star_(symbol)",
+    "star-shaped_pupils"
    ],
    "src": "safebooru",
-   "thumb": "aemeath_wuthering_waves"
+   "thumb": "aemeath_wuthering_waves",
+   "lora": "Anima/角色/鸣潮/aemeath_anima_v2.safetensors",
+   "lora_trigger": [
+    "aemeath (wuthering waves)"
+   ],
+   "lora_base": "Anima"
   },
   {
    "tag": "nakano_itsuki",
@@ -32449,7 +32416,7 @@
   {
    "tag": "pochita_(chainsaw_man)",
    "name": "pochita (chainsaw man)",
-   "zh": "电锯恶魔",
+   "zh": "波奇塔",
    "work": "chainsaw man",
    "trigger": "pochita, chainsaw man",
    "pop": 1498,
@@ -33183,7 +33150,7 @@
   {
    "tag": "dehya_(genshin_impact)",
    "name": "dehya (genshin impact)",
-   "zh": "炽鬃之狮",
+   "zh": "迪希雅",
    "work": "genshin impact",
    "trigger": "dehya, genshin impact",
    "pop": 1466,
@@ -35485,26 +35452,6 @@
    "thumb": "chando_ado"
   },
   {
-   "tag": "hilichurl_(genshin_impact)",
-   "name": "hilichurl (genshin impact)",
-   "zh": "丘丘人",
-   "work": "genshin impact",
-   "trigger": "hilichurl, genshin impact",
-   "pop": 1372,
-   "hair": "",
-   "eyes": "",
-   "tags": [
-    "1girl",
-    "hair between eyes",
-    "long hair",
-    "sidelocks",
-    "ahoge",
-    "long sleeves"
-   ],
-   "src": "wardrobe",
-   "thumb": "hilichurl_genshin_impact"
-  },
-  {
    "tag": "blanc_(neptunia)",
    "name": "blanc (neptunia)",
    "zh": "布兰儿",
@@ -37800,7 +37747,7 @@
   {
    "tag": "kirara_(genshin_impact)",
    "name": "kirara (genshin impact)",
-   "zh": "檐宇猫游",
+   "zh": "绮良良",
    "work": "genshin impact",
    "trigger": "kirara, genshin impact",
    "pop": 1274,
@@ -38125,10 +38072,27 @@
    "tags": [
     "1girl",
     "brown hair",
-    "red eyes"
+    "red eyes",
+    "red_eyes",
+    "hairband",
+    "animal_ears",
+    "droopy_ears",
+    "brown_hair",
+    "bare_shoulders",
+    "white_hairband",
+    "hair_ornament",
+    "dress"
    ],
    "src": "safebooru",
-   "thumb": "ye_shunguang"
+   "thumb": "ye_shunguang",
+   "lora": "Anima/角色/绝区零/ye_shunguang_anima_v4.safetensors",
+   "lora_trigger": [
+    "ye shunguang (zenless zone zero)",
+    "ye shunguang (enlightened state) (zenless zone zero)",
+    "ye shunguang (touch of dawnlight) (zenless zone zero)",
+    "ye shunguang (enlightened state) (touch of dawnlight) (zenless zone zero)"
+   ],
+   "lora_base": "Anima"
   },
   {
    "tag": "matsumoto_rangiku",
@@ -38443,7 +38407,7 @@
   {
    "tag": "collei_(genshin_impact)",
    "name": "collei (genshin impact)",
-   "zh": "萃念初蘖",
+   "zh": "柯莱",
    "work": "genshin impact",
    "trigger": "collei, genshin impact",
    "pop": 1253,
@@ -39167,7 +39131,7 @@
   {
    "tag": "sucrose_(genshin_impact)",
    "name": "sucrose (genshin impact)",
-   "zh": "无害甜度",
+   "zh": "砂糖",
    "work": "genshin impact",
    "trigger": "sucrose, genshin impact",
    "pop": 1223,
@@ -42791,33 +42755,6 @@
    "thumb": "natsuki_doki_doki_literature_club"
   },
   {
-   "tag": "crystalfly_(genshin_impact)",
-   "name": "crystalfly (genshin impact)",
-   "zh": "晶蝶",
-   "work": "genshin impact",
-   "trigger": "crystalfly, genshin impact",
-   "pop": 1105,
-   "hair": "white",
-   "eyes": "green",
-   "tags": [
-    "1girl",
-    "pointy ears",
-    "hair between eyes",
-    "green eyes",
-    "long hair",
-    "gradient hair",
-    "green hair",
-    "white hair",
-    "sidelocks",
-    "side ponytail",
-    "detached sleeves",
-    "bare shoulders",
-    "butterfly"
-   ],
-   "src": "wardrobe",
-   "thumb": "crystalfly_genshin_impact"
-  },
-  {
    "tag": "kiriya_aoi",
    "name": "kiriya aoi",
    "zh": "雾谷葵",
@@ -44953,32 +44890,6 @@
    "thumb": "yusa_kozue"
   },
   {
-   "tag": "aranara_(genshin_impact)",
-   "name": "aranara (genshin impact)",
-   "zh": "兰那罗",
-   "work": "genshin impact",
-   "trigger": "aranara, genshin impact",
-   "pop": 1034,
-   "hair": "white",
-   "eyes": "green",
-   "tags": [
-    "1girl",
-    "pointy ears",
-    "green eyes",
-    "hair between eyes",
-    "cross-shaped pupils",
-    "long hair",
-    "green hair",
-    "white hair",
-    "gradient hair",
-    "side ponytail",
-    "sidelocks",
-    "white dress"
-   ],
-   "src": "wardrobe",
-   "thumb": "aranara_genshin_impact"
-  },
-  {
    "tag": "cure_happy",
    "name": "cure happy",
    "zh": "快乐天使",
@@ -46277,7 +46188,7 @@
   {
    "tag": "faruzan_(genshin_impact)",
    "name": "faruzan (genshin impact)",
-   "zh": "机逐封秘",
+   "zh": "珐露珊",
    "work": "genshin impact",
    "trigger": "faruzan, genshin impact",
    "pop": 1009,
@@ -47738,10 +47649,25 @@
    "tags": [
     "1girl",
     "blonde hair",
-    "red eyes"
+    "red eyes",
+    "ahoge",
+    "blonde_hair",
+    "hair_ornament",
+    "red_eyes",
+    "pom_pom_(clothes)",
+    "pom_pom_hair_ornament",
+    "tail",
+    "snake_girl",
+    "fangs",
+    "snake_tail"
    ],
    "src": "safebooru",
-   "thumb": "cissia_zenless_zone_zero"
+   "thumb": "cissia_zenless_zone_zero",
+   "lora": "Anima/角色/绝区零/cissia_anima_v1.safetensors",
+   "lora_trigger": [
+    "cissiazzz, 1girl, solo, snake tail, detached sleeves, bare shoulders, underboob, snake earrings"
+   ],
+   "lora_base": "Anima"
   },
   {
    "tag": "akane_(bunny)_(blue_archive)",
@@ -48074,7 +48000,7 @@
   {
    "tag": "chiori_(genshin_impact)",
    "name": "chiori (genshin impact)",
-   "zh": "鸣雷的裁锦师",
+   "zh": "千织",
    "work": "genshin impact",
    "trigger": "chiori, genshin impact",
    "pop": 968,
@@ -49286,7 +49212,7 @@
   {
    "tag": "sigewinne_(genshin_impact)",
    "name": "sigewinne (genshin impact)",
-   "zh": "龙女妙变",
+   "zh": "希格雯",
    "work": "genshin impact",
    "trigger": "sigewinne, genshin impact",
    "pop": 939,
@@ -50473,7 +50399,7 @@
   {
    "tag": "feixiao_(honkai:_star_rail)",
    "name": "feixiao (honkai: star rail)",
-   "zh": "天击将军",
+   "zh": "飞霄",
    "work": "honkai: star rail",
    "trigger": "feixiao, honkai: star rail",
    "pop": 912,
@@ -50913,7 +50839,7 @@
   {
    "tag": "layla_(genshin_impact)",
    "name": "layla (genshin impact)",
-   "zh": "绮思晚星",
+   "zh": "莱依拉",
    "work": "genshin impact",
    "trigger": "layla, genshin impact",
    "pop": 903,
@@ -51919,34 +51845,6 @@
    ],
    "src": "wardrobe",
    "thumb": "grecale_kancolle"
-  },
-  {
-   "tag": "guoba_(genshin_impact)",
-   "name": "guoba (genshin impact)",
-   "zh": "锅巴",
-   "work": "genshin impact",
-   "trigger": "guoba, genshin impact",
-   "pop": 887,
-   "hair": "blue",
-   "eyes": "yellow",
-   "tags": [
-    "1girl",
-    "yellow eyes",
-    "thick eyebrows",
-    "blue hair",
-    "short hair",
-    "braided hair rings",
-    "braid",
-    "twin braids",
-    "hair rings",
-    "hairclip",
-    "small breasts",
-    "china dress",
-    "fingerless gloves",
-    "bare shoulders"
-   ],
-   "src": "wardrobe",
-   "thumb": "guoba_genshin_impact"
   },
   {
    "tag": "whislash_(arknights)",
@@ -54184,6 +54082,25 @@
    "thumb": "marciana_nikke"
   },
   {
+   "tag": "yuutenji_nyamu",
+   "name": "yuutenji nyamu",
+   "zh": "祐天寺若麦",
+   "work": "bang dream!",
+   "trigger": "yuutenji nyamu, bang dream!",
+   "pop": 805,
+   "hair": "purple",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "purple hair",
+    "short hair",
+    "grey shirt",
+    "off-shoulder shirt"
+   ],
+   "src": "official",
+   "thumb": "yuutenji_nyamu"
+  },
+  {
    "tag": "norma_hollowell",
    "name": "norma hollowell",
    "zh": "诺姆",
@@ -54199,6 +54116,24 @@
    ],
    "src": "safebooru",
    "thumb": "norma_hollowell"
+  },
+  {
+   "tag": "mortis_(bang_dream!)",
+   "name": "mortis (bang dream!)",
+   "zh": "莫缇丝",
+   "work": "bang dream!",
+   "trigger": "mortis (bang dream!), bang dream!",
+   "pop": 798,
+   "hair": "green",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "green hair",
+    "yellow eyes",
+    "long hair"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "mortis_bang_dream"
   },
   {
    "tag": "mornye_(wuthering_waves)",
@@ -54629,10 +54564,24 @@
    "tags": [
     "1girl",
     "white hair",
-    "red eyes"
+    "red eyes",
+    "animal_ears",
+    "fox_ears",
+    "fox_girl",
+    "white_hair",
+    "hair_ornament",
+    "animal_ear_fluff",
+    "tattoo",
+    "forehead_tattoo"
    ],
    "src": "safebooru",
-   "thumb": "hsin_wuthering_waves"
+   "thumb": "hsin_wuthering_waves",
+   "lora": "Anima/角色/鸣潮/hsin_anima_v4.safetensors",
+   "lora_trigger": [
+    "hsin (wuthering waves)",
+    "hsin (illumining form) (wuthering waves)"
+   ],
+   "lora_base": "Anima"
   },
   {
    "tag": "promeia_(zenless_zone_zero)",
@@ -54646,10 +54595,24 @@
    "tags": [
     "1girl",
     "purple hair",
-    "purple eyes"
+    "purple eyes",
+    "cloak",
+    "earrings",
+    "jewelry",
+    "hair_over_one_eye",
+    "crescent",
+    "crescent_earrings",
+    "black_cloak",
+    "boots",
+    "purple_hair"
    ],
    "src": "safebooru",
-   "thumb": "promeia_zenless_zone_zero"
+   "thumb": "promeia_zenless_zone_zero",
+   "lora": "Anima/角色/绝区零/promeia_anima_v1.safetensors",
+   "lora_trigger": [
+    "promeiazzz"
+   ],
+   "lora_base": "Anima"
   },
   {
    "tag": "yinlin_(wuthering_waves)",
@@ -54934,6 +54897,24 @@
    "thumb": "augusta_wuthering_waves"
   },
   {
+   "tag": "doloris_(bang_dream!)",
+   "name": "doloris (bang dream!)",
+   "zh": "多洛莉丝",
+   "work": "bang dream!",
+   "trigger": "doloris (bang dream!), bang dream!",
+   "pop": 528,
+   "hair": "blonde",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "blonde hair",
+    "violet eyes",
+    "medium hair"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "doloris_bang_dream"
+  },
+  {
    "tag": "helm_(nikke)",
    "name": "helm (nikke)",
    "zh": "海伦",
@@ -55106,6 +55087,27 @@
    "thumb": "tribbie_honkai_star_rail"
   },
   {
+   "tag": "yatogami_tohka",
+   "name": "yatogami tohka",
+   "zh": "夜刀神十香",
+   "work": "date a live",
+   "trigger": "yatogami tohka, date a live",
+   "pop": 485,
+   "hair": "purple",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "violet eyes",
+    "purple hair",
+    "very long hair",
+    "hair between eyes",
+    "medium breasts",
+    "hair ribbon"
+   ],
+   "src": "verified",
+   "thumb": "yatogami_tohka"
+  },
+  {
    "tag": "scarlet_(nikke)",
    "name": "scarlet (nikke)",
    "zh": "红莲",
@@ -55143,10 +55145,28 @@
    "tags": [
     "1girl",
     "blonde hair",
-    "blue eyes"
+    "blue eyes",
+    "animal_ears",
+    "horse_ears",
+    "blonde_hair",
+    "hair_over_one_eye",
+    "horse_girl",
+    "ponytail",
+    "blue_eyes",
+    "hairband",
+    "metal_hairband",
+    "tail",
+    "horse_tail",
+    "high_ponytail"
    ],
    "src": "safebooru",
-   "thumb": "sigrid_de_l_azur"
+   "thumb": "sigrid_de_l_azur",
+   "lora": "Anima/角色/绝区零/sigrid_anima_v3.safetensors",
+   "lora_trigger": [
+    "sigridzzz, baseout",
+    "sigridzzz, waveout"
+   ],
+   "lora_base": "Anima"
   },
   {
    "tag": "jade_(honkai:_star_rail)",
@@ -55175,6 +55195,26 @@
    ],
    "src": "wardrobe",
    "thumb": "jade_honkai_star_rail"
+  },
+  {
+   "tag": "minato_yukina",
+   "name": "minato yukina",
+   "zh": "凑友希那",
+   "work": "bang dream!",
+   "trigger": "minato yukina, bang dream!",
+   "pop": 469,
+   "hair": "grey",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "yellow eyes",
+    "long hair",
+    "grey hair",
+    "sidelocks",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "minato_yukina"
   },
   {
    "tag": "noir_(nikke)",
@@ -55326,6 +55366,35 @@
    "thumb": "rupee_nikke"
   },
   {
+   "tag": "imai_lisa",
+   "name": "imai lisa",
+   "zh": "今井莉莎",
+   "work": "bang dream!",
+   "trigger": "imai lisa, bang dream!",
+   "pop": 431,
+   "hair": "brown",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green eyes",
+    "hair between eyes",
+    "brown hair",
+    "long hair",
+    "wavy hair",
+    "ponytail",
+    "sidelocks",
+    "medium breasts",
+    "large breasts",
+    "cleavage",
+    "collarbone",
+    "long sleeves",
+    "bare shoulders",
+    "half updo"
+   ],
+   "src": "official",
+   "thumb": "imai_lisa"
+  },
+  {
    "tag": "qingque_(honkai:_star_rail)",
    "name": "qingque (honkai: star rail)",
    "zh": "青雀",
@@ -55354,6 +55423,28 @@
    "thumb": "qingque_honkai_star_rail"
   },
   {
+   "tag": "itsuka_kotori",
+   "name": "itsuka kotori",
+   "zh": "五河琴里",
+   "work": "date a live",
+   "trigger": "itsuka kotori, date a live",
+   "pop": 420,
+   "hair": "red",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "red eyes",
+    "red hair",
+    "long hair",
+    "twintails",
+    "ahoge",
+    "hair ribbon",
+    "small breasts"
+   ],
+   "src": "official",
+   "thumb": "itsuka_kotori"
+  },
+  {
    "tag": "qingxiao_(wuthering_waves)",
    "name": "qingxiao",
    "zh": "清宵",
@@ -55365,15 +55456,32 @@
    "tags": [
     "1girl",
     "blue hair",
-    "blue eyes"
+    "blue eyes",
+    "blue_hair",
+    "fiery_horns",
+    "horns",
+    "blue_eyes",
+    "earrings",
+    "jewelry",
+    "forehead_tattoo",
+    "tattoo",
+    "dress",
+    "white_dress",
+    "hair_ornament",
+    "hair_stick"
    ],
    "src": "safebooru",
-   "thumb": "qingxiao_wuthering_waves"
+   "thumb": "qingxiao_wuthering_waves",
+   "lora": "Anima/角色/鸣潮/qingxiao_anima_v1.safetensors",
+   "lora_trigger": [
+    "qingxiaowuwa"
+   ],
+   "lora_base": "Anima"
   },
   {
    "tag": "yao_guang_(honkai:_star_rail)",
    "name": "yao guang",
-   "zh": "戎韬将军",
+   "zh": "爻光",
    "work": "honkai: star rail",
    "trigger": "yao guang, honkai: star rail",
    "pop": 414,
@@ -55509,6 +55617,27 @@
    "thumb": "kurumi_lycoris_recoil"
   },
   {
+   "tag": "okusawa_misaki",
+   "name": "okusawa misaki",
+   "zh": "奥泽美咲",
+   "work": "bang dream!",
+   "trigger": "okusawa misaki, bang dream!",
+   "pop": 400,
+   "hair": "black",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "black hair",
+    "medium hair",
+    "long hair",
+    "hairclip",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "okusawa_misaki"
+  },
+  {
    "tag": "lingsha_(honkai:_star_rail)",
    "name": "lingsha (honkai: star rail)",
    "zh": "灵砂",
@@ -55535,6 +55664,27 @@
    ],
    "src": "wardrobe",
    "thumb": "lingsha_honkai_star_rail"
+  },
+  {
+   "tag": "tobiichi_origami",
+   "name": "tobiichi origami",
+   "zh": "鸢一折纸",
+   "work": "date a live",
+   "trigger": "tobiichi origami, date a live",
+   "pop": 387,
+   "hair": "white",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "hair between eyes",
+    "white hair",
+    "short hair",
+    "hairclip",
+    "medium breasts"
+   ],
+   "src": "official",
+   "thumb": "tobiichi_origami"
   },
   {
    "tag": "asta_(honkai:_star_rail)",
@@ -55681,6 +55831,28 @@
    "thumb": "soldier_11_zenless_zone_zero"
   },
   {
+   "tag": "shirokane_rinko",
+   "name": "shirokane rinko",
+   "zh": "白金燐子",
+   "work": "bang dream!",
+   "trigger": "shirokane rinko, bang dream!",
+   "pop": 351,
+   "hair": "black",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "black hair",
+    "long hair",
+    "sidelocks",
+    "blunt bangs",
+    "large breasts",
+    "collarbone",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "shirokane_rinko"
+  },
+  {
    "tag": "phoenix_reffaella",
    "name": "phoenix reffaella",
    "zh": "菲欧妮",
@@ -55692,10 +55864,23 @@
    "tags": [
     "1girl",
     "blonde hair",
-    "yellow eyes"
+    "yellow eyes",
+    "blonde_hair",
+    "ahoge",
+    "hair_ornament",
+    "yellow_eyes",
+    "shirt",
+    "white_shirt"
    ],
    "src": "safebooru",
-   "thumb": "phoenix_reffaella"
+   "thumb": "phoenix_reffaella",
+   "lora": "Anima/角色/绝区零/phoenix_anima_v3_s1284.safetensors",
+   "lora_trigger": [
+    "phoenix reffaella (zenless zone zero)",
+    "phoenix reffaella (daydream complex) (zenless zone zero)",
+    "phoenix reffaella (the illness called life) (zenless zone zero)"
+   ],
+   "lora_base": "Anima"
   },
   {
    "tag": "ade_(nikke)",
@@ -55741,6 +55926,49 @@
    ],
    "src": "wardrobe",
    "thumb": "syuen_nikke"
+  },
+  {
+   "tag": "toyama_kasumi",
+   "name": "toyama kasumi",
+   "zh": "户山香澄",
+   "work": "bang dream!",
+   "trigger": "toyama kasumi, bang dream!",
+   "pop": 343,
+   "hair": "brown",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "brown hair",
+    "cone hair bun",
+    "medium hair",
+    "short hair",
+    "star hair ornament",
+    "medium breasts"
+   ],
+   "src": "official",
+   "thumb": "toyama_kasumi"
+  },
+  {
+   "tag": "matsubara_kanon",
+   "name": "matsubara kanon",
+   "zh": "松原花音",
+   "work": "bang dream!",
+   "trigger": "matsubara kanon, bang dream!",
+   "pop": 340,
+   "hair": "blue",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "long hair",
+    "blue hair",
+    "light blue hair",
+    "sidelocks",
+    "hair ribbon",
+    "medium breasts",
+    "one side up"
+   ],
+   "src": "official",
+   "thumb": "matsubara_kanon"
   },
   {
    "tag": "aisha_greyrat",
@@ -55793,6 +56021,27 @@
    ],
    "src": "safebooru",
    "thumb": "mast_nikke"
+  },
+  {
+   "tag": "shirasagi_chisato",
+   "name": "shirasagi chisato",
+   "zh": "白鹭千圣",
+   "work": "bang dream!",
+   "trigger": "shirasagi chisato, bang dream!",
+   "pop": 326,
+   "hair": "blonde",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "hair between eyes",
+    "blonde hair",
+    "long hair",
+    "medium breasts",
+    "collarbone",
+    "half updo"
+   ],
+   "src": "official",
+   "thumb": "shirasagi_chisato"
   },
   {
    "tag": "nayuta_(nikke)",
@@ -55870,6 +56119,32 @@
    "thumb": "mary_nikke"
   },
   {
+   "tag": "ichigaya_arisa",
+   "name": "ichigaya arisa",
+   "zh": "市谷有咲",
+   "work": "bang dream!",
+   "trigger": "ichigaya arisa, bang dream!",
+   "pop": 309,
+   "hair": "blonde",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "yellow eyes",
+    "hair between eyes",
+    "blonde hair",
+    "long hair",
+    "x hair ornament",
+    "twintails",
+    "sidelocks",
+    "large breasts",
+    "medium breasts",
+    "collarbone",
+    "hanasakigawa school uniform"
+   ],
+   "src": "official",
+   "thumb": "ichigaya_arisa"
+  },
+  {
    "tag": "naga_(nikke)",
    "name": "naga (nikke)",
    "zh": "娜迦",
@@ -55932,6 +56207,68 @@
    "thumb": "rappa_honkai_star_rail"
   },
   {
+   "tag": "michelle_(bang_dream!)",
+   "name": "michelle (bang dream!)",
+   "zh": "米歇尔",
+   "work": "bang dream!",
+   "trigger": "michelle (bang dream!), bang dream!",
+   "pop": 300,
+   "hair": "blonde",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "yellow eyes",
+    "long hair",
+    "blonde hair",
+    "sidelocks",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "michelle_bang_dream"
+  },
+  {
+   "tag": "wakamiya_eve",
+   "name": "wakamiya eve",
+   "zh": "若宫伊芙",
+   "work": "bang dream!",
+   "trigger": "wakamiya eve, bang dream!",
+   "pop": 300,
+   "hair": "white",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "long hair",
+    "white hair",
+    "twin braids"
+   ],
+   "src": "official",
+   "thumb": "wakamiya_eve"
+  },
+  {
+   "tag": "yamabuki_saya",
+   "name": "yamabuki saya",
+   "zh": "山吹沙绫",
+   "work": "bang dream!",
+   "trigger": "yamabuki saya, bang dream!",
+   "pop": 300,
+   "hair": "brown",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "brown hair",
+    "long hair",
+    "ponytail",
+    "sidelocks",
+    "hair ribbon",
+    "medium breasts",
+    "cleavage"
+   ],
+   "src": "official",
+   "thumb": "yamabuki_saya"
+  },
+  {
    "tag": "sushang_(honkai:_star_rail)",
    "name": "sushang (honkai: star rail)",
    "zh": "李素裳",
@@ -55988,6 +56325,48 @@
    "thumb": "modernia_nikke"
   },
   {
+   "tag": "udagawa_tomoe",
+   "name": "udagawa tomoe",
+   "zh": "宇田川巴",
+   "work": "bang dream!",
+   "trigger": "udagawa tomoe, bang dream!",
+   "pop": 292,
+   "hair": "red",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green eyes",
+    "v-shaped eyebrows",
+    "red hair",
+    "long hair",
+    "sidelocks"
+   ],
+   "src": "official",
+   "thumb": "udagawa_tomoe"
+  },
+  {
+   "tag": "yoshino_(date_a_live)",
+   "name": "yoshino (date a live)",
+   "zh": "冰芽川四糸乃",
+   "work": "date a live",
+   "trigger": "yoshino (date a live), date a live",
+   "pop": 292,
+   "hair": "blue",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "blue hair",
+    "long hair",
+    "hair between eyes",
+    "hair over one eye",
+    "small breasts",
+    "hair ribbon"
+   ],
+   "src": "verified",
+   "thumb": "yoshino_date_a_live"
+  },
+  {
    "tag": "ye_shunguang_(enlightened_state)",
    "name": "ye shunguang",
    "zh": "叶瞬光",
@@ -56016,6 +56395,30 @@
    "tags": [],
    "src": "safebooru",
    "thumb": "d_nikke"
+  },
+  {
+   "tag": "uehara_himari",
+   "name": "uehara himari",
+   "zh": "上原绯玛丽",
+   "work": "bang dream!",
+   "trigger": "uehara himari, bang dream!",
+   "pop": 285,
+   "hair": "pink",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green eyes",
+    "pink hair",
+    "long hair",
+    "medium hair",
+    "low twintails",
+    "blunt bangs",
+    "large breasts",
+    "cleavage",
+    "collarbone"
+   ],
+   "src": "official",
+   "thumb": "uehara_himari"
   },
   {
    "tag": "trianne_(honkai:_star_rail)",
@@ -56131,6 +56534,25 @@
    "thumb": "guinaifen_honkai_star_rail"
   },
   {
+   "tag": "hazawa_tsugumi",
+   "name": "hazawa tsugumi",
+   "zh": "羽泽鸫",
+   "work": "bang dream!",
+   "trigger": "hazawa tsugumi, bang dream!",
+   "pop": 258,
+   "hair": "brown",
+   "eyes": "brown",
+   "tags": [
+    "1girl",
+    "brown eyes",
+    "brown hair",
+    "short hair",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "hazawa_tsugumi"
+  },
+  {
    "tag": "liberalio_(nikke)",
    "name": "liberalio",
    "zh": "利贝拉里奥",
@@ -56172,6 +56594,25 @@
    "tags": [],
    "src": "safebooru",
    "thumb": "ade_agent_bunny_nikke"
+  },
+  {
+   "tag": "shiomi_hotaru",
+   "name": "shiomi hotaru",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "shiomi hotaru, bang dream!",
+   "pop": 247,
+   "hair": "white",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "white hair",
+    "violet eyes",
+    "long hair",
+    "hair ornament"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "shiomi_hotaru"
   },
   {
    "tag": "encore_(wuthering_waves)",
@@ -56311,6 +56752,27 @@
    "thumb": "norn_greyrat"
   },
   {
+   "tag": "hanazono_tae",
+   "name": "hanazono tae",
+   "zh": "花园多惠",
+   "work": "bang dream!",
+   "trigger": "hanazono tae, bang dream!",
+   "pop": 240,
+   "hair": "black",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green eyes",
+    "hair between eyes",
+    "long hair",
+    "black hair",
+    "sidelocks",
+    "medium breasts"
+   ],
+   "src": "official",
+   "thumb": "hanazono_tae"
+  },
+  {
    "tag": "tia_(nikke)",
    "name": "tia",
    "zh": "蒂亚",
@@ -56322,6 +56784,51 @@
    "tags": [],
    "src": "safebooru",
    "thumb": "tia_nikke"
+  },
+  {
+   "tag": "seta_kaoru",
+   "name": "seta kaoru",
+   "zh": "濑田薰",
+   "work": "bang dream!",
+   "trigger": "seta kaoru, bang dream!",
+   "pop": 236,
+   "hair": "purple",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "hair between eyes",
+    "red eyes",
+    "purple hair",
+    "long hair",
+    "ponytail",
+    "sidelocks",
+    "white shirt",
+    "collared shirt",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "seta_kaoru"
+  },
+  {
+   "tag": "udagawa_ako",
+   "name": "udagawa ako",
+   "zh": "宇田川亚子",
+   "work": "bang dream!",
+   "trigger": "udagawa ako, bang dream!",
+   "pop": 234,
+   "hair": "purple",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "fang",
+    "red eyes",
+    "purple hair",
+    "long hair",
+    "twintails",
+    "sidelocks"
+   ],
+   "src": "official",
+   "thumb": "udagawa_ako"
   },
   {
    "tag": "maiden_(nikke)",
@@ -56646,6 +57153,30 @@
    "thumb": "zhezhi_wuthering_waves"
   },
   {
+   "tag": "viola_(bang_dream!)",
+   "name": "viola (bang dream!)",
+   "zh": "薇奥拉",
+   "work": "bang dream!",
+   "trigger": "viola (bang dream!), bang dream!",
+   "pop": 185,
+   "hair": "green",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green hair",
+    "green eyes",
+    "long hair",
+    "single side bun",
+    "hair bun",
+    "bob cut",
+    "mole under mouth",
+    "hair ornament",
+    "hairclip"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "viola_bang_dream"
+  },
+  {
    "tag": "emma_(nikke)",
    "name": "emma",
    "zh": "艾玛",
@@ -56680,9 +57211,46 @@
    "thumb": "eunhwa_nikke"
   },
   {
+   "tag": "kotohira_nagi",
+   "name": "kotohira nagi",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "kotohira nagi, bang dream!",
+   "pop": 175,
+   "hair": "brown",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "brown hair",
+    "green eyes",
+    "long hair"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "kotohira_nagi"
+  },
+  {
+   "tag": "suga_raika",
+   "name": "suga raika",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "suga raika, bang dream!",
+   "pop": 175,
+   "hair": "black",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "black hair",
+    "yellow eyes",
+    "long hair",
+    "fang"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "suga_raika"
+  },
+  {
    "tag": "aemeath_(young)_(wuthering_waves)",
    "name": "aemeath (young)",
-   "zh": "艾梅斯·幼年",
+   "zh": "爱弥斯·幼年",
    "work": "wuthering waves",
    "trigger": "aemeath (young), wuthering waves",
    "pop": 174,
@@ -56712,6 +57280,26 @@
    ],
    "src": "safebooru",
    "thumb": "laplace_nikke"
+  },
+  {
+   "tag": "ushigome_rimi",
+   "name": "ushigome rimi",
+   "zh": "牛込里美",
+   "work": "bang dream!",
+   "trigger": "ushigome rimi, bang dream!",
+   "pop": 171,
+   "hair": "black",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "red eyes",
+    "black hair",
+    "short hair",
+    "hair flaps",
+    "blunt bangs"
+   ],
+   "src": "official",
+   "thumb": "ushigome_rimi"
   },
   {
    "tag": "danjin_(wuthering_waves)",
@@ -56780,6 +57368,30 @@
    "thumb": "d_killer_wife_nikke"
   },
   {
+   "tag": "fuji_miyako",
+   "name": "fuji miyako",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "fuji miyako, bang dream!",
+   "pop": 167,
+   "hair": "purple",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "purple hair",
+    "violet eyes",
+    "long hair",
+    "single side bun",
+    "hair bun",
+    "bob cut",
+    "mole under mouth",
+    "hair ornament",
+    "hairclip"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "fuji_miyako"
+  },
+  {
    "tag": "prika_(nikke)",
    "name": "prika",
    "zh": "普里卡",
@@ -56791,6 +57403,24 @@
    "tags": [],
    "src": "safebooru",
    "thumb": "prika_nikke"
+  },
+  {
+   "tag": "mahashi_miku",
+   "name": "mahashi miku",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "mahashi miku, bang dream!",
+   "pop": 164,
+   "hair": "black",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "black hair",
+    "yellow eyes",
+    "long hair"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "mahashi_miku"
   },
   {
    "tag": "yukong_(honkai:_star_rail)",
@@ -56875,6 +57505,24 @@
    "thumb": "verina_wuthering_waves"
   },
   {
+   "tag": "kitazawa_hagumi",
+   "name": "kitazawa hagumi",
+   "zh": "北泽育美",
+   "work": "bang dream!",
+   "trigger": "kitazawa hagumi, bang dream!",
+   "pop": 146,
+   "hair": "orange",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "orange hair",
+    "red eyes",
+    "short hair"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "kitazawa_hagumi"
+  },
+  {
    "tag": "himeko_(nova)_(honkai:_star_rail)",
    "name": "himeko (nova)",
    "zh": "姬子·启行",
@@ -56890,6 +57538,28 @@
    ],
    "src": "safebooru",
    "thumb": "himeko_nova_honkai_star_rail"
+  },
+  {
+   "tag": "yamai_kaguya",
+   "name": "yamai kaguya",
+   "zh": "八舞耶俱矢",
+   "work": "date a live",
+   "trigger": "yamai kaguya, date a live",
+   "pop": 142,
+   "hair": "orange",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "orange hair",
+    "long hair",
+    "twintails",
+    "drill hair",
+    "medium breasts",
+    "hair ribbon"
+   ],
+   "src": "verified",
+   "thumb": "yamai_kaguya"
   },
   {
    "tag": "nanahoshi_shizuka",
@@ -56909,6 +57579,25 @@
    ],
    "src": "manual",
    "thumb": "nanahoshi_shizuka"
+  },
+  {
+   "tag": "kurata_mashiro",
+   "name": "kurata mashiro",
+   "zh": "仓田真白",
+   "work": "bang dream!",
+   "trigger": "kurata mashiro, bang dream!",
+   "pop": 140,
+   "hair": "white",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "white hair",
+    "blue eyes",
+    "short hair",
+    "hair between eyes"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "kurata_mashiro"
   },
   {
    "tag": "pela_(honkai:_star_rail)",
@@ -56958,6 +57647,25 @@
    "thumb": "sin_nikke"
   },
   {
+   "tag": "yamato_maya",
+   "name": "yamato maya",
+   "zh": "大和麻弥",
+   "work": "bang dream!",
+   "trigger": "yamato maya, bang dream!",
+   "pop": 137,
+   "hair": "brown",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "brown hair",
+    "green eyes",
+    "short hair",
+    "glasses"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "yamato_maya"
+  },
+  {
    "tag": "dorothy_(serendipity)_(nikke)",
    "name": "dorothy (serendipity)",
    "zh": "桃乐丝",
@@ -56982,6 +57690,27 @@
    "tags": [],
    "src": "safebooru",
    "thumb": "scarlet_black_shadow_nikke"
+  },
+  {
+   "tag": "izayoi_miku",
+   "name": "izayoi miku",
+   "zh": "诱宵美九",
+   "work": "date a live",
+   "trigger": "izayoi miku, date a live",
+   "pop": 135,
+   "hair": "blue",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "blue hair",
+    "long hair",
+    "hair flower",
+    "hair ornament",
+    "large breasts"
+   ],
+   "src": "verified",
+   "thumb": "izayoi_miku"
   },
   {
    "tag": "sakura_(nikke)",
@@ -57087,6 +57816,27 @@
    "thumb": "chixia_wuthering_waves"
   },
   {
+   "tag": "yamai_yuzuru",
+   "name": "yamai yuzuru",
+   "zh": "八舞夕弦",
+   "work": "date a live",
+   "trigger": "yamai yuzuru, date a live",
+   "pop": 126,
+   "hair": "orange",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "orange hair",
+    "long hair",
+    "braid",
+    "medium breasts",
+    "hair ribbon"
+   ],
+   "src": "verified",
+   "thumb": "yamai_yuzuru"
+  },
+  {
    "tag": "chisa_(peach_parfait)_(wuthering_waves)",
    "name": "chisa (peach parfait)",
    "zh": "千咲·蜜桃帕菲",
@@ -57102,6 +57852,27 @@
    ],
    "src": "safebooru",
    "thumb": "chisa_peach_parfait_wuthering_waves"
+  },
+  {
+   "tag": "nakamachi_arale",
+   "name": "nakamachi arale",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "nakamachi arale, bang dream!",
+   "pop": 122,
+   "hair": "blonde",
+   "eyes": "pink",
+   "tags": [
+    "1girl",
+    "blonde hair",
+    "pink eyes",
+    "long hair",
+    "twintails",
+    "hair ornament",
+    "hairclip"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "nakamachi_arale"
   },
   {
    "tag": "tohsaka_rin_(honkai:_star_rail)",
@@ -57259,6 +58030,25 @@
    "thumb": "taoqi_wuthering_waves"
   },
   {
+   "tag": "asahi_rokka",
+   "name": "asahi rokka",
+   "zh": "朝日六花",
+   "work": "bang dream!",
+   "trigger": "asahi rokka, bang dream!",
+   "pop": 116,
+   "hair": "blue",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "blue hair",
+    "green eyes",
+    "long hair",
+    "glasses"
+   ],
+   "src": "safebooru-probe",
+   "thumb": "asahi_rokka"
+  },
+  {
    "tag": "crow_(nikke)",
    "name": "crow",
    "zh": "克拉乌",
@@ -57291,6 +58081,27 @@
    ],
    "src": "safebooru",
    "thumb": "carlotta_splashing_summer_wuthering_waves"
+  },
+  {
+   "tag": "miyanaga_nonoka",
+   "name": "miyanaga nonoka",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "miyanaga nonoka, bang dream!",
+   "pop": 114,
+   "hair": "grey",
+   "eyes": "pink",
+   "tags": [
+    "1girl",
+    "grey hair",
+    "pink eyes",
+    "long hair",
+    "braid",
+    "ahoge",
+    "hair ornament"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "miyanaga_nonoka"
   },
   {
    "tag": "yulha_(nikke)",
@@ -57340,6 +58151,48 @@
    ],
    "src": "safebooru",
    "thumb": "xueyi_honkai_star_rail"
+  },
+  {
+   "tag": "sengoku_yuno",
+   "name": "sengoku yuno",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "sengoku yuno, bang dream!",
+   "pop": 108,
+   "hair": "pink",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "pink hair",
+    "red eyes",
+    "long hair",
+    "braid",
+    "ahoge",
+    "hair ornament",
+    "hairclip",
+    "glasses"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "sengoku_yuno"
+  },
+  {
+   "tag": "yakura_yomogi",
+   "name": "yakura yomogi",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "yakura yomogi, bang dream!",
+   "pop": 106,
+   "hair": "grey",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "grey hair",
+    "green eyes",
+    "medium hair",
+    "choker"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "yakura_yomogi"
   },
   {
    "tag": "jackal_(nikke)",
@@ -57570,6 +58423,46 @@
    "thumb": "quency_escape_queen_nikke"
   },
   {
+   "tag": "nyubara_reona",
+   "name": "nyubara reona",
+   "zh": "鳰原令王那",
+   "work": "bang dream!",
+   "trigger": "nyubara reona, bang dream!",
+   "pop": 95,
+   "hair": "multicolored",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "multicolored hair",
+    "red eyes",
+    "long hair",
+    "twintails",
+    "sidelocks",
+    "blunt bangs"
+   ],
+   "src": "safebooru-probe",
+   "thumb": "nyubara_reona"
+  },
+  {
+   "tag": "yashio_rui",
+   "name": "yashio rui",
+   "zh": "八潮瑠唯",
+   "work": "bang dream!",
+   "trigger": "yashio rui, bang dream!",
+   "pop": 95,
+   "hair": "black",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "black hair",
+    "violet eyes",
+    "short hair",
+    "hair between eyes"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "yashio_rui"
+  },
+  {
    "tag": "phantom_(nikke)",
    "name": "phantom",
    "zh": "幻影",
@@ -57581,6 +58474,87 @@
    "tags": [],
    "src": "safebooru",
    "thumb": "phantom_nikke"
+  },
+  {
+   "tag": "minetsuki_ritsu",
+   "name": "minetsuki ritsu",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "minetsuki ritsu, bang dream!",
+   "pop": 93,
+   "hair": "blue",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "blue hair",
+    "violet eyes",
+    "short hair",
+    "twintails",
+    "hair ornament",
+    "hairclip"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "minetsuki_ritsu"
+  },
+  {
+   "tag": "hiromachi_nanami",
+   "name": "hiromachi nanami",
+   "zh": "广町七深",
+   "work": "bang dream!",
+   "trigger": "hiromachi nanami, bang dream!",
+   "pop": 91,
+   "hair": "blonde",
+   "eyes": "pink",
+   "tags": [
+    "1girl",
+    "blonde hair",
+    "pink eyes",
+    "long hair",
+    "two side up",
+    "hair ornament"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "hiromachi_nanami"
+  },
+  {
+   "tag": "wakana_rei",
+   "name": "wakana rei",
+   "zh": "和奏瑞依",
+   "work": "bang dream!",
+   "trigger": "wakana rei, bang dream!",
+   "pop": 91,
+   "hair": "black",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "black hair",
+    "blue eyes",
+    "long hair"
+   ],
+   "src": "safebooru-probe",
+   "thumb": "wakana_rei"
+  },
+  {
+   "tag": "natsumi_(date_a_live)",
+   "name": "natsumi (date a live)",
+   "zh": "七罪",
+   "work": "date a live",
+   "trigger": "natsumi (date a live), date a live",
+   "pop": 91,
+   "hair": "green",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green eyes",
+    "green hair",
+    "long hair",
+    "hair between eyes",
+    "small breasts",
+    "witch hat",
+    "hair ornament"
+   ],
+   "src": "verified",
+   "thumb": "natsumi_date_a_live"
   },
   {
    "tag": "noise_(nikke)",
@@ -57626,6 +58600,28 @@
    "thumb": "centi_nikke"
   },
   {
+   "tag": "hoshimiya_mukuro",
+   "name": "hoshimiya mukuro",
+   "zh": "星宫六喰",
+   "work": "date a live",
+   "trigger": "hoshimiya mukuro, date a live",
+   "pop": 84,
+   "hair": "blonde",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "yellow eyes",
+    "blonde hair",
+    "long hair",
+    "double bun",
+    "hair bun",
+    "large breasts",
+    "hair ribbon"
+   ],
+   "src": "verified",
+   "thumb": "hoshimiya_mukuro"
+  },
+  {
    "tag": "natasha_(honkai:_star_rail)",
    "name": "natasha",
    "zh": "娜塔莎",
@@ -57667,6 +58663,27 @@
    "tags": [],
    "src": "safebooru",
    "thumb": "brid_silent_track_nikke"
+  },
+  {
+   "tag": "takamiya_mio",
+   "name": "takamiya mio",
+   "zh": "崇宫澪",
+   "work": "date a live",
+   "trigger": "takamiya mio, date a live",
+   "pop": 82,
+   "hair": "blue",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "blue hair",
+    "long hair",
+    "hair between eyes",
+    "hair flower",
+    "medium breasts"
+   ],
+   "src": "verified",
+   "thumb": "takamiya_mio"
   },
   {
    "tag": "anchor_(innocent_maid)_(nikke)",
@@ -57742,6 +58759,25 @@
    "thumb": "mihara_bonding_chain_nikke"
   },
   {
+   "tag": "futaba_tsukushi",
+   "name": "futaba tsukushi",
+   "zh": "二叶筑紫",
+   "work": "bang dream!",
+   "trigger": "futaba tsukushi, bang dream!",
+   "pop": 78,
+   "hair": "black",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "black hair",
+    "red eyes",
+    "long hair",
+    "twintails"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "futaba_tsukushi"
+  },
+  {
    "tag": "raven_(stellar_blade)",
    "name": "raven",
    "zh": "渡鸦",
@@ -57774,7 +58810,7 @@
   {
    "tag": "sugar_(nikke)",
    "name": "sugar",
-   "zh": "砂糖",
+   "zh": "舒格",
    "work": "goddess of victory: nikke",
    "trigger": "sugar, goddess of victory: nikke",
    "pop": 73,
@@ -57841,6 +58877,25 @@
    "thumb": "chime_nikke"
   },
   {
+   "tag": "shinomiya_shizuku",
+   "name": "shinomiya shizuku",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "shinomiya shizuku, bang dream!",
+   "pop": 71,
+   "hair": "blonde",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "blonde hair",
+    "violet eyes",
+    "long hair",
+    "two side up"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "shinomiya_shizuku"
+  },
+  {
    "tag": "frima_(nikke)",
    "name": "frima",
    "zh": "弗里玛",
@@ -57882,7 +58937,7 @@
   {
    "tag": "aemeath_(exostrider_armament)_(wuthering_waves)",
    "name": "aemeath (exostrider armament)",
-   "zh": "艾梅斯·机甲装备",
+   "zh": "爱弥斯·机甲装备",
    "work": "wuthering waves",
    "trigger": "aemeath (exostrider armament), wuthering waves",
    "pop": 68,
@@ -57964,7 +59019,7 @@
   {
    "tag": "aemeath_(student)_(wuthering_waves)",
    "name": "aemeath (student)",
-   "zh": "艾梅斯·学生",
+   "zh": "爱弥斯·学生",
    "work": "wuthering waves",
    "trigger": "aemeath (student), wuthering waves",
    "pop": 64,
@@ -58044,6 +59099,26 @@
    "thumb": "ark_ranger_black_nikke"
   },
   {
+   "tag": "honjou_nia",
+   "name": "honjou nia",
+   "zh": "本条二亚",
+   "work": "date a live",
+   "trigger": "honjou nia, date a live",
+   "pop": 59,
+   "hair": "grey",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "grey hair",
+    "short hair",
+    "glasses",
+    "small breasts"
+   ],
+   "src": "verified",
+   "thumb": "honjou_nia"
+  },
+  {
    "tag": "noah_(nikke)",
    "name": "noah",
    "zh": "诺亚",
@@ -58068,6 +59143,26 @@
    "tags": [],
    "src": "safebooru",
    "thumb": "isabel_nikke"
+  },
+  {
+   "tag": "itsuka_shiori",
+   "name": "itsuka shiori",
+   "zh": "五河士织",
+   "work": "date a live",
+   "trigger": "itsuka shiori, date a live",
+   "pop": 57,
+   "hair": "blue",
+   "eyes": "brown",
+   "tags": [
+    "1girl",
+    "brown eyes",
+    "blue hair",
+    "long hair",
+    "hair ornament",
+    "medium breasts"
+   ],
+   "src": "verified",
+   "thumb": "itsuka_shiori"
   },
   {
    "tag": "pepper_(nikke)",
@@ -58198,10 +59293,24 @@
    "tags": [
     "1girl",
     "white hair",
-    "red eyes"
+    "red eyes",
+    "animal_ears",
+    "fox_ears",
+    "fox_girl",
+    "white_hair",
+    "hair_ornament",
+    "animal_ear_fluff",
+    "tattoo",
+    "forehead_tattoo"
    ],
    "src": "safebooru",
-   "thumb": "hsin_illumining_form_wuthering_waves"
+   "thumb": "hsin_illumining_form_wuthering_waves",
+   "lora": "Anima/角色/鸣潮/hsin_anima_v4.safetensors",
+   "lora_trigger": [
+    "hsin (wuthering waves)",
+    "hsin (illumining form) (wuthering waves)"
+   ],
+   "lora_base": "Anima"
   },
   {
    "tag": "neon_(blue_ocean)_(nikke)",
@@ -58290,6 +59399,27 @@
    "thumb": "suzuhara_sakura"
   },
   {
+   "tag": "mayuri_(date_a_live)",
+   "name": "mayuri (date a live)",
+   "zh": "万由里",
+   "work": "date a live",
+   "trigger": "mayuri (date a live), date a live",
+   "pop": 48,
+   "hair": "blonde",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "violet eyes",
+    "blonde hair",
+    "long hair",
+    "one side up",
+    "hair ribbon",
+    "medium breasts"
+   ],
+   "src": "verified",
+   "thumb": "mayuri_date_a_live"
+  },
+  {
    "tag": "nero_(nikke)",
    "name": "nero",
    "zh": "尼禄",
@@ -58340,10 +59470,39 @@
    "tags": [
     "1girl",
     "white hair",
-    "red eyes"
+    "red eyes",
+    "animal_ears",
+    "fox_ears",
+    "fox_girl",
+    "white_hair",
+    "hair_ornament",
+    "animal_ear_fluff",
+    "tattoo",
+    "forehead_tattoo"
    ],
    "src": "safebooru",
    "thumb": "hsin_moon_fox_wuthering_waves"
+  },
+  {
+   "tag": "sonogami_rinne",
+   "name": "sonogami rinne",
+   "zh": "园神凛祢",
+   "work": "date a live",
+   "trigger": "sonogami rinne, date a live",
+   "pop": 43,
+   "hair": "pink",
+   "eyes": "pink",
+   "tags": [
+    "1girl",
+    "pink eyes",
+    "pink hair",
+    "short hair",
+    "braid",
+    "crown braid",
+    "medium breasts"
+   ],
+   "src": "verified",
+   "thumb": "sonogami_rinne"
   },
   {
    "tag": "snow_crane_(nikke)",
@@ -58450,6 +59609,27 @@
    "thumb": "novel_nikke"
   },
   {
+   "tag": "murasame_reine",
+   "name": "murasame reine",
+   "zh": "村雨令音",
+   "work": "date a live",
+   "trigger": "murasame reine, date a live",
+   "pop": 37,
+   "hair": "grey",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "grey hair",
+    "long hair",
+    "hair between eyes",
+    "glasses",
+    "medium breasts"
+   ],
+   "src": "verified",
+   "thumb": "murasame_reine"
+  },
+  {
    "tag": "lily_artemis_ii_(stellar_blade)",
    "name": "lily artemis ii",
    "zh": "莉莉·阿耳忒弥斯",
@@ -58465,6 +59645,27 @@
    ],
    "src": "safebooru",
    "thumb": "lily_artemis_ii_stellar_blade"
+  },
+  {
+   "tag": "takamiya_mana",
+   "name": "takamiya mana",
+   "zh": "崇宫真那",
+   "work": "date a live",
+   "trigger": "takamiya mana, date a live",
+   "pop": 36,
+   "hair": "blue",
+   "eyes": "brown",
+   "tags": [
+    "1girl",
+    "brown eyes",
+    "blue hair",
+    "long hair",
+    "ponytail",
+    "mole under eye",
+    "small breasts"
+   ],
+   "src": "verified",
+   "thumb": "takamiya_mana"
   },
   {
    "tag": "epinel_(nikke)",
@@ -58569,10 +59770,27 @@
    "tags": [
     "1girl",
     "purple hair",
-    "red eyes"
+    "red eyes",
+    "purple_hair",
+    "flower",
+    "veil",
+    "white_flower",
+    "hair_flower",
+    "hair_ornament",
+    "black_veil",
+    "dress",
+    "lily_(flower)",
+    "braid",
+    "bare_shoulders",
+    "black_dress"
    ],
    "src": "safebooru",
-   "thumb": "lily_wuthering_waves"
+   "thumb": "lily_wuthering_waves",
+   "lora": "Anima/角色/鸣潮/lily_anima_v1.safetensors",
+   "lora_trigger": [
+    "lily (wuthering waves)"
+   ],
+   "lora_base": "Anima"
   },
   {
    "tag": "soline_(frost_ticket)_(nikke)",
@@ -58586,6 +59804,29 @@
    "tags": [],
    "src": "safebooru",
    "thumb": "soline_frost_ticket_nikke"
+  },
+  {
+   "tag": "white_queen_(date_a_live)",
+   "name": "white queen (date a live)",
+   "zh": "白之女王",
+   "work": "date a live",
+   "trigger": "white queen (date a live), date a live",
+   "pop": 31,
+   "hair": "white",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "heterochromia",
+    "red eyes",
+    "blue eyes",
+    "white hair",
+    "long hair",
+    "twintails",
+    "medium breasts",
+    "white gloves"
+   ],
+   "src": "verified",
+   "thumb": "white_queen_date_a_live"
   },
   {
    "tag": "mornye_(plush_dream)_(wuthering_waves)",
@@ -58603,6 +59844,24 @@
    ],
    "src": "safebooru",
    "thumb": "mornye_plush_dream_wuthering_waves"
+  },
+  {
+   "tag": "kirigaya_touko",
+   "name": "kirigaya touko",
+   "zh": "桐谷透子",
+   "work": "bang dream!",
+   "trigger": "kirigaya touko, bang dream!",
+   "pop": 30,
+   "hair": "blonde",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "blonde hair",
+    "yellow eyes",
+    "long hair"
+   ],
+   "src": "safebooru-probe",
+   "thumb": "kirigaya_touko"
   },
   {
    "tag": "sanhua_(exorcistic_adjuration)_(wuthering_waves)",
@@ -58684,6 +59943,26 @@
    "thumb": "n102_miracle_fairy_nikke"
   },
   {
+   "tag": "arusu_maria",
+   "name": "arusu maria",
+   "zh": "或守鞠亚",
+   "work": "date a live",
+   "trigger": "arusu maria, date a live",
+   "pop": 27,
+   "hair": "white",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "white hair",
+    "long hair",
+    "hairband",
+    "small breasts"
+   ],
+   "src": "verified",
+   "thumb": "arusu_maria"
+  },
+  {
    "tag": "idoll_sun_(nikke)",
    "name": "idoll sun",
    "zh": "",
@@ -58758,6 +60037,26 @@
    "thumb": "maxwell_ordinary_mechanic_nikke"
   },
   {
+   "tag": "ellen_mira_mathers",
+   "name": "ellen mira mathers",
+   "zh": "艾伦·米拉·马瑟斯",
+   "work": "date a live",
+   "trigger": "ellen mira mathers, date a live",
+   "pop": 22,
+   "hair": "blonde",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "violet eyes",
+    "blonde hair",
+    "long hair",
+    "hair between eyes",
+    "medium breasts"
+   ],
+   "src": "verified",
+   "thumb": "ellen_mira_mathers"
+  },
+  {
    "tag": "laplace_(ultimate_hero)_(nikke)",
    "name": "laplace (ultimate hero)",
    "zh": "拉普拉斯",
@@ -58814,6 +60113,27 @@
    "thumb": "lynae_mercenary_wuthering_waves"
   },
   {
+   "tag": "yatogami_tenka",
+   "name": "yatogami tenka",
+   "zh": "天香",
+   "work": "date a live",
+   "trigger": "yatogami tenka, date a live",
+   "pop": 18,
+   "hair": "purple",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "violet eyes",
+    "purple hair",
+    "long hair",
+    "hair bow",
+    "medium breasts",
+    "dark persona"
+   ],
+   "src": "verified",
+   "thumb": "yatogami_tenka"
+  },
+  {
    "tag": "product_08_(nikke)",
    "name": "product 08",
    "zh": "",
@@ -58855,6 +60175,26 @@
    "tags": [],
    "src": "safebooru",
    "thumb": "mica_snow_buddy_nikke"
+  },
+  {
+   "tag": "arusu_marina",
+   "name": "arusu marina",
+   "zh": "或守鞠奈",
+   "work": "date a live",
+   "trigger": "arusu marina, date a live",
+   "pop": 16,
+   "hair": "black",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "yellow eyes",
+    "black hair",
+    "long hair",
+    "hairband",
+    "small breasts"
+   ],
+   "src": "verified",
+   "thumb": "arusu_marina"
   },
   {
    "tag": "julia_(nikke)",
@@ -58935,6 +60275,27 @@
    "thumb": "soldier_eg_nikke"
   },
   {
+   "tag": "sonogami_rio",
+   "name": "sonogami rio",
+   "zh": "园神凛绪",
+   "work": "date a live",
+   "trigger": "sonogami rio, date a live",
+   "pop": 10,
+   "hair": "pink",
+   "eyes": "pink",
+   "tags": [
+    "1girl",
+    "pink eyes",
+    "pink hair",
+    "long hair",
+    "braid",
+    "hair bow",
+    "flat chest"
+   ],
+   "src": "verified",
+   "thumb": "sonogami_rio"
+  },
+  {
    "tag": "soldier_fa_(nikke)",
    "name": "soldier fa",
    "zh": "",
@@ -58946,6 +60307,27 @@
    "tags": [],
    "src": "safebooru",
    "thumb": "soldier_fa_nikke"
+  },
+  {
+   "tag": "nibelcol",
+   "name": "nibelcol",
+   "zh": "尼贝尔科尔",
+   "work": "date a live",
+   "trigger": "nibelcol, date a live",
+   "pop": 9,
+   "hair": "black",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "black hair",
+    "long hair",
+    "twintails",
+    "small breasts",
+    "headband"
+   ],
+   "src": "verified",
+   "thumb": "nibelcol"
   },
   {
    "tag": "idoll_flower_(nikke)",
@@ -58961,6 +60343,26 @@
    "thumb": "idoll_flower_nikke"
   },
   {
+   "tag": "artemisia_bell_ashcroft",
+   "name": "artemisia bell ashcroft",
+   "zh": "阿尔缇米希亚·贝尔·阿修克罗夫特",
+   "work": "date a live",
+   "trigger": "artemisia bell ashcroft, date a live",
+   "pop": 8,
+   "hair": "blonde",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "blonde hair",
+    "long hair",
+    "braid",
+    "large breasts"
+   ],
+   "src": "verified",
+   "thumb": "artemisia_bell_ashcroft"
+  },
+  {
    "tag": "product_12_(nikke)",
    "name": "product 12",
    "zh": "",
@@ -58974,6 +60376,45 @@
    "thumb": "product_12_nikke"
   },
   {
+   "tag": "ushigome_yuri",
+   "name": "ushigome yuri",
+   "zh": "牛込百合",
+   "work": "bang dream!",
+   "trigger": "ushigome yuri, bang dream!",
+   "pop": 6,
+   "hair": "black",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "black hair",
+    "red eyes",
+    "long hair",
+    "hair ornament"
+   ],
+   "src": "safebooru-probe",
+   "thumb": "ushigome_yuri"
+  },
+  {
+   "tag": "yamauchi_sawa_(date_a_live)",
+   "name": "yamauchi sawa (date a live)",
+   "zh": "山内小夜",
+   "work": "date a live",
+   "trigger": "yamauchi sawa (date a live), date a live",
+   "pop": 6,
+   "hair": "brown",
+   "eyes": "brown",
+   "tags": [
+    "1girl",
+    "brown eyes",
+    "brown hair",
+    "long hair",
+    "hair ribbon",
+    "medium breasts"
+   ],
+   "src": "verified",
+   "thumb": "yamauchi_sawa_date_a_live"
+  },
+  {
    "tag": "soldier_ow_(nikke)",
    "name": "soldier ow",
    "zh": "",
@@ -58985,6 +60426,64 @@
    "tags": [],
    "src": "safebooru",
    "thumb": "soldier_ow_nikke"
+  },
+  {
+   "tag": "fujibakama_mii",
+   "name": "fujibakama mii",
+   "zh": "藤袴美衣",
+   "work": "date a live",
+   "trigger": "fujibakama mii, date a live",
+   "pop": 3,
+   "hair": "black",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "black hair",
+    "long hair",
+    "hair between eyes",
+    "glasses",
+    "medium breasts"
+   ],
+   "src": "verified",
+   "thumb": "fujibakama_mii"
+  },
+  {
+   "tag": "yamabuki_ai",
+   "name": "yamabuki ai",
+   "zh": "山吹亚衣",
+   "work": "date a live",
+   "trigger": "yamabuki ai, date a live",
+   "pop": 3,
+   "hair": "black",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "black hair",
+    "long hair",
+    "hair between eyes",
+    "medium breasts"
+   ],
+   "src": "verified",
+   "thumb": "yamabuki_ai"
+  },
+  {
+   "tag": "ren_(date_a_live)",
+   "name": "ren (date a live)",
+   "zh": "莲",
+   "work": "date a live",
+   "trigger": "ren (date a live), date a live",
+   "pop": 3,
+   "hair": "purple",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "violet eyes",
+    "purple hair",
+    "long hair",
+    "bandage over one eye"
+   ],
+   "src": "verified",
+   "thumb": "ren_date_a_live"
   },
   {
    "tag": "arai_motoha",
@@ -59989,6 +61488,469 @@
    ],
    "src": "manual",
    "thumb": "makomo_kimetsu_no_yaiba"
+  },
+  {
+   "tag": "columbina_(genshin_impact)",
+   "name": "columbina (genshin impact)",
+   "zh": "哥伦比娅",
+   "work": "genshin impact",
+   "trigger": "columbina, genshin impact",
+   "pop": 0,
+   "hair": "black",
+   "eyes": "purple",
+   "tags": [
+    "1girl",
+    "very long hair",
+    "black hair",
+    "multicolored hair",
+    "purple hair",
+    "streaked hair",
+    "two-tone hair",
+    "hair ornament",
+    "white bow",
+    "white wings",
+    "white and blue gown",
+    "off-shoulder",
+    "crescent moon motif",
+    "gold trim",
+    "white blindfold",
+    "blue gem pendant"
+   ],
+   "src": "manual",
+   "thumb": "columbina_genshin_impact",
+   "lora": "Anima/角色/原神/Columbina_anima_v1.safetensors",
+   "lora_trigger": [
+    "columbinagenshin"
+   ],
+   "lora_base": "Anima"
+  },
+  {
+   "tag": "sandrone_(genshin_impact)",
+   "name": "sandrone (genshin impact)",
+   "zh": "桑多涅",
+   "work": "genshin impact",
+   "trigger": "sandrone, genshin impact",
+   "pop": 0,
+   "hair": "brown",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "long hair",
+    "brown hair",
+    "hair bun",
+    "white bow",
+    "black ribbon",
+    "pigtail",
+    "blue eyes",
+    "maid outfit",
+    "corseted bodice",
+    "gold trim",
+    "black gloves",
+    "off shoulder"
+   ],
+   "src": "manual",
+   "thumb": "sandrone_genshin_impact",
+   "lora": "Anima/角色/原神/Sandrone_anima_v1.safetensors",
+   "lora_trigger": [
+    "sandrone (genshin impact)"
+   ],
+   "lora_base": "Anima"
+  },
+  {
+   "tag": "vodyanitsa_(genshin_impact)",
+   "name": "vodyanitsa (genshin impact)",
+   "zh": "沃雅妮莎",
+   "work": "genshin impact",
+   "trigger": "vodyanitsa, genshin impact",
+   "pop": 0,
+   "hair": "aqua",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "very long hair",
+    "aqua hair",
+    "multicolored hair",
+    "hair over one eye",
+    "hair ornament",
+    "hair flower",
+    "head fins",
+    "fins",
+    "white floral accessories",
+    "layered dress",
+    "translucent fabric",
+    "lace",
+    "choker",
+    "pearl necklace"
+   ],
+   "src": "manual",
+   "thumb": "vodyanitsa_genshin_impact",
+   "lora": "Anima/角色/原神/Vodyanitsa_anima_v2.safetensors",
+   "lora_trigger": [
+    "vodyanitsa (genshin impact)",
+    "vodyanitsa (water imp) (genshin impact)"
+   ],
+   "lora_base": "Anima"
+  },
+  {
+   "tag": "ronova_(genshin_impact)",
+   "name": "ronova (genshin impact)",
+   "zh": "若娜瓦",
+   "work": "genshin impact",
+   "trigger": "ronova, genshin impact",
+   "pop": 0,
+   "hair": "white",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "very long hair",
+    "white hair",
+    "yellow eyes",
+    "horns",
+    "red horns",
+    "hair ornament",
+    "black and red outfit",
+    "armored dress",
+    "cape",
+    "black high heels"
+   ],
+   "src": "manual",
+   "thumb": "ronova_genshin_impact",
+   "lora": "Anima/角色/原神/Ronova_anima_v2.safetensors",
+   "lora_trigger": [
+    "ronovagenshin"
+   ],
+   "lora_base": "Anima"
+  },
+  {
+   "tag": "odette_(genshin_impact)",
+   "name": "odette (genshin impact)",
+   "zh": "奥黛塔",
+   "work": "genshin impact",
+   "trigger": "odette, genshin impact",
+   "pop": 0,
+   "hair": "light blue",
+   "eyes": "purple",
+   "tags": [
+    "1girl",
+    "long hair",
+    "blue hair",
+    "white hair",
+    "purple eyes",
+    "hair ornament",
+    "crescent moon hair ornament",
+    "golden horns",
+    "feathered headpiece",
+    "white dress",
+    "layered dress",
+    "gold trim",
+    "purple gloves",
+    "golden sandals",
+    "high heels"
+   ],
+   "src": "manual",
+   "thumb": "odette_genshin_impact",
+   "lora": "Anima/角色/原神/Odette_anima_v1.safetensors",
+   "lora_trigger": [
+    "odettegenshin"
+   ],
+   "lora_base": "Anima"
+  },
+  {
+   "tag": "vesna_(genshin_impact)",
+   "name": "vesna (genshin impact)",
+   "zh": "微斯纳",
+   "work": "genshin impact",
+   "trigger": "vesna, genshin impact",
+   "pop": 0,
+   "hair": "blonde",
+   "eyes": "aqua",
+   "tags": [
+    "1girl",
+    "very long hair",
+    "blonde hair",
+    "high ponytail",
+    "braided hair",
+    "drill hair",
+    "pointy ears",
+    "elf ears",
+    "silver circlet",
+    "white dress",
+    "layered dress",
+    "shoulder armor",
+    "translucent skirt",
+    "white stockings",
+    "thigh-high boots",
+    "high heels"
+   ],
+   "src": "manual",
+   "thumb": "vesna_genshin_impact",
+   "lora": "Anima/角色/原神/Vesna_anima_v1.safetensors",
+   "lora_trigger": [
+    "vesnagenshin"
+   ],
+   "lora_base": "Anima"
+  },
+  {
+   "tag": "rhinedottir_(genshin_impact)",
+   "name": "rhinedottir (genshin impact)",
+   "zh": "莱茵多特",
+   "work": "genshin impact",
+   "trigger": "rhinedottir, genshin impact",
+   "pop": 0,
+   "hair": "blonde",
+   "eyes": "heterochromia",
+   "tags": [
+    "1girl",
+    "very long hair",
+    "blonde hair",
+    "heterochromia",
+    "blue eyes",
+    "yellow eyes",
+    "golden circlet",
+    "crown",
+    "hooded robe",
+    "white robe",
+    "gold trim",
+    "veil",
+    "golden gauntlets",
+    "gloves"
+   ],
+   "src": "manual",
+   "thumb": "rhinedottir_genshin_impact",
+   "lora": "Anima/角色/原神/Rhinedottir_anima_v1.safetensors",
+   "lora_trigger": [
+    "rhinedottirgenshin"
+   ],
+   "lora_base": "Anima"
+  },
+  {
+   "tag": "nefer_(genshin_impact)",
+   "name": "nefer (genshin impact)",
+   "zh": "奈费尔",
+   "work": "genshin impact",
+   "trigger": "nefer, genshin impact",
+   "pop": 0,
+   "hair": "green",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green hair",
+    "black hair",
+    "multicolored hair",
+    "streaked hair",
+    "green eyes",
+    "pointy ears",
+    "hair between eyes",
+    "black and gold armor",
+    "green accents"
+   ],
+   "src": "manual",
+   "thumb": "nefer_genshin_impact",
+   "lora": "Anima/角色/原神/Nefer_anima_v1.safetensors",
+   "lora_trigger": [
+    "nefer (genshin impact)"
+   ],
+   "lora_base": "Anima"
+  },
+  {
+   "tag": "aha_(honkai:_star_rail)",
+   "name": "aha (honkai: star rail)",
+   "zh": "阿哈",
+   "work": "honkai: star rail",
+   "trigger": "aha, honkai: star rail",
+   "pop": 0,
+   "hair": "white",
+   "eyes": "purple",
+   "tags": [
+    "1girl",
+    "very long hair",
+    "white hair",
+    "streaked hair",
+    "purple eyes",
+    "spiky crown",
+    "red gem",
+    "red hair accessories",
+    "red dress",
+    "corset dress",
+    "red bow",
+    "white lace",
+    "heart motifs",
+    "high heels"
+   ],
+   "src": "manual",
+   "thumb": "aha_honkai_star_rail",
+   "lora": "Anima/角色/星穹铁道/Aha_anima_v1.safetensors",
+   "lora_trigger": [
+    "defnil, white hair, long hair, colored inner hair, purple hair, blunt bangs, purple eyes, glasses, semi-rimless eyewear, black hat, cabbie hat, single earring, silver earring, multicolored neckerchief, purple neckerchief, silver necklace, cleavage, black shirt, v-neck, grey sweater, white buttons on sweater, white coat, black gloves, elbow gloves, bracelet, single fingerless glove, white belt, white handkerchief hanging from belt, black skirt, grey pantyhose, crossed thigh strap, black boots, ankle boots, high heel boots",
+    "aanil, white hair, blunt bangs, sidelocks, very long hair, hair intakes, streaked hair, red hair, purple eyes, red nails, crown, floating objects around head, diamond-shaped hair ornaments, detached collar, single earring, red earring, red brooch, bare shoulders, frilled dress, strapless dress, white dress, detached sleeves, asymmetrical sleeves, red sleeve, black sleeve, red overskirt, red bow on hips, frilled thighhighs, black thigh boots, high heel boots"
+   ],
+   "lora_base": "Anima"
+  },
+  {
+   "tag": "isolde_(zenless_zone_zero)",
+   "name": "isolde (zenless zone zero)",
+   "zh": "伊索尔德",
+   "work": "zenless zone zero",
+   "trigger": "isolde, zenless zone zero",
+   "pop": 0,
+   "hair": "light green",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "long hair",
+    "light green hair",
+    "blue eyes",
+    "mole",
+    "hair bow",
+    "black bow",
+    "uniform",
+    "high collar",
+    "gloves",
+    "rose brooch"
+   ],
+   "src": "manual",
+   "thumb": "isolde_zenless_zone_zero",
+   "lora": "Anima/角色/绝区零/Isolde_anima_v1.safetensors",
+   "lora_trigger": [
+    "1girl, mole under eye, mole on cheek, gradient eyes, blue eyes, yellow eyes, green hair, parted bangs, loose hair strand, very long hair, low ponytail, hair flower, black flower",
+    "necklace, black tunic, long sleeves, layered sleeves, flower on chest, white rose, white belt, high belt, pelvic curtain, two-tone pants, black pants, red pants, hip vent, bell-bottoms, arm belt, black gloves, fingerless gloves, brown shoes, high heels"
+   ],
+   "lora_base": "Anima"
+  },
+  {
+   "tag": "eldreda_sunbringer",
+   "name": "eldreda sunbringer",
+   "zh": "艾尔妲·挽昼",
+   "work": "zenless zone zero",
+   "trigger": "eldreda sunbringer, zenless zone zero",
+   "pop": 0,
+   "hair": "silver",
+   "eyes": "heterochromia",
+   "tags": [
+    "1girl",
+    "long hair",
+    "silver hair",
+    "messy hair",
+    "antenna hair",
+    "heterochromia",
+    "yellow eyes",
+    "blue eyes",
+    "black horns",
+    "mechanical horns",
+    "hair between eyes",
+    "black coat",
+    "red-lined collar",
+    "dark blue bodysuit",
+    "high-cut leotard",
+    "gold trim",
+    "mechanical armour plate",
+    "armoured thigh-high boot",
+    "star-shaped garter band",
+    "red star emblem"
+   ],
+   "src": "manual",
+   "thumb": "eldreda_sunbringer",
+   "lora": "Anima/角色/GB_Eldreda_Sunbringer_Anima_v1.0_eyes.safetensors",
+   "lora_trigger": [
+    "gb_eldreda"
+   ],
+   "lora_base": "Anima"
+  },
+  {
+   "tag": "lindverne_sunbringer",
+   "name": "lindverne sunbringer",
+   "zh": "林德薇恩·挽昼",
+   "work": "zenless zone zero",
+   "trigger": "lindverne sunbringer, zenless zone zero",
+   "pop": 0,
+   "hair": "silver",
+   "eyes": "heterochromia",
+   "tags": [
+    "1girl",
+    "long hair",
+    "silver hair",
+    "heterochromia",
+    "yellow eyes",
+    "blue eyes",
+    "black horns",
+    "mechanical horns",
+    "pink gem accents",
+    "star-shaped markings on temples",
+    "dark blue bodysuit",
+    "high-cut bodysuit",
+    "hair between eyes"
+   ],
+   "src": "manual",
+   "thumb": "lindverne_sunbringer",
+   "lora": "Anima/角色/绝区零/Lindverne_Sunbringer_anima_v3.safetensors",
+   "lora_trigger": [
+    "lindverne sunbringer",
+    "lindverne sunbringer (moonlit promenade)"
+   ],
+   "lora_base": "Anima"
+  },
+  {
+   "tag": "dracaene_sunbringer",
+   "name": "dracaene sunbringer",
+   "zh": "德蕾琪娜·挽昼",
+   "work": "zenless zone zero",
+   "trigger": "dracaene sunbringer, zenless zone zero",
+   "pop": 0,
+   "hair": "silver",
+   "eyes": "gold",
+   "tags": [
+    "1girl",
+    "long hair",
+    "silver hair",
+    "white hair",
+    "hair over one eye",
+    "antenna hair",
+    "yellow eyes",
+    "dress",
+    "dark blue dress",
+    "black dress",
+    "blue flower pattern",
+    "armored shoulders",
+    "mechanical armour",
+    "high boots",
+    "floral pattern boots"
+   ],
+   "src": "manual",
+   "thumb": "dracaene_sunbringer",
+   "lora": "Anima/角色/绝区零/Dracaene_Sunbringer_anima_v2.safetensors",
+   "lora_trigger": [
+    "dracaene sunbringer (zenless zone zero)",
+    "dracaene sunbringer (moonlit) (zenless zone zero)"
+   ],
+   "lora_base": "Anima"
+  },
+  {
+   "tag": "sunbringer_(zenless_zone_zero)",
+   "name": "sunbringer (zenless zone zero)",
+   "zh": "挽昼",
+   "work": "zenless zone zero",
+   "trigger": "sunbringer, zenless zone zero",
+   "pop": 0,
+   "hair": "silver",
+   "eyes": "heterochromia",
+   "tags": [
+    "1girl",
+    "long hair",
+    "silver hair",
+    "heterochromia",
+    "yellow eyes",
+    "blue eyes",
+    "black horns",
+    "mechanical horns",
+    "symbol-shaped pupils",
+    "star symbol",
+    "black coat",
+    "fur-trimmed coat",
+    "military uniform",
+    "fur trim"
+   ],
+   "src": "manual",
+   "thumb": "sunbringer_zenless_zone_zero"
   }
  ]
 }

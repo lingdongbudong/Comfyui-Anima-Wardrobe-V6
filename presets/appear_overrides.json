@@ -1,0 +1,21 @@
+{
+ "_meta": {
+  "schema": "anima-wardrobe-v4/appear-overrides@1",
+  "why": "pools.json 的 APPEAR 表是「ANIMA提示词生成器.html」的零漂移导出物（221 条，人工整理），里面有写错的条目。房规不允许手改 pools.json（下次 export 会整片覆盖），所以另挂这张覆写表，appearance_for() 以它为第⓪优先。",
+  "added_at": "2026-11-28",
+  "verified_by": "safebooru.org（danbooru 的 SFW 镜像）共现统计 + Comfyui-Anima-Tools 的 character_official_data.json 官方 tags；真机 864×1152 出图复核",
+  "note": "只登记「源 HTML 与角色库/官方 tags 明确冲突」的条目，不要拿它当第二套角色库。"
+ },
+ "overrides": {
+  "toyama kasumi, bang dream!": {
+   "hair": "brown hair",
+   "eyes": "violet eyes",
+   "src_note": "APPEAR 原值 black hair / red eyes（错）；库里与官方 tags 均为 brown hair + 紫瞳"
+  },
+  "ichigaya arisa, bang dream!": {
+   "hair": "blonde hair",
+   "eyes": "yellow eyes",
+   "src_note": "APPEAR 原值 brown hair / green eyes（错）；库里与官方 tags 均为 blonde hair + yellow eyes"
+  }
+ }
+}

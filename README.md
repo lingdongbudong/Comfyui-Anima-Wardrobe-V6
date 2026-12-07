@@ -1,290 +1,2277 @@
 # Comfyui-Anima-Wardrobe-V6
 
-<p align="right">
-  <b>中文</b> ｜ <a href="README.en.md">English</a>
-</p>
-
-> [!CAUTION]
-> **⛔ 未经许可禁止商用 · 禁止二次包装分发** —— 版权所有 © 2026 灵冻不冻（lingdongbudong），保留所有权利。
-> 本仓库自 **2026-11-24** 起采用 **[PolyForm Strict License 1.0.0](LICENSE)**。
+> **当前版本 v6.42.0**（**删除卡片上的「👁 预览」按钮**，用户 2026-12-07 12:56「隐藏掉卡片的预览功能」，并明确选了「直接删掉」而不是加开关）。删掉 `pv`（那颗"不改权重、临时抽一次正文给你看结果"的按钮）与它的内联结果框 `out`（`.av3-sceneout`）。**⚠️ 与节点自身的 `.av3-out`（「生成结果」区）同名不同物**——冒烟里「隐藏的是区块、节点还在 DOM（抽签用例要读 .av3-out）」读的是节点侧那一份，不受影响。**三个"预览"的去重到此完成**：只剩 **▶ 展开预览**（看这条固定了哪些字段，`stopPropagation` 不套用）与 **↗ 图角标**（新标签页看原图）；「🎲 套用并预演」保留（它真的会套用，不是预览）。`previewScene()` 函数体保留但**已无消费者**（注释说明位置，将来要恢复从 v6.41.0 捡回 `pv` 那段即可）。**验收**：前端冒烟 **758 → 754/754**（删掉 8 条预览相关断言，换成 2 条反向断言：卡片不再有「👁 预览」按钮、不再渲染 `.av3-sceneout`——谁加回来这里立刻红）。
+> **v6.41.0**（**已套用的卡片再点标题行 = 取消套用**，用户 2026-12-07 12:45「在再次选择已经套用的卡片场景时能够取消套用」）。`hd.onclick` 从 `() => applyScene(sc)` 改成 `() => (on ? clearScene() : applyScene(sc))` —— 与服装库卡片（点已启用的那套 = 停用）同一套开关语义，取消走的是**底部「取消套用」按钮同一条 `clearScene()`**（段权重 / 字段权重 / 人数袋 / 角色选择 / 锁定字段全部还回来），不另写反向逻辑。`on` 是本次渲染时捕获的状态，而 `applyScene()` / `clearScene()` 末尾都会重绘列表，所以点完立刻拿到新状态，不会出现"点两下没反应"。标题行 tooltip 跟着状态切换（已套用 → 「再点一下取消套用」）。**验收**：前端冒烟 **754 → 758/758**（新增 4 条：再点后 `n_canon` 不再钉 3.0、✅ 徽标消失、提示文案改回「直接套用」、再点一次能重新套上）。
+> **v6.40.0**（**点标题行 = 直接套用；取消「一键套用」；展开挪到 ▶ 箭头**，用户 2026-12-07「点击卡片顶端名字栏目时应该为直接套用而不是展开预览，取消掉一键套用，增加展开预览功能。目的是更方便直接套用，并且几个选择页面逻辑一致」）。**① 交互重排**：`sceneCard()` 的 `hd.onclick` 从 `setOpen()`（展开/收起）改成 `applyScene(sc)` —— 整条标题行（名字/题材/档位/字段数）就是套用按钮，面积最大、视线不用往下跑；展开改成**左侧 ▶ 箭头**（`arw.onclick` + `stopPropagation`，并加 `padding:2px 5px` 把点击区从 1 个字符撑到 ~20px）。**六个页面全生效**（场景/姿势/地点/艺术/武器/特写都走同一个 `sceneCard()`，改一处即一致）。**② 「✅ 一键套用」按钮删除** —— 同一件事不再给两个入口；它原本承载的「已套用」状态挪到**标题行末尾的 ✅ 徽标**（`.av3-scene-on`），卡片 `.on` 高亮边框保留。动作行只剩「👁 预览」（只看不套用，临时抽一次正文）和「🎲 套用并预演」。**③ 冒泡审计**：标题行成了套用按钮，里面任何可点元素不拦冒泡都会变成"误套用"—— 逐个核过：勾选框 `pcb`（`ev.stopPropagation`）、画幅徽标 `apTag`（`cycleSceneAspect` 首行 `if (ev) ev.stopPropagation()`）、收藏星 `sfav`（同）、箭头 `arw`（新增）。**④ 三个"预览"的区分**（都叫预览最容易混）：▶ 展开预览 = 展开卡片看**固定了哪些字段**；👁 预览 = 不动权重，临时**抽一次正文**给你看结果；↗（图角标）= 新标签页看**原图**。tooltip 里各写清楚。**⑤ 验收**：前端冒烟 **751 → 754/754** —— 改写 6 条（`applyBtnOf` 改成返回 `.hd`、动作行断言去掉「一键套用」、展开改点箭头、两条 `button.disabled` 改成查 ✅ 徽标、`cards7()` 的"未套用"判据从 `disabled` 改成 `!c.classList.contains("on")`），新增 3 条（「一键套用」按钮确实不存在、点箭头只展开**不改权重**、箭头带「展开预览」提示）。
+> **v6.39.0**（**画幅只改比例、像素总量守恒**，用户 2026-12-06「插件在套用预设场景时不会强制把分辨率改为指定分辨率，只改变比例，像素总数不变。目的是方便我改变像素总量」）。**① 根因**：`framePixNow()` 原来返回的是写死的 `FRAME_PIX` 表（9:16→720×1280 / 3:4→864×1152 / 1:1→1024×1024 / 16:9→1280×720 / 4:3→1152×864），**五个档位的总量在 0.92–1.05 MP 之间各不相同** —— 所以切比例时分辨率是"换了一组固定值"，不是"围绕同一总量重算"。**② 改法**：新增 `currentFrameTotal()`，按 XB 参数主控 → EmptyLatentImage 的顺序读节点当下的 `width × height` 当基准；`framePixNow()` 用 `w = 16对齐(√(total × rw/rh))`、`h = 16对齐(w × rh/rw)` 反算。于是**用户在节点上把总量改成 1536×1536（2.25 MP）之后**，切 9:16 → 1088×1936、切 16:9 → 1936×1088，全围绕 2.25 MP，不会被打回 1024。`FRAME_PIX` 只保留为**读不到节点时的兜底**（那种情况下没有任何可读真源）。**③ 误差**：整数像素 + 16 对齐做不到零误差，实测总量偏差 < 1.5%（16 对齐是 latent 的硬要求，改不成 8 或 32 都更差）。**④ 验收**：前端冒烟 **747 → 751/751** —— 4 条旧断言（写死 1024×1024 / 1280×720）改成「比例对 + 总量守恒（±2%）」；新增 3 条专属用例（手动改成 2.25 MP 后切 9:16 / 再切 16:9 都守住 2.25 MP、宽高都 16 对齐）+ 1 条收尾复原（否则后面「场景联动」那几条依赖初始总量 1152×864 的断言全红）。**⚠️ 测试踩的坑**：`ratioOf` 一开始用严格相等判比例，16 对齐后 1328×752 = 1.766 ≠ 1.778，必然红 —— 比例断言必须带容差。
+> **v6.38.0**（**场景搭配 +16 条「人物与花交互」**，用户 2026-12-06「为场景搭配增加更多关于人物与花交互的场景」）。**① 为什么是这 16 条**：库里原有 40 条带「花」的场景，但绝大多数是「人**在**花田/樱花里」（花田旋转、樱吹雪、樱下野餐、花园俯拍系列），真正**与花做动作**的只有捧花等待、花田跪坐两条。新加的 16 条按「手 + 花 + 表情」组织：**sfw 6**（花丛探头 / 递花 / 抱满怀 / 编花环 / 俯身摘花 / 落瓣仰头）+ **pose 5**（闻香跪坐 / 花丛蹲姿 / 花田侧卧对望 / 抱花回头 / 踮脚摘枝）+ **near 5**（花遮一眼 / 花贴唇边 / 花别耳后 / 掌心接瓣 / 咬花茎）。**② 三条实测踩出来的口径**：**(a) `place: garden` 会把场景画成中式室内 + 案几花瓶**（随机 `prop` 抽到 `vase`）→ 全部改 `place: flower field` 并 drop `prop`；**(b) 花场景 drop `weather`**（首版「编花环」背景被抽到雷电）；**(c) near 5 条 drop 全部 10 个服装字段** —— 特写里随机到「polo 衫 + 白丝」直接把花特写毁掉。**③ 特写降级**：`sc_near_bloom_petal_lips` 原本写「一片花瓣单贴下唇」，2B 模型定位不稳（跑两版都没把花瓣放到唇边）→ 改成「**小朵花贴唇**」（`flower near mouth` + `small flower at lower lip`），可画且语义接近。**④ `role_ok` / `theme` 的硬约束**：`part` 直接取 `theme` 的值（`nodes.py:852`），**必须落在 `NEAR_VISIBLE` 的 9 个部位里**，否则 `nearSlim()` 返回 null、卡片提示一条都不生成（冒烟当场红）。5 条花特写分别定 `面部` / `眼与唇` / `手部·有脸`，并加进 `check_v3_near` 的 `ROLE_OK_NON_NSFW` 白名单（12 → 17 条）。`near_parts` 顺序按**库里书写顺序**派生（刻意不排序，保持「整体→局部」的心理顺序）→ 新条目必须**插到同部位块末尾**，追加到数组尾部会让顺序断言红。**⑤ 16 张缩略图全部出了**：`tools/` 那套 `make_scene_thumbs.py` 只从已有批量出图里挑，新场景只能自己跑 → 用引擎真实正文（`R.draw` + 场景权重 3.0 + `force_role=shenhe`）出图，按 `scene_aspect` 选 896×1152 / 1152×896，缩 480 存 `presets/scene_thumbs/<id>.webp`（原图在 `output/图片/Anima/花场景缩略/`）。**验收**：`check_v3_scenes` 801 条（near 63→68 / pose 99→104 / sfw 263→269）、`check_v3_near` 68 条、前端冒烟 747/747、`run_all` 全绿。
+> **v6.37.0**（**点预览图 = 选择/套用**，用户 2026-12-06「在选择服装库服装与预设场景时点击到了预览图不是单独打开预览图而是选择套用该选项。目的是更方便选择与套用」）。**① 两处 `im.onclick` 换掉**：服装库卡片原来是 `window.open(im.src)`（按下去跳新标签页看原图）、场景卡片同样 —— 图是卡片上面积最大、最想按的地方，按完还要回头找标题或「✅ 套用」按钮，等于每个选择动作多一步。现在：**服装库点图 = 启用/停用该套**（复用标题行的 `toggleLib()`，含"点已启用的那套 = 停用"语义，与 v5.3.1「选择与展开是两件事」一致，不会顺手展开卡片）；**场景点图 = `applyScene(sc)`**（与「✅ 一键套用」完全同一条路径，含画幅联动）。**② 看原图挪到 ↗ 角标**：`.av3-imgzoom` 绝对定位在图右上角（`position:relative` 加在 `.av3-simg` / `.av3-limg` 上），`opacity:.55` 常显、hover 全亮 —— 纯 hover 才显的写法在触摸屏上等于没有。点击带 `stopPropagation`，不会连带套用/停用。**③ 光标**：两处 `cursor:zoom-in` 改成 `pointer`（不然视觉上还在暗示"点开看图"）。**④ 验收**：前端冒烟 **736 → 747/747**（源码级 4 条 + 真 DOM 点击 7 条：`/outfit-library/enable` 真的发出、库内已启用数从 1 → 0 → 1 可来回切、点 ↗ 不触发切换、`title` 文案是「点一下启用/停用」而不是「看原图」）。**⚠️ 写这段测试踩的坑**：`toggleLib` 内部走 `renderOutfitLibrary()` 重建卡片，**拿点击前的 DOM 引用读文案永远是旧状态** —— 断言必须重新 `libCards()` 查一遍，否则会误报"没切换"。
+> **v6.36.0**（**角色库接入本地 LoRA：27 个角色挂载 lora 触发词 / 🎨 角标 / 27 张 lora 实拍预览图 / 15 套换装预设**，用户 2026-12-06 三条需求 + 追加一条）。**① 角色 lora 接入**：`models/loras/Anima/角色/` 下 27 个 Anima 角色 lora 全部用 **SHA256 反查 C 站**（`/api/v1/model-versions/by-hash/`）拿到准确元数据，给对应角色条目新增三个字段 `lora`（相对路径）/ `lora_trigger`（作者原始触发词，全部保留）/ `lora_base`。**`trigger` 一字未动** —— 16 个 lora 的触发词是作者自造词（`columbinagenshin` / `chisawuwa` / `qingxiaowuwa` / `sigridzzz` / `defnil` / `aanil`），写进 `trigger` 会让 `_role_tag_of()` 反查失败、角色服装预设与外貌对齐全部断掉。**② 🎨 角标**：`/characters` 载荷新增 `lora` / `lora_trigger`（24+ 条，约 4 KB），卡片右上画 🎨，tooltip 直接给出文件路径 + 完整触发词（自造词看不见就只能凭记忆填）。**③ 27 张 lora 实拍预览图**：用 `miaomiaoHarem_anima12` + 对应角色 lora（0.8）+ turbo（1.0）、10 步 / cfg1 / er_sde / beta、1024×1024、`white background + cowboy shot` 生成，全部替换 `presets/thumbs/*.webp`（160×160，旧图备份 `presets/thumbs/_bak_lora_*`）。原图留在 `output/图片/Anima/角色预览/`。**④ 13 个薄角色补 tag**：`cissia` / `phoenix` / `promeia` / `sigrid` / `ye_shunguang` / `yixuan` / `aemeath` / `chisa` / `qingxiao` / `hsin`×3 / `lily` 原本只有 3 条（`1girl, X hair, Y eyes`，K2 搬过来没做词频），按 safebooru `tag solo` 60 帖词频补到 9–15 条；剔了 R18/构图/泛型体型词，样本 <15 帖的（hsin 两个形态只有 2–4 帖）改用主体 `hsin_(wuthering_waves)` 的词频。**⑤ 15 套换装预设**：多套 lora 的角色按触发词拆套（Chisa 演出装 / Yixuan 墨装 / Sigrid 浪装 / Ye Shunguang 明照·破晓 / Phoenix 空想症候·病名为生 / Lindverne·Dracaene 月夜 / Vodyanitsa 水精灵 / Aha aanil / Remielle 海影独舞），tags 写**触发词整串**（套名即触发词，不写服装词 —— 有一版把 40 个外观 tag 塞进 Remielle 的 tags，会挤爆 `tag_cap` 且外观重复）。**⑥ 去重 6 条**：`moonlit_whisper`←`moonlight_whispers`、`fantasy_syndrome`←`daydream_complex`、`illness_named_life`←`illness_called_life`、`peach_parfait`←`parfaitout`、`swan_wave`←`waveout`、`enlightened_state`←`enlightened` —— 角色原本就有同套的人工条目，我把 lora 触发词并进那一条而不是新增重复皮肤。**⑦ 新增鸣潮莉莉**：`lily_(wuthering_waves)`（编发 / 白花发饰 / 黑头纱 / 黑裙 / 胸前白蝴蝶结，60 帖词频）+ 她的 `lily_anima_v1` lora；Hsin 的 `hsin_anima_v4` 同时挂到 `hsin` 与 `hsin_(illumining_form)` 两个条目（月狐形态 lora 未覆盖，暂不挂）。**验收**：`run_all` **33/33**、前端冒烟 **733 → 736/736**、`check_v3_outfits` 54 项 / `check_v3_chars` / `check_v3_outfitlib` 69 项全过、服务 `/characters` 回读 2510 角色其中 **27 个带 lora 字段**、`/outfits` 2982 条。**⚠️ 踩过的坑**：`civitai.red` 镜像下的文件比官方少 11–21 字节（重打包），hash 对不上 → LoraManager 把 `base_model` 写成 `Unknown`（卡片显示 `LORA UNKN`）；必须 `?fileId=` 抓 `b2.civitai.com` 直链并按官方 SHA256 校验。ComfyUI 的 lora 名用**反斜杠**（`Anima\角色\鸣潮\hsin_anima_v4.safetensors`），传正斜杠会 400 `value_not_in_list`。
+> **v6.35.1**（**v6.35.0 的收尾：4 条存量红清零 + 角色 LoRA 12 个下齐 + 前端冒烟补 6 条**，用户 2026-12-06「任务被中断了，请继续完成」）。**① 4 条存量红**（都不是 v6.35.0 引入，但验收口径是 `run_all` 全绿）：**(a) 两张表里的幽灵角色** —— `presets/char_hair_style.json` 删 8 条（`aranara` / `crystalfly` / `dodoco` / `guoba` / `hilichurl` / `slime` ∈ `genshin_impact`、`rover` ∈ `wuthering_waves`、`trailblazer` ∈ `honkai:_star_rail`）、`presets/char_feat.json` 删 3 条（`aranara` / `crystalfly` / `dodoco`）；根因是 12-05「剔除非人类角色」只动了 `anima_v4_characters.json`，这两张以角色 tag 为 key 的表没跟着清 —— 留着永远不会命中，只会让 `check_v3_charhair` / `check_v3_charfeat` 的「没有幽灵角色」恒红。**(b) 服装库 18 套 `fm_ly_*` 的 `fields` 词库化**：`satin→silk`、`tulle`/`gauze→chiffon`、`silver grey→grey`、`ivory→white`、`ivory pink→pink`，自造的 outfit / top / bottom 映射到词库（`mermaid evening gown→evening gown`、`off-shoulder satin bodice→off-shoulder shirt`、`mermaid skirt→long skirt`、`halter bodice→halterneck`、`strapless satin bodice→tube top`、`petal tulle dress→dress`、`cross-collar dress→china dress`…），**词库根本没有的配饰键直接删**（`four-leaf star brooch` / `thin silver chain` / `ribbon bows` / `hairpin`）—— 款式细节本来就写在 `tags` 里，`fields` 只该放受控值；改前 79 个词库外值，改后 0，18 套仍全是 L1（`check_v3_outfitlib` **69/69**）。**(c) `check_v3_poselevel` 的假阳性**：判据原来是「正文里出现 swimsuit 子串」，结果随机抽到角色 `tamamo no mae (swimsuit lancer)` 就判「全裸与泳装同现」—— 那词属于角色 tag、不是服装；改成只看 `outfit` / `top` / `bottom` / `n_fabric` 四个字段（袜/鞋/配饰按 sanitize 的设计口径「全裸可保留」，不参与判断），**21/21**。**② 角色 LoRA 下齐 12 个**（上个会话的后台任务只跑完 11 个）：原神 8（Columbina 138 MB / Sandrone / Rhinedottir 138 / Vodyanitsa / Ronova / Odette / Vesna / Nefer）+ 星穹铁道 1 + 绝区零 3（Isolde / Lindverne 110 MB / Dracaene），落 `models/loras/Anima/角色/{原神,星穹铁道,绝区零}/`。**阿哈原版（model-version 3475051）是登录墙**（307 → `/login?reason=download-auth`，`civitai.red` / `civitai.com` 都拦，同一作者的 3328598 也拦）→ 换 **Nihilux 版 `3487188`**（43.9 MB，直接 307 到 `b2.civitai.com` 带临时授权），24 线程 **0.91 MB/s** 落地，仍是同一个角色。**③ 前端冒烟补 6 条**：按钮存在 / 默认 false / 点一下写节点控件 / 文案带「已开启」+ `.pri` / 右栏「已套用」出现可 ✕ 的 LoRA 服装模式行 / 再点回 false；顺手补冒烟桩 `makeNode()` 漏掉的 `lora_outfit_mode` widget（上个会话只把它加进了 `BACKEND_WIDGETS` 白名单与前端 `HIDDEN`，桩里没有 → 用例读不到值）。**④ 验收**：`run_all` **33/33**、前端冒烟 **727 → 733/733**、`check_v3_outfitlib` 69/69、`check_v3_poselevel` 21/21、`check_v3_charhair` 2186 条 / `check_v3_charfeat` 456 条。**⚠️ 未做**：8188 服务进程仍是 v6.34.2（`/health` 回读可见），重启前面板里看不到「🎯 LoRA 服装模式」按钮 —— 控件改了 `INPUT_TYPES`，必须重启 + 浏览器 `Ctrl+F5`。
+> **v6.35.0**（**角色库 +14 / 🎯 LoRA 服装触发词模式**，用户 2026-12-06 两条需求）。**① 角色**：原神补 8 位至冬/愚人众线（哥伦比娅 `columbina_(genshin_impact)` 6023 张、桑多涅 3636、沃雅妮莎 894、若娜瓦 417、奥黛塔 384、微斯纳 327、奈费尔 173、莱茵多特 154）+ 星铁阿哈（112）+ 绝区零伊索尔德（71）+ **挽昼三分身**（艾尔妲 `eldreda_sunbringer` 160 / 林德薇恩 190 / 德蕾琪娜 448）+ 挽昼本尊（`sunbringer_(zenless_zone_zero)` 189）；2496 → **2510**，14 张缩略图全部抓到。**② LoRA 服装触发词模式**：面板「👗 服装库」页顶部一枚 `🎯 LoRA 服装模式` 按钮（金色 = 已开启），勾上后本插件**一个字都不写服装** —— 服装完全交给工作流里 `Lora Loader (LoraManager)` + `TriggerWord Toggle` 注入的触发词，解决「LoRA 训练时已写死穿什么 + 插件又写一遍」两套描述打架的问题。引擎侧双保险：`effective_outfit(lora_mode=True)` 在三层（角色预设 / 服装库 / 池化随机）之前直接返回空三元组，`draw()` 出口再按 `mentions_clothing()` 过滤成品 tag —— 场景自带衣物、随机池字段、双人整句都拦得住。**人物外貌（发型 / 瞳色 / 体型 / 固定特征）不受影响**。关闭态逐字节零漂移（新增 `tests/check_v3_loraoutfit.py` 29 项钉住）。
+> **v6.34.1**（两条小修，用户 2026-12-06 01:16）。**① 隐藏「生成结果」**：右栏第一块（抽签预览 + 摘要 + 场景句）整块 `display:none` —— 用户判定「属于无用功能」。只隐藏不删 DOM：前端冒烟的抽签用例读的就是 `.av3-out` 的 `textContent`，且 `runRoll()` 仍要往里写值。**② 补四张缺失缩略图**：不是没生成（88 张全过），是那四条记录的 `thumb` 字段直接存了**原始 tag**（`mortis_(bang_dream!)`），而 `/thumb/{name}` 有 `[a-z0-9_]{1,120}` 的路径穿越防护 → 括号/感叹号直接 400，面板回落成首字母色块（截图里的「莫 / 多 / 米 / 薇」）。新增 `tools/fix_thumb_slugs.py`：全库扫 thumb → 统一洗成 `re.sub(r"[^a-z0-9]+", "_", tag.lower()).strip("_")` → 磁盘 webp 同步改名 → 同步 `manual_characters.json`；`check_v3_chars` 再加一条「slug 必须能被路由命中」防复发。**③ 验收**：前端冒烟 719 → **721/721**，`check_v3_chars` 通过（缩略图 2496/2496）。
+> **v6.34.0**（**三项都是 UI：顶部两层重排 / 面板主题四选 / 点空白关闭**，用户 2026-12-06 00:31 一次性提三条）。**① 顶部两层**：改造前 9 个页签与 8 个操作按钮挤在同一行，1520px 也放不下 —— `flex-wrap` 换行后第二行只剩「⚠ 免责声明 / 关闭」两个按钮、左边一大片空。现在 `.av3-head` 只放身份与全局操作（⬜ 纯白背景 / 画幅五档 / 🎨 主题 / 两个外链 / 免责 / 关闭），新起 `.av3-nav` 一行专放页签（pill 样式、窄屏横向滚动而不是换行，避免又变高）。**② 面板主题四选**：与 `Comfyui-K2-Editorial` 同一套 —— **夜色**（默认，用宿主变量，ComfyUI 自己换主题它也跟）/ **磨砂透光** / **纸感浅色** / **暖褐暮色**。`data-av3theme` 挂在遮罩上，只覆盖一组 `--av3-*` 变量，不碰任何布局与逻辑；选择存 `localStorage["av3:theme"]`，重开沿用。为此把 CSS 里 26 类硬编码色（152 处）抽成 22 个语义变量，**默认值 = 改造前的值**，所以「夜色」与旧观感逐像素一致。**③ 点空白关闭**：点遮罩自身即走与「关闭」按钮同一条路（`rememberUi()` 记位置 + `saveWeights()` 存权重），面板内任何点击都不触发；主题下拉开着时先收下拉、不关面板（免得"想关下拉却关了整块"）。**④ 顺手修一个漏**：界面记忆白名单 `_TABS` 少了 `place`，停在地点页关掉再打开会回落成词库页。**⑤ 验收**：前端冒烟 **708 → 719/719**（新增 11 条：两层结构 / 主题四项齐全 / 切换写进 localStorage / 下拉自动收起 / 点空白关闭），`node --check` 通过。**⚠️ 本次只动前端**：`__version__` 升到 6.34.0，但正在跑的服务进程 `/health` 仍是旧值，重启后同步；浏览器需硬刷新（Ctrl+F5）才加载新 CSS/JS。
+> **v6.33.0**（**四项：BanG Dream! 角色扩充 45 位 / 📍 地点选择页 / ⬜ 强制纯白背景 / 🧍 参考图姿势 3 条**，用户 2026-11-28 02:39 一次性提出四条）。**① 角色库**：BanG Dream! 从 14 位扩到 **59 位**（全 9 支乐队 45 人 + 米歇尔 / 牛込百合 / Ave Mujica 三名人格 + 《BanG Dream! Our Notes》新企划）。数据**必须联网核**（用户原话）：danbooru 与 safebooru.donmai.us 都被 Cloudflare 拦，改走 **safebooru.org**（tag 拼写与 danbooru 一致）—— 版权 tag `bang_dream!` 抓 14 页帖子统计频次 → 逐个查 `s=tag` 元数据，**type=4（character）才算角色** → 再用「`<tag> bang_dream!` 帖子数 / 该 tag 全站帖子数 ≥ 0.5」剔除串场的别作品角色（Bocchi 的 `gotoh_hitori` 占比 0.006、`pokemon_(creature)` 0.000，一刀切干净）。枚举靠频次会漏掉投稿只有几十张的 Morfonica / RAS 成员，另做**定点补录**（桐谷透子 74 张、和奏瑞依 228 张…逐个核验）。有官方词条（Anima-Tools 的 `character_official_data.json`）就用官方 tags，没有的按该角色 200 帖共现统计取主色，并去掉自动补的 `heterochromia` / `animal ears`（猫耳耳机不是兽耳）。入库走 `tools/seed_bangdream.py`（按 pop 降序稳定插入 + 同步 `manual_characters.json`，将来联网重跑 build 不会丢）。**未核验不入库**：`satou_masuki` / `chu2` / `toyama_asuka` 在这两个源里都不是角色类 tag，宁缺不猜。**② 📍 地点页**（紧贴姿势库右边）：候选＝**场景库 55 个 place ∪ 词库 place 词条**（按 en 去重，带该地点场景条数角标）；选中即把 `options.place` 写成「该地点 3.0 + 其余地点 0」—— **承载位就是权重表，所以「词库与权重」页永远同步**（这就是联动）；引擎侧另加一道：`_canon_pool_for_draw()` 让随机场景池**按地点收窄**，锁了教室就不会抽到街景；显式套用的场景（权重 3.0）不受收窄影响（显式 > 收窄，否则用户点的那条会静默失效）。套用**自带别的地点**的场景时面板自动解除地点锁并提示 —— 场景句里的地点没有可靠边界可切，不做正则手术造出「教室里的窗台城市灯海」。右栏「已套用」有 📍 行，✕ 一键解除。**③ ⬜ 强制纯白背景**：标题栏一枚按钮，开启后金色高亮 +「已开启」+ 右栏一行状态（可 ✕）。引擎 `apply_white_bg()` 在**进正文前最后一步**执行（不看权重、不看场景）：清 `place` / `prop` / `weather` / `light_fx` / `comp` / `texture_fx` / `dof` 七个字段、清场景补充标签、把场景自然语言整段换成白棚描述，补 `white background, simple background`；被作废的「点名必现」要记账（`_white_bg_overrode`），否则用户以为「雨天权重 3」坏了。**④ 🧍 参考图姿势**：姿势库新增「参考图」分类 3 条（正面 / 侧面 / 背面全身，站立 + 双手自然垂在身体两侧），`white_bg: true` + `manual_only`（不进随机池）+ 画幅映射 portrait（套用即联动 3:4 竖幅）。条目自带白底时**保留**场景句（那句本来只有体式，换掉会丢「朝向镜头」），且 `extra` 逐条剔环境词而不是整段清 —— 否则 `arms at sides` / `profile` 会被一起清掉。**⑤ APPEAR 覆写表**（`presets/appear_overrides.json`，真机验证时抓到）：词库的 APPEAR 表是源 HTML 的零漂移导出物，可它的 `toyama kasumi` 写着 black hair / red eyes（实为棕发紫瞳）、`ichigaya arisa` 写着 brown hair / green eyes（实为金发黄瞳），**优先级高于角色库** → 出图直接黑发红瞳。房规不许手改 pools.json，于是另挂一张小覆写表，`appearance_for()` 以它为第⓪优先；只登记「源 HTML 与库/官方 tags 明确冲突」的条目。**验收**：`run_all` **32/32**、前端冒烟 **708/708**、新增 `check_v3_whitebg_place` 8 组断言全绿。**⚠️ 未做**：45 位新角色的缩略图（面板回落到首字母色块），补图 `tools/fetch_character_thumbs.py`；《Our Notes》11 位角色暂无官方中文译名（`zh` 留空，面板显示英文名，不臆造）。
+> **当前版本 v6.32.0**（**服装库加 10 套「星点面料礼服」**，用户 2026-11-27 03:28「为服装库服装增加表面有星点装饰的黑色礼服搭配黑色细高跟鞋、表面有星点装饰的黑色礼服开叉款式搭配紫色星点丝袜、黑色细高跟鞋服装，以及根据这两款改变颜色的变体版本，一共 10 套服装」）。**① 两系五色**：长裙系 `fm_starcloth_*` 5 套（黑 / 酒红 / 藏蓝 / 墨绿 / 象牙白）+ 开叉系 `fm_starslit_*` 5 套（同色组 + 薰衣草紫星点连裤），鞋一律 `stiletto heels`、tag 里写黑 —— 象牙白两套刻意留黑鞋做对比（白鞋配白裙实测和裙摆糊成一片）。**② 与旧两套的分界**：`fm_star_evening_black` / `fm_star_cocktail_burgundy` 的星点在**袜子**上，礼服面料是纯色；这 10 套星点在**礼服面料**上。词库 `cloth_mat` 没有 sequin、`cloth_state_sfw` 没有「高开叉」，所以面料星点（`star-shaped sequins` + `shimmering fabric`）与开叉（`high slit`）只能写 `tags`，`fields` 只写 `evening gown` / `stiletto heels` / `cloth_color`（开叉系多一个 `socks`）。**③ 紫色星点袜**：词库只有 `lavender glittery pantyhose`（薰衣草紫星点），按用户拍板用它 —— `purple glittery pantyhose` 属 HTML 导出词库的编外词条，重导出必丢。**④ 派生档位**：长裙系 **L0**（三档全可用），开叉系被 `high slit` 抬到 **L1**，与语义一致，无手写 `level`。**⑤ 入库路径（关键）**：**没有跑 `tools/build_outfit_library.py` 写盘版** —— 它的 `OUTFITS` 源表只有 110 套，磁盘 `presets/outfit_library.json` 是 167 套，差额是 11-14 之后靠 `save_library_outfit()` 追加的 57 套（38 套 nsfw + 6 套 `ol_l1_*` 丝绸/蕾丝系 + 3 套旗袍等）从未回填源表，**跑写盘版会静默抹掉那 57 套**。改用新脚本 `tools/seed_star_dress_20261127.py`：`--check` 干跑（tags ≥3 / 全小写 / 无逗号 / `fields` 逐个对词库 / id 不撞 / 恰好 10 套），入库走 `save_library_outfit(new=False)`，`level` 由源表 `_level_of()` 派生。**⑥ 验收**：`check_v3_outfitlib` **69/69**（末段「真实库未被污染」177 vs 177）；`run_all` **31/31**；服务端 `GET /anima-wardrobe-v6/outfit-library` 回 **177 套 / 11 类**（formal 15 → 25，旧 57 套逐一在位）；真机 2 张（`fm_starcloth_black` sfw / `fm_starslit_black` suggestive）读 PNG `anima_v4_prompt` 命中 `evening gown` / `stiletto` / `glittery pantyhose`；备份 `presets/outfit_library.json.bak-stardress-20261127-033127-368`。**⑦ 未做**：`presets/outfit_thumbs/` 缩略图（120/177 有图，新 10 套暂无，面板回落到无图卡）—— 要补跑 `tools/run_outfit_thumbs.py --only-missing`。
+> **v6.31.0**（**标题栏加两个外链入口：▶ 教学视频 / ⌂ GitHub**，用户 2026-11-24 21:06 附图指定位置「在插件 UI 这个位置增加跳转使用教学视频、跳转 GitHub 仓库这 2 个交互按钮」，落点口径「怎么好看放哪里」）。**① 位置**：面板标题栏那条水平线上，夹在**画幅组（9:16 … 4:3）右边、「⚠ 免责声明」左边** —— 与免责声明同属"关于/帮助"类入口，排一条线最省横向空间，且任何页签下都常驻可见（不必翻设置框）。**② 链接**：`▶ 教学视频` → `https://space.bilibili.com/516891894`（B 站空间）；`⌂ GitHub` → `https://github.com/lingdongbudong/Comfyui-Anima-Wardrobe-V6`；两个 `title` 里都带完整 URL，方便看不清时复制。**③ 实现**：`buildLinkBar()` 产出 `#av3-links`（`div.av3-links` + 2 个 `button.av3-btn`），复用免责声明同款细边框按钮 / hover 泛金，**不引新配色**；`button` + `window.open` 而不是裸 `<a>`（ComfyUI 全局给 a 套链接色与下划线，会和 `av3-btn` 的透明底打架）；不传 `noopener` 第三参（传了 `window.open` 恒返回 null，就没法判断是否被拦），改为拿到句柄后手动 `w.opener = null` 反向隔离；被拦时状态条给出 URL 兜底。**④ 零影响面**：不碰抽签 / 套用 / 权重 / 场景数据 / `INPUT_TYPES` / 用户态，只多两个 DOM 节点；点开是新标签，不改当前工作流与画幅。**⑤ 验收**：`node --check` 通过；前端冒烟 **687 → 692/0**（+5：`#av3-links` 存在 / 两个按钮文案 / 两个 `dataset.href` 逐字节对 / 顺序在画幅右且免责声明左 / 点击真的把 URL 交给 `window.open`）；`run_all` **31/31**；备份 `_bak_v631_links_20261124-211648-675/`。
+> **v6.30.0**（**官方服装预设启用后拥有最高权重：场景推荐服装失效**，用户 2026-11-23 13:39「官方预设服装启用后有拥有最高权重，能够使场景推荐服装失效」）。拍板口径（同一次对话两问）：**裸体场景仍让路**；**场景里描述衣服的那一句清掉**。
+**问题**：旧让路判据是「场景闭麦了 outfit/top/bottom」（v6.6.1），它把两件不同的事混成一件 —— `sc_under_shower`（`outfit=bath towel`）是**推荐服装**，`sc_ccc_afterglow`（`n_state=completely nude`）是**不穿**。于是官方预设被浴巾 / 浴衣 / 婚纱顶掉（真机实测 naga 环之合奏 → 出图裹浴巾）。
+**改法**：① 让路判据换成两条 —— `state_is_nude()`（只认 `completely nude` / `topless` / `bottomless` / `nude with accessories only` 四档；`partially undressed` / `see-through` 不算）与 `scene_clothing_is_subject()`（**场景主体就是那件衣物**：`sc_near_*` 特写组 / `sc_sock_*` 丝袜组 / 换装中 / 衣着自慰 / 掀裙，约 20 条白名单 —— 用户 2026-11-23 二次拍板「这类也让路」，因为压掉之后「鞋跟特写」只剩脚脖子、丝袜组没袜子、更衣室场景不成立）。两条判据单人 / 双人共用；② 预设赢下这一轮时，`strip_scene_clothing()` 把场景文本里描述衣服的部分清掉 —— `n_extra` 里含服装词的标签删掉、`scene_nl` **按句**删掉含服装词的那句（构图 / 动作 / 光线保留），改过的句子登记进 `_nl_dynamic`（否则 F11 报「超长未登记标签」致命项）；③ 双人只在「本轮每个人都有启用预设」时才清场景服装描述（有人没预设时，场景那套是那人唯一的衣服来源）。
+**影响面**：92 个场景带推荐服装（47 个连自然语言也在描述衣服），其中 31 个同时闭麦衣物 —— 这批从「预设让路」翻转为「预设赢」；25 个点名裸体的场景行为不变。**验证**：`check_v3_outfits` **33 → 54 项**（纯函数 8 项 + 端到端 9 项）；`run_all` **31/31**；真机用指定工作流对拍 8 例 —— 预设赢：浴巾场景 → 白比基尼（无 bath towel）、神社和服 → 预设（无 yukata）、海边泳装 → 预设（无泳装句）、婚纱 → 预设（无 wedding dress）；让路：L3 裸体 → `completely nude`、鞋跟特写 → 黑色高跟保留、过膝袜场景 → `thighhighs` 保留；零漂移：浴巾场景未启用预设 → 仍是浴巾。产物在 `ComfyUI/output/v630/` 与 `v630b/`。
+> **v6.29.2**（**多套角色的「第一套」不再叫「官方服装」**，用户 2026-11-23 13:20「多套官方预设服装的角色，预设的第一套服装名称不是服装的名称，请更新，方便查看服装是什么」）。口径（用户拍板）：**按 tags 自动生成**、**只改多套角色**（297 位，单套的 2100+ 位保持「官方服装」）。**做法**：`COLOR`（25 组颜色）+ `MAIN`（28 类主件）两层匹配，取 1-2 件主件；只有 1 件主件时补一件辨识度高的配件（魔女帽 / 荷叶帽 / 女仆头饰 / 过膝袜 / 面纱 / 蝴蝶结 / 手套）；两件都带颜色直接拼（`白衬衫黑裙`），否则用 `·` 隔开（`裙·白衬衫`）；含 `maid` 一律叫 `女仆装`；顺序按「裙/和服/旗袍/泳装/紧身衣/制服 → 衬衫/外套 → 配件」归一，避免同一件衣服出现两种语序。**结果**：285 位 `官方服装` → 全部改成 `原作 · <描述>`，剩 2 位（sigrid / snow_white，tags 里只有头饰领带）回落 `原作服装`；「官方服装」残留 **0**。`check_v3_outfits` **33/33**、前端冒烟 **687/0**。
+> **当前版本 v6.29.1**（**修 `outfit_rec()` 的 trigger 归一化：换装版条目抢走基础角色的服装预设**。真机联调（用户 2026-11-23 13:03 指定 `V6-Anima_miaomiaoHarem_anima12-8步-1122.json`）时踩到：`chisa, wuthering waves` 查不到 `chisa_(wuthering_waves)` —— 作品名在 trigger 里是全称、在 tag 里是短名，归一化拼不出 tag；落到前缀兜底后**取字典里第一个** `chisa_(` 开头的键，撞上换装版条目 `chisa_(peach_parfait)_(wuthering_waves)`，命中一条没启用的记录 → 服装预设静默失效（出图穿随机浴衣）。**修法**：① 新增 `_role_tag_of()` —— 用角色库自身维护的 `trigger → tag` 映射（含 name 兜底）直接反查，结果插到候选表最前；② 前缀兜底改成**多命中取括号最少 / 键最短**（= 基础角色条目），不再靠字典顺序。⚠️ 影响面：所有「基础角色 + 换装版角色」共存的条目（长离 / 今汐 / 刻晴 / 白子…）都可能中；修完 `chisa` 从 FAIL 转 OK。**验证**：用指定工作流 API 直跑 8 套（snow_white / naga / barbara / elegg / chisa / remielle / satori / blanc），关掉随机场景后 **8/8** 正文命中预期标签、看图也全对；开着随机场景时 `bath towel` 这类场景会**按设计**压掉服装（不算失败）。`run_all` **31/31**、`check_v3_outfits` **30 → 33 项**（新增 3 条 trigger 反查断言）。
+> **v6.29.0**（**角色卡显示官方服装套数 + 官方预设加锁防误删 + 补 115 套官方换装**，用户 2026-11-23 两条需求：「角色库角色目前大多只有一套官方预设服装，请为有多套官方服装的角色增加其他未增加的官方预设服装。并且角色卡片简略显示一个数字代表角色预设的官方服装套数」/「官方预设服装不支持通过手动删除按钮删除，避免误删」，并指定数字位置在卡片右下角 👗 按钮左边）。**① 卡片套数（前端 + 载荷）**：`nodes.characters_payload()` 每条多一个 `outfits` 整数（`len(list)`，只读 `R.outfits_data()` 缓存，不额外读盘、不把 2400 套 tags 塞进 780KB 的载荷）；卡片右下角 `👗` 左侧渲染 `.av3-ocount`，**只显示数字**（卡片宽 100 多 px，写「套」字会把 en 行挤歪），**>1 套才点亮成金色**，`title` 给「有 N 套官方服装预设」；服装弹窗里增 / 删一套后角标**当场重算**，不用重开面板。**② 官方预设不可删**：条目新增 `official` 标记，`_clean_outfit` 透传、`save_outfit` 在面板未回传时**从旧条目继承**（否则改一次标签就把官方那套变成可删的自定义条目）；`delete_outfit` 对 `official` 条目**直接抛错**（前端藏掉 ✕ 只防手滑，curl / 老缓存前端仍能打，所以后端必须拦）；面板上官方行尾的 ✕ 换成 🔒（同宽 19px，右边界不错位）。**③ 补齐官方换装**：新增 `tools/expand_char_outfits.py`（数据源与用户数据分离，可重复跑、只 append 缺的 id、跑前备份）。本批走 **`--auto`**：角色库本来就把官方换装当独立角色收录了一份（`changli_(wuthering_waves)` + `changli_(laurel_nymph)_(wuthering_waves)`、`keqing_…_(opulent_splendor)` 等），把变体条目自带的服装预设**继承**成基础角色的一套，tags 过**服装词白名单**（洗掉 `blue halo` 这类身份标签与统计噪声），洗完不足 2 条的直接跳过（宁缺勿滥）。结果：**+321 套 / 270 位角色**（`--auto` 两部分 **115 + 51** + `--extra` **109 张官方立绘逐张看过**，再减 5 套只有配件的残渣），全库 **2447 → 2800 套**，多套角色 **10 → 297 位**，覆盖妮姬 55 / 蔚蓝档案 30 / Fate / 碧蓝航线 / 鸣潮 / 星铁 / 原神（刻晴）等。**③补 配对口径的真遗漏（用户 2026-11-23 追问「感觉新增服装的角色并不多」）**：原版只扫「基础 + 作品」二维键，**1035 位没有 `_(作品)` 后缀**的角色（东方 134 / Vocaloid / hololive 115 / EVA …）整批漏掉 —— 改成从右往左剥括号、空作品键复用同一套配对，补出 **51 套 / 43 位**（hololive 从 0 → 37 位）。同时加一道**主件词闸门**：洗完之后必须还剩至少一条主体衣装词（dress/skirt/shirt/jacket/swimsuit…），否则丢弃 —— 实测 `anby_demara_(silver_soldier)` 只统计出「手套、白手套」，出图等于没穿衣服（本次挡掉 22 组这类残渣）。⚠️ 闸门是**后加**的，先前那批里有 14 套「只有配件」的已落库（启用会闭麦全部服装字段 = 角色没穿衣服）——新增 `--clean-thin` 收拾：**能按 id 补一条主体衣装的先补**（`swimsuit_caster`/`splashing_summer`/`summeretto`/`swimsuit` → 补 `swimsuit`，`dress` → 补 `dress`，`bunny` → `playboy bunny`，`maid` → `maid`，救回 9 套），补不出来的纯代号（`peach_parfait`/`boom_and_shock`/`serendipity`/`vision_eye`/`unfading_smile`）**直接删 5 套**。
+**④ 顺手清脏数据**：删掉 `kochiya_sanae.default_2`（tags 为空、出图无意义）；存量 `id==default` **2423 条回填 `official: true`**，「日常六套」模板（18 位角色的 `casual_*`）保持可删，与「保留模板」口径一致。**⑤ 手工补的那批（`--extra`）**：`--auto` 抓不到的是「有皮肤、但库里没有换装角色条目」的人，按**官方公告 / 官方时装展示**的描述写 tags，全部 `verified: false`（面板显示「未实测」）。**31 套 / 28 位**：原神 15 位 / 16 套（芭芭拉闪耀协奏 / 琴海风之梦·古恩希尔德的传承 / 凝光纱中幽兰 / 莫娜星与月之约 / 菲谢尔极夜真梦 / 丽莎叶隐芳名 / 可莉琪花星烛 / 甘雨玄玉瑶芳 / 申鹤冷花幽露 / 妮露莎邦之息 / 绮良良倩影游侠 / 胡桃宿雪桃红 / 香菱岁夜欢哗 / 夜兰静暇雅宴 / 罗莎莉亚致教会自由人）、绝区零 8 位 / 10 套（蕾米埃尔影池独舞·月夜密语 / 菲欧妮空想症候·病名为生 / 柚叶晴空化狸 / 爱丽丝百里香之海 / 希格莉德惊鸿逐浪 / 铃夏日晴空 / 千夏午后茶歇 / 爱芮不协和音，共 10 套）、星铁 5 位 / 5 套（三月七冬去煦至 / 阮梅雪绽梅笺 / 流萤春日手信 / 火花甜梦电波 / 遐蝶幽梦翩跹）。⚠️ 手工条目**不过**服装词白名单（白名单只用来洗 `--auto` 的机器噪声，`high slit` / `japanese clothes` / `flower hair ornament` 这类词认得出来才怪）；颜色只在官方描述明确时才写（琴「蓝白渐变」、凝光「绀蓝」、菲谢尔「蓝紫 + 白丝」、可莉「大红裙」、希格莉德「冰蓝」、蕾米埃尔「浅白淡紫 / 暗黑」），没写明的只给款式。**覆盖率现状（297 / 2432 = 12.2%）**：妮姬 95/174、hololive 37/115、蔚蓝档案 68/109、原神 19/56、Fate 14/91、鸣潮 11/64、绝区零 9/52（8 位看完立绘，2 套公告写）、星铁 8/65、东方 1/134 —— 剩下一套的都属「皮肤在库里没有对应换装条目」，只能手工写。**妮姬那批的硬障碍**：`nikke.gg/costumes` 有全量 188 套时装 + 所属角色（已核：库内 174 条妮姬 = **131 基础角色 + 43 换装版本条目**），但**时装名不描述衣服**（`Glorious Flower` / `Serendipity` / `Lacrimosa` / `Wu Wei`…）。本次只写了 **12 套名字本身说明款式的**（兔女郎 4 / 女仆 1 / 啦啦队 1 / 训练服 1 / 厨师 2 / 海盗 1 / 校服 2），其余约 70 套必须看图才敢写 tag。**剩下没做的**：妮姬还有约 80 位、蔚蓝档案 84 位、东方 133 位等约 1100 位、星铁的绯英/风堇（角色本身不在库）、神里绫华/瑶瑶（不在库）—— 妮姬这批要按角色逐个核皮肤名，建议单独一批做。**⑥ 验收**：`check_v3_outfits` **22 → 30 项**（official 回填 / `_clean_outfit` 透传 / 后端拒绝删除且数据不变 / 日常模板仍可删 / 载荷 `outfits` 整数 / 与 json 逐条一致 / 多套角色 >1）；`run_all` **31/31**；前端冒烟 **684/0**；备份 `character_outfits.json.bak-20261123-110600-608`。
+> **v6.28.0**（**场景卡片画幅徽标可点：竖/横/通 三态循环改默认比例**，用户 2026-11-18 22:17「更新插件场景竖屏与横屏默认设置功能。点击卡片内的竖与横能够切换默认比例。交互后能够在竖/横/通 3 种比例循环切换。目的是更改场景默认比例」）。**① 能力**：场景页与特写页每张卡片的画幅徽标（原来只读的 `竖/横/通`）改成**按钮**，点一下按 **竖 → 横 → 通 → 竖** 循环，改的是**这条场景的默认画幅**，并**同时把当前工作流画幅切过去**（用户当面确认的交互）—— `竖` 回"上次用过的竖比例"（默认 9:16）、`横` 回横比例（默认 16:9）、`通` **不动画幅**，与 v6.26.0 套用场景联动**同一口径、直接复用 `syncAspectFor`**。**② 数据存哪**：新增**独立用户覆盖层** `presets/scene_aspect_user.json`（`{"aspects": {"sc_xxx": {"a": …, "updated_at": …}}}`），**不动** `presets/anima_v4_scene_aspects.json` —— 后者是 `tools/build_scene_aspects.py` 的生成产物，重跑构建会整份覆盖。读取顺序 **用户覆盖 → 生成映射 → both**（`R.scene_aspect()` 合流；`R.scene_aspects()` 保持原样给校验用）。**③ 链路**：`POST /anima-wardrobe-v6/scenes/aspect`（v6/v5/v4/v3 四前缀同挂）→ `S.set_scene_aspect()`（值域校验 + 原子写）→ `R.clear_cache()` → 回**合流后**的 `aspect`；前端就地改 `ui.scenes.scenes` 里那条并重画徽标（不整页重绘，列表不跳），比例筛选开着时按筛选重算（`repaintScenePage` 保滚动位置）。**④ 三个坑**：徽标点击必须 `stopPropagation`（标题行 onclick 是展开/收起卡片）；写盘失败要把徽标**退回原值**（否则"看着切了、重开又变回去"）；`scene_aspect_user` 是进程级缓存，**写后必须 `clear_cache()`**。**⑤ 校验口径**：`check_v3_scenes` 里「art 全横 / weapon 竖横对半」两项改读 `R.scene_aspects()`（生成映射）—— 用户手改比例不该把构图分类判红。**⑥ 验收**：`node --check` 通过、`check_v3_userdata` **新增 11 项**（合流 / 缓存纪律 / 值域 / 原子写 / 生成映射逐字节零改动）、前端冒烟 **675 → 684/0**（+9：三态循环 / 写入覆盖层 / 同步画幅 / 「通」不动画幅 / 不展开卡片 / 请求路径）、`run_all` **31/31**；备份 `_bak_v628_sceneasp_20261118-221957-817/`。
+> **v6.27.0**（**特写搭配卡片名称完整显示**，用户 2026-11-17 20:22「更新 Comfyui-Anima-Wardrobe-V6 插件特写搭配场景卡片 UI 显示，现在场景名称无法完全显示，请修复」）。**① 根因不在数据**：特写页是一行两列，卡宽约 550px；标题行原有 **12 个元素**（勾选框 / 箭头 / 名称 / 题材 / 档位 / 画幅 / 字段数 / 收藏星，再叠 🔍仅手动 / ✂收紧取景 / 🧹清角色或🎭角色生效 / 👥人数锁），固定占用就超过 470px，`.t` 被 flex 挤到 0 宽，只剩「膝…」「臀…」一个字 —— 而全库最长名只有 10 字（「教室午后 · 脸特写」），完全排得下。**② 修法（只动特写页）**：把 **5 个说明性角标**收进 `hd.title` 悬停提示（保留全部解释文案），标题行只留 8 个核心识别元素，名称即单行完整显示；**其它页签**（艺术构图等）同样走 `sceneCard()` 但角标原样保留，零回归。**③ 零影响面**：不碰抽签 / 套用 / 权重 / 场景数据 / `INPUT_TYPES`，纯 DOM 与 tooltip；旧工作流照常打开。**④ 验收**：`node --check` 通过、前端冒烟 **671 → 675/0**（+4：名称完整 / 角标收敛 / 艺术构图不回归 / 成人向提示内容）、`run_all` **31/31**；备份 `_bak_v627_neartitle_20261117-202617-294/`。
+> **v6.26.0**（**标题栏画幅按钮 + 套用场景联动工作流比例**，用户 2026-11-17 三次追加：①「设置面板右上角增加竖屏与横屏比例切换，套用场景时能够根据推荐比例联动工作流自动调整比例」；②「1:1 比例也增加」；③「直接平铺显示在 UI 这个位置，方便直接调整」）。**① 位置与形态**：面板**标题栏右侧**（`⚠ 免责声明`左边那块空白）平铺 **9:16 · 3:4 · 1:1 · 16:9 · 4:3** 五个比例按钮，**不设下拉、不设方向两级**，点哪个就是哪个、当前那个高亮，任何页签下都常驻可见。**② 像素档（约 1MP，全部 16 的倍数、比例精确）**：9:16=720×1280 / 3:4=864×1152 / 1:1=1024×1024 / 16:9=1280×720 / 4:3=1152×864。**③ 联动口径**：**只在手动套用场景时**动 —— 推荐 `portrait` → 回"上次用过的竖比例"（默认 9:16）、`landscape` → 回"上次用过的横比例"（默认 16:9）、`both`（通用）**一律不动**（与 v3.23.0 自动抬档同一条纪律：随机抽中不改设置；打开面板也不碰节点，否则会把用户手调的 21:9 冲掉）。比例与方向记忆存 `weights_json._ui.frameRatio / frameMemo`，按节点随工作流走。**④ 写哪个节点**：首选 `XB_ImageParamsMaster`（本机 Anima 工作流的宽高都由它喂 `EmptyLatentImage`），没有才退到 `EmptyLatentImage` 的宽高控件，都没有就**只改面板状态并在状态条说明**（不乱猜）。⚠ **必踩的坑**：XB 自带 50ms 轮询（`xb_video.js`），发现 `aspect_ratio` 变了会**按旧宽度**重算高度，写完不同步它的 `_xb_last_*` 缓存，864×1152 会被算成 720×960。**⑤ 与左列「▣ 竖屏·通用 / 横屏·通用」的区别**：那个是**场景列表筛选**，只筛显示、不碰节点；这条才决定出图画幅。**⑥ 验收**：`node --check` 通过、冒烟 **655 → 671/0**（+16：不动工作流 / 按钮组在场 / 五比例顺序 / 排在免责声明左边 / 不在设置框里 / 高亮一致 / 1:1 写入 / 缓存同步 / 3:4 记忆 / 横竖 both 三条联动 / 无节点降级）、`run_all` **31/31**。
+> **v6.25.1**（**服装库卡片改一行三列**，用户 2026-11-14 17:07「服装库 UI 卡片显示改为一行 3 列方便预览」）。纯样式改动：`#av3-outfitlib-list` 的 `grid-template-columns` 从 `repeat(2,…)` 改 `repeat(3,…)`，gap 7→6。⚠️ **预览图尺寸不变**：`.av3-limg img` 由 `max-height:300px` 主导（247×440 竖图恒定 168×300），三列只是横向多塞一张，一屏能看到的套数从 4 张变 6 张。展开的卡片仍 `grid-column:1 / -1` 跨整行（三列下不挤成窄柱）。冒烟新增 1 条断言（跨行规则），655/0。
+> **v6.25.0**（**L1 预览图 + 套用服装自动同步等级**，用户 2026-11-14 16:44 / 16:46 两条需求）。**① 预览图放宽到 L0+L1**：v6.21.0 的「L1 及以上一概不挂图」改成 **`level <= 1`**，唯一闸门是 `anima_v4_store.OUTFIT_THUMB_MAX_LEVEL`（后端 `library_payload()` 与出图工具都读它，**判据只有一份**；前端不重复判档位，只看 `o.thumb`）。L2+ 仍一张都不挂 —— 面板列表里不需要露骨缩略图。补出 **36 张 L1**（露肩针织 / 吊带长裙 / 啦啦队 / 旗袍 / 晚礼服 / 小礼服 / 睡衣 / 男友衬衫 / 长睡裙 / 泳装内衣…），总数 **84 → 120 张**。⚠️ 与场景预览图口径**故意不同**（场景 L1+ 不挂图）：场景图是横竖大图，服装图只是 247×440 的整身穿搭提示，L1 的「露肩 / 吊带 / 短款」恰是选款关键。**② 套用服装自动抬等级**：点卡片（或右栏启用）后按这套的 `level` 把节点 `nsfw_level` 抬到对应档，**只升不降**、只认手动套用、停用时**只还原"自己升上去"的那一档** —— 与场景 v3.23.0 同一口径、同一个开关 `_autoLevel`（服装库页现在也摆了这条开关）。撤销基线单独存 `_libLevelBase`（**不与场景的 `_levelBase` 共用槽**，否则先套 L2 服装再套 L3 场景、取消场景会把服装那次的升档一起抹掉）。为什么必须做：服装库也有档位闸门（`_triplet` 里 `lv < item.level` 直接空三元组），套了 L3 服装停在 sfw 就是"点了没反应"。**③ 出图工具的坑**：`run_outfit_thumbs.py` 原来一律 `nsfw_level="sfw"`，L1 套会被闸门整段让路 → 加 `LEVEL_KEY` 按套档位出图，本地预检同步改用该档。**④ 验收**：36/36 出图、抽检 10 张服装全对且全全身；`run_all` **31/31**、冒烟 **647 → 654/0**（+7：抬档 / 基线落盘 / 停用还原 / 基线清理 / 开关在场 / L1 卡在场 / 挂图闸门）。
+> **v6.24.0**（**服装库补 14 套高档（L3 +7 / L4 +7）**，用户 2026-11-14 15:24「做B」）。**① 为什么 L2 一套不加**：L2 已有 21 套，而 `cloth_nsfw` 内容包（`n_state` 17 / `n_exposure` 10 / `n_fabric` 9）在 L2 起**每次必出** —— 再补内衣套只会在正文里和 `see-through` / `latex` 双重描述。真正的空白是 **L3 缺"成型穿搭"**（11 套里 7 套是缚具/束身/裸围裙）、**L4 只有 1 套**（悬吊缚）。**② 分布**：L3 七套（皮质束腰短裙 / 半脱衬衫 / 湿身蕾丝 / 束腰吊袜带 / 半透连体泳衣 / 露背浴袍 / 网袜连体）、L4 七套（缚·和服半脱 / 全束具 / 裸围裙·项圈 / 项圈开衩长裙 / 侧系带微比基尼 / 缚·男友衬衫 / 全包乳胶）。**144 → 167 套**（L3 11→18、L4 1→8，verified 74/167）。**③ 档位口径**：`level` **手写**在条目里 —— `latex catsuit` / `apron only` / `leather corset` 这类判定表不认识的词只给 0–1 档，不人工标就永远进不了高档池；脚本会打印「标注档 / 派生档」，派生 > 标注直接拒收（`check_v3_outfitlib` 的断言是 `level >= 派生`，手写更高档合法）。**④ 归类的坑**：`hs_fishnet_bodysuit` 首版放进 `hosiery` → 撞上该分类契约「全部含亮丝星点袜」，改归 `nsfw_outfit`（hosiery 保持 12 套）。**⑤ 测试**：冒烟里「泳装内衣只留 10 套」改成**动态条数**（夹具由 `dump_ui_fixtures` 从真后端导，写死一加套就红 —— v6.18.0 武器页踩过同款）。**⑥ 真机验收**：14 张按各自档位出图（L3→hardcore / L4→extreme），正文 **14/14 命中**；`ns_shibari_kimono` 首验绳压过和服、`ns_wet_lace` 首验被读成白纱裙 → 调 tags（`kimono` 提到首位 / 改 `soaked fabric` 强调湿感）复验通过，14 套全 `verified`。⚠️ 踩坑：**外部脚本改服装库必须走 `POST /outfit-library/enable`**，本地写盘 + `clear_cache()` 只清自己进程的缓存，服务进程仍读旧 `_CACHE`（首轮 14 张全穿第一套）。**⑦ 验收**：`check_v3_outfitlib` 69/69、`run_all` 31/31、冒烟 647/0、`/health` 6.24.0 / 167 套。
+> **v6.23.0**（**服装库池化随机 + casual/home 补 9 套 L0**，用户 2026-11-14 14:29「先做 C 和 A」）。**① 池化随机（C）**：服装库从"只能手动钉一套"升级成"**每次运行从子池抽一套**"。`_meta.pool = {on, cats, max_level, ids, _last}`，按「分类 × 档位」过滤后用**独立 rng**抽（`random.Random(seed)`，不碰 `pass_rng`）→ seed 固定则复现、seed=-1 每次换；与「钉一套」**双向互斥**（开池化清 active，钉一套关池化）。前端：服装库页状态条三态（未启用 / 钉一套 / 池化）+ `#av3-outfitlib-pool` 开关 + 池化态分类条变**多选「参与池」** + 右栏「已套用」新增「👗 服装池随机」行（✕ 一键关）。路由 `POST /outfit-library/pool`。**② 三条硬纪律**：档位闸门**前置**过滤（否则"抽到了却不穿"）；池空**整套让路**且 notes 写明原因，绝不回落 active；**非泳装锚点剔掉泳装套** —— `style_bans()` 只管字段候选池，服装库走 `extras` **天然绕过硬禁**，不补这一条就会在沙丘里穿 bikini。**③ `_last` 不写主库**：节点指纹是 `mtime_ns+size`，写进主文件会每张图都破缓存（seed 固定也重抽），所以挪到独立 `presets/outfit_library_last.json`。**④ 数据（A′）**：`casual +6`（白衬衫阔腿裤 / Polo·网球裙 / 高领针织长裙 / T恤背带裤 / 牛仔外套白裙 / 短羽绒工装裤）、`home +3`（家居T短裤 / 背心阔腿裤 / 针织连衣裙），**144 → 153 套**（casual 10→16、home 10→13，L0 75→84）。选型依据：61 个地点按 `PLACE_STYLE` 分 9 个风格锚，`casual` 是 **25 地点 / 6 套 L0（4.2 地点每套）**、`home` 10/4，而 fantasy/night/academic/office/traditional/sporty 已是 0.1–0.2（过剩 5–8 倍）—— 所以**不补那六类**。9 套全部写 `fields`（纯 tags 会绕开档位/风格闸门），派生档位实测全 L0。**⑤ 顺手修**：`_library_write()` 以前不重算 `_meta.counts`（新增一套后磁盘还写着旧值），现在整份写回时一并重算。**⑥ 验收**：`check_v3_outfitpick` 新增 **20 项**、`check_v3_outfitlib` **69/69**、`run_all` **31/31**、冒烟 **636 → 647/0**（+11）。
+> **v6.22.0**（**右栏显示「已开启的随机抽取」并支持一键关闭**，用户 2026-11-14 13:35 需求「在 UI 界面右边增加已启用随机抽取场景的显示，方便取消与查看」）。**① 能力**：右栏「已套用」卡片里新增**随机通道行** —— 🎬 `随机抽取 · 整库 · 当前 sfw 档 · 每次运行换一条`（对应 `scene_pick`）、🎯 `勾选池随机 · 姿势库 · N 条 · 每次运行换一条`（对应 `pick_pool_mode`，姿势 / 艺术构图 / 特写三组互斥）。行尾 **✕ = 直接关掉那条通道**（等价于左列复选框 / 工具条取消勾选），**点行内文字跳到对应页签**看池子与勾选集。**② 为什么要这块**：这些开关都在**左列**、随页签滚走，而右栏原来那句「当前没有固定覆盖 —— 服装与场景都走随机」在随机开着时**是错的**（场景正被随机塞，只是没钉进权重），排查"为什么出的不是我想要的"会一路跑偏。现在空态分成两句：真有随机通道时不写"场景都走随机"，改说"当前没有固定覆盖（服装走随机）；随机抽取已开启："。**③ 口径（当面确认）**：只显示**开着的通道**，不记录"上次抽到哪一条"（要的是状态不是历史）；三类固定覆盖仍在前、随机行在后。**④ 两侧同步**：左列勾选框 / 工具条 onchange 现在会 `refreshApplied()` 刷右栏；`setPoolMode()` 的重绘加了页签守卫 —— 以前它**无条件**重绘左列，从右栏 ✕ 关池子时若停在角色库 / 服装库，会把左列刷成场景列表（页签与内容当场对不上），顺手修掉。**⑤ 零风险**：三条通道都是**节点控件态**，关掉只 `wset` + 重绘，不请求后端、不碰权重表、不动 `INPUT_TYPES`（无老工作流迁移）。**⑥ 验收**：`node --check` 通过、`run_all` **30/30**、前端冒烟 **628 → 636/0**（新增 8 条：关着无行 / 勾上出行 / 空态文案 / ✕ 关掉 / 工具条复选框 / 池子行 / ✕ 关池子 / 重新勾上重建 ids）。
+> **v6.21.0**（**服装库 SFW 预览图 + 全局展开/收起开关**，用户 2026-11-14 03:02 / 03:08 两次追加）。**① 能力**：给服装库 **75 套 SFW（L0）** 服装各出一张预览图，卡片标题行下方**等比不裁剪**显示、点图开新标签看原图；筛条加「**▣ 预览图**」全局开关，点一下整页显示 / 隐藏，**默认开**、状态随 `rememberUi` 写进 `_ui.outfitThumb` 记住，重开面板保持上次。**L1 及以上一概不挂图**（判据用 `level` 不用 `cat`），与 v6.19.0 场景预览图同一口径。**② 出图口径**：角色固定 **雷电将军 `raiden_shogun`**（`character_outfits.json` 里 `enabled` 为空，不会像薇尔莉特那样用官方预设顶掉服装库）、`breast_size="大胸"`、竖屏 **720×1280** + 钉 `shot_size=full body`。图存 `presets/outfit_thumbs/<id>.webp`（长边 440 / q78 / 竖图 **247×440**，75 张共 1.2 MB），**与 `outfit_library.json` 解耦**：重建服装库不会抹掉图。**③ 链路**：新工具 `tools/run_outfit_thumbs.py`（逐套 enable → 本地 `draw()` 预检 → 出图 → PIL 直接裁 webp → `finally` 复位 `active`，带 `--only-missing` 断点续跑）；后端 `anima_v4_store.OUTFIT_THUMB_DIR` + `library_payload()` 按 `level` 与盘上文件给 `thumb` 字段 + `__init__.py` 新增 `/outfit-thumb/{id}` 路由（路径穿越防护、`image/webp`、`no-cache`）；前端 `js/anima_wardrobe_v4_studio.js` 加 `outfitThumbURL` / `.av3-limg` CSS / 卡片 `<img>` / 筛条开关。**④ 验收**：75 张与 75 套 L0 **一一对应**（无缺无多、尺寸全 247×440、L1+ 零图）、`run_all` **30/30**、冒烟 **628/0**、`node --check` 通过；离线 `library_payload()` 144 套里正好 75 套带 `thumb` 且全为 L0。**⑤ 交付动作**：按用户要求，全部完成后**延迟 120 秒关闭计算机**（期间可用 `shutdown /a` 取消）。备份 `_bak_v621_outfithumbs_20261114-030728-436/`，原图在 `output/图片/服装预览_v621/`。
+> **v6.20.0**（**腿部词库补三段渐变过膝袜 5 色 + 新增「洗手台 · 屈膝抬腿」场景**，用户 2026-11-14 两张实拍图）。**① 词库**：`socks` 末尾追加 5 条带色渐变过膝袜 —— 青绿 `aqua` / 黑 / 白 / 紫 / 粉，英文一律 `X gradient thighhighs`，全部 **L0**。中文名写「XX三段渐变过膝袜」对应实拍的「实色宽袜口 → 半透烟灰中段 → 实色小腿」三段结构，英文沿用现有 `gradient thighhighs`、**不生造 tag**（用户拍板保守单词条）。**为什么必须固化颜色+款式**：`colorize()` 只查色卡矩阵里的基础款式键，`combo_ok('aqua', 'gradient thighhighs')` 查不到 → 会跳过上色并回显原因，所以「选渐变过膝袜 + 袜子颜色=青色」拼不出青色；照 v3.42.25「亮丝星点袜」的老办法写成一个 socks 词条，带色前缀会被 `has_color_tag()` 认作自带颜色、不会被二次上色。色卡里 `aqua thighhighs` 1548 帖 / `green thighhighs` 8320 帖均有效，`teal`/`turquoise` 未收录故不用。**② 场景**：新增 `sc_sink_legs_up`「洗手台 · 屈膝抬腿」（`sfw` / 室内 / **L0** / 进随机池），取自酒店洗手间实拍：灯带、米色石材墙、白色洗手台、黑色圆凳、坐姿双腿抬起搭凳、脸正对观者。按用户逐条拍板 —— **完全去镜**（避开「倒影画出第二个身子」红线）、**去掉手机与遮脸毛绒玩偶**、**不写死兽耳与蓝白礼服**（交给角色库/服装库）、**腿上服装放开随机**（用户追加「这个场景也可以抽取到丝袜服装」→ 撤掉原先写死的 `shoes: bare feet` 与 `drop_fields: [socks]`，改为 `drop_fields: [shoes]` 避免「丝袜＋赤足鞋」撞车，`scene_nl` 也不再写 bare feet，新加的 5 条渐变袜因此能进这条场景的抽取池）。`scene_nl` 三句无逗号、无器材词、无 mirror/reflection/phone。**③ 链路**：HTML 真源 → `export_v3_pools` → `classify_v3_levels` → `build_scenes` → `build_scene_aspects` → `dump_ui_fixtures` → `run_all`；选项 **1134 → 1139**、场景 **781 → 782**、画幅表 781 → 782（竖 345 / 横 352 / 通用 85），派生数据零漂移（socks 81→86 全 L0、其余 781 条场景内容一字未动）。**④ 踩坑**：首轮 `run_all` 只有「服装智配 + 颜色合成基线」红 —— 新增 5 条 socks 没在 `anima_v4_outfit_style.STYLE_OF["socks"]` 登记（漏登记不会报错，只是不参与风格智配）；按同款 `gradient thighhighs` 归 **night** 补 5 行后全绿。另实测钉场景 40 抽，`socks` 非空 **7/40**，与 `sc_bathroom_mirror` / `sc_mirror_dressing` 完全一致 —— 这是引擎全局填充率，不是这条场景被挡；5 条新袜在 86 选 1 里被稀释，想提高命中率可另加场景级 `random_fields` 候选池（**待决策**，本次按用户选的「放开随机」不做限定）。**⑤ 验收**：`build_scenes --check` 782（L0 562）、`run_all` **30/30 全绿**、前端冒烟 **628/0**、8188 同值 `scene-override` 清缓存后回读 `/health` = options 1139 / scenes 782、`/pools` socks 86 条末尾 5 条齐全、`/scenes` 新场景在场。**⑤ 补记（02:02 重启后）**：用户跑完出图、队列清空后，ComfyUI 实例于 **02:02:00** 自行重启（监听 PID 30248 → 32772），`/health` 已回到 **version 6.20.0**，`STYLE_OF` 那 5 行随即生效 —— 首轮「未重启 / version 仍 6.19.0」的记录到此作废。**⑥ 残留（02:47 已闭环）**：新场景预览图与 9 套 `verified` 都已在真机验收后补齐，详见下方 ⑧⑨；此处原记的「缺预览图 / 延后验收」作废。**⑦ 服装库补 9 套**（用户 2026-11-14 01:50 / 01:54 两次追加）。⚠️ **真源坑**：磁盘 `presets/outfit_library.json`（135 套 / 11 类）才是引擎与测试的真源；`tools/build_outfit_library.py` 里的 `OUTFITS` 只有 **110 套 / 10 类**（后加的 25 套 NSFW 服装根本不在源表里），**绝不能跑写盘版**，否则直接抹掉用户数据。本次只改磁盘 JSON + `_meta.count/counts`，`--check` 保持绿。**① 抹胸 3 套**（`ol_l1_tube_*`，`formal`，全 **L1**）：黑丝绒抹胸长裙 / 白抹胸高腰百褶裙 / 酒红束身抹胸 —— 词库已有 `top: tube top`，靠 `off shoulder` / `backless` / `bustier` 这些 L1 字段值把档位撑到 1。**② 中缝开衩 3 套**（`ol_l1_center_*`，`nsfw_outfit`，全 **L1**）：黑缎中缝绑带上衣 / 白衬衫中缝合襟 / 藏青绒面中缝开衩长裙 —— 用户选「上衣中缝开衩/合襟」而非挖空，词库无对应选项，`center front slit` / `laced center placket` / `front opening` 全写进 tags 自由短语（判定表返回 L0），档位由 `camisole` / `sleeveless shirt` / `sleeveless dress` / `backless` 等 L1 值支撑并显式 `level: 1`。**③ 旗袍 3 套**（`tr_qipao_*`，`traditional`，混合 **L0+L1**）：墨绿传统长款 L0 / 月白改良短款 L0 / 酒红舞台高开衩 L1 —— 词库已有 `outfit: china dress`，库里原有 1 套 `tr_qipao_black`（L1）；`side slit` / `high slit` 是 L1 词，两款 L0 刻意不写开衩词（改用 `short side vent` 这类自造短语）。**④ 契约**：每套 5 条 tags、13 个服装字段 `drop` 全覆盖、`fields` 全用词库真实选项、无 L2 词混进来顶高档；规模 **135 → 144**（formal 12→15 / nsfw_outfit 25→28 / traditional 10→13，L0 73→75）。**⑤ 验收**：`build_outfit_library --check` 通过（110 套源表未写盘）、`check_v3_outfitlib` **69/69**、`run_all` **30/30**、冒烟 **628/0**；02:02 重启后 8188 回读 `/health` = 6.20.0 / options 1139 / scenes 782 / **outfit_library 144**，`/outfit-library` 144 套 11 类且 9 套新装全部在场（等级、分类逐条对上）。备份 `_bak_v6201_outfits_20261114-015826-778/`。**⑧ 场景二次改版**（用户 2026-11-14 02:24 / 02:27 追加，并发实拍参考图钉姿势）：`sc_sink_legs_up` 改为**横屏、人物坐在床上、双腿向前斜伸、膝盖略弯**（参考图是坐台沿双腿斜伸、膝带弧度、脚自然落下，不是平伸僵直也不是两侧张开）。按拍板**保留 id**（不动收藏 / 权重 / 预览图文件名），中文名改「**床沿 · 伸腿微屈**」；tags 换成 `place: on bed` / `pose_base: sitting` / `prop: bed sheet` / **`comp: landscape`**（横屏写进 tags，`build_scene_aspects` 重跑也不会翻回竖），`extra` 与 `scene_nl` 全部重写成床上伸腿（三句无逗号、无器材词、无 mirror/phone），保留 `drop_fields: [shoes]` 让 socks 继续随机。仍是 **L0 / sfw / 进随机池**。画幅表 782 条 → 竖 344 / 横 353 / 通用 85，新场景 `a=landscape`（`why: 场景自带 comp=landscape`）。预览图 `presets/scene_thumbs/sc_sink_legs_up.webp` 已补（**440×248 横图 / 12.9 KB**，接口 `/scene-thumb/sc_sink_legs_up` 回 200）。**⑨ 真机验收（02:12–02:47）**：跑 **15 张**（9 套新装 + 5 条渐变袜 + 1 个场景，12B 10 步模板），新增工具 `tools/verify_v6201_batch.py`（旧的 `verify_nsfw_outfits.py` 指向的 V5 模板已不在盘上、且只挑 `ns_` 前缀，套不到本批）。⚠️ **首轮 15 张全部作废**：验收角色用了 `violet_evergarden`，她在 `character_outfits.json` 里 `enabled="default"`（官方服装预设），按「角色预设 > 服装库 > 随机」闭麦 13 个服装字段，服装库与 socks 权重全被顶掉，看图全是蓝外套白裙 —— 修法换 `hatsune_miku`（enabled 空），并在脚本里加**出图前本地 `draw()` 预检**（正文不含 expect 关键词直接 FAIL，不会再白跑一轮）。重跑 15 张全部落盘、PNG `anima_v4_prompt.positive` **逐张命中目标词条**、`active` 复位。看图结论：9 套款式全对（黑丝绒露肩抹胸长裙 / 白抹胸露背百褶 / 酒红束身抹胸 / 黑缎胸前交叉绑带开缝 / 白衬衫中缝菱形敞开 / 蓝丝绒正面系带开缝 / 墨绿金绣长旗袍 / 月白改良旗袍 / 酒红高开衩舞台旗袍）；5 条袜颜色与过膝款式全对（青绿 / 黑 / 白 / 紫 / 粉），**三段渐变只呈色感、未精确复现三段**（当初按用户选的保守单词条，英文没写三段，属既定取舍）；场景横屏床上伸腿微屈、露脸、无手机无镜，完全达标。4 张存疑换种子补跑：`sock_white`（首张上半身取景腿出画）与 3 张 L1 双人（`center_placket` / `center_velvet` / `wine_stage`，L1 档随机补第二人）→ 补跑后均单人且款式正确，**双人属档位补位机制、不是词条失效**。结果：9 套 `verified: true`（全库 51/144）、预览图入库；`run_all` **30/30**、冒烟 **628/0**；8188 回读 `/health` = 6.20.0 / 1139 / 782 / 144，场景 `aspect=landscape / thumb=True`，9 套 verified 全 True。出图在 `S:/AI_workV5/ComfyUI/output/图片/服装验收_v6201b/`（15 张 + 4 张补跑 + jsonl），首轮作废批次在 `.../服装验收_v6201/`。
+> **v6.19.0**（**场景预览图**，用户 2026-11-13 15:29「评估是否可以为 SFW 预设场景 UI 增加预览图，目的是方便预览」）。**① 能力**：场景页的卡片在**标题行下面直接出预览图** —— 等比缩放、**不裁剪**（竖图 168×300 居中、横图撑满卡宽），点图开新标签看原图；筛条「▣ 预览图」开关可切回纯文字密度，「▦ 紧凑」也会自动收起。**② 分级闸**：**L1 及以上一概不挂图**（用户两次收口，最终按 `level` 不按 `group` —— 擦边散落在各组，按 group 会漏 113 条）。三道闸：后端 `thumb=false` + 裁切工具 `SKIP_MIN_LEVEL=1` + 前端连「暂无预览图」提示都不出。能做预览的是 **561 条 L0**。**③ 出图口径**：sfw/pose/near 用**薇尔莉特**（`violet_evergarden`，用户「人物如果能用薇尔莉特就用」）、weapon 按 `work` 配同作品人气最高角色、art 不给角色（巨构道具主导、人物极小）。图存 `presets/scene_thumbs/<scene_id>.webp`（长边 440 / q78 ≈ 14 KB，全量约 8 MB），**与 `scenes.json` 解耦**：重建场景库不会抹掉图，补图也不用重跑 build_scenes。**④ 上一版 v6.18.0**（**K2 母题武器 20 条并入 weapon 组 + 两条计数断言改为动态**，4.3 收口 169/183）。**① 口径**：K2 的武器母题（巨剑/长戟/巨盾/链锤/断剑/弓/镰/斧…）归 **weapon 组、work=general**，落到既有 8 类武器里（刀剑 10 / 长柄 4 / 盾与重械 4 / 弓箭 2），不新开作品 IP —— 这样面板第一级作品条仍是 10 个按钮、第二级仍是 9 个。**② 契约（逐条照 `check_v3_scenes` 的 weapon 段写）**：`sc_wp_` 前缀 / `manual_only` / 全 L0 / `1girl, solo` / 写死 `pose_base`+`viewpoint`+`shot_size`+`comp` / `drop_fields` 必含 `prop` / 不内置服装 / `extra` 无重复标签 / `scene_nl` 句内无逗号无镜头词 / **4 个元数据与正文同源**（`weapon` = zh 首段、`weapon_en` = `extra` 首标签）/ 作品名不进正文。**③ 改了三条写死断言**（这是唯一动测试的地方，写在这里备查）：`check_v3_scenes` 的「80 条 / 通用 48 / 8 IP 各 4」→ 「通用 >= 48、8 IP 各 >= 4」；「通用 8 类 × 6 构图」→ 「8 类、每类 >= 6」；「40 竖 / 40 横」→ 「竖横各 >= 40 且相差 <= 20%」；前端冒烟「武器页 80 条」→ 「数量动态且 >= 80」。**④ 29B 真机 8 张抽检**（`S:/tmp/k2_weapon_shots.py`）：巨剑原野、长枪逼视、跪剑、盾墙 4 张成立；**首版巨剑原野出「前景大脸 + 远处小人」**（29B 固有）→ 把 `shot_size` 从 wide 收到 cowboy、去掉「she stands small」这类措辞后重出，单人单剑成立；**晶弓首版被画成两根杖**（`limbs curving back` 被读成杆）→ 改成「a tall clear bow with a taut string drawn back to her cheek」，第二版弓形可辨但被裁到画面边缘、人物没在拉弓（弱）。**⑤ 工具**：`tools/build_k2_scenes.py` 的 id 前缀按组区分（art→`sc_art_`、weapon→`sc_wp_`、其余 `sc_k2_`），`pending()` 改成「id 含 k2 + zh 相同」判定（art 改名后不会再被算成未入库）。**⑥ 验收**：`check_v3_scenes` **781 全绿**（weapon 100）/ 冒烟 617/617 / `run_all` 30/30。**⑦ 剩 14 条**：`clsc_*` 13 条按拍板**不入库**（写死角色名会抢正文），杂项 1。
+> **v6.17.0**（**K2 母题降维并入 · 实景 85 + 艺术构图 46 + 姿势 8 = 139 条**，4.3 进行中（149/183））。**① 走的是评估文档的路线 A（抽取式）**：K2 母题是 800–1800 词的「平面设计海报」长文，整段走 `extra_body` 已被真机否掉（抢角色 / 乱码文字 / 不出海报），所以只抽「场景 / 光 / 天气 / 道具 / 机位」，降维成 Anima 真字段 + 一句 `scene_nl`。**② 分类**（用户 2026-11-13 05:53「场景记得分类」）：`k2x_*` 里**有真实地点的进 `sfw`**（海岸 7 / 祭典 9 / 居家 8 / 工业 6 / 街角 2 …），武器向的（弓张 / 戟塔 / 巨剑原野 / 跪剑 / 链锤 …）留给 **`weapon` 组**、姿势向的 `k2v_*` 8 条留给 **`pose` 组**、「无限白室」玻璃科幻 30 条留给 **`art` 组**，均**未**在本批入库（契约不同，需要单独一轮）。**③ 本批 40 条**：海岸（阳台 / 救生塔 / 木栈桥 / 泳池沿 / 海滩淋浴 / 退潮浪线 / 潮池）+ 祭典花火 7 条（山顶余烬 / 苹果糖 / 河堤 / 团扇 / 捞金鱼 / 狐狸面具 / 牵手回眸）+ 街角与郊野（崖边 / 雨后路缘 / 柴窑 / 报刊亭 / 灯潮码头 / 银杏长阶 / 林间石桥 / 玻璃温室 / 枯山水 / 初雪鸟居 / 夜走廊）+ 居家 8 条 + 工业 6 条；场景库 **622 → 761**（sfw 197 → 262 / art 107 → 153 / pose 88 → 96）。**④ 三个现场修掉的问题**：`wet` 类措辞会把 scene 抬到 L2（`build_scenes` 派生档位时连 `extra` / `scene_nl` 一起算）→ 换成 `dark / cool`，海边三条回 L0；`scene_nl` 里写 `camera` / `lens` 会被 `check_v3_scenes` 判红（真机会画出实体相机）→ 统一改 `the viewer`；浴衣类场景写了 `outfit: yukata` 但随机 `top` / `bottom` 已经先抽出来了（叠穿成「衬衫+短裙+浴衣」）→ 给 7 条补 `drop_fields: [top, bottom, socks, cloth_mat, cloth_color]`（`sc_shrine_walk` 是老场景，**已回退**不动）。**⑤ 工具**：新增 `tools/build_k2_scenes.py`（`--list` 未入库清单 / `--digest <id,...>` 摘要 + 关键词提示 / `--merge patch.json` 合并并**拒绝覆盖已存在 id**、拒绝手写 `level`），每次合并前自动备份 `_bak_k2batch_*`。**⑥ 验收**：`build_scenes --check` 一致、`check_v3_scenes` **761 全绿**、`check_v3_outfitlib` 69/69、8188 真机 `/roll` 抽 5 条正文与字段一致；`run_all` **30/30**。**⑦ 剩余 34 条**（183 − 149）：实景 85 + 玻璃白室 33 + 魔法阵 13 + 姿势 8 已入库；剩 34 条 = 武器 20 / 角色专场 clsc 13 / 杂项 1。
+> **v6.16.0**（**补记 v6.14.0 之后的六项数据层改动 + 打通「非泳装场景硬禁整套泳装」**）。**① 补记（此前只有代码没有版本号）**：(a) 大黑塔 `witch hat` 从 `char_feat.json` 移除（帽子归**官方服装**，不再硬戴）；(b) **386 个角色的耳朵特征全量锁定** —— 写进 `char_feat.json` 的 `extras` 并统一 `drop: hair_acc`，否则会被 `appearance_for()` 的 5 槽位挤掉；(c) **10 条 K2 母题降维场景**（`sc_k2_*`，612 → **622**，全 L0，真机 10/10）；(d) `PLACE_STYLE` **补齐 18 个缺口**（43 → **61/61** 个 place），51 条现有场景从此有服装锚点（缺锚点 = 服装纯随机）；(e)「河上小舟」写死 `outfit: yukata`（6/6 稳定，夜船不再抽到泳装）。**② 本次修的真 bug（泳装硬禁一直没生效）**：根因不是"禁了但没管用"，是**锚点根本算不到场景** —— `n_canon` 在段序里是**最后一段**（`canon`），`outfit` 在 ⑥ `cloth_sfw`，抽整套服装时 `state["n_canon"]` 永远是空的；v6.14.0 后加的两处补丁因此全是**死代码**（一处被写进了 `_pre_hands`，而那个函数只跑 `arms_hands` / `pose_risque`，`key == "outfit"` 恒假；另一处读 `st["n_canon"]` 恒为空）。于是显式套用「修道院回廊 / 废墟 / 沙丘」时，服装锚点算的是**随机预抽的 place**（抽到 beach 就按泳装定调），最后场景再把 place 改回 church —— 衣服已经错了。**③ 修法**：新增 `pinned_scene_id()`（抽取开始前把"已拍板场景"翻出来：`forced["n_canon"]` → 权重里**唯一**一个 3.0 场景 → 否则空；且要求 `canon_level <= 当前档位`，超档场景会被闸门换成别的，不许拿它的 place 当锚点）+ `scene_place()` + `_one_pass` 内的 `_anchor_st()`（有显式场景就换成场景自带的 place，**只读不写 state**）；`_pre_outfit` / 主循环 / 联动剔除三处统一走它，`_pre_hands` 的死代码删掉。**④ 零漂移**：没有显式场景时 `_anchor_st()` 原样返回同一个 state 对象，rng 消耗一次不变 —— 随机路径逐字节不变。**⑤ 验收**：新增 `tests/check_v3_swimban.py`（pinned 语义 / 超档不算锚点 / 6 条非泳装场景 × 3 档 × 40 抽**零泳装** / 泳装场景（beach·poolside）仍能抽到 / 同参可复现 / 随机路径不把整套服装禁空）；离线 1080 抽泳装命中 **0**（改前 2–5%）；`run_all` **30/30**。**⑥ 已知残留**：`scene_pick` 随机场景时那条链路仍会漏 —— 场景在循环末尾才抽，"随机 place 是海滩、最终场景是树林"这种交叉实测 **3/67 ≈ 4.5%**；要彻底解决得把 `n_canon` 预抽到 `place` 之前（会改 rng 顺序、需重建基线），**待决策**。
+> **v6.14.0**（按 176 张真机审查结果修**双人结构崩坏**与**服装冲突**）。① 双人收缩：只保留**后排式**（`standing sex` / `doggystyle` / `prone bone` / `sex from behind`）—— 男方在身后、被身体挡住，结构最稳；面对面交缠类（`cowgirl` / `missionary` / `mating press` / `irrumatio`）在 8 步 + 本 LoRA 下大量出现「男方只剩一个头、两人没有身体接触、肢体被裁掉」，已全部退回**单人 + 道具**。② 构图改写：删掉 `cropped at the chest` / `mostly hidden by her body`（正是"悬空的头"的来源），改成 `the man stands behind her` / `his body against her back` / `only his hips and forearms show`，让他始终是"贴着的人"而不是"被裁掉的半身"。③ 服装让位：L2–L4 把**整套日常服装**（`outfit` / `top` / `bottom` / `cloth_*`）闭麦 —— 实测 176 张里 **137 张（78%）**出现「日常整套 + 情趣内衣/全裸」同框，甚至 `completely nude + trench coat`，根因是服装库整套闸门 weight 3.0 压过内容包。④ 角色口径：大黑塔的 `witch hat` 从 `char_feat.json` 移除（帽子归**官方服装**），`check_v3_charfeat` 相应改成"不再硬戴"。⑤ 验收：`check_v3_poselevel` **21/21**、`run_all` **29/29**、UI 冒烟 **617/617**。
+> **v6.13.0**（姿势库按档内容包**加料**：L2 起加情趣内衣、L3/L4 加情趣道具与**性行为**，L4 两条走向随机）。① 目标：同一个姿势在不同档位下画面要"对得上档"，而 v6.12.0 只补了状态/露出（L3/L4 仍是单人、无道具、无行为）。② 分档：**L2** `lingerie` + `see-through`；**L3** `garter belt` + `partially undressed` + 道具（`vibrator`/`dildo`/`butt plug`）+ 正戏 + `aroused`；**L4** 二选一 —— ①`completely nude` + BDSM 道具（`nipple clamps`/`sex toys`）+ 正戏 + `squirting`，②`partially undressed` + 情趣内衣（`black silk`/`corset`/`latex`）+ `collar and leash` + `squirting`。③ **L3 起升双人**：`state["count"]` 改成 `1girl, 1boy, hetero`（只写 `n_act` 会被人数相容过滤剔掉，等于白写），并按"他在哪一侧"给三种三铁律写法（后排 / 下方 / 前方），每个片段 ≤40 字符避免 F11。④ **动作必须与姿势兼容**：`POSE_ACT_MAP` 按 `pose_base` 逐条映射（站→standing sex、坐→cowgirl、正座/跪→irrumatio、四肢着地→doggystyle、俯卧→prone bone、仰卧→missionary、侧卧→sex from behind…）；**映射不到的一律保持单人、只加道具**（W坐 / 盘腿 / 胎儿 / 交叉脚踝 / 托腮），不画第二个人也不硬塞自慰。⑤ 两个踩坑：姿势包写在 `trim_to_cap` **之后**，会把标签顶过上限（60 抽里 6 次只超 1 个 → F1 红）—— 现在按**当前人数**重算上限再裁一次；L2 只写 2 个字段，写 4 个会到 32 个标签越界。⑥ 验收：`tests/check_v3_poselevel.py` **20 项**、`run_all` **29/29**、UI 冒烟 **617/617**；离线 6 条 × 4 档 × 3 seed = **72 抽零异常**（到位 / 不越档 / 无 F 项红）。
+> **v6.12.0**（姿势库**按档内容包**：手动套用姿势场景时，按所选 NSFW 档位补一整套「状态 / 露出 / 情绪」并**同步改写追加文案**）。① 背景：姿势库 88 条全是 L0/L1，`n_state` / `n_act` / `n_exposure` / `n_orgasm` / `n_theme` **各 0/88** —— 它只有姿势+构图+光影。随机路径本来没问题（锁档下 L2/L3/L4 池里 pose = **0 条**），但**手动套用**时旧保底只补 1 个锚点，实测补出 `n_pos=upright straddle`（与 `pose_base=sitting` 打架）或只补 `n_orgasm=squirting`（画面还穿着军装），`scene_nl` 一字不改。② 做法：`group=pose` 不再走通用保底，改走 `POSE_LEVEL_PACK` —— L1 补 `pose_risque`、L2 补 `n_state=see-through`+`n_exposure`、L3 补 `partially undressed`+`pussy`+`orgasm, trembling`、L4 补 `completely nude`+`squirting`，每档附一句**递进式**文案（"最后一件也褪了"），接在任意原句后都读得通。③ 三个关键取舍：**姿势不动**（不改 `pose_base`、不补 `n_pos`）；**触发看场景自身档位**而不是 `real_level`（随机填充可能已经补了个 `n_act` 把数字凑够，画面却还穿着衣服）；**文案跟着 `n_state` 的实际去留走** —— 服装库整套闸门（weight 3.0）在场时 `completely nude` 会让位，追加句自动换成"衣物推到一边"版（`_pose_nl_resync`）。④ 真机 24 抽（6 条 × 4 档）首轮只有 14/24，暴露一个真 bug：**内容包原来"state 有值就跳过"，而 `n_orgasm` 常被随机填充写成 `after sex`(L2)** → L4 只补到 `completely nude`(L2)+随机 `vibrator`(L3)，整条其实停在 L3、文案却写着潮吹。修法：只有**场景 `tags` 里写死的字段**不可覆盖，随机填充必须让位。修后 **21/24 全过**，剩 3 条是 `sc_pose_skirt_lift_disdain`（18 个字段全闭麦，刻意保持"只掀裙不脱"）—— 按既有口径停在本档并报告"无可用载体"。⑤ 追加整句已登记进 `nl_sentences()` 的 base×extra×包句三重组合，`check_text` 不再把 F11 报红。⑥ 验收：`tests/check_v3_poselevel.py`（**16 项**）→ `run_all` **29/29**、UI 冒烟 **617/617**；离线 72 抽 `real_level` 全部等于所选档、`pose_base` 零漂移、lv=0 一次不触发。⑦ ⚠️ 改的是引擎代码，**必须真正重启 ComfyUI 进程**（面板"重启"不重载 custom_nodes，实测 PID 与 `/health` 都不变）；判据是 `/anima-wardrobe-v6/health` 返回 `6.12.0`。
+> **v6.11.0**（新增 **10 条高档位地点场景**：电梯 / 楼梯间 / 厨房 / 更衣室 / 泳池边 / 温泉 / 夜公园，每个地点 1 双人 + 1 单人，**L3 五条 + L4 五条**；全库 602 → **612**，nsfw 97 → **107**，L3 54→59 / L4 25→30，L0/L1/L2 **零漂移**）。① 为什么加地点：评估报告指出 nsfw 组 **46/94（49%）是床/卧室类**、电梯与楼梯间与厨房为 0，这是分布层最硬的空白。② **非多人场景的 L4 只有两个合法抬档标签**：`n_orgasm=squirting` 与 `n_theme=collar and leash`；`excessive cum` / `bukkake` / `multiple creampie` / `threesome` 都在 `GROUP_ONLY_TAGS`（三人及以上才成立），单人写了会被引擎静默丢弃 —— 首版「试衣间 · 事后狼藉」正是踩这个坑，已改成 `squirting` 并重写文案。③ 四条双人一律套**三铁律**（both in frame / 前后排列 / faceless male）+ 内联 `aspect=portrait`，按 v6.9.1 的竖屏紧取景口径。④ 每条挂 1 个 `random_fields`（候选全 L0/L2，档位零漂移），并写 `scene_nl` 供首句锚点命中。⑤ 验收：`check_v3_scenes` **612 全绿**、`run_all` **28/28**、UI 冒烟 **617/617**、真机 **10/10 落盘**（`V6-Anima_miaomiaoHarem_anima12-10步.json` / 720×1280 / 8 步 / 逐条锁 `n_canon`）、`scene_nl` 首句锚点 **10/10** 命中。⑥ 踩坑：改完 `presets/*.json` **必须清缓存**（`POST /anima-wardrobe-v6/outfit-library/scene-override` 发同值即可），否则显式 `n_canon` 因场景 id 不在旧内存快照里被丢弃、静默回退成随机场景。
+> **v6.10.0**（评估「预设场景还有没有拓展空间」后落地的 P0 三批：**sfw 组 +28 条**（擦边 L2 12 + 四季 16）+ **54 条场景补随机维度**（情绪 48 / 天气 8））。① 结论先于动作：574 条里**只有 282 条（49%）进自动随机**（near / art / weapon 共 292 条是 `manual_only` 只能手动套），所以这次**只往随机池里加**，不碰手动组。② **擦边 L2 11 → 23 条**：12 条新地点（阳台晾衣 / 浴室湿睡裙 / 厨房肩带 / 图书馆书堆 / 电车坐姿 / 公园长椅 / 海滩沙龙 / 神社腰带 / 学校走廊 / 温泉浴衣 / 电影院 / 森林野餐），L2 只由 `pose_risque` 的 8 个 L2 值 + `cloth_state_sfw` 的 2 个提供，**绝不写 `nude` / `topless`**；不内置 outfit（交给服装库与角色预设）。③ **四季补齐**：`theme` 里春 0 / 秋 0 → **各 4 条**（冬 1 → 5，夏 10 → 14），顺手填掉 `bus stop` 这个从未用过的空白地点。④ **维度深度**：54 条改用 `random_fields`（不是 `random_variants`）补 `emotion` / `weather` —— 这两个都是**真实字段**，选项原文校验、档位闸门、权重闸门自动生效，候选全 L0 所以**档位分布一字未变**（L0 394 / L1 74 / L2 55 / L3 54 / L4 25）。⑤ 踩到三个坑：`clothespins` 被判定表判成 **L3**（`pin` 当穿刺）→ 换 `laundry basket`；`arms_hands=arms up` 与 `pose_risque=shirt lift` **双写手部动作**（F18 判红）→ 只留后者；给丝袜专项加 `weather` 会**挤占 tag_cap**，`seed=777` 时 `socks` 被裁空 → 挪到标签余量充足的场景。**规模 574 → 602**（sfw 139 → 167、随机池 282 → 310、带随机维度 146 → 200 条），画幅竖 273 / 横 246 / 通用 83；`check_v3_scenes` 602 全绿、冒烟 **617/617**、`run_all` **28/28**；**真机 5/5**（用户指定工作流 `V6-Anima_miaomiaoHarem_anima12-10步.json`，720×1280 / 8 步，逐条锁 `n_canon` 出图 6s 一张）。
+> **v6.9.4**（修复：场景搭配页「一键套用」后关闭面板、再打开**不是上次浏览的位置**）。根因是滚动位置存**比例**、左列却按 **60 条一页懒加载** —— 关闭时已加载 236 条、重开只渲染 60 条，同一比例换算成像素只剩 1/4（真浏览器实测 4021 → 801）。现在把 lazy load 条数 `sceneLimit` 一起写进 `_ui` 记忆并在重开时还原；套用 / 取消套用 / 收藏晚到引起的重绘一律**保位置**，不再跳顶。冒烟 614 → 617、`run_all` 28/28。
+> **v6.9.3**（新增**女性单人 · 户外露出**题材 8 条：夜公园掀裙 / 夜巷敞开 / 夜桥迎风 / 夜海滩入水 / 深夜街头大衣 / 天台对灯海（6 条 L2）+ 公园长椅自慰 / 夜巷墙角（2 条 L3）；"可能被看见"只用环境暗示，场景库 566 → 574）。
+> **v6.9.2**（夜间母题第二批 10 条：夜神社 / 夜浴 / 夜教室 / 深夜咖啡厅 / 夜图书馆，每组 1 sfw + 1 nsfw；nsfw 12 条统一补**情趣道具 + 情趣衣着**）。
+> **v6.9.1**（7 条夜间双人 NSFW 场景改**竖屏 + 更紧取景**，新增 `aspect` 人工指定通道，压过"多人一律横屏"的启发式）。
+> **v6.9.0**（夜间场景扩容完成：全库 +32 条 —— sfw 12 / pose 6 / near 3 / art 4 / nsfw 7，严格口径夜间 55 → 86 条、占比 10.5% → 15.5%，六组结构均衡；雪原·围巾补冬季叠穿、腿脚不再陷雪；内置库改动纳入 `IS_CHANGED` 指纹）。
+> v6.8.0：夜间第一批（sfw 12 条）+ 雪原·围巾修正 + 指纹纳入内置库。
+> v6.7.1：角色库点下面的作品 IP 不再被强制跳回置顶 IP（作品行点击改成就地刷新）。
+> v6.7.0：姿势库 / 艺术构图 / 特写搭配新增「每次运行自动随机」：勾选后就每次出图自动换一条，不用再点按钮；特写的收紧取景搬到引擎，成为单一真源。
+> v6.6.3：特写手/腿/脚/臀补 `no_role`（API 路径不再自己补角色）。
+> v6.0.0 只做改名：目录、类名、分类、路由前缀、显示名一律升 V6；
+> 功能与数据与 v5.11.0 完全一致。V5 类名与 `/anima-wardrobe-v5/` 路由保留为别名，旧工作流照常打开。
+> **v6.1.0 三处 UI 增强**：角色库网格撑满左列、右栏新增「已套用」卡片（服装库 / 角色预设 / 场景，一键取消）、
+> 姿势库与武器场景支持勾选后页内随机抽取）
 >
-> - **❌ 禁止商业使用** —— 未经书面许可，不得将本插件（含源码、词库、场景库、角色库、服装库、预设数据及任何衍生物）用于任何商业目的：付费分发、捆绑销售、代跑收费、商业课程、以本插件作为商业服务的技术底座等。
-> - **❌ 禁止二次包装与再分发** —— 不得重新打包、改名、套壳、二次封装发布，不得上传至第三方整合包、网盘合集、资源站或任何分发渠道，**无论是否修改**。
-> - **❌ 禁止移除或篡改**本声明、作者署名与来源链接。
-> - **✅ 允许** —— 个人非商业使用（研究、学习、爱好、自己出图）、修改源码自用；保留完整署名与本声明的前提下引用截图／录屏做非商业分享（如 B 站教程）。
->
-> **商业 / 二次开发 / 转载授权** → [B 站私信作者](https://space.bilibili.com/516891894) 取得书面许可。
-> **历史版本**：本次变更前发布的版本仍按其发布时的许可证（GPL-3.0）授权，不因本次变更而撤回。
-> 完整条款与来源声明见 **[NOTICE.md](NOTICE.md)**。
+> ANIMA3 提示词随机生成插件 —— 按五级 NSFW 档位随机组合一段完整正文，
+> 直接喂给 `Anima_工作流V3` 的「全局正文」节点。
 
----
-
-
-> **ComfyUI 自定义节点：ANIMA3 提示词随机生成器（V6）**
-> 按五级 NSFW 档位随机组合出一整段提示词正文，直接喂给 Anima 出图工作流的「全局正文」节点。
-> 纯本地 · 零第三方依赖 · 运行时零联网 · **只生成提示词，不生成图片**。
-
-![version](https://img.shields.io/badge/version-6.30.0-blue)
-![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
-![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
-license-PolyForm%20Strict%201.0.0-red
-![offline](https://img.shields.io/badge/runtime-offline-lightgrey)
-
-> ## ⚠️ 使用前必读
->
-> **本插件面向成人内容创作，含露骨内容，十八岁以下禁止使用。**
->
-> - 五级档位里 **L3 / L4** 明确包含性行为、性道具、束缚调教等露骨描写；
->   服装库含一类 **NSFW 服装（38 套）**；场景库含 **NSFW 107 条 + 体位 96 条**。
-> - 所有角色一律视为 **18 岁以上虚构人物**。禁止用于真实人物、未成年人、
->   非自愿或暴力伤害相关内容。
-> - 生成内容的合规性**由你自行负责** —— 请确认符合所在地区法律法规、
->   所用模型的使用条款、以及你要发布到的平台的政策。
-> - 角色名 / 作品名的知识产权归各自权利人。**角色缩略图（2432 张）随本仓库分发**，
->   全部由作者本地用 Anima 出图裁切生成（160×160，与角色库 1:1），
->   仅作面板里的识别对照；场景预览图（562 张）与服装预览图（120 张）同理，
->   **只挂 L0 / L1 安全档**，L2 及以上一张不提供。除此之外不提供、不转存任何图像作品。
->
-> 只想用安全内容的话：把档位固定在 `sfw`，`⑪–⑭` 四个 NSFW 段会自动整段排除 ——
-> 那是候选池层面的排除，不是抽完再筛。
-
----
-
-## 作者与更新
-
-| 角色 | 作者 | B 站主页 |
-| --- | --- | --- |
-| 插件作者 | **灵冻不冻** | [space.bilibili.com/516891894](https://space.bilibili.com/516891894) |
-
-**插件作者在 B 站有插件使用教学视频**：安装接入、五级档位怎么起步、
-三层权重（段 / 字段 / 选项）怎么调、角色 / 服装 / 场景面板怎么勾选，
-都有对应演示。
-
-**版本更新进度也以 B 站动态为准** —— 新增场景、服装库扩充、角色库同步、Bug 修复
-都会先在那里说明，比翻 commit 记录好读得多。
-
-想反馈问题、点名要某个场景或服装、或者投喂词库创意，欢迎到 B 站留言。
-**感谢每一位使用者与反馈者的支持。**
-
----
-
-## 目录
-
-- [作者与更新](#作者与更新)
-- [一、它解决什么](#一它解决什么)
-- [二、核心特性](#二核心特性)
-- [三、节点](#三节点)
-- [四、安装](#四安装)
-- [五、快速上手](#五快速上手)
-- [六、档位速查](#六档位速查)
-- [七、规模一览](#七规模一览)
-- [八、常见问题](#八常见问题)
-- [九、文档索引](#九文档索引)
-- [十、兼容性与已知限制](#十兼容性与已知限制)
-- [十一、署名与来源](#十一署名与来源)
+零第三方依赖（纯 Python + 原生前端 JS）。与 `Comfyui-Anima-Wardrobe`（造型台 v2.x）
+**可以同时安装**：类名、分类、HTTP 路由、前端脚本全部独立命名。
 
 ---
 
 ## 一、它解决什么
 
-源脚本 `ANIMA提示词生成器.html` 是个浏览器单文件工具，靠「复制 → 粘贴进 ComfyUI 节点」进入流程。
-它有 90% 的资产可以直接搬，但有五个硬缺口：
+源脚本 `ANIMA提示词生成器.html` 是个浏览器单文件工具，靠「复制 → 粘贴进 ComfyUI
+节点 1004」或「存成 prompts.txt」进入流程。它有 90% 的资产可以直接搬，但有三个硬缺口：
 
 | 缺口 | 源脚本现状 | 本插件 |
 |---|---|---|
 | 没有分级 | 只有 `SFW` / `NSFW` 两个按钮，一刀切 | **五级闸门**，逐级放开段落；低档绝不越界 |
 | 盲抽后补锅 | `Math.random()<0.65` 先抽，抽完才打补丁，高档内容会漏进低档 | 候选池**先按档位收敛**，抽完再体检、超档回滚 |
-| 权重不可调 | 一个写死的概率 | **三层权重**：段 / 字段 / 选项，`0` = 关闭，`3.0` = 必现 |
+| 权重不可调 | 一个写死的概率 | **三层权重**：段 / 字段 / 选项，0 = 关闭，3.0 = 必现 |
 | 结果出不去 | 只留在浏览器 | STRING 直出，可复现、可批量、可审计 |
-| 没有素材库 | 每次都是随机拼，想要"某个场景"只能碰运气 | **场景 782 / 服装 167 套 / 角色 2432**，可勾选、可收藏、可锁定、**带预览图** |
 
-## 二、核心特性
+---
 
-| 特性 | 说明 |
-|---|---|
-| **五级档位闸门** | `sfw` / `suggestive` / `explicit` / `hardcore` / `extreme` / `不限`，与造型台 `AnimaNSFWGrader` 逐字对齐（有对拍测试钉住） |
-| **三层权重** | 段、字段、选项各可调 `0–3`；中间值是相对倾向，`3.0` 是必现，`0` 是强指令 |
-| **角色库 2432 位** | 勾选即锁定，人数标签自动联动；支持「每次自动换人」与「仅收藏内随机」；卡片右下角直接显示该角色的**官方服装套数**（>1 套点亮） |
-| **场景搭配 782 条** | 8 个页签：词库权重 / 角色库 / 服装库 / 场景搭配 / 姿势库 / 艺术构图 / 武器场景 / 特写搭配 |
-| **服装库 167 套** | 11 类（含丝袜 / 制服 / 泳装 / NSFW），启用后整套接管，优先级 **角色预设 > 服装库 > 随机** |
-| **官方服装预设 2800 套** | 297 位角色有多套可选，**启用后拥有最高权重** —— 场景推荐的衣服让路、场景文本里描述衣服那句一并清掉（裸体场景与「衣物即主体」的丝袜 / 特写组除外）；官方预设**不可删除**（面板行尾是 🔒，后端也拦） |
-| **预览图** | 场景卡片挂 **562 张**、服装卡片挂 **120 张**（全部 L0 / L1 安全档，L2 及以上零图）；等比不裁剪、点图看原图、筛条可一键收起 |
-| **池化随机** | 服装库可从「分类 × 档位」子池里**每次运行抽一套**（也可只钉一套）；与「钉一套」双向互斥，seed 固定即可复现 |
-| **画幅联动** | 面板标题栏平铺 `9:16 / 3:4 / 1:1 / 16:9 / 4:3` 五个比例按钮，手动套用场景时按推荐方向**自动写进工作流**的宽高节点 |
-| **场景画幅徽标可点** | 卡片上的 `竖 / 横 / 通` 徽标点一下循环三态，改的是**这条场景的默认比例**并同时切工作流画幅；覆盖层单独存 `presets/scene_aspect_user.json`，重建场景库不会冲掉 |
-| **成品自检 + 自动修复** | 17 条致命项 + 10 条风格项；另有一个独立节点可对**任意**提示词跑同一套判据 |
-| **出图元数据注入** | 把正文写进 PNG 元数据，**不改你的工作流**；三类落点都写全以兼容各看图工具 |
-| **确定性** | `seed >= 0` 时逐字节可复现（派生种子一律 `zlib.crc32`，不用会加盐的 `hash()`） |
-| **零依赖 / 零联网** | 纯 Python 标准库 + 原生前端 JS；运行时不出网、不落盘到插件目录外 |
+## 二、快速开始
+
+```bash
+# 1. 插件放进 custom_nodes（没有依赖要装）
+#    重启 ComfyUI
+
+# 2. 验证装没装成功：打开这份工作流点运行
+#    工作流目录 → Anima-V3_独立提示词输出.json
+#    （不出图、不需要任何模型或 LoRA）
+
+# 3. 接进真正的出图工作流
+#    打开 Anima_工作流V3_接入V3随机提示词.json
+#    或手动：拖入「Anima 提示词随机生成（V6）」，把 text 输出
+#    连到 CR Text 节点 1004（全局正文）那个**空着的 text 输入端口**。
+```
+
+接上去之后六条底模流自动全部吃到，工作流**一根线都不用改**；拔掉线就回到手写文本框。
+
+---
 
 ## 三、节点
 
-分类 `AnimaWardrobeV6`，四个节点：
-
-| 节点 | 作用 | 主要输出 |
-|---|---|---|
-| **Anima 提示词随机生成（V6）** | 主节点，抽一段完整正文 | `text` 标签串 · `report` 自检报告 · `level` 实际档位 · `cn_summary` 中文摘要 |
-| **Anima 提示词分级审查（V6）** | 只判档，不改内容 | `text` 透传 · `num` 档位数字 · `level` 档位 key · `report` 明细 |
-| **Anima 提示词拼接台（V6）** | 随机结果 + 手写补充合并 | `text` |
-| **Anima 提示词检查与修复（V6）** | 对任意提示词跑自检并自动修 | `text` 修复后正文 · `report` · `level` · `num` |
-
-主节点上另有四个按钮：`⚙ 打开随机面板` · `🔁 换种子` · `🎲 每次重抽` · `🧹 清空权重`。
-面板里有 8 个页签，绝大多数设置都在那里配 —— **能在面板里配的项，节点上不重复外露**。
-
-```text
-┌─────────────────────┐
-│ 提示词随机生成（V6） │──text──▶ CR Text（全局正文）──▶ CLIP ──▶ 出图
-│  档位 / seed / 权重  │
-└─────────┬───────────┘
-          │ ⚙ 打开随机面板
-          ▼
-   8 页签面板（权重 / 角色 / 服装 / 场景 / 姿势 / 艺术 / 武器 / 特写）
-```
-
-> 旧版本的类名与路由（`AnimaV5*` / `AnimaV4*` / `AnimaV3*`、`/anima-wardrobe-v5|v4|v3/`）
-> 全部保留为别名 —— **旧工作流照常打开，不用改一根线**。
-
-## 四、安装
-
-```bash
-# 方式 A：git clone（推荐）
-cd ComfyUI/custom_nodes
-git clone https://github.com/lingdongbudong/Comfyui-Anima-Wardrobe-V6.git
-```
-
-方式 B：仓库页 `Code → Download ZIP`，解压到 `ComfyUI/custom_nodes/`，
-**目录名保持 `Comfyui-Anima-Wardrobe-V6`**。
-
-**不需要装依赖**（没有 `requirements.txt`），**不需要改配置**。放进去重启 ComfyUI 即可。
-
-验证装好了没（不出图、不需要任何模型）：
-
-```bash
-curl --noproxy '*' http://127.0.0.1:8188/anima-wardrobe-v6/health
-```
-
-或在画布上拖入「Anima 提示词随机生成（V6）」，**什么都不接**直接 `Queue` ——
-`text` 有内容、`report` 全 ✅ 就算通过。
-
-## 五、快速上手
-
-1. **拖节点**：双击画布搜 `Anima` → 拖入「Anima 提示词随机生成（V6）」。
-2. **接线**：把 `text` 连到 CR Text 节点（节点 1004，全局正文）那个**空着的 `text` 输入端口**。
-   拔掉线就回到手写文本框，两套随时切换。
-3. **调档**：`nsfw_level` 从 `sfw` 起步，确认画面基调后再往上抬。
-4. **要具体内容**：点 `⚙ 打开随机面板` —— 角色、服装、场景、姿势都在页签里勾选或套用。
-
-⚠️ 前三步不涉及任何模型；真正出图需要 Anima 底模（2.9B / 29B）与对应工作流，
-模型与 LoRA 不随本仓库分发。
-
-## 六、档位速查
-
-| 档 | key | 画面口径 | 放开的内容 |
+| 节点 | 分类 | 输入 | 输出 |
 |---|---|---|---|
-| 0 | `sfw` | 无任何暴露向内容 | ①–⑩ 段；服装 / 姿势限安全子集 |
-| 1 | `suggestive` | 有暗示但不露 | 微距泳装 · 高开叉 · 镂空 · 露肩 · 短裙 · 内衣轮廓 |
-| 2 | `explicit` | 明显裸露或透视 | 全裸 / 上裸 / 透视真露 / 半脱 · 法典场景 c1–c4、c7 |
-| 3 | `hardcore` | 性行为 / 道具 / 体液 / 束缚 | ⑫体位 + ⑬特殊主题 · 法典 c5、c6、c8、c10–c12、c14 |
-| 4 | `extreme` | 群体 / 极端插入扩张 / 极限体液 | 群体多人 / 双管齐下 / 悬挂拘束 · 法典 c9、c13 |
-| — | `any` | 不设上限 | 全库开放 |
+| `AnimaV6RandomPrompt`<br>**Anima 提示词随机生成（V6）** | AnimaWardrobeV6 | `nsfw_level` 档位<br>`seed` -1=每次重抽<br>`tag_cap` 标签数上限<br>`base_prob` 基准抽取概率<br>`disabled_sections` 关闭的段<br>`lock_fields` 锁定的字段<br>`force_role` 指定角色<br>`weights_json` 三层权重表<br>`extra_body` 手写补句<br>`appearance_follow` 外貌对齐<br>`selected_roles` **已选角色**<br>`big_breasts` 巨乳开关<br>`role_works` **限定作品 IP**（v3.10.0） | `text` 英文标签串<br>`report` 自检报告<br>`level` 实际档位<br>`cn_summary` 中文摘要 |
+| `AnimaV6PromptGrader`<br>**Anima 提示词分级审查（V6）** | 同上 | `text`（可接线上游） | `text` 透传 · `num` 档位数字<br>`level` 档位 key · `report` 明细 |
+| `AnimaV6PromptAssemble`<br>**Anima 提示词拼接台（V6）** | 同上 | `main` 随机结果<br>`supplement` 手写补充<br>`mode` / `max_level` | `text` |
+| `AnimaV6PromptCheck`<br>**Anima 提示词检查与修复（V6）**<br>（v3.8.0 新增） | 同上 | `text` 任意提示词<br>`level` 目标档位<br>`auto_fix` 是否自动修复 | `text` 修复后正文<br>`report` 检查 + 修复报告<br>`level` 目标档位 key<br>`num` 实际落档 |
 
-完整矩阵（段落 × 档位）与档位推算规则见 [docs/USAGE.md · 四、NSFW 分级标准](docs/USAGE.md#四nsfw-分级标准核心)。
+节点上另有四个按钮：`⚙ 打开随机面板` · `🔁 换种子` · `🎲 每次重抽` · `🧹 清空权重`。
 
-## 七、规模一览
+> **界面语言**：四个节点的显示名、全部控件名、下拉值都有中文（`locales/zh/nodeDefs.json`）。
+> 与造型台保持一致，`locales/en/` 也放中文 —— 这样无论浏览器语言是中文还是英文，
+> 界面都是中文。想改成英文界面，把 `locales/en/` 换成英文文案即可。
 
-| 项 | 数量 | 备注 |
+> **界面口径**：能在面板里配的项，节点上不重复外露（所以档位/段开关/权重都只在面板里）；
+> 动作类按钮保留在节点上。这条与 Krea2 系列插件是同一套规矩。
+
+---
+
+## 四、NSFW 分级标准（核心）
+
+沿用造型台已有的 **0–4 五级标度**，与 `AnimaNSFWGrader` 逐字对齐（有对拍测试钉住），
+另加一个 `不限`。数值越大越露骨，低档**先从候选池里排除**，不是抽完再筛。
+
+| 档 | key | 判定口径（画面里能看到什么） | 放开的内容 |
+|---|---|---|---|
+| **0** | `sfw` | 无任何暴露向内容 | ①–⑩ 段；⑥服装 / ⑦姿势 限安全子集 |
+| **1** | `suggestive` | 有暗示但不露 | 微距泳装 · 高开叉 · 镂空裁剪 · 露肩 · 短裙 · 内衣轮廓 · 湿度质感 |
+| **2** | `explicit` | 明显裸露或透视 | 全裸 / 上裸 / 透视真露 / 乳头 / 私处 / 内衣外露 / 半脱 · 法典场景 c1–c4、c7 |
+| **3** | `hardcore` | 性行为 / 性道具 / 体液 / 束缚调教 | ⑫体位与性行为段 + ⑬特殊主题段 · 法典场景 c5、c6、c8、c10–c12、c14 |
+| **4** | `extreme` | 群体 · 极端插入扩张 · 极端拘束装置 · 极限体液 | 群体多人 / 双管齐下 / 悬挂拘束 / 过量精液 等分类 · 法典场景 c9、c13 |
+| — | `any` | 不设上限 | 全库开放，等价于源脚本的「NSFW 模式」 |
+
+### 段落 × 档位开放矩阵
+
+| 段落 | 0 全年龄 | 1 擦边 | 2 成人 | 3 过激 | 4 极端 |
+|---|---|---|---|---|---|
+| ①–⑤ 主体 / 外貌 / 妆容 | ● | ● | ● | ● | ● |
+| ⑥ 服装 SFW | ● 安全子集 | ● | ● | ● | ● |
+| ⑦ 姿势 SFW（基础 / 手部 / 动作） | ● 安全子集 | ● | ● | ● | ● |
+| ⑦ 暗示姿势 `pose_risque`（v3.14.0） | ○ | ● 暗示 14 项 | ● 含擦边 22 项 | ● | ● |
+| ⑧ 镜头 / ⑨ 场景 / ⑩ 光影 | ● | ● | ● | ● | ● |
+| ⑪ 服装状态 NSFW | ○ | ○ | ● | ● | ● |
+| ⑫ 体位与性行为 | ○ | ○ | ○ | ● | ● |
+| ⑬ 特殊主题 | ○ | ○ | ○ | ● | ● |
+| ⑭ 法典场景 14 组 | ○ | ○ | ● c1–c4 / c7 | ● c5 c6 c8 c10–c12 c14 | ● c9 c13 |
+| ⑮ 自然语言补位 | ● | ● | ● | ● | ● |
+
+> ⚠️ 关于「擦边档」：`透视装 see-through` 本身判 **2 级**，所以 1 档的露出主要来自
+> ⑥ 段的微距泳装 / 仅围裙 / 浴巾 / 露肩 / 湿身，以及 ⑨ 段的更衣室 / 浴室场景。
+> 这是刻意收的口径，不是遗漏。
+
+### 档位是怎么算出来的
+
+三层叠加，顺序不能反：
+
+```
+最终档位 = max(判定表逐标签结果, 所在段的段下限, 逐选项上抬表)   →   再经人工校准表下调
+```
+
+- **判定表**：`anima_v4_nsfw.py`，从造型台 `wardrobe_rules.py` **逐字切片**而来，
+  33 个常量 + 函数全部源码级对拍（`tests/check_nsfw_parity.py`）。
+- **段下限**：`anima_v4_overrides.SECTION_FLOOR`。⑪⑫⑬⑭ 是 NSFW 专用段，
+  段内任何内容都不应出现在低档。**只升不降**。
+  没有它就会漏：判定表只看标签、看不到字段，`clitoris`（阴蒂）、`after sex`（事后余韵）、
+  `red velvet` 这类词不在表里 → 判 0 档 → SFW 档把它们抽出来。
+- **逐选项上抬**（v3.8.0 新增）：`anima_v4_overrides.LEVEL_RAISE`，**只升不降**，
+  精确到 (字段, 选项) 且必须写理由。补的是"判定表**没收录**这个词"的盲区 ——
+  例如第一人称视角扩展词条里的 `pov crotch`（判定表只认 `crotch cut`，单写 `crotch` 判 0）、
+  `pov breasts` / `pov legs`。没有它，SFW 档会把「第一人称下体视角」抽出来。
+  ⚠️ 能被判定表正确判定的**不要**登记在这里（如 `pov, fellatio` 由 `fellatio` 直接判 3 档）。
+- **人工校准下调**：`anima_v4_overrides.LEVEL_DEMOTE`，**只降不升**，同样精确到
+  (字段, 选项) 且必须写理由。目前只有 2 条（`wet hair` 系列：判定表的 `^wet `
+  模式本意是抓 `wet clothes`，在「头发」段属于误命中）。
+
+> ⚠️ 两张校准表的 (字段, 选项) 集合**不相交**，且有基线钉住
+> （`tests/check_v3_repair.py` ⑥）；选项原文写错字段名会**静默失效**，也在同一处钉住。
+>
+> ⚠️ 哪一条在哪个档位能用，面板上按**段内是否还有 ≤ 当前档的选项**判定 ——
+> 不用「段最高档」判。后者在段里混入分档词条后会误标（v3.8.0 给「视角」加了
+> `pov crotch`(L2)、`pov, fellatio`(L3) 之后，⑧镜头段最高档被抬到 3，
+> 全年龄档就会被打上「本档不参与」，而该段 16 条全年龄词条照样在抽）。
+
+---
+
+## 四之二、角色库与角色选择（v3.1.0 引入 · v3.2.0 起是**唯一**的角色入口）
+
+> **v3.2.0 起「词库与权重」页不再提供角色权重。**
+> 角色的选择完全由本页签接管（点卡片 = 抽取概率 100%）。
+> **正文不写作品 IP 名**（v3.18.6）：选中/抽到 `hu tao, genshin impact` 时，正文只写 `hu tao`。
+> 例外是**重名角色**（库里 109 组同名跨作品，如 `fubuki` 分属 3 部）——
+> 那类保留完整 trigger，否则会被画成另一部作品里的同名角色。
+> `state.role` 与报告里的 `role_full` 仍是完整 trigger（外貌对齐与自检 F10 靠它查表）。
+>
+> 优先级：**手填角色 > 角色库已选 > 未选则按「人数构成」自动抽**。
+> 这样出图必定有角色，也不会再出现「我明明点了角色，却被权重静默否决」。
+
+### 未选角色时：人数组合决定角色数（v3.3.0）
+
+没选任何角色时，**先由 `count`（人数构成）抽出一个组合，再按组合抽对应数量的女性角色**：
+
+| 人数组合 | 抽几位女性 | 男性怎么办 |
 |---|---|---|
-| 词条 | 15 段 / 57 字段 / **1139** 个选项 | 五级档位逐条标注 |
-| 角色 | **2432** 位 | 取自公开 tag 统计，`tests/check_v3_chars.py` 持续盯合规 |
-| 场景搭配 | **782** 条 | sfw 263 / pose 96 / near 63 / nsfw 107 / art 153 / weapon 100；随机池 424 + 手动 358 |
-| 服装库 | **167** 套 | 11 类，含 NSFW 38 套；L0 84 / L1 36 / L2 21 / L3 18 / L4 8 |
-| 角色服装预设 | **2800** 套 / 覆盖 2434 位 | 其中 297 位有多套；启用后 13 个服装字段全闭麦，整套接管且权重最高 |
-| 角色缩略图 | **2432** 张 | 160×160 webp，与角色库 1:1 |
-| 场景预览图 | **562** 张 | 长边 440 webp，只挂 L0 场景（562/562 全覆盖） |
-| 服装预览图 | **120** 张 | 247×440 webp，只挂 L0 + L1 套（84 + 36 全覆盖） |
-| 面板页签 | 8 个 | 权重 / 角色 / 服装 / 场景 / 姿势 / 艺术 / 武器 / 特写 |
-| 测试 | `run_all` 31 项 + UI 冒烟 687 条 | 全绿；基线见 [docs/MAINTAINERS.md](docs/MAINTAINERS.md#五测试基线只增不减--全部-0-失败) |
+| 单人少女 / 单人熟女 | 1 | — |
+| **一男一女**（`1girl, 1boy, hetero`） | 1 | count 里的 `1boy` 承担 |
+| **双女**（`2girls, yuri`） | 2 | — |
+| **一女多男**（`1girl, multiple boys, group sex`） | 1 | count 里的 `multiple boys` 承担 |
+| **多人群交**（`multiple girls, orgy`） | 3 | — |
 
-## 八、常见问题
+- ⚠️ **男性只用通用标签**（`1boy` / `multiple boys`），**不指定具体是谁** ——
+  角色库 2687 位**全是女性**，没有男性角色可指。这是刻意的口径。
+- ⚠️ 组合本身受**档位闸门**约束：`双女`是 L2、`一女多男`/`多人群交`是 L4，
+  所以低档抽不到它们（这是原有的分级，不是新加的）。
+- ⚠️ 未选角色时**不改写**人数标签 —— 人数是抽出来的组合，角色只是填进角色位。
+  早先版本在这里无条件改成 `1girl, solo`，把所有组合都压成了单人，那是 bug。
 
-**节点列表里搜不到？** 看控制台启动日志。最常见是目录被改了名、或套了一层同名目录。
+### 巨乳开关（v3.3.0 · 面板最底部）
 
-**档位选了 `sfw` 还有擦边？** 已知偏差在**湿发**：约 19% 的 SFW 输出会被造型台判成 2 档，
-根因在判定表的 `^wet ` 模式，不是闸门漏了。
+面板**最底部**有一条独立状态栏，里面是「巨乳」勾选框：
 
-**同一个 `seed` 结果不同？** 服务端全局状态也参与抽取（当前启用的服装套、角色预设覆盖、
-场景覆盖、收藏）。改代码必须重启 ComfyUI。
+- 打开后 `figure`（身材轮廓）必定为 **`huge breasts`**，在正文里稳定出现
+- 优先级**高于**角色外貌对齐与任何权重（显式开关 > 官方设定 > 偏好权重）
+- 标签是词库里已有的「巨乳」条目，判定表里是 **L0** —— 任何档位都能开
+- 状态存在节点控件 `big_breasts`，**随工作流 JSON 保存**，关掉面板也不丢
 
-**双女出现两个一模一样的角色？** `duo_role_fill` 被关掉了，v6.6.0 起默认开。
+### 规模与来源
 
-**角色库里没有头像？** 缩略图 2432 张是随仓库分发的，正常 clone 就有。
-缺图多半是浅克隆（`--depth`）或手动删过 `presets/thumbs/`，跑
-`<ComfyUI>/python_embeded/python.exe tools/fetch_character_thumbs.py` 重抓即可。
-
-**点了标题栏的画幅按钮，出图尺寸没变？** 面板只写 `XB_ImageParamsMaster`，
-没有它才退到 `EmptyLatentImage` 的宽高控件 —— 宽高若由别的节点供给，面板改不到，
-此时状态条会写明"未找到宽高节点"。另外套用场景只按推荐方向选**比例**，
-`9:16` 这类数值不写进工作流里的自定义尺寸。
-
-**场景 / 服装卡片上没有预览图？** 预览图**只挂安全档**：场景到 L0、服装到 L1，
-L2 及以上一张都没有（这是刻意的，不是缺图）。若连 L0 也没图，多半是浅克隆漏了
-`presets/scene_thumbs/` 或 `presets/outfit_thumbs/`。
-
-**启用了角色官方服装，场景推荐的衣服还是赢？** v6.30.0 起不会了 —— 官方预设启用后
-拥有最高权重，场景那一句描述衣服的文本会被清掉。只有两种场景例外：**裸体场景**
-（`completely nude` / `topless` / `bottomless` / `nude with accessories only`）与
-**衣物本身就是主体的场景**（丝袜组 / 鞋跟特写 / 换装中 / 掀裙，约 20 条白名单）。
-刚升级的话记得重启 ComfyUI：服装启用态是**服务端全局状态**，旧进程里还是老判据。
-
-其余 FAQ 见 [docs/USAGE.md · 八、常见问题 FAQ](docs/USAGE.md#八常见问题-faq)。
-
-## 九、文档索引
-
-| 文档 | 内容 | 什么时候看 |
-|---|---|---|
-| [docs/USAGE.md](docs/USAGE.md) | 安装配置 / 节点 / **参数全表** / 档位 / 权重 / 示例 / **35 条 FAQ** / 限制 | 装、用、排错 |
-| [docs/OVERVIEW.md](docs/OVERVIEW.md) | 17 个功能模块的**设计动机与硬约束** | 想知道"为什么这么设计" |
-| [docs/MAINTAINERS.md](docs/MAINTAINERS.md) | 目录数据流 / HTTP 路由 / 改哪里 / 测试基线 / **开发纪律** | 改代码之前必读 |
-| [docs/CHANGELOG.md](docs/CHANGELOG.md) | v3.0.0 → v6.30.0 逐版变更 | 想知道某个机制的由来 |
-| [docs/LoRA使用指南.md](docs/LoRA使用指南.md) | 配套 LoRA 的用法与搭配 | 接 LoRA |
-| [tests/](tests/) | 全套基线测试（`python tests/run_all.py`） | 想验证改动 |
-
-## 十、兼容性与已知限制
-
-- **与 `Comfyui-Anima-Wardrobe`（造型台 v2.x）可同时安装** —— 类名、分类、路由全部分开。
-- **旧工作流无需迁移** —— V5/V4/V3 的类名与路由保留为别名。
-- **新增控件一律追加在 `optional` 末尾** —— 放 `required` 会让老 API 工作流整张输出被丢弃。
-- **角色库不含男性**（可能有边界漏网，`tests/check_v3_chars.py` 持续盯）。
-- **角色中文名覆盖率 61%** —— 剩下 39% 在公开图库里确实没有中文别名，显示英文原名。
-- **场景库 / 服装库的「启用」与「池化」都是全局状态** —— 不是节点参数，批量出图前要确认。
-- **预览图与数据解耦** —— 图存在 `presets/scene_thumbs/` 与 `presets/outfit_thumbs/`，
-  重建场景库 / 服装库不会抹掉它们，补图也不用重跑建库脚本。
-- **未上架 ComfyUI Registry**。
-
-## 十一、署名与来源
-
-| 角色 | 说明 |
+| 项 | 值 |
 |---|---|
-| 作者 | 灵冻不冻 · [B 站主页](https://space.bilibili.com/516891894)（插件使用教学视频与版本更新进度都在这里） |
-| 上游脚本 | 「ANIMA提示词生成器.html」—— 作者：**飞蓬**，已声明授权开源 |
-| 同源组件 | `anima_v4_nsfw.py` 由本系列造型台的 `wardrobe_rules.py` 逐字切片而来 |
-| 角色标签规范 | 遵循 Anima 模型官方写法：小写、空格代替下划线 |
-| 角色缩略图 | **随本仓库分发**（2432 张 / 与角色库 1:1）：作者本地用 Anima 出图裁切生成，160×160 webp，仅作面板识别对照 |
-| 场景 / 服装预览图 | **随本仓库分发**（562 + 120 张）：同一台机器本地出图裁切，**只含 L0 / L1 安全档**，L2 及以上一律不出、不转存 |
+| 角色 | **2383 位女性角色** |
+| 作品 | 288 个 IP，按角色数排序 |
+| 保底作品 | 绝区零 / 崩坏：星穹铁道 / 胜利女神：妮姬 / 鸣潮 **只收「可玩女性角色」**（NPC / 怪物 / 邦布 / BOSS 全剔），不占人气名额 |
+| **可玩角色白名单** | 四个保底作品**全部登记** —— 三家走 **danbooru 官方角色列表页**（可一键重生成），鸣潮走人工名单，见下 |
+| **角色形态** | 官方异格 / 限定皮肤**各自成条**（如「秧秧·玄翎」「心·月狐形态」「千咲·蜜桃帕菲」），见下 |
+| 中文名 | **一律简体**（wiki 默认变体常是繁体，构建时统一转换） |
+| 排序 | 按人气（同人投稿数）降序 |
+| 排除 | 宝可梦系列 · 男性角色（wiki 代词 + 官方特征 tags + **`1girl`/`1boy` 共现**三重判定） |
+| 图片 | 每位一张 160×160 webp 缩略图（**2363 张 / 10.2 MB，覆盖 99.2%**） |
 
-本项目在其基础之上做的是**工程化重写**：拆成 ComfyUI 节点 + 常驻面板，
-加入档位闸门、三层权重、角色库、场景搭配库、成品自检与自动修复。
+数据来自三条腿，缺一不可：
 
-上游授权状态以原作者声明为准。本仓库自 2026-11-24 起按 **PolyForm Strict 1.0.0** 发布，此前版本仍为 GPL-3.0（不撤回）。完整来源声明与授权条款见 [NOTICE.md](NOTICE.md)。
+1. **造型台基线** `Comfyui-Anima-Wardrobe/presets/character_pool.json`
+   7999 条里筛出女性，自带作品 / 人气 / 发色瞳色 / 官方特征 tags。
+   ⚠️ 但它对新生代作品**严重欠覆盖**，而且把星穹铁道的角色错标成 `honkai (series)` 大类
+   （构建时会用白名单反查修正 —— 见下）。
+2. **safebooru 补全** —— `danbooru.donmai.us` 国内不可达，safebooru 是它的 SFW 镜像、
+   同一套 API。按作品枚举 + **按白名单直查**（见下），所以产出的 tag 一定能被 danbooru 认得。
+3. **源 HTML 的 221 条** —— 中文名人工核准过，优先级最高，并保留 APPEAR 外貌表。
 
-## 许可证
+### 可玩角色白名单（v3.13.0）
 
-**[PolyForm Strict 1.0.0](LICENSE)** © 2026 灵冻不冻 · 本项目按「原样」提供，不附带任何担保。
-生成内容及其用途由你自行负责。
+safebooru 是按「这个作品下**所有** character tag」枚举的，里面混着 NPC / 杂兵 /
+声骸 / 邦布 / 周本 BOSS。实测绝区零枚举出 **279** 个基础 tag，其中可玩角色
+只有 **52** 位。
 
-- ❌ **禁止商业使用** —— 需事先取得作者书面许可。
-- ❌ **禁止二次包装与再分发** —— 无论是否修改。
-- ✅ 个人非商业使用、修改源码自用；保留完整署名前提下做非商业分享。
-- **历史版本**（2026-11-24 之前）仍按 **GPL-3.0** 授权，不因本次变更而撤回。
-- 商业 / 二次开发 / 转载授权 → [B 站私信](https://space.bilibili.com/516891894)。
-- 完整条款与来源声明见 [NOTICE.md](NOTICE.md)。
+⚠️ **程序分不出来**：danbooru 把 NPC 与可玩角色**都标成 character 类**；
+`1girl` / `1boy` 共现只能剔**男性**，区分不了「女性 NPC / 女性 BOSS」和
+「可玩女性角色」（实测 `hecate`（BOSS）90% 1girl，比很多真角色还高）→ 只能维护名单。
+
+#### 名单从哪来
+
+| 作品 | 来源 | 条数 |
+|---|---|---|
+| 绝区零 / 崩坏：星穹铁道 / 胜利女神：妮姬 | **danbooru 官方「角色列表」wiki 页**的 *Playable characters* 区块 | **52 / 67 / 199** |
+| 鸣潮 | 人工整理（Game8 的 "All Playable Characters"） | 46（+ 19 形态皮肤） |
+
+三作品的名单在 `tools/playable_roles.json`；鸣潮的 46 条量小，留在
+`build_characters.py` 的 `PLAYABLE_ROLES` 里。
+
+```bash
+python tools/build_playable_roles.py          # 游戏出新角色后一键重生成
+python tools/build_playable_roles.py --check  # 对拍（上游列表页动过没有）
+python tools/build_playable_roles.py --list   # 打印当前名单
+```
+
+**过滤口径**：只收**女性** · 剔**非人类单位**（邦布 / 宠物 / 召唤物 / 武器 / 机械）·
+**收**联动角色（妮姬 × PERSONA / Nier / 电锯人 / Re:Zero / EVA 等，共 21 条）。
+
+⚠️ **非人类只能人工列**：wiki 正文里「her companion」/「her weapon」太常见，
+用关键词筛会把 133 个真角色误伤（星见雅的 wiki 里就有 `katana` / `tail`）。
+
+#### ⚠️ 四个踩出来的坑（动这条链路前必读）
+
+**① 三家的角色 tag 在 danbooru 上大多 📌 不带作品后缀**
+
+`ju_fufu` / `hoshimi_miyabi` / `claret_flint` 才是正牌，而
+`ju_fufu_(zenless_zone_zero)` 只是个 **NPC 空壳**。光靠 `*(zenless_zone_zero)`
+枚举**永远拿不到真角色**，枚举出来的全是空壳。所以 `fetch_work_tags()` 里
+专门加了「按白名单直查」这条腿。
+
+**② 去重逻辑会把正牌角色挤掉**
+
+原去重规则是「同作品下存在 `xxx_(作品)` 就丢弃裸名 `xxx`」—— 对这三家**正好反了**
+（裸名才是正牌）。加了白名单豁免。**这就是 v3.12.0 之前「最新角色一个都收不进来」的真因。**
+
+**③ safebooru 的 `search[name]` 多参数只认最后一个**
+
+`?search[name]=a&search[name]=b` **只返回 b**，前者静默丢数 → 白名单 tag 全变
+「零人气」再被剔掉。只能一个个查（带磁盘缓存 + 并发）。
+
+**④ 造型台的 `work` 是粗分类**
+
+崩铁角色被塞进 `honkai (series)`，跟 `TARGET_SLUGS` 的 key 对不上 →
+会**绕过白名单过滤**（实测 `pom-pom` 就是这么漏进来的）。`_allow_of()` 依次试
+`tag 反查表` → `work` → `work_tag`，命中后还会把 `work` **修正**成规范作品名
+（`bronya_rand` 就是这么归回崩铁的）。
+
+- 作品**登记在表里** → 只收表里的 tag（外加 `FORM_VARIANTS` 的形态/皮肤）
+- 作品**不在表里** → 保持原行为（全量收），**不影响其它 285 个作品**
+- ⚠️ 只登记**女性**；男性一律不登记（`wise` / `dan_heng` / `anton_ivanov` 等）
+
+### 中文名（v3.12.0 起一律简体）
+
+中文名从 wiki 抓，而 wiki 的默认变体常常是**繁体**（实测 2879 条里 132 条带繁体字：
+`龍驤` / `雪風` / `愛彌斯` / `卡提希婭`）。构建时统一过一遍 `to_simplified()`：
+
+- 装了 `zhconv` 就全量转换；没装则退回**内置 167 字兜底表**（覆盖本库实际用到的字）
+- 另有 `ZH_FIX` 人工校正表，压过所有来源 —— 因为 `pick_zh()` 偶尔会从 wiki 的别名
+  列表里挑到**不是名字**的东西（实测 `iuno` / `augusta` 抓到过 "鸣潮日月组" 这种分类名，
+  `sigrika` / `sanhua` 抓到过带作品名前缀的写法）
+
+### 角色「形态」机制（v3.12.0）
+
+danbooru 的变体 tag 一律写成 `角色_(名字)_(作品)`，**形态与皮肤写法完全一样**：
+
+```
+yangyang_(xuanling)_(wuthering_waves)        ← 3.5 三星→五星形态（要收）
+changli_(laurel_nymph)_(wuthering_waves)     ← 限定皮肤（要收）
+jane_doe_(zenless_zone_zero)_(swimsuit)      ← 同人换装变体（不要）
+```
+
+程序分不出来，所以 `build_characters.py` 里有一张**人工白名单** `FORM_VARIANTS`：
+
+- 基础 tag 照收（`canonical_of` 过滤）→ 变体**只放行白名单里的**
+- 白名单命中时，中文名用表里写的（wiki 抓不到这些形态名）
+- ⚠️ **加新条目的规矩**：key 必须与 danbooru **一字不差**（含 `_(作品)` 后缀）；
+  **男角色的变体不要加**（`male_rover_(perpetual_spark)` 就刻意没加）
+- ⚠️ 一旦放开全局规则，288 个作品的历史换装/同人变体会**全部**涌进来
+  （角色数 2879 → 4000+，大量污染）—— 所以**只走白名单，别动 `canonical_of`**
+
+鸣潮当前登记 **19 条**：13 条官方异格（秧秧·玄翎 / 心·月狐+明照 / 艾梅斯三形态 /
+赞妮·炎狱 / 德妮娅·崩解 / 散华·驱邪 / 琳奈·佣兵 / 弗洛洛·奥斯蒂娜 / 秧秧·鸟形态 /
+女漂泊者·永焰）+ 6 条限定皮肤（千咲·蜜桃帕菲 / 琳奈·薄荷 / 珂莱塔·夏日 /
+长离·桂冠宁芙 / 今汐·桃夭 / 茉宁·绒梦）。
+
+### 角色浏览器（面板 → 「角色库」页签）
+
+- **默认按人气排行**展示，卡片带缩略图 + 中文名 + 英文名 + 人气值
+- **点作品 IP 一键筛选**该作品下所有角色（★ 标记的是保底收录的目标作品）
+- **关键词搜索**：中文名 / 英文名 / tag / 作品名 都能搜
+- **点卡片即选中**（抽取概率 100%），再点一次取消
+- **🎲 按当前筛选随机抽角色**（v3.8.0）：候选池 = 当前的「作品筛选 + 关键词 + 收藏视图」
+  结果；位数可选（1–6），抽到的角色**追加**进「已选角色」（与手动点卡片同一语义），
+  想换一批先点「清除已选角色」。抽的是**角色 tag**，而 `selected_roles` 随工作流保存
+  → **"抽到谁"是可复现的**，所以这个功能不新增任何节点控件、不需要工作流迁移脚本
+- **🔁 随机池**（v3.10.0）：把作品 IP 加进池子，**每跑一次自动换人**。见下节
+- **🚫 不指定角色**（v4.1.0）：勾上 = 这一抽**一个角色都不抽**，人物长相（发色 / 瞳色 /
+  体型 / 发型 / 五官）全部按**词库权重**随机 —— 就是"没有 IP 的纯词库人物"。
+  它是**模式开关，压过一切**：手填角色与已选角色都让路，但**一个字都不销毁**，
+  报告里写明"本次为什么没生效"，取消勾选立刻恢复。状态存在节点控件 `role_pick` 里
+  （随工作流保存、预演与实跑同参），节点界面上隐藏，入口只有面板这一个。
+  ⚠️ 发色 / 瞳色受 `base_prob` 门槛约束，**不是每张都有**；想让它们必现就把该字段
+  权重拉到 3.0。
+
+### 两种模式：抽一次固定 vs 每次自动换（v3.10.0）
+
+角色的两条路径**语义不同**，面板上分成两块，不要混：
+
+| | 🎲 抽一次就固定 | 🔁 随机池（每次自动换） |
+|---|---|---|
+| 落到哪个控件 | `selected_roles` | `role_works` |
+| 语义 | **这一次出图要用的角色** | **从哪个作品范围里每次重新抽** |
+| 什么时候抽 | 你点 🎲 的那一刻（面板里） | **每次运行**（引擎里） |
+| 换人 | 不换，除非你再点一次 | `seed = -1`（默认）时**每次排队都换** |
+| 可复现 | 天然可复现 | 固定 `seed >= 0` 时同样逐字节可复现 |
+| 怎么用 | 点作品筛选 → 点卡片 / 🎲 抽 | 点作品筛选 → **＋ 加入随机池**（可加多个） |
+
+**优先级**（自上而下，先命中者胜）：⓿ `role_pick = False`（「🚫 不指定角色」，
+**压过一切**）→ ① `force_role` 手填 → ② `selected_roles` 已选
+→ ③ `role_works` 随机池 → ④ 全库随机。①② 是"用户显式指定"（写进 `role` 字段、
+会改写人数标签）；③④ 是"自动随机"（**不改写**人数标签，人数由 `count` 组合决定）。
+
+面板上如果同时有「已选角色」和「随机池」，会明确提示**已选角色优先** —— 否则用户会
+以为"我加了池子它却不换人"。
+
+**随机池认三种写法**：作品 slug（`zenless_zone_zero`）、英文名（`zenless zone zero`）、
+中文名（`绝区零`）；多个用 `|` 或逗号分隔。**认不出的写法不会报错**，只在报告里提示
+（老工作流里可能是别的写法，报错会让整张图跑不起来）；池子在该档位下为空时**回退全库**
+并写明原因 —— 绝不静默回退。
+
+> ⚠️ 池子**只从角色库（2687 位）里取** —— 与面板的作品筛选同一口径。源 HTML 里那
+> 221 条角色若不在角色库里（构建时被剔掉的男性 / 非女性判定），就没有作品归属，
+> IP 过滤时会排除在外（全库随机时仍可抽到）。
+>
+> ⚠️ **抽取是纯随机、不做"避免连续重复"**：池子几十到两百多人时，相邻两次抽到
+> 同一位的概率 = 1/池大小（正常可接受）。要绝对不重复就得记录上一次结果到用户数据里，
+> 代价是破坏"同 seed 同结果"这条承诺 —— 不值当。
+>
+> ⚠️ **动了控件个数**：`role_works` 是第 13 个控件，老工作流请跑一次
+> `python tools/fix_workflows_v303.py --dry` 看影响面，再决定是否 `--inplace`。
+- **已选角色以 chips 展示**，可单独移除，也可「清除已选角色」一键清空
+- **卡片右下角 ✎ 编辑**、**顶部 ＋ 添加角色** —— 见「四之五、角色编辑与自定义角色」
+- 缩略图加载失败时退化成**首字母色块**，不会留破图、也不会卡住浏览
+
+> ⚠️ **预演与实跑现在完全一致**（v3.8.0 修）：面板的「🎲 全部随机（预演）」过去
+> **没把 `selected_roles` / `lock_fields` 发给后端**，于是"选了角色点预演"看到的是
+> 全库随机抽的结果，而真正跑工作流按已选角色走 —— 两边对不上。
+> 现在这两个字段一起发，与「面板与工作流共用同一套引擎」的承诺对齐。
+
+### 选中角色 → 人数标签自动联动
+
+| 选中数 | 档位 ≤ 擦边 | 档位 ≥ 成人 |
+|---|---|---|
+| 1 位 | `1girl, solo` | `1girl, solo` |
+| 2 位 | `2girls, multiple girls` | `2girls, yuri` |
+| 3 位以上 | `multiple girls`（多人群像） | `multiple girls`（多人群像） |
+
+> ⚠️ **为什么双人要看档位**：`yuri` 在判定表里是 **2 档**内容（「百合」分类）。
+> 全年龄/擦边档写 yuri 会凭空越档 —— 那是本插件最核心的承诺。
+> 所以低档用中性的 `2girls, multiple girls`。
+
+三条硬规矩：
+
+1. **选中即 100% 抽取**，且**不受权重影响** —— 用户显式点了角色，这一条压过
+   「字段权重 0」。真不想用就点「清除已选角色」。
+2. **2 位以上不做外貌对齐**：两个人各有各的官方发色，强行对齐其中一位是错的
+   （角色 tag 本身已经带足特征）。
+3. **2 位以上会清空单人向的 NSFW 字段**（体位 / 高潮 / 体液 / 特殊主题），
+   否则会出现「一个人摆着双人体位」的自相矛盾。
+
+### 重建角色库
+
+```bash
+# ① 构建角色库（联网，约 30 分钟；有缓存，可中断续跑）
+python tools/build_characters.py
+
+# ② 抓缩略图（需要 Pillow → 用 ComfyUI 的内嵌 Python）
+S:/AI_workV5/python_embeded/python.exe tools/fetch_character_thumbs.py
+# 也可以先小批量试：--limit 20 / --only-work zenless_zone_zero / --force
+
+# ③ 验证
+python tests/check_v3_chars.py            # 离线：结构 + 合规 + 覆盖
+python tests/check_v3_chars.py --net      # 额外抽查标签在 safebooru 真实存在
+```
+
+> ⚠️ **safebooru 的 WAF 专门拦浏览器 UA**：同一个 URL，`curl` 默认 UA → 200，
+> Chrome UA → **403**。工具里刻意用 `curl/8.4.0`，别"好心"改回浏览器 UA。
+
+---
+
+## 四之三、收藏（⭐）
+
+收藏是**长期标记**，与「已选角色」是两个独立维度：
+
+| | 收藏 ⭐ | 已选角色 |
+|---|---|---|
+| 含义 | 我常想用的角色 | 这一次出图要用的角色 |
+| 保留在哪 | 插件目录（跨会话） | 工作流 JSON |
+| 是否影响出图 | 不直接影响 | 直接决定 |
+
+- 每张角色卡片**右上角**有 ⭐ / ☆，点一下收藏、再点取消
+- 作品列表顶部有「**⭐ 我的收藏 (N)**」一行，与「全部作品」并列，点它只看收藏
+- 收藏为空时该行置灰，点进去给明确空状态提示
+- 收藏存在 `presets/user_favorites.json` —— 可备份、可随插件分享
+- ⚠️ 点 ⭐ **不会**顺带把角色选中（已 `stopPropagation`）
+
+## 四之四、预设（保存 / 一键恢复）
+
+把当前这一整套配置存下来，随时切回去。
+
+- **存什么**：档位 + 三层权重 + 段开关 + 已选角色 + 标签上限 + 基准抽取概率
+  + 外貌对齐 + 手写补句 + 手填角色
+- **不存 seed**：seed 代表"复现某一条预览"，是一次性的；存进预设会让
+  「加载预设」变成「每次都出同一张」，那不是这个功能该有的语义
+- **入口**：右列「设置」区下方的「预设」小节 ——
+  下拉选择 + 📥 应用 / 🗑 删除（两步确认）/ 输入名称 + 💾 保存当前配置
+- **存在哪**：`presets/user_presets.json` —— 可备份、可随插件分享给别人
+- ⚠️ 读请求可能比写操作**更晚**返回、且带的是旧快照 → 写操作会作废在途的读。
+  不设防的话会出现「删掉的预设又冒出来」（冒烟抓到过）
+
+## 四之五、角色编辑与自定义角色（v3.4.0）
+
+角色库不再只读：内置角色可以改，也可以添加自己的角色。
+
+### 为什么另存一层，而不是直接改角色库文件
+
+`presets/anima_v4_characters.json`（2687 位）是 `tools/build_characters.py` 的
+**联网重建产物** —— 重跑一次就把手改内容全冲掉。所以用户的新增/编辑一律落在：
+
+| 文件 / 目录 | 存什么 |
+|---|---|
+| `presets/user_characters.json` | `edits`（按内置 tag 的字段覆盖）+ `custom`（自定义角色整条记录） |
+| `presets/user_thumbs/` | 用户上传的预览图（**刻意与 `presets/thumbs/` 分开**：抓图脚本会遍历 `thumbs/` 清理不合格图，用户图放那儿会被误删） |
+
+合并顺序：**内置 2687 → 套用 edits → 追加 custom**，且会**重算 `works.count`**。
+三个消费方同时看到合并结果：面板 `/characters`、`role` 随机候选池、外貌自动对齐。
+
+### 能改什么
+
+| 可改 | 说明 |
+|---|---|
+| **角色标签（trigger）** | 真正进提示词的那串（如 `hatsune miku, vocaloid`）。只收英文小写，≤120 字符 |
+| **中文名** | 留空即回退内置值 |
+| **作品** | 下拉现有作品，或直接输一个新的（会自动补一行作品） |
+| **预览图** | 本地上传 PNG / JPG / WEBP（≤2MB，保存时缩到 160px） |
+| **特征标签（tags）** | 角色的官方特征标签列表（如 `long hair` / `aqua eyes`）。逐行增删改 + 一键恢复内置（v3.5.0，见下） |
+
+⚠️ **角色 tag（slug）不可改**：它是 `char_index` 的键、也是图片文件名，改它等于
+"删掉再造一个"。已保存工作流里的 `selected_roles` 存的是 **tag**、靠 `char_index`
+展开成 trigger —— 所以**改 trigger 不会让老工作流失效**，只改 tag 才会。
+
+### ⚠️ 特征标签是怎么进正文的（v5.4.1 修复）
+
+这一节很关键 —— 写对了标签却"出图没反应"，九成是通道问题。
+
+角色特征有三条通道：
+
+| 通道 | 采纳什么 | 谁在用 |
+|---|---|---|
+| `appearance_for()` | **只认三类**：含 `hair` 的、含 `eyes` 的、胸部五档（`large breasts` 等），且**各只取第一条** | 所有角色 |
+| `char_feat_table()` | 词库外标签（`pointy ears` / `visor` / `fin ears`…） | **只有 58 条内置角色有预生成表** |
+| `_custom_tags_extra()`（v5.4.1 新增） | 自定义角色（`src=="user"`）里**没有槽位可落**的标签 | 你手建的角色 |
+
+**v5.4.1 之前**，第三条通道不存在 —— 自定义角色的 `fin ears` / `chubby` /
+`blue scales` 全部被静默丢弃，实测 12 条标签只有 2 条（发色 + 瞳色）进正文，
+所以自建角色出图"看着像，但认不出"。现在这些标签会走 `body_extra`
+（标签区末尾、自然语言句之前），**拼 `tail_extra` 是错的**：那里排在
+`scene_nl` 之后，T5 会当散文读，权重掉一截。
+
+两条附带纪律：
+
+- **发色 / 瞳色必须排在同类词前面** —— `appearance_for()` 只取第一条含
+  `hair` / `eyes` 的标签。`gradient hair` 写在 `purple hair` 前面，主发色就会变成
+  "渐变"这种没信息的词。
+- **人数词与胸部词不会进 extra**（`1girl` / `solo` / `large breasts` …）：
+  前者由 `count` 字段管、后者由 `figure` 字段管，重复塞进去只会让正文出现两遍。
+- 内置 2330 条角色（wardrobe / safebooru / manual）**零影响**，判据是 `src == "user"`。
+
+### 把自定义角色「并进内置库」（v5.4.3）
+
+`user_characters.json` 的 `custom` 是**覆盖层**，好处是不动产物、随时可删；
+代价是重装/清理插件时容易丢。想让角色彻底变成"内置角色"（不再带自定义角标、
+删除走内置的 tombstone 流程），可以用 `_tmp_add_scenes/merge_custom_into_builtin.py`
+一次性并入。**必须写四处，少一处就出问题**：
+
+| 文件 | 写什么 | 漏了会怎样 |
+|---|---|---|
+| `presets/anima_v4_characters.json` | 角色记录（`src: manual`）+ 补作品行 + **重算 `works[].count`** | 立即不生效 |
+| `tools/manual_characters.json` | 同样的记录（构建**源表**） | 下次 `build_characters.py` 重跑，角色全消失 |
+| `presets/char_feat.json` | 每位的 `extras` + **`"body": true`** | `src` 不再是 `user` → 兜底通道失效 → `fin ears` / `chubby` 又被丢 |
+| `presets/user_characters.json` | 从 `custom` 删掉（`edits` 保留） | 角色库出现两份 |
+
+⚠️ `"body": true` 是 v5.4.3 新增的标记位：内置角色默认走 `tail_extra`
+（排在 `scene_nl` 之后会被 T5 当散文读），只有标了 `body` 的走 `body_extra`
+（标签区末尾、句子之前）。不标就从"标签区"掉到"散文区"，权重明显变弱。
+
+### 把几个角色做成一个「作品合集」（v5.4.2）
+
+想让自建角色在左侧作品列表里有一个**自己的入口**（点一下右侧只剩这几位），
+不用改前端 —— 把它们的**作品字段填成同一个名字**就行：
+
+1. 逐个编辑角色，作品填 `ai assistant`（或任何库里没有的名字）；
+2. 想让它显示中文（而不是英文原名），在 `anima_v4_rules.py` 的
+   `WORK_ZH_HINT` 里加一行：`"ai assistant": "AI 拟人"`；
+3. 重启 ComfyUI（`WORK_ZH_HINT` 是代码常量，进进程缓存）。
+
+合并层会自动补一行作品、**重算 `works[].count`**（不做这步，前端"点作品 →
+卡片数 == count"的断言会红）。左侧就会出现 **「AI 拟人 · 7」**。
+
+顺手把预览图也做掉：把图裁成 **160×160 方形 webp** 放到
+`presets/user_thumbs/<角色tag>.webp`。卡片是 `aspect-ratio:1/1; object-fit:cover`，
+所以**必须方形**；直接缩整张竖图会把脸缩到看不出来。
+
+### 怎么用
+
+- 每张卡片**右下角**有 **✎**：点开编辑弹窗（中文名 / 作品 / 角色标签 / 预览图 / 特征标签）
+- 角色库顶部有 **「＋ 添加角色」**：新增自定义角色（添加后列表会自动筛选到它，
+  不然新人气为 0 会沉到很后面）
+- 自定义角色带**「自定义」角标**；弹窗里给 **🗑 删除角色**（两步确认）
+- **内置角色也能删**（v3.18.6）：弹窗里给 **↺ 恢复默认** + **🗑 删除角色**；
+  删除会把完整记录先写进 `presets/_retired/anima_v4_characters.removed.json`（tombstone，
+  想找回就往里翻），再原子写回 `anima_v4_characters.json`。
+  ⚠️ 重跑 `tools/build_characters.py` 会重建整个库 → 被删的会回来（那是刻意的）。
+- **多选批量删除**（v3.18.6）：角色库顶部 **☑ 多选** → 点卡片是**勾选**（不会写入
+  `selected_roles`，删角色不会顺手改你的提示词）→ 顶部出现 **🗑 删除所选（N）**，
+  两步确认后一次删完；自定义与内置可以混选。
+- ⚠️ 点 ✎ **不会**顺带把角色选中（已 `stopPropagation`，与 ⭐ 同款）
+
+### 校验与上限
+
+trigger 空 / 含大写 / 含中文 / 超长 → 前端与后端**都会拒**（前端拦是为了不让用户
+白发一次请求，后端拒才是权威）；图片非 PNG·JPG·WEBP / 超 2MB 同样拒绝；
+自定义角色上限 **500** 条。
+
+> 编辑过的内置角色**不会**污染 `presets/anima_v4_characters.json` ——
+> `tests/check_v3_userdata.py` 全程盯着这条（逐字节校验）。
+
+### 特征标签（tags）怎么改（v3.5.0）
+
+编辑弹窗底部的「特征标签」区：
+
+- **看**：一行一条，展示的是**全量**标签（列表接口只带前 8 条，弹窗会按需拉
+  `GET /characters/detail` 拿全）；头部显示「内置 N 条 · 已被修改」
+- **增**：点「＋ 添加标签」加一行（空行不计入条数）
+- **删**：点该行的 `×`
+- **改**：直接改那一行的文字
+- **一键还原**：「↩ 恢复内置标签」把行填回内置值；保存时若与内置**完全一致**
+  就发空数组（= 不写覆盖），所以还原是真的把覆盖清掉、而不是存一份和内置一样的副本
+- 一行里粘 `A, B` 会被自动拆成两条；大写会自动归一成小写（这点比 trigger 宽松）
+
+**这些标签在引擎里只影响两件事**（`anima_v4_rules.appearance_for()`）：
+
+| 用途 | 生效条件 |
+|---|---|
+| **体型（figure）** | 只认 5 个标签：`huge breasts` / `large breasts` / `medium breasts` / `small breasts` / `flat chest` —— **始终生效** |
+| 兜底**发色 / 瞳色** | ⚠️ **仅当该角色没有 `hair`/`eyes` 记录时**才从标签里捞（2033/2687 已有该字段，所以对多数角色不生效） |
+
+- **单个标签 ≤40 字符**：⚠️ 不是随便定的 —— `appearance_for()` 会跳过超过 40 字符的
+  标签，**存了也不会生效**，所以直接拒绝并说明原因
+- 最多 **40 条**；清空全部 = 恢复内置标签（与「中文名留空」同一套语义）
+
+> ⚠️ 自定义角色的空标签是**真的没有标签**（它没有"内置值"可回退）——
+> 这是有意的语义区别，见 `anima_v4_store.save_user_character`。
+
+---
+
+## 四之六、出图元数据里的提示词（v3.6.0 起，v3.7.0 修到位）
+
+### 病在哪
+
+出图后用看图工具看这张图，「正向提示词」只有 `masterpiece, best quality`（**质量词**），
+真正的画面内容一个字都没有。解剖真实出图确认 —— **不是被截断，是正文压根没进元数据**：
+
+| 节点 | 在元数据里的值 |
+|---|---|
+| `AnimaV5RandomPrompt`（插件） | 13 个控件值里**没有任何文本位**（正文预览是 `serialize:false` 的 DOM widget） |
+| `CR Text`（承接插件输出） | `['']` ← 空串（text 是**连线**） |
+| `StringConcatenate`「触发词+质量词 → 全局正文 拼接」 | `['', '', ', ']` ← 两段都空（都是连线） |
+| `CLIPTextEncode`「正向条件（自动拼接）」 | `['']` ← 空串（text 是连线） |
+| `StringConcatenate`「自动拼接：官方质量词（本流）+ 全局正文」 | `['masterpiece, best quality']` ← 链上唯一"有字"的 |
+
+链路：`插件 → CR Text → StringConcatenate → CLIPTextEncode(正向) → 采样器 → 解码 → SaveImage`。
+文本全程只在连线上流动，看图工具读不到，就退而取了链上唯一有字的质量词节点。
+
+### ⭐ 看图工具到底读哪儿（v3.7.0 用对照实验问出来的）
+
+v3.6.0 只是"把能写的地方都写上"，**没搞清看图工具读哪一份**，所以修完现象没变。
+v3.7.0 直接对着工具自己的解析接口（`ComfyUIGallery` 的 `/api/inspect`）做**对照实验**，
+逐个位置打唯一标记，看它跟着谁变 —— 结论很硬：
+
+| 改动位置 | 工具显示是否跟着变 |
+|---|---|
+| `workflow` 里**正向上游 `StringConcatenate` 的 `widgets_values[0]`** | ✅ **跟着变** |
+| `workflow` 里终点 `CLIPTextEncode.text` | ❌ 不变 |
+| `workflow` 里 `CR Text.text` | ❌ 不变 |
+| `prompt`（API JSON）任意字段 | ❌ 不变 |
+| A1111 风格 `parameters` 块 | ❌ 不变 |
+| 本插件的 `anima_v4_prompt` 块 | ❌ 不变 |
+
+它甚至不是"挑一个"，而是把正向上游链路上**每个** `StringConcat` 的 `widgets_values[0]`
+按「上游 → 下游」**拼起来**（给两个都打标记 → 显示 `A43A79`）。
+而 Anima 工作流里"自动拼接"那个节点的 `string_a` 恰好只放着质量词 —— 这就是
+`masterpiece, best quality` 的来源。
+
+### 怎么修的（不改你的工作流）
+
+`extra_data['extra_pnginfo']` 是**同一次执行里所有节点共享的同一个 dict**，而原生
+SaveImage 是在**自己执行的那一刻**才把它序列化。所以插件节点在运行时把正文写进去，
+SaveImage 就照常写进 PNG：
+
+- ✅ **一根线都不用改**、不装额外节点、当次出图就生效
+- ✅ 用的是 **hidden 输入**（`EXTRA_PNGINFO` / `PROMPT` / `UNIQUE_ID`）——
+  不是控件、不占控件位 ⇒ **不需要工作流迁移脚本**，老工作流零影响
+- ✅ 完全不影响出图结果（`workflow` 是 UI JSON，ComfyUI 从不拿它跑图）
+
+写四个落点：
+
+| 落点 | 写什么 | 为什么 |
+|---|---|---|
+| **承载位** —— `CR Text.text`、各「拼接」节点的 `string_b` | **正文原值** | 这些位置运行时的值就是插件正文 |
+| **终点位** —— 6 个正向 `CLIPTextEncode.text` | **「该流质量词 + 正文」** | 这里运行时是 质量词+触发词+正文；触发词由 LoraManager 运行时给，插件拿不到 |
+| **兜底位** —— 链上其它文本节点**空着**的文本位 | **正文原值** | 有些工具会读链上别的节点。⚠️ **只填空位，绝不覆盖用户写死的字面量** |
+| **上游拼接位**（v3.7.0）—— 正向往上游链路上 `StringConcat` 里**已有字面量**的 `string_a` | **「该流质量词 + 正文」** | ⭐ 看图工具**实际读的就是这一位**。只改**原本非空**的；空的是连线位，写了会让工具拼出重复 |
+
+另外往 `extra_pnginfo` 加一个专用键 → SaveImage 会照原生约定写成同名 **PNG tEXt 块**
+`anima_v4_prompt`，内容是 JSON：
+
+```jsonc
+{
+  "schema": "anima-v3/pngmeta@1", "plugin": "Comfyui-Anima-Wardrobe-V6", "version": "3.7.0",
+  "positive": "<插件产出的正文原值>",
+  "positive_full": "<尽力还原的完整正向 = 该流质量词 + 正文>",
+  "negative": "<顺着采样器的 negative 输入**配对读回**的负向>",
+  "written": 25, "workflow_ok": true
+}
+```
+
+> ⚠️ **只对之后新出的图生效** —— 元数据是出图那一刻写进 PNG 的，老图已经定型。
+
+### 安全边界（改这个模块前必读）
+
+- `workflow`（UI JSON）**只用于展示** → 随便写；`prompt`（API 执行图）**就是拿去跑的那张图**
+  → **只写未声明的惰性键** `anima_v4_prompt`。
+- ⚠️ **绝不**把 `CLIPTextEncode.inputs.text` 从连线改成字面量 —— 那会丢掉第三方拼的前缀、**直接改坏出图**。
+  宁可少写一个键，也不能改坏图。（`tests/check_v3_pngmeta.py` 里有一条断言盯着"已声明输入零改动"。）
+- ⚠️ **幂等守卫**：`上游拼接位` 写进去的字面量**会被链路解析重新拼一遍**，所以
+  "该位已含正文就跳过"是硬要求 —— 不然重复注入会写出 `质量词 + 正文 + 正文 + …` 越写越长。
+
+### 自查工具
+
+```bash
+python tools/export_pngmeta_fixture.py            # 从最新出图导出回归夹具
+python tools/export_pngmeta_fixture.py --check    # 对拍现有夹具与真图是否一致
+python tests/check_v3_pngmeta.py                  # 元数据注入基线（12 项之一，含"复刻看图工具读法"）
+```
+
+---
+
+## 四之七、场景搭配（v3.9.0 起）
+
+把 **姿势 / 场景 / 表情 / 动作** 的固定组合一次套用 —— 套用到的字段
+**不再参与随机**，随机只作用于没写进预设的字段。
+
+- **入口**：面板第三个页签「🎬 场景搭配」，**按 NSFW 档位分组**列出 **200 条**预设
+  （v3.44.1 实测：L0 全年龄 86 · L1 擦边 43 · L2 成人 18 · L3 过激 30 · L4 极端 23）
+  —— 这一页**只列场景搭配**；按部位取景的 32 条**特写搭配**在第四个页签，两库不混排（见四之七之二）
+- **卡片默认折叠**（v3.11.0）：一行出「中文名 + 【题材】+ L档 + 字段数」，点标题行才展开字段，
+  顶栏另有「▸ 全部展开 / ▾ 全部收起」。**动作行常驻** —— 折叠状态也能直接套用。
+- **👁 预览（v3.11.0）**：**只看不套用** —— 不改动你的权重表，临时按这条搭配抽一次，
+  结果直接渲染在卡片内联框里（含档位/自检行）。与「🎲 套用并预演」（会写权重）是两回事。
+- **挖矿主题（原「自慰」，v3.11.0，22 条；v4.0.0 题材改名）**：L2 展示类 6 条（拉开内裤展示 / 裙下真空 / 镜前检视 / 浴缸开腿 …）、
+  L3 自慰行为 13 条（手指 / 假阳具骑乘 / 震动棒 / 镜前 / 第一人称 / 衣着 / 浴缸水流 / 后穴玩具 …）、
+  L4 潮吹 3 条。⭐ 自慰是单人行为，但预设**不许写 count/role**，所以「单人」写在该条的
+  `extra` 里的 `solo` 标签：人数抽到单人时与 count 的 solo 去重；抽到多人时
+  `repair` 的「数量互斥」把它去掉（退化成本条变成多人，不崩也不越档）。唯一例外是
+  「双人互慰」—— 它本来就是两个人，刻意不写 solo。
+- 每组标题带条数，**当前档位那一组会被标出**；卡片上带题材标签（【NTR】【BDSM】【日常】…）
+- **每条卡片直接展开**，列出它固定了哪些字段（`地点：street`、`视角：from behind` …）
+  以及附加标签条数 —— 不用点开就能看清这条搭配是什么
+- **一键套用**：把 `n_canon` 字段权重拉到 3.0、本预设选项 3.0、同字段其它预设全 0
+  （这正是「让某条选项一定有」的标准写法，见第五节）
+- **🎲 套用并预演**：套用后立刻跑一次抽取，右侧就能看到这条搭配长什么样
+- **取消套用**：清掉这些权重，预设回到随机
+
+### 丝袜专项 10 条（v3.44.1）
+
+主题是「**服装一定出现丝袜**」，`theme` 统一写成 **`丝袜`** —— 面板题材条会多出一颗
+「丝袜 10」，一键筛出这组。
+
+| id | 中文名 | 档位 | 地点 / 内容 |
+|---|---|---|---|
+| `sc_sock_office_elevator` | 电梯 · 通勤黑丝 | L0 | 电梯 / OL 套装 + 高跟，站姿侧拍 |
+| `sc_sock_class_desk` | 教室 · 课桌前的过膝袜 | L0 | 教室 / 水手服 + 室内鞋，托腮坐姿 |
+| `sc_sock_cafe_crossed` | 咖啡馆 · 交叠的连裤袜 | L0 | 咖啡馆 / 毛衣短裙 + 玛丽珍，交叠双腿 |
+| `sc_sock_home_sofa` | 客厅沙发 · 珠光袜蜷坐 | L0 | 公寓 / 卫衣短裤 + 拖鞋，蜷坐 |
+| `sc_sock_change_legup` | 更衣间 · 抬腿拉平袜口 | L1 | 更衣间 / `leg up`（擦边） |
+| `sc_sock_library_tiptoe` | 图书馆 · 踮脚够书 | L1 | 图书馆 / `tiptoes` + 书架 |
+| `sc_sock_stair_torn` | 楼梯间 · 勾破的连裤袜 | L1 | 楼梯间 / `skirt pull` + 破洞袜 |
+| `sc_sock_rain_wet` | 雨街 · 湿透的丝袜 | L2 | 雨街 / `wet clothes`（湿透贴身） |
+| `sc_sock_hallway_nopanty` | 玄关 · 丝袜下的真空 | L2 | 玄关走廊 / `no panties under skirt`，`from below` + `cowboy shot`（脚留画外） |
+| `sc_sock_shibari_room` | 酒店地毯 · 绳缚下的丝袜 | L3 | 酒店 / `shibari` + `otherwise nude`（只穿鞋袜） |
+
+**四条设计口径（改这组前必读）**
+
+1. **"一定出现"必须锁两个字段**：`socks`（丝袜值）+ `shoes`（玛丽珍 / 高跟 / 乐福 / 室内鞋 /
+   拖鞋，全是不遮腿的款）。只锁 `socks` 会被随机到的**过膝长靴 / 及膝长靴**整段盖掉，
+   "一定出现"就成了空话。
+2. **款式在 `random_fields.socks` 里随机抽，池子是该档的「全集」**（L0 54 款 · L1 58 款 ·
+   L2/L3 65 款，剔掉赤足 / 短袜 / 袜套等棉袜）。同一条场景每次出图袜子都不同 ——
+   **任何候选都必须是丝袜类**，混进 `loose socks`（堆堆棉袜）或 `ankle socks` 就等于没锁。
+   ⚠️ **候选列表允许出现重复项**：抽取是「等概率取列表元素」，重复某一款 = 提高它出现率
+   （场景 schema 没有逐项权重，这是唯一手段）。这 10 条用它把**亮丝星点系**
+   （白/黑/淡粉/淡紫/淡酒红 × 连裤 / 过膝 / 吊带过膝，共 15 款）从全集的 28% 拉到 **33%**。
+   **别把重复项当成手误去重** —— `_meta.rules` 里也写了这一条。
+3. **`sock_color` 必须闭麦**（`drop_fields`）：候选值本身已带颜色（`black pantyhose`），
+   再随机抽一次颜色会拼出「红色 + 黑色连裤袜」这种自相矛盾。
+4. **腿环走 `accessory` 候选**：每条的 `accessory` 是 `[thigh strap, 另两款]`，
+   `random_fields` 等概率抽一个 → 实测 **34%** 的图会带腿环。想要更高就把候选压到 2 个，
+   想要恒有就把 `accessory` 写进 `tags` —— 但那就不再是"概率"了。
+
+**档位为什么是 L0:4 / L1:3 / L2:2 / L3:1**：丝袜本身是 L0 服装（81 款里 70 款在 L0），
+档位完全由**搭配内容**顶上去 —— L1 靠 `pose_risque`（抬腿 / 踮脚 / 拉裙），
+L2 靠 `cloth_state_sfw=wet clothes` 与 `n_state=no panties under skirt`，L3 靠 `n_theme=shibari`。
+所以**别为了"更好看"往 L0 条目里塞擦边词**，那会把它顶出全年龄档。
+
+**验收**（`tests/check_v3_scenes.py` 的「丝袜专项」组，16 条断言全绿）：
+候选覆盖该档全集（L0≥54 / L1≥58 / L2·L3≥65 款）；亮丝星点占候选 25–40%；点名三款
+（白亮丝过膝 / 白亮丝连裤 / 淡粉亮丝吊带）都在；3 个 seed × 10 条真套用 `state["socks"]`
+**30/30 命中候选**；**600 抽实测出现 63 种不同款式**（每场景 60 抽里 ≥15 种）；
+亮丝星点实测 37.5%；腿环 34%；档位分布 4/3/2/1 且候选最高档位不超过条目档位。
+
+### 检索 / 收藏 / 浏览（v3.43.0）
+
+一条 190 条的列表只靠滚动找不到东西，所以这一页补齐了四件浏览设施。
+**四件全部是纯前端视图**：不改权重表、不碰 rng，零漂移对拍逐字节不变。
+
+| 设施 | 行为 | 边界 |
+|---|---|---|
+| 🔎 **搜索** | 空格分词、**AND**（须全部命中）。匹配范围：中文名 · 题材 · 描述 · 固定字段的**中文标签与英文值** · `extra` 补充串 · 构图变体名 · 场景 id | 大小写不敏感；搜不到时给空状态 + 「清空筛选」，不留一片空白 |
+| ⭐ **收藏** | 卡片标题行右侧 `☆/★`，点一下收藏。收藏项**置顶到「⭐ 我的收藏」区**，不再在档位分组里重复出现。场景页与特写页**共用同一份** | 存 `presets/user_scene_favorites.json`，值域是**场景 id**（`sc_xxx`）。与角色收藏**分开一个文件** —— 混用会让「仅收藏内随机」拿场景 id 去角色库比对，退化链直接空池 |
+| 🏷 **题材快捷筛选条** | 按条数降序列出题材（`挖矿 22 / 日常 19 / BDSM 18 …`），超过 18 个折叠成「＋ 更多题材」；再点选中的那颗 = 取消 | 选中的题材即使被截断在 18 名之外也会补进条里，不会"筛选生效了却看不到高亮" |
+| ▸ **题材条整条可收起**（v3.44.0） | 条首那颗 `▾ 🏷 题材 62` 点一下整条收起，只剩一行 `▸ 🏷 题材 62　当前：BDSM　✕ 取消题材`。**收起后当前题材仍看得见**，也能不展开直接取消 | 与条内的「更多题材 / 只显示常用的」是**两级**，文案刻意分开 —— 两个都叫"收起"会让人不知道收的是哪一层。状态随面板记忆，下次打开还是收起的；首次默认展开 |
+| 📉 **档位分组可折叠** | 每个 L0–L4 标题行前面带 `▼/▶`，点一下整组收起/展开 | 有筛选（搜索/题材/只看收藏/姿势分组）时，空档位不再占一行「这一档暂无预设」 |
+| 📄 **首屏 60 条懒加载** | 首屏只渲染 60 张卡，滚到底自动续 60；底部另有「再显示 60 条 / 显示全部」 | 计数（`共 N 条（L0:x · L1:y …）`）按**过滤后的全量**算，与已渲染张数无关 |
+| ▦ **紧凑模式** | 压掉间距与字号，一屏多扫一倍条目 | **不藏动作行** —— 「一键套用」是这页的主操作，为密度牺牲可用性是亏的 |
+
+**收藏为什么不塞进 `user_favorites.json`**（改这条前必读）：那份文件的 schema 是
+`favorites@1`、值域是**角色 tag**。把 `sc_xxx` 塞进去以后，
+`rules.favorite_role_keys()` 会拿它去角色库里比对 —— 比不到，
+「仅收藏内随机」的退化链（交集→仅收藏→作品池→全库）就直接掉成空池。
+两份分开存还有个好处：能单独备份 / 迁移其中一份。
+
+**特写页（🔍）共用收藏、共用搜索，但不用"置顶分区"** —— 那一页的分组维度是
+部位（面部→腿→脚），置顶一块收藏会把部位顺序打断，反而更难读。
+所以特写页用「⭐ 只看收藏」这个筛选代替置顶。
+它的**部位筛选条也能整条收起**（v3.44.0，`▸ 🏷 部位 8`），手感与场景页题材条一致。
+
+### 它复用了什么（为什么不用新增控件）
+
+场景搭配**就是**「法典场景」那套机制的扩展，两条来源共用一条链路：
+
+```
+pools.json 的法典 14 组 ─┐
+                        ├─→ canon() 合并 → apply_preset() 填充 state → collect() 输出
+anima_v4_scenes.json 33 ─┘
+```
+
+因此自动继承：**档位闸门**（超档的搭配在本档根本不在候选池里）·
+**权重让路** · **锁定让路** · 加上 v3.8.0 的**成品自动修复**。
+
+> ⚠️ 节点侧**没有任何"字段取值"控件** —— 字段值只能来自 随机 / 权重 /
+> `force_role` / 预设。所以"把某组值固定下来"必须有个承载位，而
+> `n_canon` 已经在权重表里有位置，复用它比新开一个控件干净得多：
+> **零控件改动、零工作流迁移脚本**，而且状态随工作流保存。
+
+### 三条硬规矩
+
+1. **预设绝不写 `count` / `role`** —— 人数与角色是"地基"，由你点选（或按
+   人数组合自动抽）决定。预设抢这两个字段会让「选了双女却只有 1 位角色」
+   这类矛盾复现（v3.3.0 修过一次）。构建脚本会拦住这条。
+2. **预设字段进「不可裁剪」名单** —— 标签数超限时按优先级裁剪，
+   但预设写进去的字段**一个都不削**。否则"选了场景却少了一半"，
+   「固定」就成了空话。
+3. **预设 id 绝不进正文** —— `n_canon` 的值是内部主键（`c8` / `sc_xxx`），
+   `collect()` 会跳过它（见 `_NO_EMIT_FIELDS`）。顺带修掉了一个 v3.0.0 起
+   就存在的 bug：过去 32.5% 的 NSFW 正文末尾会带一个 `c1`…`c14` 垃圾 token。
+
+### 怎么加 / 改预设
+
+```bash
+# ① 编辑 presets/anima_v4_scenes.json（只写人写的内容：zh/desc/tags/extra）
+# ② 校验 + 派生档位（会拦住写错的字段名与选项原文）
+python tools/build_scenes.py
+# ③ 基线
+python tests/check_v3_scenes.py
+```
+
+`level` 由脚本**按内容派生**（`max(各字段值的准入档位, extra 各标签档位)`），
+**不要手改** —— 它决定"这条搭配在哪些档位可用"，手写必然漂移。
+`--check` 模式用于 CI：磁盘 JSON 与派生结果不一致就报错。
+
+> ⚠️ **踩过的坑（写 extras 时注意）**：判定表有一批"看词不看语境"的口径，
+> `wet ground` / `wet sand` / `wet wall` 会被 `^wet` 判成 **2 档**，
+> `sheer curtain` 判 2 档，`unbuttoned collar` 判 1 档 —— 它们会把整条
+> SFW 搭配顶到高档位、在全年龄档直接消失。写 extras 时避开这些词
+> （用 `rain puddle` / `splashing water` / `damp wall`），
+> 跑一次 `build_scenes.py` 就能看到每条的实际档位。
+
+---
+
+## 四之七之二、特写搭配（v3.18.0 起）
+
+按**部位**取景的固定组合 —— 独立页签、**只允许手动套用**。与场景搭配共用同一条链路
+（`n_canon → canon() → apply_preset()`），但两条硬隔离，一条都不混排。
+
+- **入口**：面板第四个页签「🔍 特写搭配」，**62 条**，一级按**部位**分组
+  （面部 8 · 眼与唇 4 · 上半身与胸 6 · 手 4 · 腿 **12** · 脚 4 · 臀 6 · **🔞 成人向 18**），
+  顶部一条部位筛选（全部 / 面部 / …），档位只做卡片角标
+- **🎭 角色来源（v3.18.2）**：面部 / 眼与唇 / 上半身与胸 三组保留角色，页顶给一条「角色来源」栏 ——
+  **留空 = 全库随机；填作品 slug / 英文名（多个用 `|`）= 该 IP 内随机**；已选角色时优先用已选。
+  它写的是**同一个** `role_works` 控件（与角色库「🔁 随机池」同一份数据），不是另开一套设置。
+- **只手动**：每条带 `"manual_only": true` —— 随机候选池里**永远没有**它们，
+  只有该选项权重顶到 **3.0**（面板点「套用」）才进候选。
+  这样"抽卡时突然冒出个腿特写"不会发生，现有随机分布逐字节不变
+- **收紧取景（v3.18.1，按部位分级）**：用户口径是「**特写只描述画面里能看见的东西**」，
+  所以实现不是"关几个捣乱字段"，而是反过来按部位给一张**可见字段白名单**（`NEAR_VISIBLE`），
+  白名单之外的字段一律权重 0（预设自己写进去的字段自动保留）：
+  - **面部 / 眼与唇**：关 ④身材 ⑤妆容；保留 ②头发 ③五官 与**角色**（要的就是脸与表情）；
+    看不见的 服装/鞋袜/姿势/动作/设备 全部清零 → 实测出"脸 + 肩 + 颈"
+  - **上半身与胸**：只关 `figure` / `leg` 两项（保服装与姿势，否则会画成裸体）
+  - **手 / 腿 / 脚 / 臀**：关 ②③④⑤ 段 + 清空角色并锁 `role`（局部特写不该有脸），
+    只留 部位词/袜子/鞋/姿势/机位/景深/地点/光影 → 实测腿组出"头完全出画"的纯腿部特写
+  取消套用（或换套另一条）时，段权重 / 字段权重 / 人数袋 / 角色三件套 / 锁定表全部原样还回；
+  卡片带 `✂ 收紧取景`（+`🧹 清角色`）角标、状态栏明写，**不静默**
+- **部位词走 `extra`**：`face / eyes / iris / eyelashes / thighs / knees / calves / ankles /
+  feet / toes / soles` 等全部实测 **L0**，不进词库真源 → 零漂移对拍不受影响。
+  ⚠️ 判定表对 `^wet` 一律判 2 档，所以湿脸写 `damp skin` 而不是 `wet face`（README 老坑）
+- **档位**：L0 30 · L1 1（泪光 —— `emotion=tears` 词库里本来就是 L1）·
+  L2 1（湿衣 —— `wet clothes` / `see-through` 判 2 档，按词库口径**保留原样**）
+- **取景锚点（v3.18.1）**：腿 / 脚 / 臀 的 `extra` 统一追加
+  `head out of frame` + `legs focus / feet focus` + `lower body`（实测同 seed 下，不加会退回全身照，
+  加了才稳定"头出画"）；`ass`（臀部）另加 `ass focus`。四肢/臀**不放 `dof` 字段** ——
+  它的候选里有 `focus on face`，与"只看局部"自相矛盾。
+- **成人向组（v3.18.5，18 条）**：L1 4（胸沟俯视 / 情趣丝袜大腿 / 舌与唾液 / 足底）·
+  L2 8（乳首 / 内裤 / 薄纱透视 / 大腿根 · **双女按摩胸部** / **双女口含乳头** ·
+  **隔衣揉胸** / **贴胸搂抱**）· L3 5（四足跪姿后视 / 口交 / 舔阴 / 局部射精 · **双女吸乳吐舌**）·
+  L4 1（**双女泌乳**）。
+  双女共 6 条（`count_lock: "2girls, yuri"` + `role_ok`）。⚠️ **双女档位下限是 L2**：
+  双女只能靠 count 的 `2girls, yuri`，而 `yuri` 本身判 L2 —— 即使写的是"隔衣揉胸"这种擦边内容，
+  真实等级仍为 L2（自检 `real_level` 也是 2）。要真做 L1 双女，得改词库真源给 count 加 `2girls`。
+  走极简，`figure` / `skin_detail` 留在可见白名单（胸型与肤质在画内），袜鞋只留预设自己写的。
+- **成人向逐条分档（v3.18.3）**：其中**画框里看得见脸或头发**的 5 条打了 `role_ok`
+  （口交 / 舔阴 / 舌与唾液 / 胸沟俯视 / 薄纱透视）—— 这 5 条**保留角色**（支持全库随机 / 限定作品 IP）
+  与 ②头发 ③五官 段；其余 7 条仍清角色。卡片角标：`🎭 角色生效` vs `🧹 清角色`，一眼能分。
+- **⚠️ 权重基线持久化（v3.18.5 修 bug）**：套用特写会把白名单外的字段权重设为 0，旧实现把这些
+  「清零前的原值」只存在内存 `ui.nearRestore` —— **刷新 / 节点重开 / 换工作流就丢**，
+  被清零的字段（`socks` / `shoes` / `outfit` …）永久停在 0，表现为「**腿部服装随机不生效**」
+  （实测：`fields.socks=0` 时袜鞋 8/8 全无；干净权重 8/8 都出）。现在基线写进
+  `weights_json._nearBase`（随工作流持久化），**每次套用前无条件先还原再清零** ——
+  刷新后同样有效。`_nearBase` 是引擎忽略的额外键（`parse_weights` 只读 sections/fields/options）。
+- **⚠️ role 锁定诊断（v3.18.4 修 bug）**：`lock_fields` 含 `role` 时引擎会**跳过自动抽角色**，
+  只剩手填角色能出人 —— 而那个锁是套用无脸条目时写进节点控件的、会随工作流持久化，
+  页面刷新后内存快照丢失就永久留着。现在：① 套用「要角色」的条目（面部 / 眼与唇 / 上半身与胸 /
+  `role_ok` 成人向）时**自动摘掉**残留的 role 锁（快照记录，取消套用原样还回），状态栏明说；
+  ② 特写页顶只要发现 role 被锁就显示**诊断行**（`⚠️ 随机角色与作品 IP 抽角色都不会生效`）+
+  `🔓 解除 role 锁` 按钮，不必再猜。⚠️ 套用无脸条目时仍会临时锁 role（这是刻意的）。
+- **双女条目（v3.18.3 / v3.18.4）**：舔阴特写、双女按摩胸部、双女口含乳头、双女吸乳吐舌、
+  双女泌乳 = **双女**，预设自带 `count_lock: "2girls, yuri"`，
+  套用时人数钉死为双女、`extra` 补 `yuri`，引擎按 `2girls` 自动抽**两位**角色
+  （限定 IP 时两位都从该 IP 抽）。⚠️ 若已选角色不足 2 位，套用会**清空已选**并改走自动抽两位，
+  状态栏写明原因（不会静默改）。
+- **效果边界（v3.18.1 实测，已达标）**：面部 / 眼与唇 → **脸 + 肩**；上半身与胸 → 胸像；
+  腿 / 脚 / 臀 → **纯局部**（头出画，正文只剩 16–21 个可见标签）。
+  前提是"文字里没有画面外的东西"—— 这正是白名单机制要保证的。
+- **⚠️ 取景闭麦 `drop_fields`（v3.22.0）**：条目可以**点名让某个字段彻底闭麦**
+  （`"drop_fields": ["pose_base"]`）—— 套用时该字段权重 **0**，既不写值也不参与随机。
+  为什么需要它：`pose_base` 光"不写进 `tags`"**不够** —— 它在「🔞 成人向·有脸」的
+  可见白名单里，权重仍是 `1.0`，照样随机抽，抽到 `all fours` 一样把整具身体拉进画面。
+  校验在 `tools/build_scenes.py`：字段必须真实存在、不得是 `count` / `role`、
+  不得与 `tags` 里的同名字段并存（自相矛盾）。
+- **口交特写 = 第一人称，女方只留脸与肩（v3.22.0 修）**：`viewpoint: pov, fellatio` ·
+  `shot_size: close-up` · `dof: focus on face` · `eye_gaze: looking up` · `pose_base` 闭麦 ·
+  `extra` = `solo focus, penis, face, shoulders, head and shoulders, saliva, lips, blush, looking up at viewer`。
+  ⚠️ 四条实测结论：
+  ① `pov, fellatio` 是**唯一**能同时给出"第一人称口交语义 + L3 档位"的选项
+  （`saliva` / `tongue` / `open mouth` 全是 L0），所以它必须留；
+  ② **`solo focus` 不能省** —— 它才是"镜头只对着她一个人"的那道闸，省掉时 4 张里 2 张跑出对方的手、1 张露胸；
+  ③ **"只拍脸与肩"约束的是女方**：生殖器按用户口径**要在画面里**，所以 `penis` 是显式写进 `extra` 的
+  （不靠 `pov` 标签碰运气），两条约束各管一段、互不冲突；
+  ④ 旧配方里的 `kneeling` 是"冒出全身"的直接原因，改用闭麦而不是换成别的姿势值。
+- **候选随机字段 `random_fields`（v3.22.0）**：条目可给某字段列几个候选
+  （`"random_fields": {"mouth": [...], "emotion": [...]}`），**套用时抽一个** ——
+  同一条特写每次的口部状态与表情都不同，而不是一条死配方。口交特写现在是
+  **口部 5 态 × 表情 5 种**（张口 / 伸舌 / 微张 / 舔唇 / 咬唇 × 羞耻 / 含泪 / 兴奋 / 失神 / 惊讶）。
+  三条实现要点：① 候选照样过档位 / 权重 / 锁定三道闸门（不是后门）；
+  ② **候选彼此矛盾时会重抽**，不是像 `sanitize` 那样整字段清空 ——
+  旧路径 12 抽里有 2 次 `mouth` 直接消失（`surprised` 禁 `biting own lip`、`expressionless` 禁 `open mouth`）；
+  ③ **没有 `random_fields` 的条目一次 rng 都不消耗**，所以零漂移对拍（`check_v3_near` ④）仍然全等。
+- **怎么加 / 改**：编辑 `presets/anima_v4_scenes.json`（`group: "near"` + `theme: 部位` +
+  `manual_only: true`）→ `python tools/build_scenes.py` → `python tests/check_v3_near.py`
+
+> ⚠️ 为什么必须隔离：`n_canon` 的默认字段权重是 `1.0`，**随机抽取本来就会命中场景预设**
+> （实测 `draw(level='sfw', seed=9)` 直接套了 `sc_balcony_night`）。
+> 新预设直接塞进同一个池子 = 改变现有随机分布，"不影响原行为"就成了空话。
+
+---
+
+## 四之七之二、场景的「氛围变体池」（v5.5.1）
+
+依据 `场景库拓展评估报告_20261031.html` 的 P0 第一条执行。**这是纯数据改动，
+不动词库、不动引擎**。
+
+### 为什么做
+
+报告实测：211 条随机池场景里，只有 50 条（23%）带 `random_variants` 或
+`random_fields`，其余 161 条是**纯固定搭配** —— 同一条反复抽，出图高度同质。
+
+### 做了什么
+
+给 **56 条高频场景**各加一个 `atmos` 池（3 个变体），随机性 **23% → 50%**：
+
+| 分组 | 加变体前 | 加变体后 |
+|---|---|---|
+| sfw | 20 / 100 | **50 / 100（50%）** |
+| nsfw | 26 / 71 | **36 / 71（50%）** |
+| pose | 4 / 40 | **20 / 40（50%）** |
+| 合计 | 50 / 211 = 23% | **106 / 211 = 50%** |
+
+### 三条硬约束（改这批条目必读）
+
+| 约束 | 为什么 |
+|---|---|
+| **只加氛围 / 光线 / 道具，不加人物姿态** | 这些条目的 `tags` 已经把 `emotion` / `light_fx` / `pose_base` 写死了。加 `random_fields` 同字段会与 `tags` 打架；加姿态又会与 `scene_nl` 的句子矛盾。所以只用 `random_variants` 的 `extra` 通道（追加，不覆盖） |
+| **变体标签必须全 L0** | `scene_level()` 会把变体 `extra` 也算进档位。给 L0 条目塞一个 L1+ 的词 → 整条被抬档 → SFW 档直接抽不到，而界面上只表现为"这条场景不见了"。测试里有一条断言钉死这一点 |
+| **`nl_extra` 句内不能有逗号** | 与 `scene_nl` 同一条纪律：`collect()` 会按逗号把整句拆成标签堆 |
+
+⚠️ **`nl` 与 `nl_extra` 的区别**（别用错）：
+- `nl` **替换** `scene_nl` —— 用在"主维度"变体（哪种姿势、哪种器械）
+- `nl_extra` **追加** —— 用在"副维度"变体（什么光、什么天气、手里拿什么）。
+  氛围池全部用 `nl_extra`，主句原样保留。
+
+### 验收
+
+锁死 `sc_library_quiet` 连出 3 张（同角色同场景，只换 seed）：落叶飘入 / 光柱浮尘 /
+斜阳长影三种氛围都出现了，场景本身（图书馆 + 坐着看书）保持一致。
+图在 `output/图片/变体验收/`。
+
+---
+
+## 四之七之二之三、地点长尾与擦边带 L2（v5.6.0）
+
+继续依据 `场景库拓展评估报告_20261031.html`，执行 **P1-2（补地点）+ P0-2（补 L2）**。
+两条都是**纯数据改动**，不动引擎、不动词库。
+
+### P1-2：15 个未用地点里取 5 个
+
+`place` 字段共 61 个选项，报告实测 15 个从未用过。取模型认识度最高的 5 个，
+各建一条 L0 场景（套现有 SFW 模板，只换地点 + 光影）：
+
+| id | 地点 | 画面 |
+|---|---|---|
+| `sc_church_pew` | `church` | 空教堂长椅独坐，彩窗光斑落在石地 |
+| `sc_cave_pool` | `cave` | 洞窟浅水潭，蓝光在岩壁上晃动 |
+| `sc_garden_arch` | `garden` | 旧花园藤蔓石拱廊，碎石小径 |
+| `sc_desert_dune` | `desert` | 无人沙丘，落日逆光，沙纹到天边 |
+| `sc_bar_counter` | `bar (place)` | 深夜空吧台，酒瓶背光，暖黄灯 |
+
+⚠️ `bar` 在词库里的选项值就是 **`bar (place)`**（带括号，用来和"条形"区分）。
+`tags.place` 的值必须是**词库合法选项**，写裸 `bar` 会被 `build_scenes` 拦下。
+
+### P0-2：补 sfw 组的 L2 擦边带（10 条）
+
+**痛点**：补之前 `sfw` 组 100 条的档位分布是 `L0 58 / L1 41 / L2 1` ——
+用户从 suggestive 切到 explicit 时，「🎬 场景搭配」页可选条目从 99 条骤降到 1 条。
+补 10 条后变成 **`L0 63 / L1 41 / L2 11`**，这条断层接上了。
+
+| id | 落档用的 L2 值 | 画面 |
+|---|---|---|
+| `sc_n2_morning_shirt_lift` | `pose_risque: shirt lift` | 晨起卧室，掀到一半的宽松上衣 |
+| `sc_n2_bridge_skirt_lift` | `pose_risque: skirt lift` | 夜天桥，风掀裙角，手压不及 |
+| `sc_n2_stair_dress_lift` | `pose_risque: dress lift` | 背拍楼梯，提裙上行 |
+| `sc_n2_pool_bikini_pull` | `pose_risque: bikini pull` | 泳池边，背手调整系带 |
+| `sc_n2_fitting_undressing` | `pose_risque: undressing` | 试衣间，帘子半掩换到一半 |
+| `sc_n2_entrance_panty_pull` | `pose_risque: panty pull` | 公寓玄关，鞋已脱在门边 |
+| `sc_n2_rain_wet_clothes` | `cloth_state_sfw: wet clothes` | 雨夜街头，湿衬衫贴身，无伞 |
+| `sc_n2_alley_open_jacket` | `cloth_state_sfw: open jacket` | 夜巷砖墙，敞开的外套 |
+| `sc_n2_office_collar_pull` | `pose_risque: clothes pull` | 深夜办公室，扯松领口 |
+| `sc_n2_hotel_yukata_loose` | `pose_risque: clothes pull` | 和室旅馆，浴衣松垮 |
+
+### 三条硬约束
+
+| 约束 | 为什么 |
+|---|---|
+| **L2 只靠 L2 档的字段值抬** | 不写 `nude` / `nipples` / `topless` 这种"一步到 L3 画面"的词。上面那批 `pose_risque` / `cloth_state_sfw` 值正好都是 L2，`build_scenes` 派生出来的结果也确实全部落在 L2 |
+| **变体标签必须全 L0** | `scene_level()` 把变体 `extra` 也算进档位。15 条各带一个 `atmos` 池（3 变体），标签逐个过了 `tag_level()` |
+| **`scene_nl` 句内禁逗号** | 与全库同一条纪律；另外不写 `camera` / `lens` / `foreground` / `closest`（会画出实体相机） |
+
+### 规模变化
+
+| 项 | 之前 | 现在 |
+|---|---|---|
+| 场景总数 | 416 | **431** |
+| `sfw` 组 | 100 | **115** |
+| 全库 L2 | 25 | **35** |
+| 随机池带变体 | 106 / 211 = 50% | **121 / 226 = 54%**（sfw 56% / nsfw 50% / pose 50%） |
+
+⚠️ **验收要按条目自己的档位传 `nsfw_level`**：L0 → `sfw`、L2 → `explicit`。
+服装库那套"整套闸门"对场景同样成立，传低了整条不生效。
+
+---
+
+## 四之七之二之四、体位条目（v5.7.0 · 报告 P1-1）
+
+报告推荐补 6–8 条体位，但推荐名单里的 `full nelson` / `deepthroat` 模型服从度差、
+构图复杂。这一版**换掉名单**，只用在 `n_act` 里**现成合法**、构图简单的选项：
+
+| id | `n_act` | `n_pos` | 派生档 |
+|---|---|---|---|
+| `sc_ccc_reverse_cowgirl` | `reverse cowgirl position` | `straddling` | L3 |
+| `sc_ccc_prone_bone` | `prone bone` | `head down` | L3 |
+| `sc_ccc_leg_lock` | `leg lock` | `spread legs` | L3 |
+| `sc_ccc_upright_straddle` | `standing sex` | `upright straddle` | L3 |
+| `sc_ccc_sumata` | `sumata` | `bent over` | **L2** |
+| `sc_ccc_intercrural` | `intercrural` | `legs up` | **L2** |
+
+**6 条正好是报告下限**：查完 `n_act` 的全量覆盖，剩下未用的只有泛词
+（`vaginal` / `penetration`，没有构图信息）或服从度更差的
+（`anal` / `full nelson` / `deepthroat`），不值得硬凑。
+
+### 写法口径
+
+- 档位**只靠 `n_act` / `n_pos` 派生**，不手填 `level`；
+- `count_lock` 一律 `1girl, 1boy, hetero`（L0，不抬档），人数由锁决定；
+- `scene_nl` 只写**机位 / 光线 / 轮廓**，句内禁逗号，不写镜头词；
+- 不写服装字段（服装交给角色预设 / 服装库）；
+- 每条带一个 `atmos` 池（3 变体，全 L0 标签）。
+
+### ⚠️ 批量脚本必须防覆盖（本轮差点丢两条场景）
+
+第一次跑插入脚本时，新 id `sc_ccc_mating_press` 与库里已有的「种付位 · 压制」撞车，
+被静默覆盖；准备换的 `sc_ccc_stand_carry` 也与已有的「站立抱起」撞车。
+两条都已从备份恢复，并做了三件事：
+
+1. `_tmp_add_scenes/add_scenes_v570.py` 现在**默认拒绝覆盖任何已存在的 id**，
+   只有显式 `--force` 才允许，且仅限本批自己的 id；
+2. `check_v3_scenes` 加了一条断言，把这两条的中文名钉住；
+3. 写批量插入脚本前，**先 `grep` 一遍目标 id**，别只按名字想当然。
+
+### 验收口径
+
+这一批是 explicit / hardcore 档，**不生成展示图**，走项目既有的
+「`/roll` 预演 = 实跑同参」：6 条的 `n_act` / `n_pos` / 人数锁全部命中正文，
+无镜头词，变体句确实随 seed 变化（`sc_ccc_intercrural` 三个种子抽出两种氛围）。
+
+---
+
+## 四之七之二之五、双女扩充（v5.8.0 · 报告 P1-3）
+
+报告写「双女扩充 6 → 12 条，可补口交 / 互慰 / 镜前 / 共浴」。按当前数据重核口径：
+全库 `2girls, yuri` 已 13 条（其余在 near / nsfw），**真正的缺口是
+「🎬 场景搭配」页里的双女日常只有 6 条**（3 条 L0 中性 + 3 条 L1 yuri）。
+所以补 7 条日常向，把这一页 **6 → 13**，正好对上报告目标。
+
+| id | 人数锁 | 档 | 画面 |
+|---|---|---|---|
+| `sc_duo_library_read` | `2girls` | L0 | 图书馆共看一本书，头靠着头 |
+| `sc_duo_umbrella_rain` | `2girls` | L0 | 雨街共撑一伞，背拍全身 |
+| `sc_duo_balcony_night` | `2girls` | L0 | 阳台栏杆旁并肩低语，脚下灯海 |
+| `sc_duo_onsen_steam` | `2girls, yuri` | L1 | 温泉共浴，蒸汽漫过水面 |
+| `sc_duo_sofa_lean` | `2girls, yuri` | L1 | 沙发依偎，毯子盖在两人膝上 |
+| `sc_duo_hair_dry` | `2girls, yuri` | L1 | 一人坐在身后替对方擦干头发 |
+| `sc_duo_bath_foam` | `2girls, yuri` | L1 | 浴缸泡泡浴（用户追加的第 2 条共浴） |
+
+### 六条硬约束
+
+| 约束 | 为什么 |
+|---|---|
+| **动作写 `extra`，不写 `n_act` / `n_pos` / `n_theme`** | 报告原话「双女下 `n_act` / `n_pos` 会被引擎清空」。`check_v3_scenes` 有断言钉住 |
+| **双人禁 `close-up`** | 用 `cowboy shot` / `full body` / `wide shot`，否则两个人的脸塞不进画 |
+| **避开 `mirror`** | 对称 + 镜面会画出镜像双人，双女下更容易变四个人 |
+| **`count_lock` 用 `2girls`（L0）或 `2girls, yuri`（L1）** | 关系标签 `yuri` 本身是 L1，会参与档位派生；中性 `2girls` 是 L0 |
+| **用 `yuri` 的必须登记进 `DUO_DAILY` 白名单** | ⚠️ 这个集合被**两条**断言共用：「多女只在白名单」只看 `MULTI_F`，但「默认 sfw/pose 都是 `1girl, solo`」看**所有** sfw 条目 —— 所以中性 `2girls` 的 L0 三条**也必须登记**，否则后者会红 |
+| **变体标签全 L0** | `scene_level()` 把变体 `extra` 也算进档位 |
+
+### 规模
+
+场景 437 → **444**（sfw 122）；档位 L0 268 / L1 74 / L2 37 / L3 40 / L4 25；
+场景搭配页双女 6 → **13**（L0 6 / L1 7）；画幅竖 170 / 横 195 / 通 79。
+
+### 实拍验收的两点观察（不改数据，属既有行为）
+
+1105 工作流出了 3 张（图书馆 / 雨伞 / 浴缸共浴），**人数、场景、动作三项全部成立**：
+图书馆是两人并肩共看一本书（还抽中了「窗外落叶」变体），雨伞是背拍全身共撑一伞，
+浴缸是两人坐在泡沫里。但有两点与本次数据无关、值得知道：
+
+| 观察 | 说明 |
+|---|---|
+| **有时两人长得一样** | 图书馆 / 雨伞两张抽到了同一角色两次（像双胞胎），浴缸那张是两个不同角色。这是引擎在双女下抽角色的既有行为，不是场景条目写的。想要固定两位不同角色，得在角色库里显式选 |
+| **共浴图里出现了靴子** | 浴缸那张前景人物穿着短靴坐在缸沿 —— 服装是随机抽的，场景按口径**不写服装字段**。同下犬式那次「高跟靴踩瑜伽垫」。想彻底避免：① 在服装库选一套 / 启用角色预设；② 或给这两条共浴 `drop_fields` 加 `shoes` + `socks` 并在 `extra` 补 `bare feet`（L0）—— 这会轻微破例「场景不干预服装」，要改的话说一声 |
+
+---
+
+## 四之七之三、姿势库（v3.21.0 起 · v5.1.0 升为一级页签并扩到 80 条 · v5.3.0 / v5.4.0 各补 1 条）
+
+场景搭配库里 `group: "pose"` 一组 **82 条**，以**人物姿势**为核心组织
+（跪坐 / 正座 / W坐 / 盘腿 / 单膝跪地 / 蹲姿 / 蜷缩 / 四肢着地 / 一字马 / 靠墙 / 托腮
++ **瑜伽 32 条** + **通用伸展 8 条** + **坐姿屈膝 1 条**（v5.3.0））。
+
+### v5.1.0：从「场景页里的一个筛选」升为「🧘 姿势库」独立页签
+
+用户 2026-11-05：「场景搭配内的姿势场景 UI 改为与角色库、场景搭配同级方便选择。
+同时增加更多姿势，例如瑜伽的各种姿势。」
+
+| 项 | v5.0.31 | v5.1.0 |
+|---|---|---|
+| 入口 | 「🎬 场景搭配」页顶部一条「全部 / 🧎 姿势场景」筛选 | **一级页签「🧘 姿势库」**（与角色库、场景搭配同级） |
+| 页内分类 | 无 | 全部 / 🧘 瑜伽 / 🤸 伸展 / 🧎 基础姿势 |
+| 条数 | 40 | **80**（+32 瑜伽 +8 伸展） |
+| 新增条目进随机池 | — | **不进**（全部 `manual_only`，随机分布零漂移） |
+| 场景搭配页 | 混着姿势 | **一条姿势都不收录**（筛选条已撤） |
+
+**瑜伽 32 条**：山式 / 树式 / 战士一·二·三 / 三角式 / 侧角式 / 半月式 / 鹰式 / 舞王式 /
+下犬式 / 上犬式 / 眼镜蛇式 / 蝗虫式 / 猫牛式 / 婴儿式 / 鸽子式 / 束角式 / 莲花坐 / 英雄坐 /
+桥式 / 船式 / 骆驼式 / 犁式 / 肩倒立 / 宽角前屈 / 站立前屈 / 坐姿前屈 / 体侧弯 / 坐姿扭转 /
+平板支撑 / 侧板式。
+
+**伸展 8 条**：肩颈侧压 / 低位弓步 / 仰卧四字 / 门框扩胸 / 小腿靠墙 / 单腿后勾 /
+双臂上举 / 坐姿分腿。
+
+⚠️ 四条写作纪律（改这批条目前必读）：
+
+| 约束 | 做法 |
+|---|---|
+| `pose_base` 只有 28 个词，**没有瑜伽词** | 体式名一律写进 `extra`，`pose_base` 取最接近的近似值（下犬/猫牛 → `all fours`，婴儿/骆驼 → `kneeling`，桥/犁/肩倒立 → `on back`，树式/战士三 → `standing on one leg`） |
+| **不写服装** | 既不写服装字段也不写服装词 —— 服装交给「角色服装预设」或「👗 服装库」。写 `yoga pants` 会把下装锁死，与两者的选择打架 |
+| 档位全 L0–L1 | `level` 由 `build_scenes.py` 派生（瑜伽 L0、伸展 L1 —— `stretching` 本身是擦边词），**不要手写** |
+| **躺姿不用低角度机位词，也不用「腿朝镜头」** | `worm's eye view` / `from below` 对**躺姿**实测 9/9 失效（一律画成「头在近处、双腿向上竖成柱」）；`toward the camera` / `foreshortened` 在短裙 + 连裤袜下同样翻车。躺姿一律用 `viewpoint: from side` + 「双膝屈起、双脚踩在身前地面」这个稳定体式。**另外 extra / scene_nl 里绝不出现 camera / lens / foreground / closest** —— 会真的画出地上一台实体相机（同 `triangle` 被画成实体三角形） |
+
+⚠️ **画幅判定的一个特例**：`build_scene_aspects.py` 看到「躺 / 地板」就判**横屏**，但
+「仰躺 + 前缩纵深」这类条目的全部张力在纵向 → 在 `tags` 里写 `comp: portrait`
+走「场景自带构图」分支即可。**不要**去 `guess()` 里加关键词规则 —— 会连带改掉
+另外 4 条已经在用 `toward the camera` / `foreshortening` 的旧条目。
+
+### 两批，用途不同
+
+| | 条数 | 锁什么 | 什么时候用 |
+|---|---|---|---|
+| **纯姿势型** | 26 | 只锁 `pose_base` + 手臂 / 机位 / 景别 / 表情，**不锁地点与光影** | 只想固定姿势，环境让随机决定 —— 一条能套在任何地方 |
+| **完整造型型** | 10 | 姿势 + 地点 + 光影 + 服装倾向 | 要一整套现成画面（如「和室正座」「神社跪坐」「泳池边跪坐」） |
+
+### v3.22.0 新增 12 条
+
+| 中文名 | id | 档 | 姿势锚点 |
+|---|---|---|---|
+| 一字马 · 侧向 | `sc_pose_standing_split` | L0 | `standing split` + 正侧面全身 + 轮廓光 |
+| 一字马 · 正面仰拍 | `sc_pose_standing_split_front` | L0 | `standing split` + 仰拍 + 双手上举 |
+| 一字马 · 逆光背影 | `sc_pose_standing_split_back` | L0 | `standing split` + 背影 + 剪影 |
+| 靠墙而立 | `sc_pose_against_wall` | L0 | `against wall` + 双臂交叉 |
+| 对立式站姿 | `sc_pose_contrapposto` | L0 | `contrapposto` + 一手叉腰 + 仰拍拉长 |
+| 双手扶膝 | `sc_pose_hands_on_knees` | L0 | `hands on own knees` + 俯拍 |
+| 托腮 | `sc_pose_head_rest` | L0 | `head rest` + 七分身 |
+| 双腿分开站 | `sc_pose_legs_apart` | L0 | `legs apart` + 仰拍 |
+| 趴卧 | `sc_pose_lying_prone` | L0 | `lying` + 俯拍 + 浅景深 |
+| 卧室 · 仰躺 | `sc_pose_bed_on_back` | L0 | `on back` + `on bed` + 清晨光（完整造型型） |
+| 踮脚伸展 | `sc_pose_tiptoes_stretch` | L1 | `standing` + `tiptoes` + 双手上举 |
+| 抱膝蜷坐 | `sc_pose_hug_knees` | L1 | `knees up` + `hugging own legs` |
+
+⚠️ 三个取值坑（这次又踩到第一个）：
+① `arms at sides` / `hands on own knees` 属 **`pose_base`**，**不是** `arms_hands` —— 写错字段
+   `build_scenes.py` 直接报"不是合法选项"（好在它拦住了，否则就是静默失效）；
+② `standing split` 是 v3.15.1 追加进 `pose_base` 的（danbooru 有效 tag，13,779 帖，判 0 档），
+   所以一字马**不需要新造词**，只需把它们组进场景；
+③ 一字马要**全身**景别 —— 第一版给侧向那条加了 `comp: negative space` + `dof: deep focus`，
+   实测把人物缩成了画面底部一个小点（896×1152 竖幅下尤其明显），已删掉这两项。
+
+### 面板怎么找
+
+**「🧘 姿势库」页签**（左列第 5 个）。页内顶部是分类条
+「全部 / 🧘 瑜伽 / 🤸 伸展 / 🧎 基础姿势」，下面是档位分组。
+
+卡片角标统一是 `【姿势·正座】`/`【姿势·瑜伽】` 这种格式，一眼能认出来。
+这一页**不显示**「随机抽取场景搭配」开关 —— 姿势不进随机池，
+摆在那儿只会让人误以为勾了就能随机出瑜伽。
+
+### 进不进随机池
+
+分两批：
+
+| 批次 | 进随机池 | 说明 |
+|---|---|---|
+| **原 40 条**（v5.0.31 及以前） | **进**（与普通 SFW 场景一致） | 抽卡时可能直接抽到「跪坐」并锁死姿势；不想要就把 `n_canon` 权重设为 `0` |
+| **新增 40 条**（瑜伽 / 伸展） | **不进**（`manual_only: true`） | 只从姿势库手动套用。理由：① 随机分布零漂移（不因为加了 40 条把姿势占比从 11% 抬到 19%）；② 瑜伽体式被随机抽到、又配一件随机的晚礼服，基本等于废图 |
+
+### 加新姿势场景
+
+编辑 `presets/anima_v4_scenes.json`，按现有条目格式追加，然后：
+
+```bash
+python tools/build_scenes.py          # 校验取值 + 派生 level（别手写 level）
+python tests/check_v3_scenes.py       # 基线
+```
+
+⚠️ 三条硬规矩与普通场景完全相同：
+① 不写 `count` / `role`（人数与角色是地基）；② `tags` 的值必须真实存在于词库
+（写错 = 静默失效）；③ `level` 由脚本派生，手写必然漂移。
+
+---
+
+## 四之七之四、服装库（v5.1.0 新增）
+
+用户 2026-11-05：「增加服装库，预设分类好各种丰富的整套服装搭配，UI 与角色库、
+场景搭配同级方便选择。选择后原理与角色服装预设一致，可以直接套用。」
+
+### 它是什么
+
+| 项 | 说明 |
+|---|---|
+| 数据 | `presets/outfit_library.json` —— **110 套 / 10 类**（每类 10–13 套） |
+| 入口 | 面板左列 **「👗 服装库」页签**（与角色库、场景搭配同级） |
+| 语义 | **全局一套**：点卡片即启用（单选），再点一次取消；顶部有「关闭（回到随机）」 |
+| 生效方式 | 与角色服装预设**完全一致** —— 引擎把 13 个服装字段全部闭麦，只出这套的 `tags`；细节词（`white off-shoulder sweater`）走 extra 通道 |
+
+### 十个分类
+
+| cat | 中文 | 代表套装 |
+|---|---|---|
+| `casual` | 日常休闲 | 露肩针织·百褶 / 灰卫衣短裤 / 白T牛仔裙 / 风衣长靴 / 吊带连衣裙草帽 |
+| `school` | 校园制服 | 夏水手 / 冬水手 / 体操服 / 旧式学校泳装 / 西装格裙 / 啦啦队 / 网球裙 |
+| `office` | 职业通勤 | 灰西装铅笔裙 / 空乘制服 / 警察制服 / 教师套装 / 酒保马甲 / 白大褂 |
+| `traditional` | 传统服饰 | 和服花柄 / 浴衣 / 汉服齐胸 / 黑金旗袍 / 巫女 / 袴 / 秀禾 / 纱丽 |
+| `formal` | 礼服派对 | 黑晚礼服 / 婚纱 / 红小礼服 / 哥特洛丽塔 / 偶像舞台 / 芭蕾 / 魔法少女 / 地雷系 |
+| `home` | 居家睡衣 | 粉睡衣 / 睡袍和服 / 白浴袍 / 薄纱睡裙 / 男友衬衫 / 白长睡裙 / 裸围裙 |
+| `swim` | 泳装内衣 | 黑·白比基尼 / 连体泳衣 / 竞泳 / 运动比基尼 / 黑·白·红蕾丝内衣 / 微型比基尼 |
+| `combat` | 战斗机能 | 赛博 / 战术 / 忍者 / 骑士 / 插管紧身衣 / 飞行服 / 赛车女郎 / 魔女 / 吸血鬼 |
+| `cosplay` | 主题扮演 | 女仆 / 兔女郎 / 护士 / 体育教师 / 小恶魔 / 天使 / 猫娘 / 圣诞 / 辣妹 / 海盗 |
+| `hosiery` | **丝袜穿搭**（v5.2.0） | 灰西装黑星点 / 藏青套裙白星点 / 水手服黑星点 / 白衬衫淡粉星点 / 小礼服薰衣草 / 晚礼服酒红 / 黑星点吊带 / 白星点吊带针织 / 男友衬衫淡粉 / 薰衣草薄纱 / 酒红束身 / 白蕾丝内衣 |
+
+### 丝袜系（v5.2.0）
+
+词库里本来就有 **15 个亮丝星点（glittery）袜**——黑 / 白 / 淡粉 / 薰衣草 / 酒红 ×
+连裤袜 / 过膝袜 / 过膝+吊带，全部是 **L0**（袜子本身不进 NSFW）。这一版把它们配成了
+**20 套整搭**：新类 `hosiery` 12 套 + 通勤 3 套 + 校服 3 套 + 礼服 2 套。
+
+⚠️ **“选了没反应”九成是档位闸门**：这套衣服的 `level` 高于当前档位时，引擎**整套不生效**
+（画面里只剩随机服装），不是词写错了。20 套里 12 套 L0、5 套 L1、2 套 L2、1 套 L3 ——
+在 SFW 档下只有 L0 那 12 套能用。扫图验收时我第一遍全用 SFW 跑，L1+ 那 8 套全是随机服装，
+一度误判成“颜色词失灵”。
+
+`verified` 标记来自 12B / 10 步 / cfg 1.2 的实测：20 套中 **17 套成立**，3 套
+（`hs_star_babydoll_lavender` / `hs_star_garter_burgundy` / `fm_star_cocktail_burgundy`）
+颜色保真度不够（薰衣草/酒红被画偏），建议 29B 或提高 cfg 再用。
+
+### 袜子 / 鞋子覆盖（v5.5.0）
+
+用户 2026-11-05 21:27：「可以指定选择丝袜与鞋子款式以及是否穿丝袜与鞋子，两个可以
+分别指定也可不启用（不启用就跟随服装库搭配的服装）。指定后权重覆盖装库搭配的服装。
+目的是我想要指定部分穿搭的同时又可以使用服装库搭配的服装。」
+
+服装库页签顶部多了两条下拉：
+
+| 下拉 | 「跟随服装库」 | 「不穿」 | 其余 |
+|---|---|---|---|
+| 🦵 丝袜 | 空值，用套装自己那双 | `barefoot`（裸足） | 词库全部 81 项 |
+| 👠 鞋子 | 空值 | `bare feet`（赤足） | 词库全部 24 项 |
+
+**只换这两件，其余照旧** —— 西装、衬衫、裙子还是套装那套。
+
+引擎侧（`apply_library_overrides()`）覆盖时**三件事缺一不可**：
+
+1. 从套装 `tags` 里**剔掉同类标签**（套装写的是 `black glittery pantyhose` 这种具体词，
+   不剔就会出现两双袜子）；
+2. 把该字段加进 `drops`（不闭麦会被随机值顶掉）；
+3. 在 `sets` 里写死新值（`drops` 只闭麦，`sets` 才赋值）。
+
+⚠️ 换鞋时会连 `n_shoes_keep` 一起清 —— 那是"高潮后保留哪双鞋"的字段，不清会在
+NSFW 档出现两双鞋。
+
+⚠️ **档位不够时覆盖也不生效**：套装整套被闸门挡掉时，不能只盖袜子鞋子 ——
+那会变成"衣服随机、袜鞋指定"，与"整套闸门"的语义相反。
+
+⚠️ **「不穿」必须写裸足词**：只闭麦不写词的话，模型在无提示时默认会给角色补一双。
+
+### 优先级：角色预设 > 服装库 > 随机
+
+```
+角色启用了自己的服装预设  →  用角色那套（档位不够就留空，不会拿服装库顶）
+角色没启用                →  用服装库启用中的那套
+服装库也没启用            →  服装走随机（与 v5.0.31 逐字节一致）
+```
+
+⚠️ 第三条是硬承诺：`library_outfit()` 未启用时返回空三元组，**一次 rng 都不多消耗**。
+`tests/check_v3_outfitlib.py` 里有一条「未启用时 `effective_outfit == outfit_for`
+逐字符相同」把它钉住。
+
+⚠️ 角色启用了 L3 的套装、当前却是 SFW 档时，**不会**回落到服装库 ——
+那不叫兜底，那叫偷偷换掉用户的显式选择。
+
+### 覆盖场景推荐服装（v5.9.0）
+
+用户 2026-11-06：「服装库页面增加覆盖场景搭配服装交互功能，开启后服装库选择的服装
+可以覆盖场景搭配内的场景服装；不开启，有指定风格服装的场景就以场景搭配的服装优先。」
+
+服装库页签顶部覆盖栏最左边多了一个复选框 **「👗 覆盖场景推荐服装」**，旁边一行摘要
+回显当前值。**默认关闭**。
+
+| 开关 | 抽到「带推荐服装」的场景 | 抽到其它场景 |
+|---|---|---|
+| 关闭（默认） | 服装库**整套让路**，画面按场景搭配写死的服装走 | 服装库照常生效 |
+| 开启 | 服装库**固定覆盖**场景服装（v5.8.0 及以前的行为） | 服装库照常生效 |
+
+「带推荐服装」的判据是场景本轮**实际写入**的具体衣物字段：
+`outfit` / `top` / `bottom` / `socks` / `shoes` / `accessory`（全库 79 条场景命中）。
+`cloth_mat` / `n_exposure` 这类状态字段不算；写了 L3 服装但被当前档位挡掉、或被锁定 /
+权重 0 挡掉的也不算 —— 判的是最终写进 `state` 的字段，不是 `scenes.json` 里的原始声明。
+
+⚠️ 让路是**整套**的：服装库连同袜子 / 鞋子覆盖项一起不生效，不会出现
+「衣服按场景、袜鞋按服装库」的半套状态。**角色服装预设不受本开关影响**，仍是最高
+优先级；双人场景同步生效。
+
+状态存在 `outfit_library.json` 的 `_meta.scene_override`，`POST /outfit-library/scene-override`
+切换，`GET /health` 的 `library_scene_override` 可以回读。重跑 `build_outfit_library.py`
+会保留它（连带修好了以前重跑会静默清掉 `overrides` 的问题）。
+
+### 改了开关却不换种子，出图会变吗
+
+会。**`AnimaV5RandomPrompt` 的 `IS_CHANGED` 把面板全局状态纳入了缓存指纹**：
+`outfit_library.json`（启用态 / 袜鞋覆盖 / 本开关）、`character_outfits.json`、
+`user_characters.json` 与三份收藏文件的 `mtime_ns + size` 只要变了，ComfyUI 就会
+重新执行节点。
+
+⚠️ 为什么必须有这一层：ComfyUI 按**节点输入 hash** 缓存输出，而这些状态是
+服务端全局态、不在节点输入里。实测（12B 1105 工作流）：A/B 两次只切开关、
+工作流与 seed 一字未动，第二次 2 秒返回、PNG 像素与第一次**逐字节相同**，
+连 PNG 元数据注入都被跳过 —— 看起来就像「开关没生效」。
+指纹只决定「是否重新执行」，不进 `generate()`，正文零漂移；状态没变时缓存
+仍然有效，不会每次白白重跑。顺带修了 `seed=-1` 分支用 `time.time()` 在
+Windows 上精度不足、连续两次可能返回同值的老问题（改用 `time.time_ns()` +
+单调计数器）。
+
+### ⚠️ 启用态是「全局」的（批量出图要注意）
+
+`_meta.active` 存在服务端，**不在工作流里**。ComfyUI 在每张图**开始执行那一刻**
+读取当前值 —— 也就是说：一次排 10 张，中途在面板上换了服装库，
+后面还没开始跑的图会用到**新**的那套（已经开始的不会变）。
+这与角色服装预设是同一套机制。要一次出多套不同衣服，请分批次跑。
+
+### 双人怎么办
+
+两位各自 `effective_outfit()`，走 `duo_outfit_text()` 各写一句「X wears …」。
+两人都有自己的预设 → 各写各的；两人都没有 → 共用服装库那套（两句同名，仍然准确）。
+
+### 档位
+
+`level` 由 `tools/build_outfit_library.py` 派生，**不要手改**：
+
+```
+level = max(各 fields 的准入档, 各 tags 的档位, min_level)
+```
+
+`min_level` 是**人工下限表**，只补 `grade_nsfw` 不认识的词 ——
+实测 `bikini` / `naked apron` / `garter straps` / `thigh boots` 全被判 0 档，
+只看派生就会让「比基尼 + 裸围裙」漏进 SFW。现在：
+
+| 档位 | 套数 | 典型 |
+|---|---|---|
+| L0 全档 | 73 | 卫衣短裤 / 水手服 / 西装 / 和服 / 女仆装 / 赛博 / 丝袜系的通勤·校服款 |
+| L1 | 25 | 露肩针织 / 吊带连衣裙 / 晚礼服 / 睡衣 / 挂脖泳装 / 酒红·薰衣草礼服款 |
+| L2 | 8 | 比基尼 / 蕾丝内衣 / 薄纱睡裙 / 薰衣草薄纱丝袜 |
+| L3 | 4 | 微型比基尼 / 红色情趣内衣 / 裸围裙 / 酒红星点束身 |
+
+### 怎么加一套
+
+改 `tools/build_outfit_library.py` 里的 `OUTFITS` 表（不是直接改 JSON），
+然后 `python tools/build_outfit_library.py`：
+
+```bash
+python tools/build_outfit_library.py            # 校验 + 派生档位 + 写盘
+python tools/build_outfit_library.py --check    # 只校验
+python tests/check_v3_outfitlib.py              # 基线（29 项）
+```
+
+⚠️ 三条硬规矩：① `tags` 至少 3 条（实测 <3 条必翻车）；② `fields` 的键与值必须是
+词库真实选项（写错 = 静默丢掉，不报错）；③ `_meta.active`（启用中的那套）是用户状态，
+重跑脚本会**保留**它。
+
+---
+
+## 四之七之五、武器场景（v5.10.0 新增 · v5.11.0 改为「作品 → 武器」两级管理）
+
+用户 2026-11-06 上午：「插件加载角色使用武器场景搭配，与场景搭配、艺术构图同等级相同原理。
+里面的场景是摄影人物使用各种武器的场景，需要有非常帅气的构图与画面。」
+下午追加：「都按照 EVA 武器等分类进行管理，其他作品也一样，总之要方便知道是使用的
+那个作品的什么武器。」
+
+面板左列第 8 个一级页签 **「⚔️ 武器场景」**，与 🎬 场景搭配 / 🎨 艺术构图 /
+🧘 姿势库同级：**同一份 `/scenes` 数据、同一套 `n_canon` 权重套用、同一份收藏、
+同样的档位与推荐画幅徽标**，只是强制只看 `group=weapon`。页内**两排筛选**：
+第一排作品（全部 / 通用 / 8 个 IP），第二排该作品的武器；卡片标题前缀《作品名》，
+一眼看出是哪个作品的什么武器。
+
+| 项 | 口径 |
+|---|---|
+| 规模 | **80 条 = 通用 48 + 8 个 IP 作品 × 4 件武器**；场景库 444 → 524（武器组 48 → 80） |
+| 9 个作品 | 通用 · 新世纪福音战士 · 原神 · Fate 系列 · 鬼灭之刃 · 尼尔：机械纪元 · 崩坏：星穹铁道 · 最终幻想 · 赛博朋克 |
+| 通用 8 类 | 刀剑 / 枪械 / 弓箭 / 长柄 / 盾与重械 / 魔法能量 / 双持暗器 / 科幻未来，每类 6 种构图 |
+| IP 武器举例 | 朗基努斯之枪 / 高振动粒子刀 / AT 力场 / 量产机复制枪 … 每作品 4 件，卡片上直接标中文武器名 |
+| 6 种构图 | 低机位仰拍 · 逆光横剪影 · 斜角定格 · 回身横扫 · 烟尘广角 · 霓虹夜景 |
+| 画幅 | **混合**：40 条竖 3:4（`comp=portrait`）+ 40 条横 16:9（`comp=landscape`），由 `build_scene_aspects.py` 派生 |
+| 档位 / 人数 | 全部 **L0**、全部 `1girl, solo`；武器词实测 `tag_level=0` |
+| 随机池 | **全部 `manual_only`**，不进随机池 —— 原有 444 条的随机分布逐字节零漂移 |
+| 服装 | 与艺术构图组一致**不内置服装**，交给角色服装预设 / 服装库 / 随机；`tags` 里没有一个服装字段 |
+| 内容 | 只写持械姿态、武器细节、帅气光影与构图，不写击中、伤害、血腥或第二个人 |
+
+**两级分类怎么用**：默认「全部作品」时第二排按 8 类武器类型筛；点某个 IP 作品后列表只剩
+4 条，第二排自动换成这 4 件的具体武器名（如「朗基努斯之枪」）；点「通用」则回到 8 类。
+搜索框可直接搜作品名、中文武器名或英文 tag。`rememberUi` 记住当前作品，换作品时自动
+清掉上一作品的武器筛选，避免筛出空列表。
+
+**四个元数据字段**：`work`（作品 id，复用角色库 286 个作品里的 slug）/ `work_zh`
+（中文作品名）/ `weapon`（中文武器名）/ `weapon_en`（英文武器 tag）。后两者**同源派生**：
+`weapon` = `zh` 首段、`weapon_en` = `extra` 首标签，不手写第二份。
+⚠️ **作品名只做面板元数据，绝不写进 `extra` / `scene_nl`** —— 写作品 tag 会带出该作品的
+角色脸，与用户点选的角色打架；模型靠武器几何与色调识别（朗基努斯之枪试跑已证明红色双叉
+巨枪画得出来）。`nodes.scenes_payload()` 带出四个字段，`dump_ui_fixtures` 同源刷新夹具。
+
+**武器词怎么进正文**：词库里没有武器字段（`prop` 只有 40 个家具道具），所以武器名与
+构图细节走 `extra`（词库外标签）+ `scene_nl`（自然语言句）。`extra` 逐标签过档位闸门，
+写之前逐个查过 `tag_level`：踩到 `thin`(L1) / `wet`(L2) 会抬档，已换成 `fine` / `glossy`。
+`scene_nl` 句内禁逗号、禁 `camera / lens / foreground / closest`（会画出实体相机），
+机位一律靠 `viewpoint` 字段表达；也不写 `reflection`（会画出第二个身子，
+`check_v3_scenes` 有硬断言）。
+
+**闭麦**：`prop / place / weather / action / arms_hands / texture_fx / device / leg /
+makeup / nails / skin_detail / pose_risque` 与一批 NSFW 字段统一闭麦 —— 否则随机的
+雨伞、床、抬腿、素描特效会跟持械造型打架。`tags` 与 `drop_fields` 零交集。
+
+**链路**：`_tmp_add_scenes/build_weapon_scenes.py`（默认拒绝覆盖已存在 id；v5.11.0 大改用
+`--rebuild`，**先断言旧 weapon 组 id 恰好等于本脚本生成的 id 集合**才允许删 —— 48 条时代
+与 80 条时代都能重建，混入任何手工条目即中止；写盘前毫秒级备份）→ `build_scenes.py`
+→ `build_scene_aspects.py` → `dump_ui_fixtures.py` → 前端冒烟 → `run_all`。
+数据文件是 `presets/anima_v4_scenes.json`，画幅仍是旁挂的 `presets/anima_v4_scene_aspects.json`。
+
+### 出图验收结果（v5.11.0，2026-11-06）
+
+按 `anima_v4_scene_aspects.json` 的推荐画幅分工作流（竖 12B 1105 / 横 29B 16x9 1105），
+`n_canon` 点名，**40 张 = 新增 32 条 IP 全量 + 通用 8 类各抽 1 条复验**；逐张 PNG 元数据
+反查场景 id 与武器词 **40/40 命中、失败 0**。发现不对的图继续改数据复跑，共两轮：
+
+| 轮次 | 复核发现 | 处理 |
+|---|---|---|
+| 首轮 40 张 | 25 `cyber_gorilla` / 29 `fate_avalon` / 35 `hsr_cloudspear` 在雪地旷野远景补出**第二个小人影**；26 智能手枪、27 粒子刀、30 乖离剑 Ea、25 义臂画得不够明确或形状走偏 | 只改**新增 IP 横幅**：原 `wide shot` → `cowboy shot`，三句「空旷地平线」模板换成贴身白雾；4 条武器补几何与持握位置（手枪举到脸旁、Ea 横抬到胸前、粒子刀改平滑直刃、义臂写明装在自己肩上）。**通用 48 条正文一字不动**（上一轮已全量验收） |
+| 复跑 16 张 IP 横幅 | 14 张明显改善：远景小人消失、人物变大、武器更清楚；但 04 `eva_replica` / 15 `nier_bloodoath` 冒出**背景半透明大人脸**（贴身白雾的「半透明」暗示是诱因，比小人更破坏画面） | 这两条**恢复首轮远景文案并跳过收远景处理**，单独复跑 2 张 → 单人、无第二张脸、武器清晰 |
+| 收尾 | 把三条修复钉成硬断言（`check_v3_scenes`）：IP 横幅不得再写远景地平线、`shot_size` 不得回到 `wide shot`、两条例外必须保持首轮文案 | 防止下次 `--rebuild` 把取景冲回原样 |
+
+最终 40 张均为**单人、武器可见、画幅正确**。用户状态 `active=sc_star_serafuku_winter`、
+`overrides` 两项空、`scene_override=false` 每轮 finally 精确复位。**已知项**：通用抽验的
+`sc_wp_shield_kite_low` 被 12B 画成 EVA 风格的白红装甲板（仍是一面盾，只是造型随角色驾驶服
+科幻化），按「通用 48 条不动」口径未改。
+
+产物：40 张 PNG 在 `output/图片/Anima/ANIMA12/2026-11-06/武器场景验收_IP/`；拼图、manifest、
+日志与脚本在 `_bak_weapon_ip_20261106-145713-348/` 与 `_tmp_add_scenes/`。
+
+## 四之八、字段联动（v3.15.0）
+
+在此之前，**所有字段都是各自独立随机**的 —— 于是会稳定地抽出各种自相矛盾的组合。
+v3.15.0 加了一层联动，三张表都在 `anima_v4_link.py` 里（人工维护的语义知识，
+与引擎逻辑分开，改表不用翻 2600 行的 rules.py）。
+
+### ① 体位配对：`n_act` × `n_pos`
+
+| 抽到 | 就不会再配 |
+|---|---|
+| 骑乘位 / 反向骑乘 / 颜骑 | **男上位**、弯腰撅臀、四肢着地、背贴墙壁 |
+| 正常位 / 交尾压制 / 俯卧位 | **女上位**、跨坐、直立跨坐、蹲踞骑乘、四肢着地 |
+| 俯卧位 | 还会剔掉**双腿高举 / 双腿绕颈**（那是仰躺的动作） |
+| 站立类（站立后入 / 站立抱起） | 四肢着地、双腿绕颈 |
+| 自慰 / 手交 / 指交 | **手腕束缚 / 手臂束缚**（要用手的活干不了） |
+| 骑假阳具 / 自慰 | 女上位、男上位、跨坐（**单人**行为不需要伴侣） |
+
+⚠️ 判据刻意**保守**：只收「物理上不可能同时成立」的。
+`doggystyle` × `boy on top`（后入时男方也算上位）、`bent over` × 后入
+（弯腰撅臀正是后入的姿态）这类**存疑的一律不判** —— 宁可少一条约束，
+也不要误剔掉合理的组合。
+
+### ② 表情配套：`emotion` × `eye_gaze` / `mouth`
+
+原本三件套各抽各的，会出「**大笑 + 抿嘴**」（露齿大笑必然张嘴）、
+「**哭泣 + 露齿笑**」、「**认真 + 伸舌**」这类打架组合。现在按一张矛盾矩阵收窄候选池：
+
+| 情绪 | 剔掉的嘴部 / 眼神 |
+|---|---|
+| 大笑 / 傲娇嘟嘴 | 抿嘴、微张、咬唇、吐舌、张口 |
+| 冷漠 / 认真 / 厌倦 | 露齿笑、吐舌、舔唇、单眼闭 |
+| 难过 / 哭泣 / 含泪 | 露齿笑、单眼闭 |
+| 厌恶 / 惊恐 / 困惑 | 露齿笑、舔唇 |
+| 困倦 | 凝视、单眼闭 |
+
+⚠️ 只**拦矛盾**，不做"风格偏好"（"得意该配什么眼神"是口味问题，不进表）——
+所以同一情绪的配法依旧多样，不会千篇一律。
+
+### ③ 场景倾向：`place` → 服装 / 姿势
+
+按场景主题分七组（water / bed / school / daily / night / nature / city），
+每组建两张表：
+
+- **加权**（`THEME_WEIGHT`）：把该场景合理的选项权重放大（常态 ×4~10）。
+  **不剥夺**其它选项 —— 泳池边照样可能抽到连衣裙（意外惊喜要留着）。
+- **硬剔除**（`THEME_BAN`）：只剔**明确违和**的，如「泳池边 × 皮草大衣 / 和服」、
+  「教室 × 极限泳装」。宁少勿多 —— 剔太多会让场景变成"只能出一种图"。
+
+⚠️ 这套联动要求 `place` **先定下来**，而它原本排在服装/姿势**之后**的 ⑨ 场景段。
+所以 draw 里对 `place` 做了**预抽**（`_one_pass` 开头的 `_pre_place`）：
+与正式循环完全同构地抽一次，抽不中就不抽（联动自然退化成"无场景"，
+与 v3.14.0 行为逐字一致）。
+
+⚠️ **真机实测的边界**：场景搭配库的预设（`n_canon`）会**覆盖** place 与服装 ——
+它是一键搭配，优先级更高。所以联动是"随机路径上生效"，
+套用场景预设时以预设为准。
+
+### 执行顺序（改这块前必读）
+
+```
+抽取时：bans_for() 收窄候选池（换掉矛盾项，保住内容）
+   ↓
+bias_for() 加权（场景倾向）
+   ↓
+apply_preset() 写入法典 / 场景预设的值
+   ↓
+sanitize() 再查一遍全部字段（清掉"事后才被改写"的矛盾）
+   ↓
+repair() 成品层复核（超档 / 结构互斥）
+```
+两条防线职责不同：抽取时的过滤是**重选**（保住内容），
+sanitize 是**清空**（兜住预设/锁定/强制写入的那批）。
+只留一条都会漏 —— `tests/check_v3_link.py` 两条都盯着。
+
+---
+
+## 四之九、服装智配与配色（v3.19.0）
+
+两件事：**颜色可以落到具体单品上**，**服装之间不再互相打架**。
+
+### 1. 两个独立颜色字段：`cloth_color` + `sock_color`
+
+12 个色（`black / white / grey / red / orange / yellow / green / aqua /
+blue / purple / pink / brown`），**分两条通道**（v3.20.0）：
+
+| 字段 | 只管 | 用途 |
+|---|---|---|
+| `cloth_color` 服装颜色 | 下装 / 上装 / 整套 | 「红色裙子」「蓝色连衣裙」 |
+| `sock_color` 袜子颜色 | 袜子 | 「紫色吊带袜」「红色过膝袜」 |
+
+> ⚠️ 为什么必须分开：v3.19.0 只有 `cloth_color`，且把袜子放在第一个落点 ——
+> 于是「紫色连衣裙」经常被抽成「紫袜子 + 素裙子」。袜子和裙子是两个独立
+> 视觉块，硬塞同一个颜色反而不协调。现在想给袜子单独配色就填 `sock_color`，
+> 两个都填就是「红袜 + 蓝裙」这种明确的双色搭配。
+
+> ⚠️ 只有这 12 个是 danbooru 真实的基础颜色 tag。`navy blue / burgundy /
+> dark green / beige / teal / lavender / champagne / silver` 实测
+> **37/37 组合全失效**（没有 `navy_blue_thighhighs` 这种 tag），
+> 留着它们等于让着色永远走"退化 = 不上色"，是假功能。
+
+颜色**不单独输出**，而是拼进目标单品的第一个 tag：
+
+| 抽取结果 | 成品 |
+|---|---|
+| 颜色`紫` + `thighhighs, garter straps` | `purple thighhighs, garter straps` |
+| 颜色`红` + `skirt` | `red skirt` |
+| 颜色`紫` + `black thighhighs` | 跳过（已自带颜色） |
+| 颜色`紫` + `kneehighs` | 跳过，改试下一个部位（没有 `purple kneehighs` 这个 tag） |
+
+落点优先级：`sock_color` 只落袜子；`cloth_color` 按 **下装 > 上装 > 整套**。组合是否有效由
+`presets/anima_v4_color_matrix.json` 离线判定（safebooru post_count ≥ 30），
+未命中就**不上色**并回显原因 —— 宁可没有颜色，也不吐无效 tag。
+
+### 1.5 腿上词库（v3.20.0：34 → 66 条）
+
+| 类别 | 新增 |
+|---|---|
+| 结构复合 | 吊带连裤袜 / 吊袜带连裤袜 / 过膝袜外穿连裤袜 / 袜上穿袜 / 多层腿装 |
+| 图案材质 | 乳胶过膝袜 / 渐变过膝袜 / 珠光连裤袜 / 罗纹袜 / 渔网短袜 / 蕾丝短袜 |
+| 破洞与连身 | 破洞过膝袜 / 连身网衣 / 渔网连身衣 / 黑色连身网衣（后三条 L2 起） |
+| 非对称 | 不对称腿装 / 不配对腿装 |
+| 装饰 | 蝴蝶结腿饰 / 缎带腿饰 |
+| 日常 | 船袜 |
+| 彩色固化 | 紫/红/蓝/粉 × 过膝袜 / 连裤袜 / 短袜（12 条） |
+
+> ⚠️ 彩色固化只覆盖**能接颜色的三个基类**（thighhighs / pantyhose / socks）。
+> 渔网、蕾丝、条纹、及膝、tabi 这些在 danbooru 里 **12 色组合全失效**
+> （没有 `purple fishnet thighhighs` 这种 tag），所以它们只作为款式加入、
+> 不带颜色变体 —— 图案款本身就自带视觉色。
+
+### 2. 风格智配（控件 `outfit_style`）
+
+| 取值 | 含义 |
+|---|---|
+| `随机`（默认） | 智配开，锚点自动：**场景 > 整套 > 上装 > 下装** |
+| `不限` | 智配**整体关闭**，回到 v3.18 的纯随机（对照复现用） |
+| 学院 / 职场 / 传统 / 运动 / 日常 / 居家 / 夜场 / 奇幻 / 泳装 | 整套服装**硬收敛**到该风格，其余部位软加权 |
+
+九个风格组，每个服装选项按 1–2 组打标（`presets` 之外的
+`anima_v4_outfit_style.STYLE_OF`，纯人工维护的语义知识）。
+
+**三种作用力**：
+
+1. **场景锚点** —— `poolside / beach / onsen` → 泳装，`classroom / library`
+   → 学院，`bedroom / kitchen` → 居家，`office` → 职场……（`PLACE_STYLE`，
+   只登记强关联的，其余不干预）。景和衣服对不上比"随机得不好看"更刺眼。
+2. **软加权** —— 同风格 ×2.2，兼容组 ×0.4–0.85，不相干 ×0.35。软加权意味着
+   「大概率合理、偶尔意外」，不是死板清单。
+3. **硬铁律** —— 只收"穿在一起就是错的"：泳装 × 大衣/牛仔裤、婚纱 × 运动鞋、
+   和服 × 高跟鞋、居家 × 高跟鞋……（`STYLE_BANS` / `ANCHOR_BANS`）。
+
+**分层抑制**：整套服装抽到后，上装/下装的抽取概率 ×0.06 ——
+否则会出「连衣裙 + 衬衫 + 长裤」三层叠穿。局部单品（`仅围裙 / 浴巾 /
+缠胸布 / 仅比基尼上衣 / 寝间着`）不参与抑制。
+
+### 3. 优先级（谁说了算）
+
+```
+forced（代码强制） > 锁定字段 > 控件 outfit_style > 场景锚点
+> 整套服装自身 > 上装/下装 > 素随机
+```
+
+法典场景预设会显式写死服装，它优先级高于智配（用户主动套用），
+但**低于 forced** —— v3.19.0 顺手修了这个既有缺陷
+（之前 `forced place=poolside` 会被预设里的 `place=field` 盖掉）。
+
+### 4. 验收
+
+```bash
+python tests/check_v3_color.py 40     # 智配 + 着色专项（30 条断言）
+python tests/run_all.py 120           # 全套 21 项
+```
+
+---
+
+## 四之十、角色官方发型对齐（v3.45.0）
+
+控件 `hair_follow`（面板「发型对齐」勾选框，**默认开**）。与「外貌对齐」**互相独立**：
+发色可以关着，只让发型跟着角色走。
+
+| 项 | 行为 |
+|---|---|
+| 开 | 抽到单个角色时，按 `presets/char_hair_style.json` 写 `hair_len` / `hair_tie` / `hair_curl`，并把这三项加进 `trim_to_cap` 的保护集（爆 cap 时不会被削） |
+| 关 | 一个字都不写，三项按权重与随机决定（与 v3.44.x 完全一致） |
+| 多位角色 | 跳过（各有各的发型，对齐其中一个是错的） |
+| 表里没有该角色 | 跳过并记 `_hair_style="nodata"`，发型交给随机 |
+| 某字段权重设 0 | 该项让路（与外貌对齐同一条「显式 > 自动」纪律） |
+
+数据文件：
+
+```bash
+python tools/derive_char_hair_style.py            # 从官方特征 tags 重新推导（会先备份）
+python tools/derive_char_hair_style.py --check    # 只报告
+python tests/check_v3_charhair.py                 # 专项基线
+```
+
+- 结构：`{"styles": {"<角色 tag>": {"hair_len": "...", "hair_tie": "...", "hair_curl": "..."}}}`
+- **推不出来 / 拿不准的字段就不要写键** —— 空项 = 该子项继续随机，**绝不猜**。
+- 表里出现词库外的词会被 `hair_style_for()` 直接丢弃（当作没有这一项），
+  不会静默塞进正文；`check_v3_charhair.py` 会把这种情况判红。
+- ⚠️ 表进进程缓存：改完文件**必须重启**后端。
+
+---
+
+## 五、三层权重
+
+面板「设置 · 权重调节」区就是干这个的。数值范围 `0 – 3`：
+
+| 层级 | 0 | 1.0（默认） | 3.0 | 中间值 |
+|---|---|---|---|---|
+| **段权重** | 整段关闭 | 正常 | 概率 ×3 | 相对倾向 |
+| **字段权重** | 该字段永不出现 | 正常 | **必定出现** | 相对倾向 |
+| **选项权重** | 该选项永不出现 | 正常 | **必定出现**（v4.1.1+；人物特征在有角色时让路） | 相对倾向 |
+
+抽取概率：`p = clamp(基准概率 × 密度系数 × 段权重 × 字段权重, 0, 1)`
+
+**「让某条选项一定有」的两种写法**：
+
+- **点选项**（推荐，v4.1.1+）：在该选项的 🎯 细则里给 `3.0`，这一项必现
+  （同字段多个 3.0 → 只在这几项里挑）。**人物特征**（发色 / 瞳色 / 体型 / 肤色 /
+  脸型 / 发型四项）在**有角色时**让路给角色官方设定；其余字段（情绪 / 嘴部 /
+  眼神 / 姿势 / 场景 / 服装 / 指甲 …）**勾不勾「不指定角色」都必现**。
+- **点字段**：把该字段权重拉到 `3.0`（字段必现，选项仍随机），
+  再在同字段的 🎯 细则里把其它选项设为 `0`。
+
+**表情的特殊规则**（v4.2.0）：场景搭配会写死表情（`emotion` / `mouth` / `eye_gaze`），
+按**场景档位**分治 —— `L0~L1` 场景里**权重说了算**（点哭泣就哭）；
+`L2 及以上`场景**场景优先**（成人向正戏的表情与动作绑死，改成哭会毁掉场景立意），
+报告会写 `场景表情优先（L3 场景）→ 权重点名的 哭泣 已让路`。
+
+三条硬规矩：
+
+1. **权重不拆档位闸门，但会「抬档」**（v4.3.0）。超档项本身不会被塞进低档候选池；
+   点名（`3.0`）了越档词时，**整张图的档位自动抬到该词的档位**再抽（只升不降），
+   报告写 `档位按点名词条自动上调：L2 成人 → L3 过激`。
+   只对「姿势 / 体位 / 主题」这 10 个字段生效（发色 / 服装的 3.0 不会把 SFW 图抬成 extreme）。
+2. **权重 0 是强指令**。角色的官方发色对齐、法典场景填充都必须让路 ——
+   否则用户看到的是「我明明关了，它还是出来了」。
+3. **密度自适应会整体缩放基准概率**，但字段权重 3.0 短路成必抽、不受影响。
+4. **调过权重的字段默认必抽**（v4.3.0）。字段里有任一项 `≠1.0` 且 `>0` 时，
+   该字段不再被 `base_prob` 整段跳过 —— 否则 `2.0` 与 `0.5` 的差别会被
+   「字段这一轮没抽」稀释成噪声，用户看到的是「中间值没用」。
+5. **点名 3.0 → 本次不自动套场景**（v4.3.0）。姿势 / 体位 / 主题任一项 `3.0`
+   且用户**没有自己点场景**时，引擎不自动抽场景（自动场景的人数锁定 / 闭麦 /
+   写死值会覆盖点名项）。手动套用的场景照常生效，但被点名的字段仍然让路；
+   中间值（如 `2.0`）**不触发**排除，场景覆盖该字段时报告会写
+   `情绪 由场景决定（选项权重本次未参与）`。
+6. **复杂动作 / 主题会自动补一句自然语言**（v4.4.0）。`n_act` / `n_theme` 里的词条被点名
+   `3.0` 且抽中时，引擎从 `presets/term_hints.json` 取一句话拼到正文结尾。实测这能把
+   `irrumatio`（原来画成水下游泳）、`facesitting`（樱花街拍照）、`double penetration`
+   （双女自拍）这类「只给 tag 画不出来」的词条救活 —— 同一批 15 条从严格一致 0/15 到 10/15。
+   想给自己常用的词条加补充，直接编辑那个 JSON（**改完必须重启**）。
+   写句子要整句、主谓宾清楚、带物理细节；**句内别用逗号**（会被 `collect()` 拆成 tag 堆），用句号分句。
+
+权重表存在节点控件 `weights_json` 里（跟着工作流走），格式：
+
+```json
+{
+  "sections": {"hair": 0},
+  "fields": {"hair_color": 3.0, "outfit": 0},
+  "options": {"hair_color": {"white hair": 1, "black hair": 0}}
+}
+```
+
+只写想调的部分即可。空串 / 非法 JSON / 类型不对 → 一律当默认，**不报错**；
+但引用了不存在的段/字段/选项时会在报告里给告警（不报错是为了老工作流能跑，
+给告警是为了用户知道权重没生效）。
+
+---
+
+## 六、随机规则
+
+- **必填字段**永远抽；其余按基准概率抽（面板可调，默认 0.65，源脚本是写死的）。
+- **🔒 锁定**：`lock_fields` 里的字段不参与随机，由上游给值。
+- **互斥消解**：12 条 sanitize（全裸 × 具体服装、连裤袜 × 赤足、蒙眼 × 眼镜/心形瞳、
+  背对 × 注视镜头、POV × 全身、低画质设备 × 专业景深、俯拍 × 向上看…）
+  ＋ 6 组正则互斥。每条被清掉的都会写进报告，不静默。
+- **标签数**：按人数取上限（单人 29 / 双人 37 / 复杂 45，来自源脚本），
+  但**不是抽完硬削** —— 而是用**二分法调密度重抽**，让落点尽量进自检的合格区间。
+  源脚本固定从 8 个软字段里删，实测一次能删掉 13 个字段（发型/脸型/气质全没），
+  画面特色被削平而且自检照样红。
+- **确定性**：`seed >= 0` 时逐字节可复现；派生种子一律走 `zlib.crc32`，
+  **不用内置 `hash()`**（后者每进程加盐，可复现就成了空话）。
+- **成品检查 + 自动修复**（v3.8.0，`repair()`）：`sanitize()` 看的是**字段**，
+  管不到"绕过字段"的内容 —— 手写补句 `extra_body`、法典预设自带的 `n_extra`、
+  锁定/强制指定的值、上游拼接台送进来的文本。`repair()` 看的是**成品标签串**，专治这一类：
+  ① 超档标签剔除（已登记校准项除外）；② 六组结构互斥（数量/视角/眼罩/服装/设备景深/体位）；
+  ③ 下划线归一 + 去重。修了什么都会写进报告（面板与 `report['repaired']` 都看得到）。
+  ⚠️ 刻意**不修**：超长且不在词库内的标签（可能正是你手写的作品名）、标签数量（该调密度或上限）。
+  ⚠️ 正常生成的正文**零改动**（`tests/check_v3_repair.py` 用 200 个样本钉住）——
+  它是安全网，不是"顺手改用户内容"。
+- **槽位序输出**：按 ANIMA3 v3.0 规范重排
+  （人数 → 角色 → 外观 → 服装 → 姿势 → 表情 → 镜头 → 场景 → 光影 → 细节 → 自然语言），
+  而不是按界面段序 —— 界面段序会把「服装状态」排在「场景」之后，进 CLIP 的顺序是错的。
+- **自检 17 条致命项 + 10 条风格项**：标签数量 / 禁词 / 画师名 / 重复 / 人数一致性 /
+  视角互斥 / 眼罩互斥 / 服装互斥 / 角色完整性 / 标签长度 / 标签格式 / 体位姿态 /
+  **档位准入** / 槽位映射 / **判档一致性** …
+  同一套判据也开放给第 4 个节点「Anima 提示词检查与修复（V5）」，
+  可以对**任意**提示词（不只本插件生成的）跑一遍并自动修。
+
+---
+
+## 七、目录与数据流
+
+```
+Comfyui-Anima-Wardrobe-V6/
+├── __init__.py              节点注册 + HTTP 路由 /anima-wardrobe-v5/*（另挂 v4 / v3）
+├── nodes.py                 3 个节点 + 面板接口的 payload 构造
+├── anima_v4_rules.py        随机引擎 / 档位闸门 / 三层权重 / 角色选中 / 自检 / 槽位序
+├── anima_v4_nsfw.py         NSFW 判定层（**自动生成，勿手改**）
+├── anima_v4_overrides.py    人工校准层（段下限 + 逐选项上抬 LEVEL_RAISE + 降级 LEVEL_DEMOTE）
+├── anima_v4_link.py         字段联动层（v3.15.0：体位配对 / 表情配套 / 场景倾向三张表）
+├── anima_v4_pngmeta.py      把正文注入 PNG 元数据（v3.6.0 起，**不改用户工作流**）
+├── presets/
+│   ├── anima_v4_pools.json        词库（零漂移导出物）
+│   ├── anima_v4_levels.json       每条选项的档位（派生数据）
+│   ├── anima_v4_characters.json   角色库 2687 位（联网构建，**只读**）
+│   ├── thumbs/                    内置角色缩略图（约 2687 张 webp）
+│   ├── anima_v4_scenes.json       场景搭配 200 条 + 特写搭配 60 条（v3.9.0 起，独立于零漂移词库）
+│   ├── user_characters.json       用户角色覆盖层（编辑 + 自定义，v3.4.0）
+│   ├── user_thumbs/               用户上传的角色预览图（v3.4.0）
+│   ├── user_presets.json          命名预设（用户数据）
+│   └── user_favorites.json        角色收藏（用户数据）
+├── locales/zh|en/nodeDefs.json    界面中文（显示名 / 控件名 / 下拉值）
+├── js/anima_wardrobe_v4_studio.js 可视化面板（词库权重 + 角色库两页）
+├── tools/                   导出 / 分类 / 同步 / 建角色库 / 抓图 / 迁移 / 建工作流
+└── tests/                   13 项基线 + run_all.py
+```
+
+### 对外 HTTP 路由
+
+| 路由 | 用途 |
+|---|---|
+| `GET /anima-wardrobe-v5/health` | 自检：段数 / 字段数 / 选项数 / 档位列表 |
+| `GET /anima-wardrobe-v5/pools` | 完整词库（含中文名与逐项档位） |
+| `GET /anima-wardrobe-v5/contract` | 段落 / 字段 / 槽位 / 档位契约 |
+| `GET /anima-wardrobe-v5/scenes` | 场景搭配 + 特写搭配（v3.18.0 起每条带 `manual` / `part`，`near_parts` 给出部位顺序） |
+| `GET /anima-wardrobe-v5/characters` | 角色库（作品 + 角色，约 928 KB；含 `trigger` 与 `user` 标记，`tags` 只带前 8 条） |
+| `GET /anima-wardrobe-v5/characters/detail?tag=` | 单个角色**完整**记录 + 内置原始标签（编辑弹窗用） |
+| `GET /anima-wardrobe-v5/thumb/<slug>` | 角色缩略图（**先查 `user_thumbs/` 再查 `thumbs/`**，自动试 webp/jpg/png） |
+| `GET /anima-wardrobe-v5/roll-options` | 随机面板的初值 |
+| `POST /anima-wardrobe-v5/roll` | 跑一次抽取（与节点共用同一套引擎） |
+| `POST /anima-wardrobe-v5/characters/save` | 新增 / 编辑角色（`mode` = `create` / `edit`） |
+| `POST /anima-wardrobe-v5/characters/delete` | 删除自定义角色 |
+| `POST /anima-wardrobe-v5/characters/reset` | 内置角色恢复默认 |
+| `POST /anima-wardrobe-v5/characters/delete` | 删除角色（v3.18.6：**内置也能删**；传 `tags:[...]` 即批量；内置记录先写 tombstone） |
+| `POST /anima-wardrobe-v5/characters/thumb` | 上传预览图（base64 data URL） |
+| `POST /anima-wardrobe-v5/characters/thumb-clear` | 清除自定义预览图 |
+
+### 改东西的正确姿势
+
+| 想改什么 | 改哪里 | 改完必须跑 |
+|---|---|---|
+| **词条** | `S:/ComfyUI/提示词/ANIMA提示词生成器.html`（**唯一真源**） | `node tools/export_v3_pools.mjs` → `python tools/classify_v3_levels.py` |
+| **判定表** | 造型台 `wardrobe_rules.py`（**唯一真源**） | `python tools/sync_nsfw_tables.py` |
+| **段下限 / 上抬·降级白名单** | `anima_v4_overrides.py` | `python tools/classify_v3_levels.py` |
+| **角色库** | `tools/build_characters.py` 里的排除表 / 目标作品 / 阈值 | `python tools/build_characters.py` → `python tests/check_v3_chars.py` |
+| **角色编辑 / 自定义角色** | 面板里点 ✎ / ＋ 添加角色（存 `presets/user_characters.json`） | `python tests/check_v3_userdata.py` |
+| **场景搭配预设** | `presets/anima_v4_scenes.json`（**人写内容**） | `python tools/build_scenes.py`（校验 + 派生档位）→ `python tests/check_v3_scenes.py` |
+| **特写搭配（v3.18.0）** | 同上文件，`group=near` + `manual_only=true` | `python tools/build_scenes.py` → `python tests/check_v3_near.py`（**随机隔离 + 零影响对拍**） |
+| 随机逻辑 / 权重 / 角色选中 | `anima_v4_rules.py` | `python tests/run_all.py` |
+| **出图元数据（提示词写没写进 PNG）** | `anima_v4_pngmeta.py` | `python tests/check_v3_pngmeta.py`（真机：提交一张最小图，解剖产物） |
+| 面板 | `js/anima_wardrobe_v4_studio.js` | `node tests/av3_ui_smoke.mjs` |
+| **节点控件个数** | `nodes.py`（**只能追加到末尾**） | 对应版本的迁移脚本：v3.1.0 → `fix_workflows_v301.py`、v3.2.0 → `fix_workflows_v302.py`、**v3.10.0 → `fix_workflows_v303.py`**（都先 `--dry`） |
+
+⚠️ **只改 JSON 不改 HTML，下次导出会被原样冲回去。**
+
+---
+
+## 七之二、场景库总览网页（离线单文件）
+
+`tools/build_scene_catalog.py` 把 `presets/anima_v4_scenes.json` 汇总成一份
+**单文件离线 HTML**（数据内嵌，不依赖网络）：
+
+```bash
+python tools/build_scene_catalog.py                       # 默认写到桌面「场景库总览.html」
+python tools/build_scene_catalog.py --out D:/xxx.html    # 换位置
+node _tmp_add_scenes/check_scene_catalog.mjs             # jsdom 真加载验证（29 项）
+```
+
+页面内容（用户 2026-11-05 23:23 拍板）：
+
+| 项 | 说明 |
+|---|---|
+| 收录 | **全部 444 条**一条不漏 |
+| 卡面 | 中文名 / id / 页签 / 档位 / 题材 / 一句说明 / 人数锁 · 地点 · 景别 |
+| 展开 | 完整 `tags` 表、`extra` 标签、`scene_nl` 正文、变体池与随机字段、闭麦字段、禁用词、元信息 |
+| 成人档 | **L2 及以上的「正文与变体」默认再折叠一层**，点开才显示；顶部有「展开全部成人正文」开关 |
+| 交互 | 全文搜索（中文名/id/题材/tags/正文，空格 = AND）、页签/档位/题材/随机池/变体筛选、6 种排序、统计条与档位分布、重置 |
+| 统计 | 总数 / 页签数 / 随机池 / 仅手动 / 带随机性 / 带变体池 / 题材数 + L0–L4 分布条 |
+
+⚠️ 场景库**没有配图**（只有角色库有缩略图），所以这是文字型目录。
+⚠️ 数据变更后**重跑生成脚本**即可刷新，网页本身不会自动更新。
+
+---
+
+## 八、测试基线（只增不减 · 全部 0 失败）
+
+```bash
+python tests/run_all.py          # 一键全跑，默认每档 200 次抽样
+python tests/run_all.py 500      # 更狠
+```
+
+| 测试 | 钉住什么 |
+|---|---|
+| `check_v3_pools.py` | 词库零漂移（与源 HTML 对拍）+ 档位表一致 + 段下限生效 |
+| `check_nsfw_parity.py` | 33 项常量/函数与造型台**逐字一致** + 27 组标签判档行为对拍 |
+| `check_v3_gate.py` | 五档 × N 次：准入越界 0 · NSFW 段泄漏 0 · 未登记超档标签 0 · 自检全绿 |
+| `check_v3_link.py` | **字段联动（v3.15.0）**：三张表 ↔ 词库一致性 · place 主题覆盖完整 · **运行时零矛盾**（体位配对 / 表情配套）· 场景预抽可用（含 lock/forced）· **场景加权与硬剔除实测生效**（泳池边泳装占比 vs 教室对照）· **sanitize 兜底路径**（全场景随机 80 轮无违和）· **场景搭配库字段引用完整性** |
+| `check_v3_pose.py` | **姿势段 + 暗示姿势档位（v3.14.0）**：字段与档位分布 · **段级闸门按"段内最低档"判**（按最高档判会让 SFW 档姿势整段消失）· 逐选项闸门 · **实抽 SFW 零泄漏 / L1·L2 能抽到** · 姿势 tag 无废弃写法 · 场景库引用全合法 |
+| `check_v3_weights.py` | 9 组权重语义（0 必无 / 3.0 必现 / 非法输入不炸 / 权重 0 让路…）+ **锁定字段不被法典预设写回**（v3.8.0） |
+| `check_v3_near.py` | **特写搭配（v3.18.0）**：32 条结构与部位校验 · **随机隔离（5 档 × N seed 零命中）** · 显式套用才生效 · **摘掉特写后输出 SHA256 全等** · 载荷 manual/part/near_parts · 合法 `sc_*` 不再被误报 · 关 ③ 段后 F10 仍通过 |
+| `check_v3_scenes.py` | 场景搭配库（v3.9.0 起）：结构与取值校验 · 派生档位一致 · canon 合并 · 按档可用性 · **预设字段裁不掉（真固定）** · id 不进正文 · 面板载荷与引擎同口径 · **挖矿主题（原「自慰」，v3.11.0）：覆盖 L2/L3/L4 · solo 约定 · 档位闸门** |
+| `check_v3_repair.py` | 成品检查与自动修复（v3.8.0）：超档剔除 · 校准项保住 · 判定表盲区折算 · 六组互斥 · 格式归一 · **幂等** · **正常生成零改动** · 校准表不变量（两表不相交 + 选项原文真实存在 + 落盘档位==运行时） |
+| `check_v3_roles.py` | 12 组角色语义（含 v3.10.0 的**随机池**：作品名解析 / 只含该作品 / 每次换人 / 可复现 / 优先级 / 无效回退）（分隔符 / 100% 抽取 / 按人数组合抽 N 位 / 群像 / 透传 / 巨乳开关） |
+| `check_v3_chars.py` | 角色库结构 + 合规（无宝可梦/无男性）+ 覆盖 + `/characters` 的 work_id 映射 + `--net` 抽查标签真实存在 |
+| `check_v3_charhair.py` | **角色官方发型对齐（v3.45.0）**：发型表 key 是真角色 · 值是真词库选项 · 开启后写入官方值 · 关闭一字不写 · 权重 0 让路 · **表里没有的角色开/关逐字段相同（零漂移）** |
+| `check_v3_store.py` | 预设/收藏存储：原子写 · 幂等 · 参数校验 · 坏文件容错 · 上限保护 |
+| `check_v3_userdata.py` | 用户角色覆盖层：原子写 · 参数校验 · 合并正确性（edits/custom/works.count/**tags 整条替换**）· **缓存纪律** · 删除与恢复默认 · 图片落盘与安全 · **特征标签（列表语义 + 校验 + 引擎采用）** · **内置库逐字节零改动** |
+| `check_v3_pngmeta.py` | PNG 元数据注入：**先钉死"病"**（承载位全是空串）· 注入后承载位/终点位/兜底位都写对 · **不越界**（质量词/分隔符/负向/插件自身控件零改动、除文本控件外整份工作流逐字节一致）· 幂等 · **API 只加惰性键且已声明输入零改动** · 异常安全 · 节点接线 |
+| `av3_ui_smoke.mjs` | jsdom 真跑面板：**252 条**断言（权重树 / 角色浏览器 / **🎲 按 IP 随机抽角色** / **🔁 随机池** / **🎬 场景搭配页（档位分组 + **默认折叠** + **全部展开** + **👁 非破坏性预览**）** / 收藏 / 预设 / 免责声明 / 巨乳开关 / **角色编辑与自定义角色** / **特征标签增删改** / **段「本档不参与」判据** / **预演请求带 selected_roles+lock_fields**） |
+
+> `av3_ui_smoke.mjs` 的 fetch 桩喂的是 `tools/dump_ui_fixtures.py` 从**真后端**
+> 导出的夹具 —— 接口改了字段名，冒烟立刻红。它抓到过 4 个真 bug：
+> 面板把 `/contract` 的 `option_count` 用在 `/pools` 的字段上（权重细则按钮全灰）、
+> 改了权重没点「采用」就不生效、**点档位按钮直接抛异常导致档位切不动**（v3.0.0 就存在）、
+> 缩略图加载失败没退化处理。
+
+---
+
+## 九、已知限制与待办
+
+- **`wet hair` 的两难**：判定表的 `^wet ` 模式会把「湿发」判成 2 档。
+  本插件用降级白名单把它放回 0 档（SFW 可用湿发），代价是约 19% 的 SFW 输出
+  被造型台的 `grade_nsfw` 判成 2 档。**根因在判定表本身**，建议后续把
+  `^wet ` 收窄成 `^wet (clothes|shirt|dress|...)`，改完重跑 `sync_nsfw_tables.py` 即可。
+- `n_exposure / presenting`（翘臀展示）被判定表归进「性行为」分类 → 3 档。
+  同一字段里其它 9 个选项都是 2 档，口径偏严。**未擅自降级**，留给用户决定。
+- 源脚本 `face/eyes_color` 里「异色瞳」写了两遍（同一个 danbooru tag 出现两次），
+  属源脚本小瑕疵，未擅自改（改了会破坏零漂移对拍）。
+- 面板的「本段随机」目前只在后端支持，面板 UI 尚未挂按钮。
+- **角色库中文名覆盖率 61%**：能自动提取的（wiki 别名里带中文的）已全部提取，
+  剩下 39% 在 danbooru wiki 上确实没有中文别名，显示英文原名。
+  想再提高需要手工补一张 `tag → 中文名` 表。
+- **角色库不含男性，但可能有漏网**：性别判定优先级是
+  「造型台全量性别表 > 官方特征 tags > wiki 代词 > 默认女性」。
+  零人气（safebooru 上一条投稿都没有）**且没有任何女性佐证**的条目已剔除 105 条，
+  但仍可能有边界情况；`tests/check_v3_chars.py` 会持续盯这条。
+- **换装变体一并收录**：`asuna_(bunny)_(blue_archive)` 这类是独立的 danbooru
+  角色 tag，在浏览器里作为不同的「造型版本」出现 —— 这是特性不是脏数据。
+- **缩略图已在库内（2602/2687，覆盖 96.8%）**，缺的 84 位是**在 safebooru 上一条
+  投稿都没有**的角色 tag（多为换装变体，如 `bb_swimsuit_mooncancer_fate`）——
+  镜像上没人画过，所以确实没图可抓。这些角色在面板里退化成首字母色块，不影响使用。
+  想补抓或重抓：
+  `S:/AI_workV5/python_embeded/python.exe tools/fetch_character_thumbs.py`
+  （**可中断可续跑**，每次跑都会先自愈清掉尺寸过小的坏图）。
+- ⚠️ 抓图脚本必须用 **ComfyUI 内嵌的 Python**（`python_embeded`）—— 转 webp 依赖
+  Pillow，系统 Python 里通常没有。
+- **自定义角色没有发色 / 瞳色**（v3.4.0 的编辑弹窗刻意不暴露这两个字段）→
+  `appearance_follow` 对它们会跳过对齐，不会报错，只是不强制发色瞳色。
+  想补可以手改 `presets/user_characters.json` 里的 `hair` / `eyes`。
+- **特征标签在引擎里只有两处被用到**（体型 + 兜底发色瞳色，见「四之五」）——
+  改别的标签在当前版本不会影响出图，但会如实存下来（数据保真），
+  将来引擎扩了用途就自动生效。
+- ⚠️ **列表载荷的 `tags` 只带前 8 条**（卡片展示用）—— 想拿全量走
+  `GET /characters/detail?tag=`。任何"想读全部标签"的新功能都别指望列表接口。
+- **元数据里的"完整正向"是尽力还原**：`该流质量词 + 插件正文`。中间那段 **LoRA 触发词**
+  由 LoraManager 运行时计算，插件无从得知，所以**不会出现在元数据里**（这是有意的取舍：
+  宁可少一段，也不编一段假的）。原始正文另有 `anima_v4_prompt` 块的 `positive` 字段可对照。
+- **兜底位填的是"正文原值"**，而那些位置运行时的真值由第三方给（如触发词）——
+  本模块**只填空位**，绝不覆盖任何已有字面量；这些位置在 ComfyUI 界面里由插槽接管，不显示控件值。
+- 看图工具读哪一份元数据（`workflow` 的哪个 widget、还是自定义键）由它自己决定，
+  本插件把三类落点都写全以兼容；若某个工具仍读不到，需要拿它的解析逻辑单独适配。
+- ⚠️ **手填角色（`force_role`）存的是 trigger 串** → 改过 trigger 的内置角色，
+  老工作流里手填的那串会失配（**「已选角色」不受影响** —— 它存的是 tag）。
+- ⚠️ **「视角」字段现在是分档字段**（v3.8.0）：段内混有 L0（`fisheye` 等）、
+  L1（`pov breasts` / `pov legs`）、L2（`pov crotch`）、L3（`pov, fellatio` 等）。
+  低档下这些高档选项**不会进入候选池**，面板上它们仍会列出来（标着 `L2` / `L3`），
+  这是有意为之 —— 让你看得见"开高档能抽到什么"。段标题的「本档不参与」
+  按"段内是否还有 ≤ 当前档的选项"判定，不会因为该段有高档选项就误标。
+- ⚠️ **`first-person view` 这个标签在 danbooru 上并不存在**（源脚本原来就这么写，
+  已与 `pov` 组合使用）。为了守住"词库零漂移"这条纪律**刻意保留原样**；
+  真正起作用的是 `pov` 本身（danbooru 20 万+ 投稿）。新增的第一人称词条都用了
+  真实存在的标签（已按 safebooru 的 `post_count` 逐个核对）。
+- **`LEVEL_RAISE` 只覆盖判定表的盲区**，不是"我觉得该判几档"。
+  能被判定表正确判定的（如 `pov, fellatio` 由 `fellatio` 判 3 档）**不重复登记** ——
+  重复登记会让"判定表真源在造型台"这条纪律名存实亡。
+- **场景搭配库目前 87 条**，档位分布 L0=32 · L1=2 · L2=8 · L3=36 · L4=9。
+  ⚠️ **挖矿类（原自慰）做不出 L1**：擦边档不允许任何露出标签，而自慰的展示/行为标签
+  （`n_state`/`n_exposure`/`n_body` 全部 L2、`n_act` 自慰项 L3、`squirting` L4）
+  —— 硬凑一个 L1 版本只能写「脸红夹腿」这种暗示，不算自慰，所以不做。
+  ⚠️ **L1 / L2 偏少**（各 2 条）：擦边与成人档的「整套搭配」本身不多 —— 擦边的露出主要靠
+  ⑥ 段的微距泳装 / 露肩这类**单字段**内容，硬凑成一整套场景反而别扭。想要更多就往 JSON 里加，
+  跑一次 `tools/build_scenes.py` 会自动判档。
+- 以下为 v3.9.0 时的规模（已过期，留作对照）：
+  文档 §14 的十二类配方已全部覆盖，但每类只做 1–2 条代表搭配 ——
+  想再细化（比如 NTR 的电话/窗外/分屏各一条）直接往 JSON 里加，跑一次
+  `tools/build_scenes.py` 即可，档位会自动派生。
+- **场景搭配的"固定"是字段级**：预设写死 `place` / `weather` 这些**整字段**。
+  同一个字段里想"半固定"（比如固定地点但随机天气）就不写那个字段即可 ——
+  随机只作用于预设没写的字段。**没有**"字段内部分选项固定"的机制，也不需要。
+- 用户上传的图在 `presets/user_thumbs/`，**打分享包时要排除**（那是个人数据）。
+- 尚未打分享包 / 上架 ComfyUI Registry。
+
+---
+
+## 十、免责
+
+面板头部有 **「⚠ 免责声明」** 按钮，点开就是完整条款（大弹窗、可滚动）。
+下面这份与界面上显示的**同源**：
+
+> 本插件为开源插件（Comfyui-Anima-Wardrobe-V6），按原样提供、用于 ComfyUI 工作流内的提示词生成。生成过程全部在你本机完成，不联网、不上传任何内容。十八岁以下禁止使用。
+>
+> · 插件作者：灵冻不冻
+> · 插件底层框架源于脚本：ANIMA提示词生成器.html 已授权开源 —— 作者：飞蓬。
+>
+> ① 所有角色一律视为18 岁以上虚构人物，禁止用于真实人物、未成年人、非自愿及暴力伤害相关内容。
+> ② 角色名与作品名等知识产权归各自权利人所有，此处仅作提示词检索与描述；角色头像取自公开图库，仅用于识别对照，不作他用。
+> ③ 提示词是词库模板的随机组合，不保证每条都符合预期 —— 正式出片前请自行筛选；同一设置换个种子结果就不同。
+> ④ 调高「内容强度」会让措辞明显更露骨，请自行确认是否符合你所在平台的发布政策。
+> ⑤ 生成内容及其用途由你自行负责，本插件不对由此产生的任何后果承担责任。
+
+角色均取自公开的 Danbooru 标签统计，本插件不随之提供任何图像。
+请自行确保生成内容符合你所在地区的法律法规与所用平台的政策，
+**不得用于制作涉及未成年人的性化内容**。
+
+---
+
+## 十一、版本历史
+
+| 版本 | 变更 |
+|---|---|
+| **v6.35.1** | **存量 4 红清零 / 角色 LoRA 12 个下齐 / 冒烟补 6 条**（用户 2026-12-06「任务被中断了，请继续完成」）。(a) 幽灵角色 11 条出表：发型表删 8、特征表删 3（12-05 剔非人类时漏清这两张以角色 tag 为 key 的表）。(b) 服装库 18 套 `fm_ly_*` 的 `fields` 词库化 —— 79 个词库外值 → 0（`satin→silk` / `tulle,gauze→chiffon` / `silver grey→grey` / 自造 outfit,top,bottom 映射到词库 / brooch,hairpin 等配饰键直接删，细节留给 `tags`），18 套仍全 L1。(c) `check_v3_poselevel` 判据从「全文扫 swimsuit」改成只看 `outfit/top/bottom/n_fabric` —— 旧写法会命中角色 tag `tamamo no mae (swimsuit lancer)`。(d) 角色 LoRA 下齐 12 个，阿哈原版登录墙 → 换 Nihilux 版 3487188（24 线程 0.91 MB/s）。(e) 冒烟桩补 `makeNode()` 漏掉的 `lora_outfit_mode` widget + 6 条按钮用例 → **733/733**。验收 `run_all` **33/33**。 |
+| **v6.35.0** | **角色库 +14（原神 8 / 星铁 1 / 绝区零 5）/ 🎯 LoRA 服装触发词模式**（用户 2026-12-06 两条需求）。角色：哥伦比娅·桑多涅·沃雅妮莎·若娜瓦·奥黛塔·微斯纳·莱茵多特·奈费尔（原神）、阿哈（星铁）、伊索尔德 + 挽昼三分身（艾尔妲 / 林德薇恩 / 德蕾琪娜）+ 挽昼本尊（绝区零）—— 2496 → **2510**，全部有 safebooru 精确 tag，缩略图 10+4 张；顺手把 9 条 **短名 key 的孤儿服装预设**（K2 那边搬过来时没做 key 映射、永远不生效）接到 danbooru tag 上（人工核过立绘的描述比新写的准）。LoRA 服装模式：节点新控件 `lora_outfit_mode`（optional 末尾，默认 False），入口只有「👗 服装库」页顶部一枚金色按钮；勾上后 `effective_outfit(lora_mode=True)` 三层直接让路 + `draw()` 出口按 `mentions_clothing()` 过滤成品 tag（场景自带衣物 / 随机池 / 双人整句都拦得住），人物外貌与固定特征不受影响。新增 `tests/check_v3_loraoutfit.py`（29 项），前端冒烟 727/727。 |
+| **v6.34.2** | **角色库「单人模式」**（用户 2026-12-06 01:33）。开启后点卡片替换而非累加，`🎲 随机抽` 只抽 1 位并替换；与「多选」互斥；状态随界面记忆保存。前端冒烟 727/727。 |
+| **v6.34.1** | **隐藏「生成结果」区块 / 补 4 张缺失缩略图**（用户 2026-12-06 01:16）。根因是 `thumb` 存了带括号的原始 tag，卡在 `/thumb` 的 `[a-z0-9_]` 防护上（文件在盘、路由 400）。新增 `tools/fix_thumb_slugs.py` 全库清理；前端冒烟 721/721。 |
+| **v6.34.0** | **顶部两层重排 / 面板主题四选 / 点空白关闭**（用户 2026-12-06 三条 UI 需求）。接口与节点零变化，只动前端 CSS 与 DOM 结构；`--av3-*` 默认值 = 原硬编码色，「夜色」观感不变。前端冒烟 719/719。 |
+| **v6.33.0** | **BanG Dream! 角色 +45（联网核验）/ 📍 地点选择页 / ⬜ 强制纯白背景 / 🧍 参考图姿势 ×3**（用户 2026-11-28 02:39 四条需求）。细节见页首当版说明；接口变化仅 `GET /scenes` 增 `place` / `white_bg` 两个字段（前端用，不进提示词），节点新增 `force_white_bg`（optional 末尾，老工作流零影响，已并入 `IS_CHANGED` 指纹）。 |
+| **v6.28.0** | **场景卡片画幅徽标可点：竖 / 横 / 通 三态循环改默认比例**（用户 2026-11-18 22:17）。**① 交互**：徽标从只读 `span` 改成 `<button>`，点一下按 `竖 → 横 → 通 → 竖` 循环；**同时**把当前工作流画幅切到该方向"上次用过的比例"（竖默认 9:16 / 横默认 16:9），`通` 不动画幅 —— 直接复用 v6.26.0 的 `syncAspectFor()`，两条路径口径一致。场景页与特写页都生效。**② 存储**：新增独立用户覆盖层 `presets/scene_aspect_user.json`，**不改** `anima_v4_scene_aspects.json`（生成产物，重跑 `build_scene_aspects.py` 会整份覆盖）。`R.scene_aspect()` 合流顺序 **用户覆盖 → 生成映射 → both**；`R.scene_aspects()` 仍返回生成映射（给 `check_v3_scenes` 的构图分类校验用）。**③ 路由**：`POST /scenes/aspect`（四前缀同挂），校验值域与 id 形态后原子写，再 `clear_cache()`，回**合流后**的 aspect。**④ 前端细节**：点击 `stopPropagation`（否则顺手展开卡片）；写盘失败把徽标退回原值；筛选开着时重算列表（保滚动位置）。**⑤ 验收**：`check_v3_userdata` 新增 11 项、冒烟 **675 → 684/0**、`run_all` **31/31**。 |
+| **v6.19.0** | **场景预览图**（用户 2026-11-13 15:29「评估是否可以为 SFW 预设场景 UI 增加预览图，目的是方便预览」）。**① 后端**：新增 `GET /anima-wardrobe-v6/scene-thumb/{id}`（与角色 `/thumb/` 分开：服务目录不同、场景没有用户覆盖层、id 形态可卡更紧）。slug 白名单 `sc_[a-z0-9_]{1,80}` 防路径穿越；缺图 404；`Cache-Control: no-cache` + ETag（换图立刻生效，图没变回 304）；显式 `Content-Type: image/webp`（Windows 的 mimetypes 库里没有 webp）。目录真源收在 `anima_v4_store.SCENE_THUMB_DIR`。**② 载荷**：`/scenes` 每条加 `thumb` 布尔，`scene_thumb_exists()` **现查不缓存**（补图后刷新即生效、不用重启）。**③ 前端**：卡片主体（标题行之下、动作行之上）出图，`max-width:100% / max-height:300px / width,height:auto` —— **等比不裁剪**（首版是标题行 44×44 + `object-fit:cover`，用户看图后否掉：「缩略图不裁剪，直接在卡片下面展示」）；点图开新标签看原图；筛条加「▣ 预览图」开关（`ui.sceneThumb`，默认开，判据 `!== false`）；`▦ 紧凑` 与开关关闭时整条收起；缺图给「暂无预览图」虚线提示。**④ 分级闸（用户两次收口，最终口径）**：先「NSFW 组不加」，后明确成「**NSFW L1 及以上都不加**」—— 判据用 `level` 不用 `group`，因为擦边内容散落在各组（sfw 70 / near 26 / pose 15 / art 2 条 L1+，按 group 卡会漏 113 条）。L1+ **连「暂无预览图」提示都不出**（不是缺、是不做）。三道闸：`nodes.scenes_payload` 强制 `thumb=false` + 裁切工具 `SKIP_MIN_LEVEL=1` + 前端 `!(level>=1)`。能做预览的只有 **561 条 L0**。**⑤ 工具**：`tools/make_scene_thumbs.py`（批次 jsonl → scene_id 映射 → 裁切入库，`--missing-out` 导缺图清单）、`tools/run_scene_shots.py`（按 id 出图：12B 720×1280 约 6 秒/张、29B art 1280×720 约 12–18 秒/张；`--all` 全库重拍；角色 sfw/pose/near 用薇尔莉特、weapon 按 `work` 配同作品人气最高角色、art 不给角色；按 aspect 分尺寸）。图规格：单档 webp 长边 440 / q78 ≈ 14 KB/张，全量约 8 MB。**⑥ 三个坑**：CSS 注释里写反引号会截断 `const CSS = \`...\`` 模板字符串（`node --check` 查不出来，跑冒烟才炸）；29B art 模板的随机词节点类名是旧别名 `AnimaV5RandomPrompt`；**29B art 模板带 `pick_pool_mode="art"` + 20 个 `sc_art_*`，`draw()` 先落 `forced["n_canon"]` 把钉的场景顶掉**（钉「霓虹巨拱」出星空流星，因池子本就是 art 而极易误判成"钉生效了"）→ 必须显式清空这两个字段。**⑦ 验收**：`run_all` 30/30、前端冒烟 626/626（新增 7 条：卡片主体出图 / 走 `/scene-thumb/` / 缺图提示 / L0 有槽 L1+ 无槽 / NSFW 无图 / 开关双态）；自动质检 403 张 0 异常（纯色 / 过暗过亮 / 画幅错位）；真机 `/scenes` 的 L1+ `thumb=true` 恒为 0。**⑧ 同日 18:44–20:50 补三条**：① art **页面顶部统一标「29B · 16:9」备注条**（后端 `tpl_hint` 驱动、前端不写死 group）。
+⚠️ **不是每张卡挂徽标** —— 首版做在卡片上，art 卡本来就有 5 个徽标（题材/档位/画幅/字段数/仅手动）+ 星标，
+第 6 个把 `.t`（名称）压成 **0 宽**，用户截图里标题整个消失；同时 **art 页从 3 列改 2 列**
+（列宽翻倍标题才显示得下，且 16:9 大图在 560px 下比 280px 清楚得多）。
+② **特写页改一行两列**（每个部位分组各建一个 `.av3-scenegrid.two` —— **不是全页一个大网格**，
+否则展开态 `grid-column:1/-1` 会跨过部位标题）；③ `run_scene_shots.py` 增 `--scenes`（单条返工）与 `--force-tpl 29b`（强制模板），
+尺寸改成按 `class_type` 找 `XB_ImageParamsMaster`（12B 是节点 1116、29B 是 9，写死 id 换模板会静默失效）。**⑨ 明确的一条模型边界**：**12B 不服从 `extreme close-up`** —— `/roll` 验证正词里 `wariza / extreme close-up / head out of frame / feet focus` 全都在，但 12B 出的是半身/全身（「面部特写」同样如此）。29B 出得了脚底特写，但**必须显式传角色**（原脚本只给 `which=="12b"` 传，29B 跑特写时 role 为空会随机抽人，已修）。 |
+| **v6.18.0** | **K2 武器 20 条并入 weapon 组**（用户 2026-11-13「做。」，接 4.3）。**① 归类**：work=general，落既有 8 类（刀剑 10/长柄 4/盾与重械 4/弓箭 2），不新开 IP —— 面板作品条仍 10 个按钮、武器类型仍 9 个。**② 契约**：`sc_wp_` 前缀 + manual_only + 全 L0 + 1girl solo + 写死 pose_base/viewpoint/shot_size/comp + 闭麦 prop + 不内置服装 + extra 无重复 + scene_nl 无逗号无镜头词 + 4 元数据与正文同源。**③ 三条写死断言改动态**（唯一动测试处）：80/48 计数、8 类 × 6、40 竖 40 横；冒烟「武器页 80 条」同步。**④ 真机**：29B 8 张，4 成立 / 1 部分 / 2 弱 1 改写后成立；两个踩坑：29B 会给「she stands small at the far end」补前景大脸+远处小人 → 收 shot_size + 删该措辞；`limbs curving back` 会把弓画成两根杖 → 改「taut string drawn back to her cheek」。**⑤ 踩坑**：`pick_pool_mode/ids` 存着「勾选池随机(art)」时，批量出图会先落 `forced["n_canon"]` 把钉的场景顶掉（前 4 张全是艺术构图）；`weights_json` 必须是**完整**三层权重，partial 会被 parse_weights 吃掉。**⑥ 验收**：781 全绿 / 冒烟 617/617 / run_all 30/30；剩 14 条（clsc 13 决定不入库 + 杂项 1）。 |
+| **v6.17.0** | **K2 母题批量降维并入场景库（4.3 第一批 40 条）**（用户 2026-11-13 05:53「做完了继续完成 4.3。场景记得分类」）。**① 路线**：按 `docs/K2母题并入评估_20261113.md` 的 **A 抽取式** —— 整段 raw 走 `extra_body` 已被真机否掉（抢角色 / 乱码文字 / 不出海报），只抽「场景 / 光 / 天气 / 道具 / 机位」降维成真字段 + 一句 `scene_nl`。**② 分类口径**（用户点名"记得分类"）：`k2x_*` 有真实地点的 → **`sfw`**；武器向（弓张 / 戟塔 / 巨剑原野 / 跪剑 / 链锤 / 断剑废墟 …）→ 留给 **`weapon`**；姿势向 `k2v_*` 8 条 → 留给 **`pose`**；「无限白室」玻璃科幻 30 条（bttco 12 / zmmyf 10 / ixist 4 / flvjc 2 / majdv 2）→ 留给 **`art`**。后三组契约不同（weapon 要武器几何描述 + 闭麦 prop；art 要保持纯色 / 双色分类与 manual_only），本批**不入库**，避免把契约撞坏。**③ 内容**：海岸 7（阳台 / 救生塔 / 木栈桥 / 泳池沿 / 海滩淋浴 / 退潮浪线 / 潮池）+ 祭典花火 7（山顶余烬 / 苹果糖 / 河堤望花 / 团扇 / 捞金鱼 / 狐狸面具 / 牵手回眸）+ 郊野与街角 10（崖边 / 雨后路缘 / 柴窑 / 报刊亭 / 灯潮码头 / 银杏长阶 / 林间石桥 / 玻璃温室 / 枯山水 / 初雪鸟居 / 夜走廊 共 11）+ 居家 8 + 工业 6；场景库 **622 → 662**，sfw **197 → 217**，画幅 竖 334 / 横 342 / 通用 85。**④ 三个坑**：`wet` 会被 `build_scenes` 的档位派生算进去（它连 `extra` / `scene_nl` 一起扫）→ 海边三条从 L2 回 L0；`scene_nl` 写 `camera` / `lens` 会被 `check_v3_scenes` 判红（真机会画出实体相机）→ 统一 `the viewer`；浴衣场景写了 `outfit: yukata` 但随机 `top` / `bottom` 先抽出来了 → 7 条补 `drop_fields` 闭麦（老场景 `sc_shrine_walk` 已回退不动）。**⑤ 工具**：新增 `tools/build_k2_scenes.py`（`--list` / `--digest <id,...>` / `--merge`，拒覆盖已有 id、拒手写 level、合并前自动 `_bak_k2batch_*` 备份）。**⑥ 验收**：`check_v3_scenes` 761 全绿、`check_v3_outfitlib` 69/69、8188 `/roll` 抽 5 条正文与字段一致、`run_all` 30/30。**⑦ 进度 149/183（六批）**：实景 85（sfw）/ 玻璃白室 33 + 魔法阵 13（art，manual_only）/ 姿势 `k2v_*` 8（pose）。剩 34 条：武器 20（→ weapon 组，要 4 元数据 + 闭麦 prop + 实拍验证）/ 角色专场 `clsc_*` 13（写死角色名会抢正文，**决定不入库**）/ 杂项 1。 |
+| **v6.16.0** | **补记 v6.14.0 之后的六项数据层改动 + 修「非泳装场景硬禁整套泳装」**（用户 2026-11-13 05:41「先做 4.1 与 4.2」，交接文档 §4.1 / §4.2）。**① 版本补记**（这六项此前只有代码、没有版本号与记录，分发时无法追溯）：`char_feat.json` 移除大黑塔 `witch hat`（归官方服装）；**386 个角色耳朵特征全量锁定**（`extras` + `drop: hair_acc`，否则被 `appearance_for()` 的 5 槽位挤掉）；**10 条 K2 母题降维场景** `sc_k2_*`（612 → 622，全 L0）；`PLACE_STYLE` **补齐 18 个缺口**（43 → 61/61 个 place，51 条场景得到服装锚点）；「河上小舟」写死 `outfit: yukata`。**② 真 bug 复现**：显式套用「修道院回廊 / 废墟 / 沙丘」时仍有 2–5% 抽到整套泳装。**③ 根因（不是"禁了没管用"，是锚点算不到场景）**：`n_canon` 在段序里是**最后一段**（`canon`），`outfit` 在 ⑥ `cloth_sfw` —— 抽整套服装时 `state["n_canon"]` 恒为空。v6.14.0 之后的两处补丁因此全是死代码：一处写在 `_pre_hands()` 里（该函数只跑 `arms_hands` / `pose_risque`，`key == "outfit"` 恒假），另一处读 `st.get("n_canon")`（恒为空）。实践后果：锚点退化成**随机预抽的 place**（抽到 beach 就按泳装定调 2.2×），场景随后再把 place 改回 church，衣服已经错了。**④ 修法**：新增 `pinned_scene_id(weights, forced, locks, level)`（抽取开始前把"已拍板场景"翻出来 —— `forced["n_canon"]` → 权重袋里**唯一**一个 3.0 场景 → 否则返回空表示"不可知"；并要求 `canon_level <= level`，超档场景会被闸门换掉，拿它的 place 当锚点反而算错）、`scene_place(preset_id)`、以及 `_one_pass` 内的 `_anchor_st(state)`（有显式场景就返回带场景 place 的视图，**只读不写 state**）；`_pre_outfit` 的 `style_bans` / `style_bias`、主循环的联动剔除与 `style_bias` 统一走它；`_pre_hands` 里的死代码删除并注明原因。**⑤ 零漂移**：没有显式场景时 `_anchor_st()` 原样返回同一个对象、rng 消耗一次不变，随机路径逐字节不变（用例 ⑤ 段钉住同参可复现）。**⑥ 验收**：新增 `tests/check_v3_swimban.py`（8 组断言：pinned 语义 / 两个 3.0 视为不确定 / 非法 id / 超档不算锚点 / 6 条非泳装场景 × 3 档 × 40 抽 = 720 抽零泳装 / 泳装场景仍能抽到 / 同参可复现 / 随机路径不把整套服装禁空），`run_all` **29 → 30 项全绿**；离线复测 3 场景 × 3 档 × 120 抽、泳装命中 **0**（改前各档 2–5%）。**⑦ 已知残留**：`scene_pick` **随机场景**那条路仍会漏 —— 场景在循环末尾才抽，"随机 place 是海滩 + 最终场景是树林"这类交叉实测 **3/67 ≈ 4.5%**；彻底解法是把 `n_canon` 预抽提到 `place` 之前（会改 rng 顺序、需重建全部基线），**待用户拍板**。 |
+| **v6.10.0** | **场景库扩容 P0 三批：擦边 L2 +12 / 四季 +16 / 54 条补随机维度**（用户 2026-11-12 20:08「评估预设场景是否有拓展空间」→ 20:11「直接落地 P0 那三批」）。**① 先评估再动手**：逐字段比对「词库选项 × 场景实际使用」，得到覆盖率 —— 景别 / 构图 / 光效 100%，基础姿势 93%、地点 84%、眼神 79%，而 **`device` 设备质感 0/2（手机自拍 / 胶片感一条没用）、`texture_fx` 3/11、`prop` 22/40、`viewpoint` 14/22**；结构上 **574 条里 292 条是 `manual_only`**（near 63 / art 107 / weapon 80 / pose 42），真正进自动随机只有 282 条、带变体 146 条（25%），art + weapon 共 187 条**变体覆盖为 0**。结论：瓶颈不是条数，是「可随机性」与「维度深度」→ 三批全部只投随机池，不动手动组。**② 批 1 擦边 L2 11 → 23 条**：地点全避开已有 11 条（changing room / bedroom / bridge / stairwell / poolside / fitting room / 玄关 / 街 / alley / office / hotel），新增阳台晾衣 `_balcony_laundry_lift`（shirt lift）、浴室湿睡裙 `_bath_wet_nightgown`（wet clothes）、厨房肩带 `_kitchen_strap_slip`（off shoulder + clothes pull）、图书馆书堆 `_library_stack_hem`、电车坐姿 `_train_seat_dress_lift`、公园长椅 `_park_bench_change`、海滩沙龙 `_beach_sarong_slip`、神社腰带 `_shrine_obi_loose`、学校走廊 `_hallway_cardigan_open`（open jacket）、温泉浴衣 `_onsen_robe_slip`、电影院 `_cinema_collar_pull`、森林野餐 `_forest_picnic_hem`。L2 **只由 `pose_risque` 的 8 个 L2 值与 `cloth_state_sfw` 的 2 个值提供**，绝不写 `nude` / `topless`；不内置 outfit；`scene_nl` 全句号分句、零 `reflection`。**③ 批 2 四季 16 条**（`sc_season_*`，每季 4 条）：春（河畔樱堤 / 樱下野餐 / 花瓣斑马线 / 阳台花影）、夏（向日葵田 / 公交站 / 天台阴凉 / 咖啡厅冰饮）、秋（落叶街道 / 神社红叶 / 庭园读书 / 山道回望）、冬（雪中长椅 / 结冰河岸 / 窗边热饮 / 窗台看雪）。全部 L0、`aspect=portrait`（写进 scenes.json，重建不丢），顺手填掉 `bus stop` 这个从未用过的空白地点。**④ 批 3 维度深度 54 条**：改用 `random_fields` 而非 `random_variants` —— `emotion` / `weather` 都是**真实字段**，选项原文校验、`_field_ok_under` 档位闸门、权重闸门全部自动生效，不用手写自由短语，也不用改正文。候选按题材分池（冷调 `expressionless/serious/surprised`、暖调 `smile/embarrassed, blush/pout`、冬 `expressionless/smile/serious`、擦边 `embarrassed, blush/expressionless/pout`），全部 L0 → **档位分布一字未变**（L0 394 / L1 74 / L2 55 / L3 54 / L4 25），脚本里还加了「改前后 level 必须相等」的硬断言。**⑤ 三个坑**：`clothespins` 被判定表判成 **L3**（`pin` 命中穿刺规则）→ 换 `laundry basket`，dry-run 就能看到「extra 有 L2+ 标签」告警；`arms_hands=arms up` + `pose_risque=shirt lift` **双写手部动作**，`check_v3_hands` 第 ⑧ 组判红（F18）→ 只留 `pose_risque`；给 `sc_sock_*` 加 `weather` 会**挤占 tag_cap**，`seed=777` 时 `socks` 被裁空、踩中「丝袜必现」契约 → 撤掉这两条的 weather，改挂到 `sc_duo_library_read` / `sc_konbini_midnight`。**⑥ 规模与验收**：**574 → 602**（sfw 139 → 167、nsfw 97 / near 63 / pose 88 / art 107 / weapon 80），随机池 **282 → 310**（L0 124 → 140、L2 36 → 48），带随机维度 146 → 200 条，画幅竖 273 / 横 246 / 通用 83；`build_scenes` 602 校验通过、`check_v3_scenes` 全绿、`check_v3_hands` 27 项通过、冒烟 **617/617**、`run_all` **28/28**。**⑦ 真机验收**（用户 2026-11-12 20:47 指定工作流 `V6-Anima_miaomiaoHarem_anima12-10步.json`：`miaomiaoHarem_anima12` + turbo LoRA / 720×1280 / 8 步 / cfg 1.4 / er_sde·beta）：逐条把 `weights_json.options.n_canon` 里目标场景顶到 3.0、其余归 0，**5/5 出图**（首张 15.0s 含模型加载，其后 **6.0s/张**），元数据 `anima_v4_prompt` 与目标场景逐字对应 —— 阳台晾衣（shirt lift + wind + balcony）、浴室湿睡裙（wet clothes + steam + bathroom）、冬窗热饮（cafe + snow + warm lighting，`emotion` 抽到 `serious`）、向日葵（field + clear sky + straw hat，抽到 `pout`）、樱堤（river + cherry blossoms + walking，抽到 `pout`）。画面上：5 张全是单人、竖屏、无文字水印、肢体结构无崩坏；**最佳是向日葵与樱堤**（花田比例、花瓣层次、草帽投影都成立）；**浴室湿睡裙最贴题**（薄纱透出轮廓、瓷砖水汽到位）。已知瑕疵：阳台那张 `shirt lift` 力度偏弱（读成"整理衣摆"，露腰只有一线）、咖啡厅那张"双手捂杯"被画成托腮（杯在桌上），两者都是 12B 8 步的固有取舍，与 8 步 turbo 的姿势命中率一致（约 1/3 强度打折扣，换 seed 或升到 20+ 步可解）。 |
+| **v6.9.4** | **修复「场景搭配套用后关闭面板、再打开不是上次浏览的位置」**（用户 2026-11-09 17:01）。**① 复现**：真实浏览器（Edge + playwright-core + 桩后端）走「切场景页 → 滚到 1052 → 套用 → 关闭 → 重开」，旧版重开落在 **801**，与关闭前的 1052 不符。**② 根因不是"没记忆"，是记忆的两半对不上**：`_ui.scroll` 存的是**比例**，而左列是**懒加载**（首屏 60 条，滚到底 /「再显示」各 +60）。关闭时已渲染 236 条（高 6145），重开只渲染首屏 60 条（高 1913）—— 同一个比例 `0.761` 乘上去就是 801，正好少掉 3/4 的浏览进度。**③ 修法**：`ui.sceneLimit` 跟着界面一起记进 `_ui.sceneLimit`，重开时**先按原条数渲染**再按比例还原；`restoreUiScroll` 重试窗口 4s → 8s（866KB 的 `/scenes` 冷启动可能超过 4s，一超时就永久放弃还原）。**④ 顺带修三处"重绘把位置清零"**：`applyScene` / `clearScene` 末尾的 `renderScenes()`（`left.innerHTML=""` 会让浏览器把 scrollTop 归零 —— jsdom 不排版，所以前端冒烟测不出来）、`loadSceneFavs` 晚到触发的重绘（它常晚于 `restoreUiScroll` 返回，把刚还原的位置冲掉，而 `_scrollDone` 已是 true 不会再纠正）、`loadScenes` 数据晚到；统一走 `keepLeftTop()` / `repaintScenesKeepTop()`，并在列表刚渲染出来时**立即**补一次还原，不必等 100ms 轮询。**⑤ 切页签显式回顶**：页内重绘改成保位置后，页签按钮必须自己 `left.scrollTop = 0`，否则从角色库切过来会停在中段。**⑥ 验收**：真实浏览器 3 组用例 **6/6** 通过（中部 700 / 深度懒加载 236 条 → 4021 / 特写页 500；同一脚本跑旧版第 2 组红：801 vs 4021）；冒烟 614 → **617/617**（新增「懒加载条数写入 `_ui`」「重开按记忆条数渲染」两条，旧代码下必定红）；`run_all` **28/28**。 |
+| **v6.9.3** | **女性单人 · 户外露出（exhibitionism）8 条**（用户 2026-11-09 00:29：「能不能增加女性单人的NSFW场景，需要是户外夜晚场景。充满刺激感，画面就感觉人物在享受户外露出的刺激感」）。**① 先评估**：全库「单人 + 户外 + NSFW」只有 4 条（触手 / 悬吊×2 / 雨街湿衣），**露出题材零覆盖**，且那 4 条全是"被绑/被侵犯"方向，没有"她自己享受"的方向。**② 档位摸索**（决定了这批能落到哪一档）：`completely nude` / `topless` / `pussy` / `dress lift` / `shirt lift` / `panties aside` = **L2**；`exposed breasts` / `no panties` / `bra pull` = L0；`presenting` / `orgasm, trembling` = **L3**；`exhibitionism` / `flashing` / `public indecency` = **L0**（词库未收录，是自由词，不进档位）。所以"纯露出"天然是 L2，要 L3 得加 `n_act=masturbation` + `n_orgasm="orgasm, trembling"`。**③ 落库**（用户拍板「混合 6+2」+「只要环境暗示」）：L2 六条 —— `sc_exp_night_park` 长椅掀裙 / `_alley` 靠墙敞开 / `_bridge` 迎风掀裙 / `_beach` 赤身入水 / `_street` 大衣敞开 / `_rooftop` 对灯海；L3 两条 —— `_park_self` 长椅自慰 / `_alley_self` 墙角自慰。全部 `1girl, solo` + `aspect=portrait`（竖屏）+ 户外夜。**④ 「可能被看见」只写环境暗示**：远处车灯扫过 / 高处一扇窗还亮着 / 身后有脚步声经过 —— 绝不写具体人，否则 `1girl solo` 会被打破。**⑤ 机位处理**：引擎 `viewpoint` 选项里**没有"正面"这个值**（只有 from below/above/side/behind 等），单人露出题材里机位写错整张就变味 → 这 8 条统一 `drop_fields` 掉 `viewpoint`，机位靠 extra 的 `seen straight from the front` 与 `scene_nl` 钉。**⑥ 真机验收**：8/8 成立 —— 夜公园长椅+路灯、霓虹巷墙、桥栏+车灯、月下裸身入水（这张最好）、空街贩卖机光、天台灯海、两张 L3 自慰；表情统一是**放松/得意/享受**而不是紧张，正好是"享受露出的刺激感"。已知瑕疵：霓虹街景会出日文招牌（12B 固有）；`_alley_self` 蹲姿膝盖结构略变形。**⑦ 规模**：全库 **574**（nsfw 89 → 97），画幅竖 245 / 横 246 / 通用 83。**测试**：`build_scenes` 574 校验通过、`check_v3_scenes` 全绿、冒烟 614/614、`run_all` 28/28。 |
+| **v6.9.2** | **夜间母题第二批 10 条 + nsfw 情趣道具/衣着**（用户 2026-11-08 23:59「做夜间母题」、00:02「nsfw场景你可以加入情趣道具与服装直接情趣感」）。**① 选题目径**：按 `place` 把全库夜间覆盖逐个对过一遍，挑**有存量场景但零夜间版**的五个地点，每组 1 sfw + 1 nsfw —— 夜神社（`sc_night_shrine_torii` 鸟居+石灯笼+雪 / `sc_ccc_night_shrine` 神社墙根）、夜浴（`sc_night_bath_steam` 浴缸+水汽+暖灯 / `sc_ccc_night_bath`）、夜教室（`sc_night_classroom_moon` 空教室+月光+课桌 / `sc_ccc_night_classroom`）、深夜咖啡厅（`sc_night_cafe_closed` 打烊后叠椅+吧台灯 / `sc_ccc_night_cafe`）、夜图书馆（`sc_night_library_lamp` 单盏台灯 / `sc_ccc_night_library`）。sfw 五条都带 3 个 atmos 变体。**② nsfw 五条**沿用 v6.9.1 的四件套（`aspect=portrait` / `viewpoint=from side,from behind` / `n_state=partially undressed` / `n_orgasm=bedroom eyes` / `faceless male` + 她占满画面）。**③ 12 条 nsfw 统一补情趣道具与衣着**：新增 `n_theme`（道具：vibrator / shibari / blindfold / nipple clamps / butt plug）、`n_fabric`（衣着：lingerie / babydoll / corset / garter belt / sheer fabric / black silk）、`n_shoes_keep`（stiletto heels / thigh boots）、`n_exposure`（bra strap slip / panties aside）。⚠️ 这四项原在 `drop_fields` 里闭麦，写进 tags 前必须先从 drop 摘掉，否则「写了又闭麦」被校验拦下。**④ 两个档位/规则坑**：`collar and leash` 是 **L4**，挂上去整条会被抬到 extreme 档（hardcore 面板里直接消失）→ 换 `vibrator`；`sex toys` / `dildo` / `strap-on` 会被引擎 `apply_count_toy_rule` 在**一男一女**场景里主动清掉（"有真家伙就不该再挂道具"）→ 换成 vibrator / nipple clamps / butt plug 等非玩具类。**⑤ 真机验收**：5 张 sfw（鸟居雪夜 / 浴缸水汽 / 月光空教室 / 打烊咖啡厅 / 台灯图书馆）全部成立；`classroom_moon` 首版出了**两个一模一样的人**（`wide shot` + 对称构图），补正向唯一性句 `she is the only person in the picture` 后干净；3 张 nsfw 抽检 —— 神社（绳缚画出来了、她正面朝镜头）、咖啡厅（蕾丝 babydoll + 细高跟 + 跳蛋全部落地，这批最好的一张）、浴缸（`handjob` 的手被 12B 画成糊团 → 换 `leg lock` 后手部正常、湿纱可见）。**⑥ 规模**：全库 **566**（sfw 139 / nsfw 89 / near 63 / pose 88 / art 107 / weapon 80），画幅竖 237 / 横 246 / 通用 83。**测试**：`build_scenes` 566 校验通过、`check_v3_scenes` 全绿、冒烟 614/614、`run_all` 28/28。 |
+| **v6.9.1** | **7 条夜间双人 NSFW 场景改竖屏 + 更紧取景**（用户 2026-11-08 23:31：「刚才验证的双人 NSFW 场景改为竖屏画面更有刺激感的场景」）。**① 新增 `aspect` 人工指定通道**：`build_scene_aspects.guess()` 开头读场景自带的 `aspect`（portrait / landscape / both），命中就直接返回，压过下面所有启发式 —— 因为规则第 3 条「多人（hetero）一律横屏」把 7 条夜间双人全判成横了。以前只能手改 `anima_v4_scene_aspects.json`，而那个脚本每次全量重算会把手工值冲掉（meta 里写的"可手工改"其实只在下一次重算前有效），所以这次把通道做进生成器：写在 `scenes.json` 里，重建不丢。**② 取景收紧**：6 条 `wide shot → cowboy shot`（`car` 本来就是 cowboy），`dof` 补 `depth of field, blurry background`（并从 `drop_fields` 里摘掉 `dof`，否则与 tags 冲突直接校验失败），`extra` 补 `dark vignette at the corners, one strong light from the side`（暗角 + 单侧强光）。**③ 竖屏带来的新问题与修法**：横向空间从 1280 掉到 720，两个人容易一方被裁出框 —— 首轮 `office`（男生被挡）与 `beach`（男生完全出框）各只剩一人；给 7 条统一补正向锚点 `both of them are inside the frame, they are lined up from front to back`（前后错位排列）后重出，两条都回来了。**④ 真机验收**（工作流 + `nsfw_level=hardcore`）：7/7 出图成功、全部真竖屏（720×1280），场景仍可辨认（酒店窗 / 车后座 / 帐篷 / 温泉 / 办公室 / 海滩 / 客厅），无文字水印；`onsen` 竖屏版比横屏版明显更强（贴脸 + 月光 + 水面）；`beach` 仍是 7 条里最弱（腿部比例偏长，12B 在「坐姿 + 腿平摊」下的固有倾向，换 seed 可避）。**⑤ 再加「情趣感 + 主要展示女性」**（用户 2026-11-08 23:39：「你得让画面更有情趣感，主要展示女性」）：四条正向手法统一上到 7 条 —— `viewpoint` 改 `from side, from behind`（机位绕到斜后，男性退成背景）、`n_state` 固定 `partially undressed`（半褪比全裸更有情趣）、`n_orgasm` 改 `bedroom eyes`（魅惑眼神比自己堆"性感"有效）、`extra` 补 `faceless male, she fills most of the frame, the man stays behind her, her face and her chest turn toward the camera`。**效果分层（真机出图）**：`car` / `hotel_window` / `office` 三条达标（她占主体、男性只露后脑或手、衬衫半褪）；`onsen` 中等（方向对，但男性背对时像一块肉色背景板）；`beach` / `livingroom` **不达标** —— `faceless male` 在 12B 上不稳定，这两条男性仍露脸、且 `prone bone`（她在下、他在上）让男性占据画面上方。**下一步建议**：这两条把 `n_act` 换成 `sex from behind`（男性在她身后而非上方）或把机位改 `from above`；单靠 `faceless male` 压不住。**⑥ 画幅分布**：竖 230 / 横 244 / 通用 82。**测试**：`build_scenes` 556 校验通过、`check_v3_scenes` 全绿、`check_v3_near` 63 通过、冒烟 614/614、`run_all` 28/28。 |
+| **v6.9.0** | **夜间场景扩容第二批（余下 20 条）+ 收尾**（用户 2026-11-08 22:51「接着做剩下」，拍板「大补 32 条」）。**① pose 6 条**（`sc_pose_night_windowsill / _poolside / _bedside_lamp / _balcony_lean / _rooftop_sit / _stairs_sit`）：夜坐母题，各带 3 个 atmos 变体，`manual_only=false` + `role_ok=true` + `drop_fields=[device,action]` + `ban_tags` 三条防十指相扣。**② near 3 条**（`sc_near_night_neon_face` 面部 / `_candle_eye` 眼与唇 / `_moon_collar` 上半身与胸）：都落在 `NEAR_VISIBLE` 已知部位上，因此自动走 v6.7.0 的 `near_slim_profile()` 收紧（关段 / 清字段 / 钉人数），`manual_only=true`。⚠️ 首版 `moon_collar` 因 `bare shoulders` 被判 **L1**（sfw 档看不到）→ 换成 `shoulders` 后回到 L0 —— 露肩类词条在档位表里是 suggestive。**③ art 4 条**（`sc_art_night_neon_arch` 霓虹巨拱 / `_moon_ladder` 月梯 / `_starfield` 星海悬空 / `_lantern_sea` 万灯海舟上）：严守四条契约（不内置服装 / 写死 `pose_base`+`viewpoint` / tags 与 drops 零交集 / 全横屏），`bg` 落五分类里的「纯色棚拍」「黑底逆光」。⚠️ 首版 `starfield` 因 extra 里一句 `the stars are the only thing behind her` 被判 **L1**（`behind` 命中档位表）→ 改 `the stars fill the empty space around her` 回 L0；`neon_arch` 的 `eye_gaze=looking ahead` 不在 `GAZE_OK` 白名单（安静型只收 looking down / at viewer / up / back / to the side / closed / half-closed）→ 改 `looking to the side`。**顺带**把 `check_v3_scenes` 里写死的「艺术构图 102 条 / `len(art)==103`」改成动态（单色 ≥90 + 双色 ==12 + 全 manual_only），以后往这组加条目不用再改断言。**④ nsfw 7 条**（`sc_ccc_night_hotel_window / _car / _tent / _onsen / _office / _beach / _livingroom`）：`theme=夜景双人`、全 **L3**、`count_lock=1girl,1boy,hetero`，tags 只用 n_act/n_pos/n_orgasm/place/viewpoint/light_fx/weather/shot_size/emotion，`drop_fields` 闭麦 device/action/comp/prop/accessory/pose_risque/arms_hands/texture_fx/dof/n_shoes_keep，`scene_nl` 一律「he + her + both + 接触点」关系句。**⑤ 补做 nsfw 出图验证**（用户 2026-11-08 23:20 追问「新增的 NSFW 场景验证了吗」—— 首轮只跑了 `/roll` 验正文，这不够：正文对 ≠ 画面成立，湖畔那条就是正文没问题、人站水里）：7 条按 `a=landscape` 走工作流（`nsfw_level=hardcore`）全部出图成功，**人数（一男一女）与地点 7/7 全部正确**。**3 条肢体重复已修**：`onsen` 首版人在水里 + 屈腿 → 三个人的腿；改成「坐在池边平石上 + `girl on top`」后干净；`beach` 首版腿多出一条 —— 根因是 **`mating press` 这个 n_act 的语义本身就是"把腿压上去"**，光改 `n_pos` 没用，换成 `vaginal + spread legs` 后腿平放沙滩；`tent` 属轻微拥挤（腿举起但数量说得通），保留。**教训（已入库）**：`mating press` / `legs up` / `leg lock` 这类"腿被举起"的姿势在 12B 上几乎必出多余腿，要腿放平就换 `vaginal` / `missionary` + `spread legs`，并给一句正向腿位锚点（`her legs lie straight and flat on the sand`）。**⑥ 规模**：场景库 **536 → 556**（sfw 134 / near 63 / nsfw 84 / pose 88 / art 107 / weapon 80），画幅竖 223 / 横 251 / 通用 82。**夜间严格口径**（`light_fx ∈ {moonlight,neon,candlelight,dark background}` 或 `weather ∈ {night,twilight,starry sky}`）：**55 → 86 条，10.5% → 15.5%**；分组 sfw 30/134(22.4%)、near 4/63(6.3%)、nsfw 25/84(29.8%)、pose 6/88(6.8%)、art 8/107(7.5%)、weapon 13/80(16.2%) —— 六组都有夜间条目，pose 组从 0 破零。（`sc_night_snow_street` 是雪夜街灯，`weather=snow` + 暖街灯，按口径不计入夜间，语义上仍算夜。）**⑦ 真机抽检**（走工作流、只改 `weights_json`）：pose 2 + near 2 + art 2 共 6 张全部成立（窗台夜坐 / 楼梯夜坐 / 霓虹半脸 / 月光锁骨 / 霓虹巨拱 / 万灯海），无多人、无断裂、无文字水印；nsfw 7 条走 `/roll` 校验正文与 state（count 锁、n_act/n_pos、地点光线全对）。**测试**：`build_scenes` 556 条校验通过、`check_v3_scenes` 全绿、冒烟 **614/614**、`run_all` **28/28**。 |
+| **v6.8.0** | **① 雪原·围巾（`sc_snow_field_scarf`）修正**（用户 2026-11-08 21:09 附 12B 出图：「确保人物服装符合场景，同时人物下半身不要插入到雪里」）。**根因**：这条 `tags` 里**一个服装字段都没有**（只有 place/weather/pose/arms/emotion/accessory/light/viewpoint/comp/shot_size），服装全靠随机，最终只留下 `denim` 一个词；`from below + full body + snow` 又没有任何「站在雪面上」的正向描述，模型就自己画成站进雪坑。**修法**（照同库 `sc_wide_snow_field` 的既有正确示范）：补 `cloth_mat=knitwear / bottom=long skirt / socks=pantyhose / shoes=knee boots` + `random_fields.top=[coat, down jacket, fur-trimmed coat, military jacket]`；`extra` 补 `winter clothes, thick coat, turtleneck, standing on snow, snow on the ground, snow on boots`；`scene_nl` 改写「boots rest on the flat unbroken snow surface」；`emotion: surprised → expressionless`（desc 自己写的是「抱臂缩肩」，surprised 是风格错）。level 仍 L0。**真机验收**（用户工作流 12B miaomiaoHarem / 8 步 / cfg1.4 / 720×1280，seed 1089848147）：白色羽绒服 + 围巾 + 长裙 + 连裤袜 + 及膝长靴，靴子完整踩在雪面上并带投影，腿脚不再入雪。**② 夜间场景盘点 + sfw 扩容 12 条**（用户拍板「大补」）：严格口径（`light_fx ∈ {moonlight, neon lights, dark background, candlelight}` 或 `weather ∈ {night, twilight, starry sky}`）盘点结果 —— 全库 55/524 = 10.5%，sfw 19/122(15.6%)、near **1/60**、nsfw 18/77(23.4%)、pose **0/82**、art 4/103、weapon 13/80；且真·户外夜景只有约 10 条、地点重复（street/alley/bridge/便利店/游乐园/阳台/十字路口）。本版先落 **sfw 12 条**（`sc_night_matsuri / _snow_street / _lake_moon / _lighthouse / _milkyway / _aquarium / _concert / _ferris / _last_train / _izakaya / _rooftop / _hotel_window`），全 L0 / `1girl solo` / 带 3 个 atmos 变体，场景库 **524 → 536**（sfw 122 → 134）；画幅重算为竖 219 / 横 238 / 通用 79。**抽检 3 条真机出图**（祭典 / 水族馆 / 银河）全部成立；其中水族馆首版 `arms_hands=hand up` 出「悬空半透明鬼手」→ 改 `arms behind back` 后干净；银河 `wide shot` 在 12B 上会被拉成中景（29B 才出远景小人物），已在 `desc` 注明。⚠️ 两条踩坑记档：`scene_nl` 句内**禁逗号**、**禁写 reflection**（会画出第二个身子），各被 `check_v3_scenes` 抓了一次。**③ `IS_CHANGED` 指纹纳入内置库**（`nodes._global_state_fingerprint`）：原注释「词库/场景/角色改盘本来就要重启」自 v5.9.0 有 `clear_cache()` 免重启路径后已不成立 —— 实测改完 scenes.json + clear_cache，`/roll` 已是新数据，但同 seed 的工作流**仍命中节点缓存拿回旧正文**。现在把 `anima_v4_pools / anima_v4_scenes / anima_v4_scene_aspects / anima_v4_characters` 四个文件的 `mtime_ns+size` 一并计入，改任何一本库都会让 seed≥0 也重算。⚠️ **这只是「节点要不要重跑」，不等于「引擎读到新盘」**：`anima_v4_rules._CACHE` 里的内存快照仍需 `clear_cache()`（`POST /outfit-library/scene-override` 同值）或重启 —— 实测改完 scenes.json 后节点确实重跑了，正文却还是旧的，卡的就是这一层。曾试过让 `pools() / scenes_data()` 按 mtime 自动失效，但 `canon()` 在 `_one_pass` 热路径上每轮都 stat 并清表，`run_all` 从 ~7 分钟涨到 17 分钟仍未跑完，**已回退**（性能代价不值得，宁可保留手动清缓存这一步，并用日志说清楚）。**测试**：`build_scenes` 536 条校验通过、`check_v3_scenes` 全绿、冒烟 **614/614**、`run_all` **28/28**。 |
+| **v6.7.1** | **BUG 修复：角色库点「下面的作品 IP」会强制跳回置顶 IP**（用户 2026-11-08 20:27：「角色库交互选择下面的作品IP后会强制显示到置顶IP作品」）。**根因**：作品行的 `onclick` 走的是 `renderChars()`，而它第一句就是 `left.innerHTML = ""` —— **整列重建**，`.av3-works`（289 行、`max-height:520px` 自带滚动）换成新节点，`scrollTop` 归零，于是列表自己滚回顶部（顶部恰好是「全部作品 / ⭐我的收藏 / 收藏置顶的作品 IP」）。数据侧无关：实测 `work_id` 补齐率 2432/2432，点「请问您今天要来点兔子吗？」精确命中 8 位。**修法**（与 2561 行注释里已有的「不能走 renderChars」纪律对齐）：① 作品行点击改走 `workPickHandler`（renderChars 闭包里新建的**就地刷新器**）—— 只切 `.av3-work` 的 `on` 类 + 重绘网格，不重建左栏，特征面板开着时顺带重建它（命中数是按当前作品范围算的，不重建就是旧数字）；② 保底两层滚动还原：`buildWorkList()` 内部记 `keepTop`（覆盖收藏 ☆ 触发的原地重填），`renderChars()` 内部记 `keepWorkTop`（覆盖特征筛选开关 / 清除已选 / 多选点卡片 / 切页签回来）。**测试**：冒烟新增 5 条（滚动位置不变 / 作品行节点不变 / 搜索框节点不变 / 高亮只落被点那行 / 网格仍是该作品 count）；已用**反向还原版**验证这组用例能抓住原 bug（还原后 3 条必红，`scrollTop` 实测为 0）。冒烟 609 → **614/614**，`run_all` **28/28**。 |
+| **v6.7.0** | **勾选池「每次运行自动随机」**（用户 2026-11-08 00:54：「我需要的是和场景搭配内的随机抽取功能类似，勾选随机抽取后每次运行能够自动更换随机抽取场景，而不是需要手动点一下再随机抽取」）。拍板：① 特写连**收紧取景**一起自动做（引擎移植，不做半套）；② 三组**每组一个开关且互斥**；③ 与「🎬 随机抽取场景搭配」同时开时**勾选池优先**；④ 抽中的**不回写面板**，只在报告里说。**实现**：新增两个 optional 控件 `pick_pool_mode`（`""/pose/art/near`，只为报告与互斥服务）+ `pick_pool_ids`（逗号分隔场景 id），入口只有三页工具条上的「每次运行自动随机」复选框（`#av3-pick-auto-<key>`，三组互斥，勾选变化实时同步 ids；勾选集清空会自动关掉开关）。引擎在 `draw()` 最前面把抽中的 id 落成 `forced["n_canon"]` —— `forced` 是最高优先，于是 `scene_pick`（整库随机）天然让路，用户自己的 `forced` 也不会被覆盖；`seed>=0` 用独立 `Random(seed)` 抽（可复现）、`seed<0` 每次换。**特写单一真源**：把 `NEAR_VISIBLE` / `NEAR_DROP_SECTIONS` / `NEAR_DROP_ROLE` / 人数袋从 JS 搬进 `anima_v4_rules.py`（`near_slim_profile()` / `near_slim_fields()` / `near_count_bag()` / `slim_weights_for_near()`），前端改从 `/contract.near_slim` 读（读不到才回落本地常量），自动抽到的特写与手动套用**完全一致**（关段 / 清字段 / 钉人数 / 清角色锁 role）。**档位对齐**：勾选池里放了超档场景时按面板 `syncLevelFor` 的口径**只升不降**并写进报告，不会出现"抽到了却被闸门拦掉"。**测试**：新增 `tests/check_v3_pickpool.py`（复现性 / forced 优先 / 关闭零漂移 / 姿势·艺术不收紧 / 特写收紧（腿 + 面）/ 抬档 / 非法 id / 节点指纹与 contract 同源 共 8 组）；冒烟 600 → **609**（艺术页 4 条 + 姿势页 5 条，含互斥）；`run_all` 28 项。 |
+| **v6.6.3** | **随机跑图验收发现的一处引擎漏洞**（用户 2026-11-07 22:55「随机跑图验证各功能是否正常」）。10 个用例覆盖基线 / 补位开关 / 特写（面部·腿部）/ 裸体让路 / 干爽过滤 / 群像 / 武器 / 双人预设，**首轮 9/10 通过**，唯一失败项查出是真 bug：特写「手部 / 腿部 / 脚部 / 臀部」那 23 条的「画框里没有脸」**只做在前端**（`nearSlim().dropRole` → 清 `selected_roles` + 锁 `role`），引擎侧看不懂 —— 走 API / 批量 / `weights_json` 直奔场景时，`no_role` 缺失会让引擎**自己抽一位角色**，正文带角色 tag，画框立刻被拉回脸，「腿部特写」名存实亡。修法：给这 22 条（`sc_near_hand_lip` 有 `role_ok` 要脸，`sc_near_foot_heel` 本来就有）补 `no_role: true`，`build_scenes.py` 校验回写后 `no_role` 共 33 条。行为对齐面板：不选角色 → 不抽；显式选了 → 保留并警告（显式优先，既有口径）。**验证**：复跑同场景，不选角色时正文零角色 tag（`1girl, solo, long hair, … burgundy glittery thighhighs …`），显式选角色时仍是 `raiden shogun` 并带警告；10 个用例 **10/10 通过、0 失败断言**；`run_all` 27/27；冒烟 600/600。 |
+| **v6.6.2** | **收尾四项**（用户 2026-11-07 22:30「继续完成剩余需要修复的」）。**① 多人清空的判据改成「画面实际人数」**：`apply_selected_roles` 原先用**角色数** `n >= 2`，关掉双女补位时「1 位角色 + `2girls, yuri`」不会清 `n_act/n_pos/n_cum` —— 一个女生做一对一异性正戏，语义自相矛盾。现在判据 `_people = max(角色数, girl_count_for(count)) >= 2`；`1girl, 1boy` 的 solo 场景 `girl_count` 仍是 1，不会被误清。**② 补位尊重「🔁 随机池」**：`pick_duo_partner` 新增 `works` 参数，先收进池内再找同作品 —— 以前用户把随机池设成 A 作品、手点角色属于 B 作品时，补来的第二人来自 B，与"这批只要 A"相反；池内无同作品时取池内其他人，池空才回退全库。**③ 两项长期红清零**（都是"测试自己错"，不是功能坏）：`check_v3_scenes` 里「触手 30 抽零双人词」被角色特征 `heterochromia eyes` 误判成 `hetero`、「仰望站立零相机词」被角色名 `hysilens` 误判成 `lens` —— 改成**词边界匹配**并排除 `lens flare`；另一条「多女只在白名单」是 `sc_ccc_ntr_split`（双女·穿戴式后入，**真双女**）漏登记，补进白名单。`check_v3_charhair` 的「幽灵角色」是 `char_hair_style.json` 里 11 条角色库已不存在的死数据（`araragi_koyomi` / `ashido_mina` / `doraemon_(character)` 等），已清理并另存 `presets/_orphan_hair_styles.json`（原文件另备份 `.bak-<ts>-before-prune`，共 2133 → 2122 条）。**④ 勾选随机不再重复重绘**：`pickRandom()` 里 `applyScene()` 已经按当前页签渲染过一次，后面又调 `repaintScenePage` → 整页渲两遍，勾选集大时明显卡顿；删掉多余那次。**测试**：`check_v3_duofill` 加 8 条（人数判据 / 单人场景不误清 / 随机池约束 ×2 / 无池仍同作品）；`run_all` **0 失败 / 27**（首次全绿：两项历史红按"修数据 + 修断言假阳性"清掉）；冒烟 **600/600**。 |
+| **v6.6.1** | **审查修复五项**（用户 2026-11-07 21:36「检查各种功能是否有冲突 / 是否会 BUG / 优化建议」后拍板动手）。**① 双人服装整句不再丢预设**：`_duo_join(parts)` 原来「少于 2 句就返回空」，双人里**只有一位启用预设**时（补位来的第二位通常没有预设）整句消失 → 调用方 `if _do:` 不成立 → 共享服装字段不清空 → 两人穿上随机服装（实测：texas 的 `collared shirt / necktie / black vest / black pantyhose` 变成随机 `hakama`，而备注还写着"已按人绑定"）。现在服装 / 官方配件写 `need=1`（**外貌仍保持默认 2**，单人时那条通道更准）；同时共享字段的清空集合从固定 6 项扩成 **6 项 ∪ 各人预设 `drop` 并集** —— 否则 her 套装的 drop 里明明有 socks/shoes，正文还留着随机 `fishnet pantyhose` 自相矛盾。备注口径同步修正：先报"启用了什么"，绑没绑由下一条（`服装按人绑定` / `⚠️ 预设里没有可写入的标签`）判定。**② 点名项不再被多人清空吃掉**：`apply_selected_roles` 的 `MULTI_CLEAR_FIELDS` 原先不看 `_forced_tags`，补位成 2 人后会把用户点到 3.0 的 `n_act` 静默清空（实测开关一开，`fingering` 就没了）。现在**显式优先**：点名项保留并写进报告「⚠️ 多人（N 位角色）与点名项冲突，但按「显式优先」保留：性行为 —— 画面可能画不出这一项」；`MULTI_CLEAR_OPTIONS`（3P/4P/群交）同理。**③ 特写双女条目不再清空已选**：v3.18 那套「不足 2 位就清空、让引擎抽两位」写在引擎还不会补位的时候，v6.6.0 起引擎会补一位**同作品**女性 —— 前端再清等于扔掉用户点的角色。现在保留 1 位，状态条改为「双女条目：保留你选的 1 位，引擎自动补一位（同作品优先）」。**④ 艺术构图页的无效开关改掉**：art 103 条全 `manual_only`，`scene_options()` 里 0 条（探针已证），原来那页摆着**节点级**的「🎬 随机抽取场景搭配」—— 勾上实跑抽的是普通场景。现在与姿势库 / 武器场景 / 特写统一为「🎯 勾选构图后随机」（`scenePick.art`）。**⑤ 补位报告措辞**：手填库外角色（`my custom oc`）原来说"该角色的作品里只有她一位女性"，其实是「不在角色库里（查不到所属作品）」；`pick_duo_partner` 增加 `unknown_work` 模式区分。**⑥ 顺带**：「☑ 全选（0）」在当前筛选为空时置灰（点了没反应像坏了）。**测试**：`check_v3_duofill` 加 8 条（need=1 / 默认门槛不变 / 两位零漂移 / 点名项保留 + 报告 / 库外措辞 / `unknown_work`）；冒烟 **600/600**（新增艺术页 3 条、双女保留 2 条改口径）；`run_all` 仍为历史基线。 |
+| **v6.6.0** | **双女自动补位 + 三页勾选增强**（用户 2026-11-07 20:36 三条需求）。**① 双女场景自动匹配同位角色**：角色库只选 1 位、又赶上双女/多女人数（场景 `count_lock` 钉死 `2girls` 或「人数构成」自己抽到）时，以前正文只有一个角色 tag，模型为凑人数只能把**同一个人画两遍**。新增 `pick_duo_partner()`：**同作品优先**（`role_work_index()` 比对 slug），该 IP 只有她一位女性时（287 作品里 119 个）按用户拍板**回退全库随机**并把"可能不同世界观"写进报告；补位走 `apply_selected_roles` 全流程，所以双人外貌/服装绑定句（`duo_appearance_text` / `duo_outfit_text`）照常生效。**判据只看人数**（`girl_count_for(count) >= 2` 且显式角色数不足），不问人数从哪来；`auto=True` 那条路本来就按人数抽够了，不重复补。**补完不改写人数标签** —— 否则 `headcount_tags(2)` 会把 L0 的 `2girls` 升成 `2girls, yuri`。新控件 `duo_role_fill`（BOOLEAN，默认 True）**追加在 `optional` 末尾**，入口只有面板「角色库」页签的 `#av3-duo-fill` 复选框；关掉时**一次 rng 都不吃**（零漂移），`IS_CHANGED` 指纹加 `duofill:` 段，`/roll`、`buildConfig` / `applyConfig` 同参。**② 姿势库 / 武器场景加「一键全选」**：工具条抽成 `buildPickBar()`，新增 `☑ 全选（N）` 与 `⇄ 反选`，**作用域 = 当前筛选结果**（搜索 / 分类 / 部位都算，无筛选时等于整页）；全选是**并集**（不清掉已有勾选，配合换筛选能攒跨分类组合）；两颗按钮挂 `data-keep=1`，`syncPickBar` 不会跟着"0 条已勾选"把它们置灰（否则空集时没有出口）。**③ 特写搭配支持勾选随机**：`scenePick.near` + 卡片勾选框 + 同一条工具条；`pickRandom(key)` 改为由调用方指定 key（原先靠 `ui.tab` 反推，特写页接进来就不成立）。**④ 顺带修**：`renderNear` 的 `all` 漏排 `group=pose`（v5.1.0 独立页签时只排了 art / weapon）—— 42 条瑜伽 / 伸展一直混在特写页里，没有 `part` 所以不渲染，导致"共 102 条"却只有 60 张卡、勾选还能命中看不见的条目。**⑤ 测试**：新增 `tests/check_v3_duofill.py`（同作品优先 / 小 IP 回退 / 不乱补 / 不改写人数 / 关闭零漂移 / 单人场景 on-off 逐字节一致 / 节点指纹 共 7 组）；`check_v3_roles` 的「已选角色优先于随机池」改为断言**点名的排第一**（L2 抽到双女时会自动补位，不再只剩一人）；`check_v3_dryskin` 的 optional 顺序断言扩到 4 个控件；冒烟 **597/597**；`run_all` **2/27** = 历史基线（场景搭配预设 / 角色发型对齐）。 |
+| **v6.5.2** | **干爽过滤支持逐条关闭**（用户 2026-11-07 19:29：「需要能够支持关闭某一个词条」）。拍板：每条加复选框、组保留；默认保持全部关闭。**① 真值**：新增 optional 控件 `dry_skin_tags`（追加在 `dry_skin_filter` / `dry_skin_groups` 之后，仍在最末），逗号分隔英文 tag；`"all"` = 全部、`"none"` = 显式一条都不关、**空串 = 回落 `dry_skin_groups` 组语义**（老工作流零回归）。引擎 `skin_moisture_ban_set(groups, only_tags)` / `strip_skin_moisture(tags, groups, only_tags)` 加逐条参数，`only_tags` 优先于组；`draw()` 加 `dry_skin_tags` 同参。**② 前端**：明细区 19 条词条各带独立复选框（勾选 = 会被关闭）；5 个组复选框改为**派生状态**（全勾 / 半选 `indeterminate` / 全不勾）兼批量操作，不再单独写 `dry_skin_groups`；「全选 / 清空」覆盖全部 19 条，清空写 `"none"` 并自动关掉总开关；计数显示「已关闭 N 组 / M 条词条」。点「清空」后只勾一条 = 只关闭那一条。**③ 同参**：`/roll`、`buildConfig` / `applyConfig`、`IS_CHANGED` 指纹（`drytags:` 段）、js `HIDDEN` 全部同步。**④ 测试**：`check_v3_dryskin.py` 加 only_tags 语义 / 逐条剔除 / draw 逐条 / 空串零漂移 / 第 3 控件在 optional 末尾 / 指纹 / 节点层逐条；UI 冒烟加逐条复选框数、默认全勾、取消单条写回、半选态、组批量、`none` / `all` 哨兵。 |
+| **v6.5.1** | **三项 UI / 数据更新**（用户 2026-11-07 18:31）。**① 干爽过滤词条明细常驻显示**：`anima_v4_rules.py` 新增 `SKIN_MOISTURE_ZH`（19 条英文 tag → 中文名）与 `skin_moisture_items()`；`/contract`、`/roll-options` 每组多带 `items:[{en,zh}]`。面板「词库与权重」页的干爽区新增常驻明细（默认展开、带「收起词条明细」折叠按钮，状态存 `weights_json._ui.dryDetailOpen`），**只列当前勾选（会被关闭）的组**，勾选变化实时刷新，并显示「已关闭 N 组 / M 条词条」；旧 contract 无 `items` 时退回显示英文。**② 服装库分类改名**：`🔞 情趣服饰` → **`NSFW服装`**，分类 id `nsfw` → **`nsfw_outfit`**，同步 25 套 `outfits[].cat`、`counts` key、25 条历史 `note`；`check_v3_outfitlib` 断言同步。**别名兼容**：`anima_v4_store.CAT_ALIASES = {"nsfw":"nsfw_outfit"}` + `normalize_cat()` 在 `library_payload()` 归一分类表与条目，前端 `OUTFIT_CAT_ALIASES` 归一 `weights_json._ui.outfitCat` —— 老工作流/面板筛选记忆不失效；引擎匹配服装用的是**套装 id**不是 cat，正文零漂移。⚠️ `tools/build_outfit_library.py` 的 `CATEGORIES` 本来就没列这一类（历史隐患：重跑会丢 NSFW 分类），本次不扩范围修；`character_outfits.json` 的 2445 处 `cloth_nsfw`、`build_scene_catalog.py` 的场景 group `nsfw` 均**同名无关、未动**。**③ 去掉 R18 禁止图标（仅两个面板）**：服装库分类名去掉 `🔞`（随 ② 改名完成）；词库与权重页 4 个 NSFW 段落标题在**渲染层** `replace(/^🔞\s*/,"")` 去掉图标，**不改 `pools.json`**（那是 `export_v3_pools.mjs` 生成物，改数据会被重跑覆盖）。特写搭配页「🔞 成人向」按用户拍板保留。**④ 测试**：`check_v3_dryskin.py` 加中文映射覆盖/明细顺序/contract items 断言；`check_v3_outfitlib.py` 加新分类名与别名归一断言；UI 冒烟加 7 条（明细区/中文名/英文 tag/计数/去图标/归一映射）。 |
+| **v6.5.0** | **皮肤干爽过滤**（用户 2026-11-07：「更新插件增加应一个可以直接选择关闭会增加皮肤水珠的词条的功能，目的是可以选择后保证提示词不出现相应词条」）。**① 入口**：随机面板「词库与权重」页顶部新增一组勾选 —— 总开关 `🚫 关闭会增加皮肤水珠的词条` + 5 个分组（皮肤 / 天气与水 / 头发 / 衣物与体液 / 光效）+ 全选 / 清空；节点上的两个控件 `dry_skin_filter` / `dry_skin_groups` 按房规进 `HIDDEN`，**一律追加到 `INPUT_TYPES` 的 `optional` 末尾**（控件顺序是契约，老工作流零错位）。⚠️ **不能放 `required`**：老 API 格式工作流／外部脚本提交时根本不带这两个键，放 `required` 会被 ComfyUI 核心校验判 `Required input is missing: dry_skin_*` 并**丢弃整张输出**（2026-11-07 18:20 重启后实测连挂 3 次，已修；`check_v3_dryskin.py` 有断言钉住）。**② 引擎**：`anima_v4_rules.py` 新增 `SKIN_MOISTURE_GROUPS` 与 `strip_skin_moisture()`，只在 `draw()` 的 **`out_tags` 成品层**剔除 —— 不碰抽取 / 随机池 / 档位闸门，所以**关闭态逐字节零漂移（一次 rng 都不吃）**，且能覆盖字段随机、服装库 tags、袜子覆盖项、场景 `extra` / `n_extra`、`body_extra`、`extra_body` 全部通道。默认词表按实测清单：湿润光泽肌、潮湿皮肤 / 湿皮 / 油皮 / 脸上雨滴、雨天 / 水洼 / 水珠 / 蒸汽氤氲 / 溅水 / 湿地面 / 水面、湿发 / 湿发贴脸 / 潮湿头发、湿透衣物 / 湿棉布 / 湿 T 恤 / 香汗淋漓、水面焦散。**③ 不列入「亮丝星点袜 / 珠光连裤袜」**：2026-11-07 跨 4 场景 + 泳装 2 seed 共 40 张真机对照确认它们只作用于袜面，不影响裸露皮肤（推翻了 16:27 的旧判断）。**④ 流泪白名单**：命中含泪 / 哭泣 / 泪痕 / 潮湿脸颊 / 泪光 / 水润眼 / 眼神光时放行 `glistening skin`，保住场景「泪光特写」`sc_near_face_tears`。**⑤ 同参链路**：`/roll` 预演、`buildConfig` / `applyConfig` 预设存读、`contract_payload()` 分组真源、`IS_CHANGED` 指纹（切换开关不会复用旧输出）全部同步。**⑥ 测试**：新增 `tests/check_v3_dryskin.py`（词表形态 / ban_set 语义 / 基础剔除 / 白名单 / 零漂移 / 多 seed 过滤 / extra_body 全通道 / 抽取不变 共 8 组断言）；`run_all` **2/26**（与历史 2/25 基线一致的两项红），冒烟 **569/569**。**⑦ 边界**：本功能只保证「提示词不出现相应词条」。真机验证显示 12B 在泳装 / 大面积皮肤 + 高光下有固有水珠倾向，**单靠关词条不能保证画面完全无水珠**；`matte skin, dry skin, soft diffuse lighting` 是另经 2 seed 验证有效的正向压制手段，本次**未纳入**本功能。 |
+| **v6.4.0** | **两处 UI**（用户 2026-11-07：「服装库分类筛选增加展开按钮，交互后可以展开与收起筛选」/「姿势库与武器库UI界面场景名称看不全面了，改为一行两列」）。**① 服装库分类条可折叠**：11 个分类平铺要占两行、把卡片顶下去，改为**默认收起** —— 只显示「全部」+（有选中时）当前那一类 + `▸ 展开分类（11）`；点开后列出全部类、按钮变 `▾ 收起分类`。状态存 `ui.outfitCatOpen` 并随 `rememberUi` 记忆（重开面板保持上次状态）。⚠️ 收起时必须保留当前选中项，否则用户看不出自己在筛什么。**② 姿势库 / 武器场景改一行两列**：这两个页签的标题是「《作品名》+ 武器名」，三列时 `.t` 的 ellipsis 会截成「瑜…」「⚔ 明日…」，根本认不出是哪条。给网格加 `.av3-scenegrid.two`（`repeat(2,minmax(0,1fr))`），列宽翻倍；其它页签（场景搭配 / 艺术构图 / 特写）仍是 auto-fit 三列，**只在这两个页签挂 class**（`ui.tab === "pose" || "weapon"`）。**③ 测试**：冒烟 562 → **564**（新增「分类条默认收起」「点展开后 = 全部 + N 类 + 收起按钮」「姿势库网格挂 two class」），`run_all` 仍 **2/25** 历史基线。 |
+| **v6.3.0** | **服装库新增第 11 类「🔞 情趣服饰」25 套**（用户 2026-11-07：「服装库补充 NSFW 服装，例如胸贴等各种服装」）。**① 分类**：新增 `nsfw` 分类，面板分类条 10 → 11 格；服装库 110 → **135 套**。**② 档位**：L1×4 / L2×13 / L3×7 / L4×1，总分布 L0 73 / L1 29 / L2 21 / L3 11 / L4 1。**③ 内容**：胸贴（`pasties` + `no bra`）、蕾丝胸贴配吊袜带、透视衬衫无内衣、透明薄纱内衣、黑/白蕾丝内衣、开裆连裤袜、开裆内裤、连体网衣、露下乳上衣、乳环、围裙+胸贴、反穿兔女郎（以上 L2）；丁字裤吊带袜、乳胶紧身衣、露背紧身衣、微比基尼（L1）；皮革束具、龟甲缚、缚+内衣、项圈牵引、蒙眼内衣、身体涂写、乳夹束具（L3）；悬吊缚（L4）。**④ 档位踩坑**：`pasties` 是 L2、`pasty` 却是 L0（拼写差一个字母差一档）；`harness`/`shibari`/`leash`/`body writing` 是 L3；L4 词只有 `suspension` / `suspension bondage`。L4 那套必须真的写进 L4 词，否则自检判越档。**⑤ 纪律**：按红线不写 `nude`/`topless`（L2 擦边靠服装态与姿势落档）。**⑥ 数据坑**：`shoes` 字段的「不穿鞋」合法值是 `bare feet`，不是 `barefoot`（写成 barefoot 直接被 `check_v3_outfitlib` 拦下）；新条目还必须补 `drop`（13 个服装字段全闭麦），漏了整套闸门不成立。**⑦ 出图验收**：用户指定的 12B 竖屏工作流（`V5-Anima_miaomiaoHarem_anima12-12步竖屏.json`，800×1424 / 12 步 / cfg1）逐套启用服装库 + 按各自档位跑，25/25 出图（6s/张），21 套完全符合、4 套元素偏弱（两套开裆开口不明显、乳环偏小、微比基尼接近普通比基尼），全部 `verified:true` 并把偏弱点写进 note；出图前 `active` 复位为空（服装库是服务端全局态，不复位会污染后续出图）。**⑧ 测试**：两处写死断言改为**动态**——`check_v3_outfitlib` 的「10 个分类」与「真实文件仍是 110 套」、冒烟的分类条按钮数；改后 `run_all` 回到 **2/25** 历史基线、冒烟 **562/562**。 |
+| **v6.2.0** | **角色库扩充 + 服装预设全覆盖**（用户 2026-11-07：「为角色库增加明日方舟终末地作品 IP 女性角色、鬼灭之刃增加更多女性角色。同时确保人物都有一套官方预设服装…角色增加后生成图片补上角色预览图」）。**① 新作品 IP《明日方舟：终末地》16 人**：佩丽卡 / 陈千语 / 莱万汀 / 伊冯 / 洁尔佩塔 / 艾尔黛拉 / 余烬 / 别礼 / 弧光 / 艾维文娜 / 昼雪 / 赛希 / 秋栗 / 埃特拉 / 萤石 / 管理员（名单取自官方干员页 + anibase 性别标注）。**② 鬼灭之刃 +7**：胡蝶香奈惠 / 栗花落香奈乎 / 珠世 / 堕姬 / 朱纱丸 / 神崎葵 / 真菰（works.count 3 → 10）。角色库 **2409 → 2432**、作品 **286 → 287**。**③ 服装预设 100% 覆盖**：2323 → **2432**（新增 23 套按官方造型写 + 补 86 套历史缺口），仍缺 **0**。**④ 预览图**：safebooru 被 Cloudflare 全局拦截（首页 403，curl/Chrome UA 都一样）、danbooru 503 维护，抓图链路不可用 → 改用**用户指定的 12B 工作流**（`V5-Anima_miaomiaoHarem_anima12-16步-1080.json`）生成，按非白包围盒取上半身裁 160×160 webp，23 张全部合规（尺寸 160×160、`image/webp`、接口 200）。**⑤ 模型辨识度实测**：23 个 tag 各出 1 张最小变量图（正文只写 `1girl, solo, <tag>, full body, standing, white background`，**绕过插件随机**——第一版把 weights 清空反而抽到 `close-up/selfie/symmetry` 把画面毁了），终末地 16 人**全部画出可辨识形象**（白发兽耳冰晶=佩丽卡、黑长发红蓝=陈千语、黑大衣火焰=莱万汀），鬼灭 5 人可辨；`daki` 与 `makomo` 换了两种 tag 写法都不像本人（画成 Q 版比基尼 / 机甲），已标 `verified:false` 并在 note 写明。**⑥ 数据来源的坑**：yande.re 的 tag 库与 danbooru 同源（`type=4` 即 character）可用来校验 tag；safebooru.org（老站）dapi 可用但没有新作角色；gelbooru 要 API key、konachan 也 CF。**⑦ 测试**：`run_all` **2/25**（历史基线不变）、冒烟 **562/562**、角色库与服装预设两条基线全绿；服务端 `POST /outfits/enable` 同值触发 `clear_cache()` 后**免重启**即可看到新角色。 |
+| **v6.1.1** | **修 v6.1.0 的两个上线缺陷**（用户 2026-11-07 02:20 截图：「角色库UI角色预览都被压缩了，角色名称也看不到了」「右栏已套用只列出了场景，没有列出服装」）。**① 角色卡被压扁**：v6.1.0 给网格加了 height:100% 让左列撑满，但没钉行高 —— grid 默认 align-content:stretch 会把「行」按容器高度分摊，容器被 flex 定高后每行只剩几十像素，缩略图与名称一起被挤没。补 align-content:start + grid-auto-rows:max-content（行高钉死在内容高度，超出滚动）+ align-items:start。⚠️ 这段在 CSS 模板字符串里，注释中不能出现反引号 —— 本轮就在注释里写了行内代码反引号，把模板字符串截断成 SyntaxError，冒烟直接跑不起来（node --check 没拦住，只有真加载才报）。**② 右栏不显示服装库**：GET /outfit-library 把 active 放在**顶层**（schema / updated_at / active / overrides / scene_override / …），v6.1.0 按 lib.meta.active 读，永远 undefined。改成三层兜底（顶层 active → meta.active → _meta.active）。**③ 测试**：冒烟 559 → **562**（新增：启用服装库后右栏出现「服装库」行 / 关闭后该行消失 / 角色库网格必须含 grid-auto-rows:max-content 规则）。 |
+| **v6.1.0** | **三处 UI 增强**（用户 2026-11-07：「角色库UI界面下面空白的请把下面也利用起来 / UI界面右边增加显示已选择的服装、已选择的场景，支持一键取消套用 / 姿势库与武器场景增加勾选后可随机抽取功能」）。**① 角色库网格撑满左列**：根因是 `.av3-grid` 与 `.av3-works` 都写死 `max-height:520px`，作品筛到 60 来条时网格 4 行到底、下面白一大块。改为仅角色库页给左列挂 `.charmode`（flex 列 + 网格 `flex:1`），同屏多显示 1–2 行；其余页签（场景 / 服装 / 词库）保持整列滚动不受影响（它们内部是别的滚动模型，改成 flex 会丢滚动条）。**② 右侧新增「已套用」卡片**：显示三类固定覆盖 —— 服装库启用套（`outfit_library.json` 的 `_meta.active`）、角色服装预设（`character_outfits.json` 里已选角色 `enabled` 那套）、场景搭配（`appliedSceneId()` 反推的 `n_canon`）；每行带 `✕` 一键取消，取消后状态条同步。数据懒加载，打开面板时拉一次（服装库 72KB）；`applyScene` / `clearScene` / 服装库启用停用 / 角色预设启用停用后都调 `refreshApplied()` 局部重画（不重建右栏，输入框不失焦）。**③ 姿势库 / 武器场景勾选随机**：卡片标题行最左加复选框（`stopPropagation`，不触发展开），页头新增「🎯 勾选…后随机」工具条（计数 + `🎲 从勾选随机` + 清空勾选）；抽中即调 `applyScene()` 写回节点，与手动套用等价。勾选集存 `ui.scenePick = {pose:[], weapon:[]}`，随 `rememberUi` 持久化，与全局「🎬 随机抽取场景搭配」开关（`scene_pick`，按档位整库抽）是两条独立通道 —— 这两组都是 `manual_only`，本来就不进全局随机池。**④ 测试**：冒烟 550 → **559**（新增 9 条：勾选框存在 / 工具条按钮数 / 初始禁用 / 勾选计数 / 右栏已套用卡片 / 从勾选随机后卡片带 on / 场景行出现 / ✕ 取消后消失 / 角色库 charmode）；`check_v3_near` 与 `check_v3_outfits` 补 `_boot.isolate_outfit_library()`（用户启用服装库时这两个用例会红，与 v5.10.0 那 6 个同一根因，当时漏了）；冒烟「切到服装库后请求了 /outfit-library」放宽为「请求过**或**已由右栏提前拉取缓存」，因为右栏现在会主动拉一次。 |
+| **v6.0.0** | **插件改名 V5 → V6**（用户 2026-11-07：「将 ComfyUI-Anima-Wardrobe-V5 插件名称改为 V6」）。**只改标识，不动功能与数据** —— 词库 15 段 / 57 字段 / 1134 选项、场景 524（武器组 80）、服装库 110、角色库 2409、8 个页签全部与 v5.11.0 逐字节一致。**① 目录**：`custom_nodes/Comfyui-Anima-Wardrobe-V5` → `Comfyui-Anima-Wardrobe-V6`。**② 节点类名**：新增 `AnimaV6RandomPrompt / AnimaV6PromptGrader / AnimaV6PromptAssemble / AnimaV6PromptCheck` 四个主名；**`AnimaV5*` 降为别名继续注册**（与 V4 / V3 同级），桌面 3 个工作流与用户 300+ 张旧图的工作流打开后照常可用，只是节点标题显示（V5）。**③ 分类**：`AnimaWardrobeV5` → `AnimaWardrobeV6`。**④ 路由**：新增 `/anima-wardrobe-v6/`，保留 `-v5 / -v4 / -v3` 共 **四套挂载**（被缓存的旧前端 JS 与用户外部脚本不会 404）。**⑤ 前端**：`const NS` → `anima-wardrobe-v6`、`NODE_TYPE` → `AnimaV6RandomPrompt`、`NODE_TYPES` 四种类型全认（否则旧工作流节点上没有「打开随机面板」按钮）、面板标题（V6）、免责声明与 console 前缀同步。**⑥ 元数据**：`plugin` 字段写 `Comfyui-Anima-Wardrobe-V6`；⚠️ PNG 专用键 `anima_v4_prompt` **刻意不改** —— 几百张历史图的元数据反查脚本全靠这个键名，改了旧图全部读不出。**⑦ 内部模块名** `anima_v4_*.py` 与前端文件名 `anima_wardrobe_v4_studio.js` **刻意保留**（v4 → v5 时就是同一决定：文件名与逻辑无关，重命名只会让历史脚本与文档全部对不上）。**⑧ 外部同步**：工作区引用脚本、桌面 3 个工作流、`anima-200-scene-batch` skill 内的绝对路径一并替换；`_rollback_snapshots` / `_share` / `*.bak` 快照不动。**⑨ 测试**：`check_v3_pngmeta` 的 plugin 断言跟着改成 V6。 |
+| **v5.11.0** | **武器场景页改为「作品 → 武器」两级管理**（用户 2026-11-06 下午：「都按照 EVA 武器等分类进行管理，其他作品也一样，总之要方便知道是使用的那个作品的什么武器」）。**① 数据**：每条新增 `work / work_zh / weapon / weapon_en` 四个元数据；原 48 条通用武器一条不删、正文一字不动，自动补成「通用」；新增 8 个作品 × 4 件武器 = 32 条（新世纪福音战士 / 原神 / Fate / 鬼灭之刃 / 尼尔 / 崩坏星穹铁道 / 最终幻想 / 赛博朋克），场景库 492 → **524**、武器组 48 → **80**、画幅 **40 竖 + 40 横**、全 L0 / `1girl solo` / `manual_only`（随机池零变化）。**② 口径**（用户四项拍板）：保留通用组、8 作品 × 4 条、两级分类、作品名**只做元数据绝不进正文**（写作品 tag 会带出该作品角色脸，与用户点选的角色打架）；正文靠武器几何与色调兜底 —— 朗基努斯之枪试跑已证明模型认得红色双叉巨枪。**③ 后端**：`nodes.scenes_payload()` 带出 4 个新字段，`dump_ui_fixtures` 同源刷新；`sceneHay` 支持搜「朗基努斯」「EVA」等。**④ 前端**：第一排作品按钮（全部 / 通用 / 8 IP）+ 第二排该作品的武器按钮；IP 作品按具体武器名，通用组回退到 8 类武器类型（否则 48 个按钮会炸屏）；卡片标题前缀《作品名》；`rememberUi` 记忆 `weaponWork`，换作品自动清掉上一作品的武器筛选。**⑤ 生成脚本**：`build_weapon_scenes.py` 新增 `--rebuild`（断言旧组恰好是那 48 条才允许删，绝不误删别的组）；`weapon` = `zh` 首段、`weapon_en` = `extra` 首标签，**同源派生不手写第二份**；逐标签查 `tag_level`，32 条文案里又踩到 `thin`(L1) → 统一换 `fine`。**⑥ 测试**：`check_v3_scenes` 武器组改成 80 条 / 9 作品 / 元数据自洽 / 作品名不进正文 / 40 竖 40 横共 17 条断言；前端冒烟 545 → **550**（两级分类 6 条用例）；`run_all` 与基线一致。**⑦ 出图验收**：新增 32 条 IP 全量 + 通用 8 类各抽 1 条复验，共 40 张 —— 结果见本节末尾补记。 |
+| **v5.10.0** | **新增第 8 个一级页签「⚔️ 武器场景」**（用户 2026-11-06）。**① 规模**：48 条 = 8 类（刀剑 / 枪械 / 弓箭 / 长柄 / 盾与重械 / 魔法能量 / 双持暗器 / 科幻未来）× 6 种帅气构图（低机位仰拍 / 逆光横剪影 / 斜角定格 / 回身横扫 / 烟尘广角 / 霓虹夜景）；场景库 444 → **492**。**② 口径**（用户四项拍板）：按构图**混合画幅**（24 竖 3:4 + 24 横 16:9，靠 `comp` 由 `build_scene_aspects` 派生）、全部 `1girl, solo`、全部 **L0**、全部 `manual_only`（原有 444 条随机分布逐字节零漂移）、与艺术构图组一致**不内置服装**、只写持械姿态与帅气光影不写击中或伤害。**③ 技术**：词库没有武器字段（`prop` 40 项全是家具）→ 武器名与构图细节走 `extra` + `scene_nl`；写前逐个标签查 `tag_level`，踩到 `thin`(L1) / `wet`(L2) 会抬档，换成 `fine` / `glossy`；统一闭麦 `prop / place / weather / action / arms_hands / texture_fx` 等 21 个字段，否则随机雨伞、抬腿、素描特效会跟持械造型打架；`scene_nl` 句内禁逗号、禁 `camera/lens/foreground/closest`、禁 `reflection`（会画出第二个身子，被 `check_v3_scenes` 的硬断言当场拦下）。**④ 前端**：`_TABS` 白名单、tab 按钮、`syncTabs()` 分派分支（漏了会停在词库树，与 v5.1.0 姿势库同款坑）、`renderScenes` 按 group 过滤、8 类**动态**分类条（类别从 `theme` 收集，加类不用改前端）、`loadScenes`/收藏回调、`rememberUi` 记忆、特写页排除新组；前端冒烟 539 → **545**。**⑤ 顺带修测试污染**：用户启用服装库时 `check_v3_gate / link / color / weights / scenes / roles` 六个用例的「随机服装 / 双人绑定句顺序」基线会全歪（实测一次红 6/25，日志里全是用户那套 serafuku）→ 新增 `_boot.isolate_outfit_library()` 用**临时副本**隔离，真实文件一个字节不动，与并行出图的脚本互不干扰。`check_v3_scenes` 新增 14 条武器组契约断言（计数动态算）。**⑥ 全量出图验收**：48 张按各自推荐画幅分工作流（竖 12B 1105 / 横 29B 16x9 1105），`n_canon` 权重 3.0 点名，PNG 元数据逐张反查场景 id 与武器词，4 批 3×4 缩略拼图粗筛 + 放大复核；首轮发现横幅 29B 自带的甘雨（弓角色）把所有武器带偏成弓、远景/街景补出第二个小人、两条武器名实不符 → 统一改成明日香、补正向唯一性句与空旷背景句、强化武器几何后全量复跑。**⑦ 全量验收最终结果**：48 张按各自画幅落盘（竖 12B 1105 / 横 29B 16x9 1105），逐张 PNG 元数据反查场景 id 与武器词 **48/48 命中、失败 0**；4 批 3×4 缩略拼图粗筛 + 放大复核后共 5 轮针对性修复：① 横幅 29B 自带的甘雨（弓角色）把武器全带偏 → 统一改用明日香；② 霓虹街景与广角旷野补出远景小人 → 补正向唯一性句与空旷背景句；③「单支箭」「粒子炮」名实不符 → 强化武器几何与「只有这一件武器」；④ 符文环被画成英文字母 → 改成纯弧线光点；⑤ 苦无 / 小圆盾画得抽象 → 补材质与佩带位置；⑥ 灵球条 29B 连出三次远景小人 → 最后改成**上半身近景 + 贴身白雾**，把远景裁出画框后单人成立。最终 4 条全部改善，48 张均为单人、武器可见、画幅正确。**用户状态**：验收期间临时停用服装库（当时启用 `sc_star_serafuku_winter`），每轮 finally 精确复位，三个状态与开工完全一致。**测试**：`run_all` **2/25 红与基线一致**、前端冒烟 **545/545**、服装库单测 **66/66**、场景测试 4 项历史红不变、路由烟测 17/17。 |
+| **v5.9.0** | **服装库新增「👗 覆盖场景推荐服装」开关**（用户 2026-11-06）。**① 需求**：开启后服装库选的整套服装可以覆盖场景搭配里写死的推荐服装（固定服装不被场景改掉）；关闭时，有指定风格服装的场景按场景搭配的服装生效。**② 现状与语义变更**：v5.8.0 及以前是「服装库永远赢」——`effective_outfit()` 把 13 个服装字段整段闭麦，场景 `tags` 里的 `outfit` / `shoes` 等被静默清掉；因此**关闭态是本次新语义**，不是旧行为的复原。**③ 判据**（用户拍板）：只认场景本轮**实际写入**的 `GARMENT_FIELDS`（`outfit` / `top` / `bottom` / `socks` / `shoes` / `accessory`，全库 79 条命中），由 `_preset_fields` 取交集，天然已过档位 / 权重 0 / 锁定闸门；不直接查 `scenes.json`（否则「写了 L3 泳装但当前 SFW 档」也会白让路）。`cloth_mat` / `n_exposure` 这类状态字段不算。**④ 粒度**（用户拍板）：**整条让路** —— 场景一旦带推荐服装，服装库整套不生效，袜子 / 鞋子覆盖项一并不生效，避免「衣服按场景、袜鞋按服装库」的半套状态；**角色服装预设层不受影响**（用户拍板），仍是最高优先级；双人分支同步生效。**⑤ 实现**：状态存 `outfit_library.json` 的 `_meta.scene_override`（默认 `false`），`library_payload()` 与 `GET /health` 的 `library_scene_override` 回显；新增 `POST /outfit-library/scene-override`（v5/v4/v3 三挂，兼容 `"true"` / `"false"` 字符串）；`effective_outfit()` 加 `scene_has_outfit` 参数（默认 `False` → 所有旧调用零漂移），`duo_outfit_text()` / `duo_feat_text()` 透传；UI 在服装库页签覆盖栏加复选框 + 当前值摘要（同一个设置只留一个入口）。⚠️ **踩到的坑**：判据必须存进 `st` 而不是 `_one_pass()` 的局部变量 —— `_collect_with_feat()` 是 `draw` 内与它**平级**的另一个嵌套函数，读不到局部变量，第一版直接 `NameError`。**⑥ 顺带修潜在 bug**：`tools/build_outfit_library.py` 重跑以前只保留 `_meta.active`，会静默清掉用户设的 `overrides`（`library_payload()` 的注释一直写着「重跑会保留」，实际是错的）；现在 `overrides` 与 `scene_override` 都保留。**⑦ 测试 / 验证**：`check_v3_outfitlib` 46 → **58 项**（新增 12 项：四组合单元语义 / 角色预设不受影响 / 端到端强制 `sc_shrine_walk` 与 `sc_library_quiet` / 零漂移逐字节对照 / 真实库未被污染）；前端冒烟 529 → **539**；路由级烟测（假 `PromptServer` + 临时库副本，不重启 ComfyUI）**17/17**，含三挂注册、`/health` 回显、字符串布尔解析、真实库逐字节未改动；`run_all` **2/25 红与基线完全一致**（场景搭配预设 / 角色发型对齐，`check_v3_scenes` 仍是那 4 项历史红）。用户原有状态 `active=""`、`overrides={lavender glittery pantyhose, bare feet}` 原样保留。**⑧ 12B 1105 工作流真机验证**（用户随后自行重启到 5.9.0）：三组严格对照 —— 开关关闭 + `sc_shrine_walk`(yukata) → 蓝色印花浴衣 + 鸟居樱花；开关开启 + 同一场景 → 黑白女仆装（地点/光线仍是神社）；开关关闭 + 下犬式（无推荐服装）→ 女仆装 + 下犬式；PNG 元数据 `anima_v4_prompt` 的 `version=5.9.0` 与正文、画面全部一致。⚠️ **验证中发现的真问题**：A/B 工作流只差输出前缀，ComfyUI 直接缓存了 `AnimaV5RandomPrompt` 的输出（B 只花 2s、像素与 A 逐字节相同、元数据注入被跳过）→ 在 `nodes.py` 给节点加 `_global_state_fingerprint()`，把 6 份用户状态文件的 `mtime_ns+size` 拼进 `IS_CHANGED`，改开关 / 改服装库 / 改角色预设后不换种子也会重跑；指纹不进 `generate()`、零漂移，顺带修掉 `seed=-1` 分支 `time.time()` 精度不足导致「每次重抽」偶发失效（改 `time.time_ns()` + 单调计数器）。`check_v3_outfitlib` 再 +8 项 → **66 项**。⚠️ 开启覆盖后 `scene_nl` 里仍残留场景服装词（如 "in a printed yukata"），本次 12B 画面未受影响，留作已知项。 |
+| **v5.8.0** | **执行评估报告 P1-3：双女扩充 7 条**（用户 2026-11-05 23:06「做 P1-3 双女扩充 6 条」+ 23:09「多补一条共浴」）。**① 重核口径**：报告写「yuri 只有 6 条」，现在全库 `2girls, yuri` 已 13 条，真正缺的是**「🎬 场景搭配」页里的双女日常只有 6 条**（3 条 L0 中性 + 3 条 L1 yuri）→ 补 7 条把这一页 **6 → 13**（L0 6 / L1 7），沿用同样的 3+4 分工。**② 新增**：图书馆并肩读书 / 雨街共撑一伞 / 阳台夜话（L0，`2girls`）+ 温泉共浴 / 沙发依偎 / 吹干头发 / **浴缸泡泡浴**（L1，`2girls, yuri`）；后两条共浴分别是露天温泉石缘与室内浴缸泡沫，题材不重复。**③ 六条硬约束**：动作写 `extra` 绝不写 `n_act`/`n_pos`/`n_theme`、双人禁 `close-up`、**避开 `mirror`**（对称会画成镜像四人）、`yuri` 是 L1 会参与档位派生、用 `2girls, yuri` 的必须进 `DUO_DAILY` 白名单、变体标签全 L0。⚠️ **踩到的坑**：`DUO_DAILY` 被**两条**断言共用 —— 一条只看 `MULTI_F`（`yuri`），另一条「默认 sfw/pose 都是 `1girl, solo`」看**所有** sfw 条目，所以中性 `2girls` 的 3 条 L0 也必须登记进白名单，第一次跑就红了一项。另外共浴条避开 `wet skin`（L2，会抬档），只用 `bubble bath` / `foam` / `steam`（全 L0）。**④ 测试**：`check_v3_scenes` 新增 **9 项**（7 条在库 / 人数锁与档位 3×L0+4×L1 / 不写三个动作字段 / 动作确实在 extra / 不用 close-up / 无 mirror / atmos 全 L0 / scene_nl 无逗号无镜头词 / 双女覆盖 ≥13），4 项历史红不变；期间修掉一处 `json` 未导入导致的 `NameError`。**⑤ 验证**：`clear_cache()` 后 `/health` 报 444；7 条 `/roll` 预演的人数锁 / extra 动作 / 景别锁全部命中；1105 工作流按各自档位出 3 张（两条 L0 日常 + 浴缸共浴 L1）→ `output/图片/双女验收/`。 |
+| **v5.7.0** | **执行评估报告 P1-1：补 6 条体位**（用户 2026-11-05 22:50「接着做 1」）。**① 换掉报告推荐名单**：`full nelson` / `deepthroat` 服从度差 → 改用 `n_act` 里现成合法且构图简单的 `reverse cowgirl position` / `prone bone` / `leg lock` / `sumata` / `intercrural`，再加一条 `standing sex + upright straddle`；共 6 条（4×L3 + 2×L2），`nsfw` 71 → **77**、场景 431 → **437**、全库 L2 37 / L3 40。查完 `n_act` 全量覆盖后确认剩余未用的只有泛词或更难出图的，**6 条正好是报告下限**，不硬凑第 7 条。**② 写法**：档位只靠 `n_act`/`n_pos` 派生、`count_lock` 全用 `1girl, 1boy, hetero`（L0）、`scene_nl` 只写机位/光线/轮廓且句内无逗号、不写服装字段、每条带 `atmos` 池（3 变体全 L0）。**③ ⚠️ 差点丢两条场景**：首次插入时 `sc_ccc_mating_press` 与库里已有的「种付位 · 压制」撞车被静默覆盖，准备换的 `sc_ccc_stand_carry` 也与已有的「站立抱起」撞车 —— 两条都从备份恢复。现在插入脚本**默认拒绝覆盖任何已存在 id**（只有 `--force` 且仅限本批 id 才允许），`check_v3_scenes` 加了断言钉住这两条的中文名。**④ 测试**：新增 **8 项**（6 条在库 / n_act 全是词库合法选项 / 档位与 n_act 一致 / 人数锁 / 不写低服从度体位 / **原有两条未被覆盖** / atmos 全 L0 / scene_nl 无逗号无镜头词），4 项历史红不变。**⑤ 真机**：`clear_cache()` 后 `/health` 报 437；`/roll` 预演 6 条的 `n_act`/`n_pos`/人数锁全部命中，变体句随 seed 变化。这批是 explicit/hardcore 档，按既有口径**只做正文预演，不生成展示图**。 |
+| **v5.6.0** | **继续执行场景库评估报告：P1-2 补地点长尾 5 条 + P0-2 补 L2 擦边带 10 条**（用户 2026-11-05 22:31「接着做 1 + 2」）。**① P1-2**：从 61 个 `place` 里从未用过的 15 个中取 `church` / `cave` / `garden` / `desert` / `bar (place)`，各建一条 L0 场景（教堂长椅 / 洞窟水潭 / 花园藤拱 / 沙丘落日 / 深夜吧台）。⚠️ `bar` 在词库里的选项值就是带括号的 `bar (place)`，`tags.place` 必须是词库合法选项，写裸 `bar` 会被 `build_scenes` 拦下。**② P0-2**：`sfw` 组补之前是 `L0 58 / L1 41 / L2 1` —— 切到 explicit 档时场景页几乎空了。补 10 条 L2 后变 `L0 63 / L1 41 / L2 11`（全库 L2 25 → 35）。落档全部靠 **L2 档的字段值**（`pose_risque` 的 `shirt lift` / `skirt lift` / `dress lift` / `bikini pull` / `undressing` / `panty pull` / `clothes pull`，`cloth_state_sfw` 的 `wet clothes` / `open jacket`），**不写** `nude` / `nipples` / `topless` 这类一步到 L3 画面的词。**③ 15 条各带一个 `atmos` 池**（3 变体，全 L0 标签），随机池带变体 **106/211 = 50% → 121/226 = 54%**（sfw 56% / nsfw 50% / pose 50%）。**④ 测试**：`check_v3_scenes` 新增 **11 项**（地点在库且用指定 place / 10 条都是 sfw 且正好 L2 / sfw L2 ≥11 / L2 有明确字段来源 / 不写 L3 直白词 / 15 条都有 atmos / 变体标签全 L0 / scene_nl 无逗号 / 都钉 1girl solo / 不写镜头词）；`build_scenes` 派生档位与预期 **15/15 一致**，4 项历史红用**改动前备份对照跑出完全相同的 4 项**，确认与本轮无关。**⑤ 真机**：`clear_cache()` 后 `/health` 报 431 条、`/scenes` 能取到新条目（`sc_church_pew` L0 / `sc_n2_rain_wet_clothes` L2）；1105 工作流（12B / 10 步 / cfg 1.2 / 9:16）按各自档位出 5 张验收图 → `output/图片/地点L2验收/`。 |
+| **v5.5.1** | **执行场景库评估报告的 P0 两条：补 51 条特写的人数锁 + 给 56 条场景加氛围变体池**（用户 2026-11-05 21:57「先做第 1 项 + 第 2 项」）。**① 特写补锁**：`near` 组 60 条里有 **51 条没有 `count_lock`**（报告写 53，现行 51），靠前端兜底；补锁 49 条 `1girl, solo` + 2 条含男性的 `1girl, 1boy, hetero`（`sc_near_nsfw_fellatio` / `sc_near_nsfw_cum`，其余命中 `'he '` 的全是 `the ` 误报）。**档位零变化**（人数锁都是 L0）。**② 氛围变体池**：给 **56 条**场景各加一个 `atmos` 池（3 个变体，只写光线/天气/道具，用 `nl_extra` 追加不动主句），随机性 **50/211 = 23% → 106/211 = 50%**（sfw 20→50、nsfw 26→36、pose 4→20，三组各 50%）。**关键约束**：`scene_level()` 会把变体 `extra` 也算进档位，所以变体标签**必须全 L0**（`wet floor` 是 L2 已排除），加完 `build_scenes` 报「内容无变化」= 零漂移。**③ 测试**：`check_v3_scenes` 新增 3 项（atmos 标签全 L0 / 覆盖 ≥50 条 / 变体计数改成动态+下限），并把 `scene_nl == _scene_nl` 断言的判据从"完全相等"改成"以它开头"（`nl_extra` 会追加在末尾）。**④ 报告核对发现两处口径过时**：报告写的"场景搭配 209 条"现在是 211，且 v5.1.0 起姿势独立成页，UI 上「🎬 场景搭配」只剩 171 条；报告里 `viewpoint` 未用清单漏了 `pov, fellatio`。**⑤ 实拍验收**：锁 `sc_library_quiet` 连出 3 张（同场景同角色不同 seed）→ 落叶 / 光柱浮尘 / 斜阳长影三种氛围都出现，场景本身一致。⚠️ **一个历史遗留**：「仰望站立：20 抽零相机类词」这条会红（`lens flare` 来自某个法典预设的 `n_extra`）；用改动前的备份跑**同样红**，确认与本轮无关，`余韵` 与它会随 rng 顺序互换。 |
+| **v5.5.0** | **服装库支持「袜子 / 鞋子」覆盖 + 面板放大**（用户 2026-11-05 21:27；拍板：不穿写裸足词 / 只覆盖服装库 / 面板 1520×980）。**① 覆盖项**：`outfit_library.json` 的 `_meta.overrides` 存 `{socks, shoes}`（空串 = 跟随套装），新增 `POST /outfit-library/override` 与 `set_library_override()`；前端服装库页签顶部加两条下拉（丝袜 81 项 / 鞋子 24 项 + 「不穿 · 裸足/赤足」+「跟随服装库」）。**引擎 `apply_library_overrides()` 做三件事**：从套装 `tags` 剔掉同类标签（`_tag_class()` 按词根判 sock/shoe）、把字段加进 `drops`、在 `sets` 里写死新值；换鞋时连 `n_shoes_keep` 一起清（否则 NSFW 档两双鞋）。**档位不够时覆盖不生效**（先判 `_outfit_triplet` 是否为空，避免"衣服随机、袜鞋指定"）。**② 面板放大**：`.av3-panel` 1180×840 → **1520×980**，字号一个没动 —— 角色网格是 `auto-fill minmax(96px)`，宽度自动变更多列。**验收**（1105 工作流，同一套 `hs_star_ol_grey` 三对照）：跟随 → 黑星点连裤 + 尖头高跟；指定 → **白过膝 + 白运动鞋**；不穿 → **裸腿光脚**；西装/衬衫/裙子**三张完全一致**，正文里套装原袜/原鞋也确实消失（`残留: 无`）。**测试**：`check_v3_outfitlib` 33 → **46 项**（覆盖后原袜剔除 / 字段闭麦写死 / 其余标签保留 / n_shoes_keep / 不穿写 barefoot / 档位不够不半生效 / 未知字段报错 / 真实库 overrides 未被污染）；冒烟 517 → **529**（覆盖栏 + 两条下拉 + 默认跟随 + 不穿选项 + 切发请求 + 只覆盖一项时另一项仍跟随 + 面板 1520 规则）。**踩到的坑**：CSS 在模板字符串里，注释中写**反引号**会把字符串截断（`SyntaxError: Unexpected identifier 'auto'`）；前端选项是对象 `{zh,en,level}`，不是池子源文件的 `[中文,英文]` 二元数组；端口被旧进程占用时新进程静默失败、`READY after 3s` 其实是老代码在应答（新路由 405）。 |
+| **v5.4.3** | **修「角色服装预设面板看不到」+ 19 条自定义角色并进内置库**（用户 2026-11-05 20:59「预设服装没有增加吗？请增加」/「自定义角色直接进插件内置库」）。**① 服装预设的 bug（真 BUG）**：v5.4.2 我把 `character_outfits.json` 的 key 写成裸名（`chatgpt`），但前端 `openOutfitDialog()` 是拿 **角色 tag**（`user_chatgpt`）去查 `ui.outfits[role]` —— 数据一直在库里，面板上却显示「还没有服装预设」。修法两头都改：key 改成 **tag 形态**（`user_chatgpt` ×7），`outfit_rec()` 的候选加 `user_` 前缀变体（引擎拿 trigger 查、前端拿 tag 查，两种都命中）。**② 并入内置库**：19 条自定义角色（`src: user`）→ `src: manual`，写进 `presets/anima_v4_characters.json`（2390 → **2409**）+ `tools/manual_characters.json`（19 → 38，重跑构建不丢）+ `presets/char_feat.json`（55 → **74**，每位自动生成 extras 并标 `"body": true`）+ 清空 `user_characters.json` 的 `custom`（`edits` 123 条保留）；缩略图从 `user_thumbs/` 复制一份到 `thumbs/`。**③ 新增标记位 `"body": true` + `_feat_goes_body()`**：并进内置后 `src` 不再是 `user`，`_custom_tags_extra()` 的兜底会失效 → 特征标签会从 body 通道掉回 tail 通道（被当散文读）。现在由特征表上的 `body` 标记决定走哪条，其余 58 条内置角色保持原样（零漂移）。顺手把内联的索引构建抽成 `_char_feat_index()`。**④ 顺带修 `outfit_rec` 的一个隐患**：`WORK_ZH_HINT` / 作品中文名在 `manual_characters.json` 的 `_meta.works` 里也登记了，重跑构建时 `WORK_ZH.setdefault` 会带上。**验证**：角色 **2409** 条、`src=user` **0** 条、`ai assistant` count **7**；`dafiyu / chatgpt / glm / lillia greyrat` 四条抽查 extras 与 body 通道全对；服装预设前端（按 tag）与引擎（按 trigger）**都能查到**；`check_v3_roles` 14 组全绿（断言改为"自定义或带 body 标记"，并修掉一处拿 tag 查 `appearance_for()` 的口径错误）；`check_v3_charfeat` **74 条 / 8 组**全绿；冒烟 **517/517**。 |
+| **v5.4.2** | **给 7 位 AI 拟人角色建「AI 拟人」作品合集 + 角色库预览图**（用户 2026-11-05 20:51「几个 AI 角色在角色库 UI 建立一个作品合集，方便直接预览」；拍板：走**作品维度** / 名字「AI 拟人」/ 用验收图当预览图）。**做法**：① `presets/user_characters.json` 里 7 位（chatgpt / claude / gemini / grok / qwen / glm / dafiyu）的 `work` 统一改成 `ai assistant`，`_merge_overlay` 会自动补一行作品并重算 `count` → 左侧出现「AI 拟人 · 7」，点一下右侧只剩这 7 位；② `anima_v4_rules.py` 的 `WORK_ZH_HINT` 加 `"ai assistant": "AI 拟人"`（不加这行作品列表会显示英文原名）；③ 用 7 张验收图各裁 **160×160 方形 webp**（取画面上部、头顶到胸口）存进 `presets/user_thumbs/`，卡片 `aspect-ratio:1/1` 所以必须方形，整张竖图缩进去脸会看不见。**验证**：`/characters` 的 works 返回 `{id: ai_assistant, zh: AI 拟人, count: 7}`、7 位 `thumb` 全部指向 `user_*`；`/thumb/<tag>` **7/7 返回 200 / image/webp / 6–10 KB**；`check_v3_chars` 通过且缩略图覆盖 **2390/2390（100%）**；前端冒烟 **517/517**。⚠️ **坑**：`WORK_ZH_HINT` 是代码常量、进进程缓存，改完**必须重启**（`clear_cache()` 只清数据）；`work` 字段会进提示词（`chatgpt, ai assistant`），模型不认识这个词但与原来的 `original` 同属无效标签，出图无差别。 |
+| **v5.4.1** | **修「自定义角色的特征标签被静默丢弃」+ 加 6 位 AI 拟人角色与官方服装**（用户 2026-11-05 20:09 附图 `%_00127_.png`：自建角色「大肥鱼」出图没有鳍耳/鳞片/体型；20:23「直接给插件角色库增加几个 AI 的虚拟角色形象，并且预设一套官方服装」；20:24「从网络获取角色形象与服装」）。**① 根因**：`appearance_for()` 只认 `hair` / `eyes` / 胸部三个槽位，`char_feat_table()` 又只有 58 条内置角色有预生成表 —— 自定义角色剩下的标签**无处可落**。实测那张图的正文只有 25 个标签，12 条角色标签里**只有 2 条**（`blue hair` / `aqua eyes`）进了提示词，`fin ears` / `blue scales` / `chubby` / `thick thighs` 全军覆没（正文里的 `visible collarbone` 是词库皮肤字段随机出来的巧合）。**② 修法**：新增 `_custom_tags_extra()` 兜底通道，判据 `src == "user"`，把没有槽位的标签原样交出，由调用点拼进 **`body_extra`**（标签区末尾、`scene_nl` 之前）—— 拼 `tail_extra` 会被 T5 当散文读、权重掉一截；内置 2330 条走原路径，**零漂移**（`check_v3_roles` 有断言钉住"初音未来 extras 仍为空"）。**③ 6 位新角色**（网络同人设定，非自编）：`ChatGPT·白龙`（银白长发 + 双白龙角 + 淡紫瞳 + 龙尾 + 银白短裙 + 水晶鞋）、`Claude·向日葵`（铜橙长卷发 + 花饰 + 米白长裙 + 棕束腰 + 手持书本）、`Gemini·星猫`（紫渐变长卷发 + 猫耳 + 琥珀瞳 + 星饰 + 蓝紫渐变裙）、`Grok·星冠`（金双马尾 + 王冠 + 黑红金裙 + 红披风）、`千问·国风`（蓝长发 + 双发簪 + 汉服 + 折扇 + 翡翠）、`GLM·瞌睡狐`（黑短发 + 狐耳狐尾 + 黑白卫衣 + 堆堆袜 + 拖鞋 + 困倦）。另给已有的「大肥鱼」补一套蓝白水手裙。**④ 服装**：7 套「官方」预设全 L0，`enabled` 默认留空（与库里 2316 角色一致，点一下才生效）。**⑤ 实拍验收 7/7**：用户 1105 工作流（12B / 10 步 / cfg 1.2 / 9:16），`shot_size` 给 `full body` 加权 3.0 —— 默认会抽到上半身，看不到官方服装；落盘 `output/图片/AI角色验收/`。**⑥ 踩到的两个坑**：`POST /outfits/enable` 的 `role` 是**精确 key**（`chatgpt` 裸名），`set_outfit_enabled()` 不做归一化，传完整 trigger 直接 400；验收必须**串行**（角色服装是全局态，7 张一起排会读到别人重置后的值）。**测试**：`check_v3_roles` 新增 6 项（标签一条不丢 / 人数胸部词不进 extra / 已进槽位的发色不重复 / `is_custom_role` 判据 / 内置角色不走兜底），14 组语义全绿。 |
+| **v5.4.0** | **姿势库补 1 条「仰躺 · 屈膝抬腿（舞台）」**（用户 2026-11-05 19:10 第一张参考图：演出现场、亮面地板、她仰躺在你脚下；拍板：🧘 姿势库 / **L1** / **贴地仰视**）。**查库结论**：库里没有这条 —— `sc_pose_stage_one_knee` 有 stage 但姿势是单膝跪、无桁架/反光地面；`sc_cam_worm_sit` 是贴地仰视但坐姿伸直腿；`sc_near_leg_supine_reach` 是仰躺抬腿但属 near 特写（头出画）、地点床。**实现**：`pose_base: on back` + `pose_risque: hands on own thighs`（L1）+ `place: stage` + `light_fx: backlighting` + `comp: portrait`；`extra` 写「空舞台 / 桁架顶灯 / 亮面黑地板 + 地面倒影 + 仰躺 + 双膝屈起 + 双脚踩在身前地面 + 头枕地」；不写任何服装字段；`manual_only: true`。**⚠️ 拍板的「贴地仰视」实拍后被否掉，共 23 张对照**：A（`leg up` + `worm's eye view`）3/3 头脚颠倒、B（`hands on own thighs` + `worm's eye`，且写了 `the camera sits low on the floor`）3/3 颠倒**并把 camera 画成地上一台实体相机**、C（`leg up` + `from below` + camera 措辞）3/3 颠倒 + 实体相机、D1（`from side` + 屈膝踩地 + `leg up`）**3/3 构图正确但腿被压成笔直抬起**、D2（`perspective`）2/2 仍颠倒、**E（`from side` + 屈膝踩地 + `hands on own thighs`）3/3 全部正确 → 定稿**。**根因**：低角度机位词在动漫语料里几乎只对应「从下往上看**站着**的人」，对躺姿无意义；且短裙 + 紧身连裤袜会把模型推向「从两腿之间往上看」的机位。**测试**：`check_v3_scenes` 新增 11 项（在库唯一 / pose_base / from side / L1 / 屈膝踩地写死 / 无任何镜头词 / 无 toward-the-camera / 舞台亮面地板 / comp=portrait / manual_only / 不写服装字段）；场景 415 → **416**（pose 81 → 82）；`run_all` 仍只剩那 4 项历史红。定稿图 `output/图片/姿势库验收/supe_9301..9303__00001_.png`。 |
+| **v5.3.1** | **三处前端修复（用户 2026-11-05 19:23）**。① **角色库搜索框打中文会变成拼音（真 BUG）**：根因与场景页 v4.5.40 那次完全相同 —— `oninput` 每次按键就把半截拼音写进 `charQuery`，紧接着 `renderChars()` 按它把输入框重建，输入法的组合串随节点一起没了，浏览器就把原始拼音提交成明文。修法三层：`compositionstart` 起进入 `charComposing`（此时**一次都不写 charQuery**）、`renderChars()` 在组合期间整体推迟（`charPendingRender`，绝不重建输入框）、`compositionend` 后才写值并补一次重绘。② **服装库卡片不再"选中即展开"**：点卡片 = 启用/取消，展开只由 ▶ 箭头触发（「我需要的是点击展开才展开」）。③ **服装库列表改一行两列**：`#av3-outfitlib-list` 用 `grid-template-columns:repeat(2,minmax(0,1fr))`，标题单行省略、徽标换行；**展开的卡跨两列**（`grid-column:1/-1`），否则 250px 窄卡里十几个 chip 会堆成一条长柱。**测试**：前端冒烟 509 → **517**（新增 4 条 IME：组合中不按拼音过滤 / 输入框节点不被重建 / 上屏按中文命中 / 框内是中文；新增 4 条服装库：点卡片不自动展开 / 点 ▶ 才展开 / 再点收起 / 样式表里确有两列规则）。**顺带修掉一个测试污染**：上一轮样张脚本把服装库留在启用态，导致 `check_v3_scenes` 红 8 项（丝袜必现 / 泳装零上装 / 骑乘零鞋类…全是服装被整套闭麦导致的假红）→ 该文件现在**测前临时关闭服装库、测后 atexit 还原**，并把真实启用态打印出来。 |
+| **v5.3.0** | **姿势库补 1 条「坐姿 · 屈膝交叠（低头）」**（用户 2026-11-05 19:10 发参考图问「这个姿势与场景有吗」；拍板：归 🧘 姿势库 / **L1 擦边** / **只做姿势**，不锁机舱环境）。**做法**：`pose_base: knees up`（词表最贴近）+ `pose_risque: hands on own thighs`（既是参考图真实手位，也正好把准入档抬到 L1，不必另找词凑档）+ `emotion: sleepy`；交叠/低头/手位这些词表里没有的细节全进 `extra`；**不写任何服装字段** —— 制服与星点袜交给服装库（实测用 `hs_star_ol_navy` 藏青套裙 + 白星点 + 高跟，组合效果与参考图一致）。`manual_only: true`，不进随机池。**踩到的两个坑**：① `pose_risque` 不能同时写在 `tags` 与 `drop_fields`（`build_scenes` 判自相矛盾）；锁在 tags 里其实已经"不随机"了，删掉 drop 即可。② **「小腿交叠」12B 画不出来**：先写 `lower legs crossed`、再写 `ankles crossed with one foot tucked behind`、最后写 `her right shin crosses in front of her left shin`，三次出图都是两腿并排 —— 与下犬式那次同源（细粒度肢体相对位置在 10 步 / cfg 1.2 下不可靠）。当前保留最具体的第三种写法，验收图 `output/图片/姿势库验收/seated3_*`。**测试**：`check_v3_scenes` 新增 6 项（在库唯一 / pose_base=knees up / L1 / 头低垂+手放腿上 / manual_only / 不写服装字段）；场景总数 414 → **415**（pose 80 → 81）。 |
+| **v5.2.0** | **服装库扩到 110 套 / 10 类：新增「丝袜穿搭」整类 + 20 套亮丝星点系**（用户 2026-11-05 18:52「丰富服装款式，例如各种搭配丝星点袜丝袜的服装」；拍板：新类 12 + 各类补 8 / 五色 × 三形态 / 优先通勤·校服·礼服 / 允许少量 L2–L3）。**数据**：`tools/build_outfit_library.py` 新增第 10 类 `hosiery`（12 套）+ `office` 3 套 + `school` 3 套 + `formal` 2 套；分布 casual10 / school13 / office13 / traditional10 / formal12 / home10 / swim10 / combat10 / cosplay10 / hosiery12，档位 L0 73 / L1 25 / L2 8 / L3 4。**词表零新增**——直接用现成的 15 个 glittery 袜（黑/白/淡粉/薰衣草/酒红 × 连裤/过膝/吊带），吊带款把 `garter straps` 写成独立 tag、`fields.socks` 只留 `garter straps`（被 `_covered_by_tags` 判为已覆盖 → 只闭麦不重设，避免同一双袜子在正文里出现两遍）。**验收**：用用户 1105 工作流（12B / 10 步 / cfg 1.2 / 9:16）**按每套自己的档位**逐套出图 20 张 → `output/图片/姿势库验收/sweep_*` + 拼图 `hosiery_sheet_v520.jpg`；17 套成立（`verified=true`），3 套颜色保真度不够（薄纱薰衣草 / 酒红束身 / 酒红小礼服）留 `verified=false`。**踩到的坑（写进文档）**：第一遍全部用 SFW 扫，L1+ 的 8 套被档位闸门挡掉、画面里只剩随机服装，一度误判成“burgundy 被画成黄色 → 颜色词失灵”；真相是“服装库整套不生效”。测试同步：`check_v3_outfitlib` 口径改 110 套 / 10 类（33 项，新增「五色都用到」「三种形态都用到」「真实 active 与开工时完全一致」），冒烟断言改「全部 + 10 类」；另修掉 README 版本表两行被粘成一行的问题。 |
+| **v5.1.2** | **修「瑜伽 · 宽角前屈」肢体崩坏**（用户 2026-11-05 18:40 附图：膝盖被画弯、上身扭着塞进两腿之间、一条腿贴着头）。**三处病根**：① `the crown of her head points down` —— 硬把头顶往下压，头被塞进腿间；② 通篇没写「两腿伸直」，膝盖随便弯；③ `viewpoint: from side` 天生表达不了"大开腿"，侧视下两腿必然前后重叠。**定稿**：`extra` 换成「接触点 + 直线 + 数量」——`both legs straight and wide apart` + `both feet flat on the floor and pointing forward` + `hips above the ankles` + `both palms flat on the floor` + `long straight back`；`scene_nl` 同口径（删掉 crown 那句）；`viewpoint` 改 **`from behind`**；`drop_fields` 补 `pose_risque`。**机位对照**（用户 1105 工作流，各 3 种子）：A `from side` 解剖干净但两腿重叠成并腿；B `from above` 3/3 成立但手臂偏细长、像四足；C `from behind` **3/3 干净**（两腿成 V、折身可见）→ 定稿 C。 |
+| **v5.1.1** | **修「瑜伽 · 下犬式」肢体崩坏**（用户 2026-11-05 18:13 附 `_00036_.png`：一只脚倒举到画面顶部、单手撑地、身体几乎翻成头支地）。**两个真凶**：① 旧文案里的 **`heels lifted`** 被 12B 读成「把腿抬起来」（29B 能正确理解成"脚跟离地"，12B 不能）；② `pose_risque` **没有闭麦**，随机抽到 `leg up` / `bent over` 就会多一条抬腿或整个身体前折。**定稿口径**：`extra` 改成「四点支撑」——`palms flat on mat` + `feet flat on mat` + `both arms straight and parallel` + `both legs straight and parallel` + `hips lifted` + `back flat`；`scene_nl` 同一套（并明写 "none of them is lifted"）；`drop_fields` 补 `pose_risque`。**对照实验**（用户 1105 工作流：12B / 10 步 / cfg 1.2 / 9:16，每套 3 个种子）：A「四点支撑 + 四肢平行」**3/3 成立**；B「A + ban 抬腿类」与 A 逐图一致（没抽到那些词，无额外收益）；C「身体像一个三角形」2/3 成立，但**把 triangle 画成了背景霓虹三角** —— 结论：别用比喻描述体式。定稿后同工作流 4 种子复测见 `output/图片/姿势库验收/dogfinal_*`。 |
+| **v5.1.0** | **服装库 + 姿势库升一级页签（用户 2026-11-05 四项拍板）**。① **新增「👗 服装库」**：`presets/outfit_library.json`（`tools/build_outfit_library.py` 生成）**90 套 / 9 类**（日常休闲 / 校园制服 / 职业通勤 / 传统服饰 / 礼服派对 / 居家睡衣 / 泳装内衣 / 战斗机能 / 主题扮演，每类 10 套）；面板左列新增一级页签（与角色库、场景搭配同级），分类条 + 多词搜索 + 点卡片即启用（单选） + 「关闭（回到随机）」；引擎新增 `library_outfit()` / `effective_outfit()`，优先级 **角色预设 > 服装库 > 随机**（角色启用了预设时服装库不顶替它，档位不够也留空而不是回落）；未启用时返回空三元组 → 随机路径与 v5.0.31 **逐字节一致**；双人走 `duo_outfit_text()` 各写一句。新增路由 `/outfit-library` + `save|delete|enable`（写操作后 `clear_cache()`）。② **姿势升为「🧘 姿势库」一级页签**：场景搭配页那条「全部 / 🧎 姿势场景」筛选条整条撤掉，场景页从此**一条姿势都不收录**；姿势页内新增分类条（全部 / 瑜伽 / 伸展 / 基础姿势）。③ **新增 40 条姿势**（32 瑜伽 + 8 伸展，全部 `manual_only` → 不进随机池，随机分布零漂移）：`pose_base` 只有 28 个词且没有瑜伽词，体式名一律写进 `extra`、`pose_base` 取近似值（下犬/猫牛→all fours、婴儿/骆驼→kneeling、桥/犁/肩倒立→on back、树式/战士三→standing on one leg）；不写任何服装字段/服装词（服装交给角色预设与服装库）；档位由 `build_scenes.py` 派生（瑜伽 L0 / 伸展 L1，`stretching` 本身是擦边词）。④ **档位下限表**：`grade_nsfw` 不认识 `bikini` / `naked apron` / `garter straps` / `thigh boots`（全判 0 档），只靠派生会让「比基尼 + 裸围裙」漏进 SFW → 构建脚本加 `min_level` 人工下限，现分布 L0 61 / L1 20 / L2 6 / L3 3。**测试**：新增 `tests/check_v3_outfitlib.py`（29 项，全程在临时副本上跑，不污染用户 `active`）；`check_v3_scenes` 新增 7 项（80 条 / 瑜伽 32 / 伸展 8 / 全 manual_only / 无服装词 / 1girl solo / scene_nl 无逗号）；前端冒烟 509 项全绿 —— 期间抓到并修掉一个真 bug：`loadScenes()` 回调只认 `scenes`/`art`，切到姿势页签后数据回来了却不重绘，界面永远停在「正在加载姿势库…」（四处 `renderScenes()` 判断都补了 `pose`）。`run_all` 与基线一致（余 4 项历史红：多女白名单 / 触手 / 余韵 / 泳装）。⑤ **真机验收**：重启 8188（`/health` 报 5.1.0 / scenes 414 / outfit_library 90）；`POST /outfit-library/enable {id:cp_maid}` → `/roll` 正文出现 `maid / black maid dress / white apron / maid headdress / white thighhighs`，关闭后消失；29B 16 步实跑 3 条瑜伽（下犬 / 莲花 / 桥），**莲花与桥一次通过**，**下犬式改了两轮措辞**（v1 头贴地、v2 双手合十趴地 → 补 `both arms straight / toes on mat / head hangs free without touching the floor` 后成立），落盘 `output/图片/姿势库验收/`。**已知**：32 条瑜伽仅抽样验收 3 条，其余首次使用若发现体式不成立，按同一办法改 `extra` + `scene_nl` 再跑 `build_scenes.py`。⑥ **用用户自己的 12B 工作流复验**（`V5-Anima_miaomiaoHarem_anima12-8步.json`，28 步 / cfg 1.8 / er_sde / 1424×800 / turbo 1.0）：① 服装库 `cp_maid` → 黑女仆裙 + 白围裙 + 头饰 + 白过膝袜全中；② `of_flight_attendant` → 藏青外套 + 白衬衫 + 条纹领巾；③ 姿势库 `sc_pose_yoga_tree` → 单腿站立 + 脚贴大腿内侧 + 双手过顶；④ 服装库 + 姿势库组合 → 女仆装 + 盘腿莲花坐同时成立，正文里两组标签并存（`maid / black maid dress / white apron … lotus position / legs crossed …`）。⚠️ **验收方法上的坑**：第一批我把 4 个任务一次排进队列、中间连着改启用态，结果第一张没出女仆装 —— 因为服装库是全局态、每张图按**执行时刻**读取，排队顺序与我改状态的顺序交叉了。改成「启用 → 提交 → 等跑完 → 下一个」后 4/4 全中。这条也是产品侧的真实使用提醒（见上）。 |
+| **v5.0.31** | **四条场景改写 + 鸟笼睁眼（用户 2026-11-05 14:45–15:32 连续口径）**。① **`sc_art_birdcage` 眼睛改睁开**：`eye_gaze=closed eyes` → `looking up`，正文同步删掉 `eyes are shut / lashes rest on her cheek`，改成「仰头睁眼看向上方」；实测新 LoRA 工作流（turbo 0.90 + light-concepts 0.80 + konyaKarasue 0.30）下 5 个种子全部睁眼、手不崩。② **`sc_art_type_wall`「巨型字体墙」→「双色对角 · 巨幅自画像」**：按用户 15:32 给的参考图重做构图 —— 左半是她自己面部特写的巨幅印刷海报、右下站着小人、深蓝占左上/白压右下的硬边对角双色、蓝色墨点；`bg` 改 `双色对角`、theme `深蓝×白`。⚠️ **档位坑**：`the printed face is the only thing on the wall` / `frame` / `border` / `hangs on the wall` 全都会把这条**派生到 L1**，SFW 档整条消失；用 `an enormous close-up portrait of her own face fills the left half ... as a printed poster` 才是 L0。⚠️ 该条 id 不含 `sc_art_duo_` 前缀却带 `two-tone`，已在 `check_v3_scenes` 的「原 90 条单色底」断言里点名放行。③ **`sc_art_paper_lantern`「巨型纸灯笼」→「巨型草帽」**（id 保留，用户可能已 pin 权重）：俯视下纸灯笼永远画成「人站在灯笼里」；改成巨草帽平放花海、人躺在帽冠上、帽檐在两侧摊开，实测 3/4 成立。④ **`sc_art_piano_stairs`「攀爬」→「俯视 · 琴键楼梯行走」**：`viewpoint=from above`，并显式写 `every key has a tall riser under it`，否则琴键只会铺成一张平键盘、读不出阶梯。⑤ **`sc_art_umbrella_sky`「巨伞」→「流星夜空 · 巨伞坠落」**：最终口径「人在空中、下方无背景、黑夜星海 + 斜划流星、双腿朝下」。**关键坑**：只要 `extra` 里还留 `flower field`，29B 一定把花海铺到人物脚下，完全没有坠落感 → 整条从 `花园俯拍` 挪到 `纯色棚拍` 并清光所有地面词（该组 21→20 条）；头朝下/脚朝下靠 `pose_base` 决定（`on stomach` = 头朝下、`standing` = 脚朝下），光改文字没用；⚠️ `her skirt ...` 的 `skirt` 命中 `_CLOTH_WORDS` 服装词黑名单 → 用 `sleeves`。**验证**：29B / 16 步 / 每个场景 2–5 个种子，全部用用户改过 LoRA 的 `Anima-艺术构图_哑光人物_29B_16x9_1105.json` 跑图核对；`check_v3_scenes` 新增 5 项 + 更新 3 项，`run_all` 24 项仍只剩 2 项历史红。⑥ **`sc_art_specimen_case` / `sc_art_gold_specimen_case`「巨型标本框」加高加大**（用户 15:52 附 `构图__00123_.png`：「人物像突出标本框」）：根因是原 `scene_nl` 写 `she stands against the inside of the front glass`，把人贴在前玻璃上；改成「单一高玻璃柜 + 四面玻璃高于人 + 人站正中 + 玻璃盖合在头顶之上」，人物不再穿出框外。⚠️ **复数诱因**：写 `four glass walls` / `each glass wall` / `many times wider` 时，29B 会在草地上复制出一整排小玻璃柜 —— 必须用单数 `one single ... stands alone` + `the only glass object in the picture`。⚠️ 另记一口径：`check_v3_scenes` 的「泳装场景 8×6 抽」在 level=1 / seed 8502 会因抽到的角色清掉锁定的 `bare feet` 而偶发失败（与本次场景改动无关，单独 `draw` 可复现），`run_all` 汇总仍是原来的 2 项历史红。 |
+| **v5.0.30** | **「花园俯拍 · 巨型鸟笼」改成笼内坐姿背影睡 + 新增「花海仰躺熟睡」**（用户 2026-11-05 03:20–04:01 连改五轮：① 改笼内摄影 ② 笼加大无低座 ③ 手与笼条重合必崩 ④ 背景有鸟笼即可、人与机位都在笼内 ⑤ 平躺伸腿做不到就改坐姿背靠笼条睡，另加一条无鸟笼的花海平躺睡姿）。**① 手为什么崩**：手搭在笼条上时，笼条会穿过手心，29B 一律画成五指粘连/多指；改成「手收在身体中线」（叠腹、落膝、搁在花上）后 4/4 干净。**② 笼条位置**：只写「笼条贴画框四周」时手正好落在边缘，等于又把手指推进笼条里；把笼条退到**画面上缘的背景**后，手与笼条分居两端，且「人与相机都在笼内」的效果照样成立（用户口径「背景有鸟笼就行」）。**③ 笼径**：必须显式写 `its round floor is many times wider than she is`，否则人物撑满笼底、脚穿出笼壁。**④ 平躺伸腿做不到**：`straight legs` / 「全身一条直线」/「脚尖指向画面上右角」/「头脚锚到笼底两端」/ 去掉 `sleeping` 动作 / 长短句 / 短标签，共 7 种写法 × 4 种子，**始终屈膝**；28 步复测同样屈膝（圆形笼底会把身体卷起来，是模型先验而非措辞问题）→ 按用户指示改「坐姿 · 背靠笼条睡着」（`pose_base=sitting` + 双腿向前伸 + 手落膝上），坐姿 3/3 正常。**⑤ 新增 `sc_art_flower_sleep`「花园俯拍 · 花海仰躺熟睡」**：无鸟笼、无底座，纯白花填满画面，仰躺 + 双腿伸直 + 双手摊在花上 + 闭眼，身体沿画面对角线，`bg=花园俯拍`（该组 20→21 条，艺术构图 102→103 条）。**⑥ 顺手修掉一个静默陷阱**：`the thin gilded bars ...` 里的 **`bars` 会把该条档位派生到 L1**，SFW 档直接抽不到 —— 实测出现过「选项权重 3.0 却抽到别的场景」，换 `gilded cage rods` 后回到 L0（并新增断言「该条必须留在 L0」把它钉住）。**测试**：`check_v3_scenes` 新增 5 项（鸟笼：笼内机位+大笼+背靠笼条+手在膝上+笼条退背景 / 坐姿闭眼 / 档位 L0；花海仰躺：对角线+直腿+闭眼+无笼 / 档位 L0），条数断言同步；`run_all` 24 项仍只剩 2 项历史红。 |
+| **v5.0.29** | **玻璃球 4 条改成「雪花球结构」，人物这才真的被罩住**（用户 2026-11-05 02:06：「确保人物被装在玻璃球里。如果不能稳定实现请更换其他形状玻璃将人物罩住」，附了 `构图__00038_.png` + 工作流）。**病象**：`sc_art_hourglass` 在 29B 下画成「气泡在人物身后」，膝/脚从球壁穿出去，人物实际在球**外**。**根因不是措辞不够强** —— 补 `she is curled up inside the sphere` / `her feet rest on the inner bottom` / `the front surface of the glass passes in front of her body` / `a thin pale blue arc of refraction crosses her knees` 全都写进去了（`/roll` 逐字节核对过），**29B 仍把球画在身后**：透明球体没有「内壁参照物」，模型无从判断人该在里还是在外。**四方案实测**（29B / 16 步 / 1536×864 / 同 2–3 个种子 / 一采不二采）：① 纯玻璃球（原样强化）= **0/6**；② 球 + 浅水（水线压脚背）= **0/2**（球缩成脚边小水球）；③ 玻璃罩 bell jar = 能罩住但**鞋尖穿左壁**且 100% 多画一只小罩；④ **球 + 浅色木底座（雪花球）= 12/12 合格**。**为什么底座有效**：底座给了「球内地板」，脚踩在上面就不会往外跑；且玻璃边缘与底座交界形成硬参照，模型没法再把人当成球前的人。**定稿三要素（缺一条就退回气泡）**：a) `a round clear glass sphere resting on a wide pale wooden base`；b) 人物收在球心 —— `she sits small in the middle of the wooden base with her knees pressed to her chest and her feet tucked in close to her hips` + `a wide ring of empty base circles her` + `her shoes rest on the wooden base well inside the glass`；c) 显式声明遮挡 —— `the glass wall passes in front of her shoes and her knees` + `the glass covers her from every side`。**4 条全部改写**（id 不变，已 pin 的工作流照旧可用）：`sc_art_hourglass`（白底）/ `black_hourglass`（黑底逆光）/ `duo_hourglass`（双色对角）/ `gold_worm_hourglass`（金黄底，**机位由 `worm's eye view` 改 `from side`** —— 仰拍会把人物挤到球前，实测 3/3 出界）。`drop_fields` 增加 `arms_hands` / `action`（否则随机抽到 `reading` 会让人物抱膝变捧书、手部脱离抱膝姿态）。**踩过的两个坑**：① `her heels tucked close to her hips` 里的 **`heels` 命中 check_v3_scenes 的服装词黑名单**（`heels` 属 `_CLOTH_WORDS`）→ 改 `her feet tucked in close to her hips`；② 试图用 `her cheek rests on her knees and her face turns to the side` 把脸掰出来，结果变成**双手掩脸**且白底版重现穿壁 → 已回退。**已知取舍**：金黄 / 黑底两条人物低头抱膝、脸不可见（金黄那条是「黄底 + 蓝人物」补色平涂，属该组 limited palette 画风），白底 / 双色能看到侧脸。**测试**：`check_v3_scenes` 新增 3 项钉死配方（球+底座+玻璃在人物之前 / 坐姿收在球心 / scene_nl 同步）；`run_all` 24 项与基线一致（仍余 2 项历史红：场景基线 3 小项 + 发型对齐）。 |
+| **v5.0.28** | **新增 `docs/LoRA使用指南.md` + 补回漏搬的 highres 行**。用户 2026-11-05 01:37：「几个Lora推荐怎么使用，效果是什么，权重是多少，组合使用权重是多少。你帮我写一份文件。」**实测 17 组**（同 seed 881000 / `sc_art_hourglass` / 明日香 / 29B / 2304×1296，只改 LoRA 组合）：① **`masterpiece` 0.6 是最划算的一档** —— 对比度 69.1→77.2、亮度 191→168，布料褶皱/发丝/玻璃高光明显更细，**画风完全不变**；`masterpiece` 1.0 反而崩图（球被推出画面 + 白色斑点 + 地面裂纹）这是**甜点区极窄**的 LoRA，不是越高越好。② **`light-concepts` 的触发词基本没用** —— 加 `caustics, hue shifting, refraction` 只造成 7.7 像素差 / 10% 显著变化，几乎看不出；它作为 0.3 的底色一直在轻微起作用，别指望靠它做华丽光效。③ **`mona` 1.0 = 水彩甜点，1.3 = 出第二人**（小球里复制一个自己）；且 **mona 1.0 + masterpiece 0.6 会把水彩感抹平成普通厚涂插画**，两者只能二选一。④ **`gouache` 与 turbo 是结构性冲突**：turbo 开时 0.9 崩成右侧竖带、0.5 整片过曝（亮度 241.7）；关 turbo + 28 步 / cfg **4.5** / `sgm_uniform` 才正常。⑤ **`gouache` 必须配黑底场景** —— 白底出图主体缩成右下角一点（3/4 画面空白，这是它「压平背景 + 负空间」的设计不是崩图），黑底反而出「黑底 + 白色光球剪影」的极简海报（42.1s），是这套里最像海报的一张。⑥ **权重总和 2.0 是上限**：2.15（mona 1.3 + turbo 0.85）出第二人，2.45（mona 1.0 + masterpiece 0.6 + turbo 0.85）风格紊乱。⑦ **`highres 0.5 会出现第二个玻璃球**，且与 masterpiece 同叠会整体发平（对比度 58.7）→ 两者不建议同时开。**顺带修一个静默缺陷**：v5.0.27 换 LoraManager 时只搬了 5 行，`highres-aesthetic-boost` 整行漏掉（首次实测「highres 0.5 与基准像素完全相同、平均差 0.00」才发现的）→ 已补为第 6 行（默认关），补后验证 34.1s 正常出图。文档还登记了两个**架构不兼容**项：`kaminarimon_v3` 的 `base_model` 是 **Illustrious**（不是 Anima，永不入本工作流）；`kinokohime_v2`（`@4x0style`）/`konyaKarasue_V42` 是**角色 LoRA** 不是风格。 |
+| **v5.0.27** | **LoRA 管理改用 ComfyUI-Lora-Manager 官方节点，触发词自动前置**（用户 2026-11-05 01:18：「LORA管理使用ComfyUI-Lora-Manager插件，结合触发词使用」）。`Power Lora Loader` → **`Lora Loader (LoraManager)`**（行开关 + 强度 + ⚡Toggle All，输出 MODEL / CLIP / **trigger_words** / loaded_loras）；正向 `CLIPTextEncode` → **`Prompt (LoraManager)`**（`trigger_words1` 按源码是 **prepend**，触发词自动排到标签区最前），`text` 仍吃提示词节点、`clip` 吃加载器。**序列化三个硬要求（都在源码/示例里核对过，也实测过）**：① `Lora Loader` 的 `widgets_values` 是**三段式** `[{"version":1,"textWidgetName":"text"}, "<lora:a:0.85> <lora:b:0.3>", [每行对象 name/strength/active/expanded/clipStrength/selected/locked]]`；② **API 提交时 `loras` 必须包成 `{"__value__": [...]}`** —— 直接给数组会被判 `bad_linked_input`（ComfyUI 当成链接解析），这是本题最坑的一处；③ `loras` 是 LORAS 类型**没有任何节点能输出**，所以纯脚本路线绕不过包装这一步。**实测**：默认（turbo 0.85 + light-concepts 0.3）**34.1s** 正常出图；点亮 mona 行后 34.1s，画面明显转为通透水彩/纸白窗光。**⚠️ 顺带发现**：mona + 玻璃球场景会出现**球内反射出第二个金发人影**（玻璃反射诱导的"第二人"），后续要么给玻璃球类场景加更强的唯一性约束，要么这类场景别叠 mona。**⏳ 未接**：`TriggerWord Toggle (LoraManager)`（逐个触发词开关的芯片 UI）依赖前端注入的隐藏 widget（`toggle_trigger_words`/`orinalMessage`），纯脚本跑会拿到空串，所以这次只走"加载器 → Prompt 自动前置"这条稳定链；要芯片开关再接。 |
+| **v5.0.26** | **管理器填入两个风格 LoRA + 拆掉 2B 转块支线 + 摸清各自的参数前提**（用户 2026-11-05 01:00：「我只下载我前两个 lora」）。已落盘 `Anima/gouache_AN2.9B_v1.safetensors`(343MB) 与 `Anima/mona_watercolor_anima_v2.safetensors`(139MB)，两者都是 **2.9B 原生**，直接进管理器第 5/6 行（默认关，0.9 / 1.0）。Buns' 21 styles（2B 架构）不下了，**转块支线（节点 20/21/22/23）整条移除**，下游直连管理器，图从 22 节点回到 18 节点。**⚠️ 关键发现一：Gouache 不能用 turbo 参数** —— 在 turbo 0.85 / 16 步 / cfg 2.0 下，画面崩成「右侧一条竖带 + 大片空白」（LoRA 是按全量模型 25–30 步 / CFG 4–5 / er_sde / Simple 或 SGM_Uniform 训练的）；改成 **turbo 关 / 28 步 / cfg 4.5 / sgm_uniform** 后构图恢复正常、出粉彩水粉质感（46.1s）。**⚠️ 关键发现二：Mona's 对 turbo 宽容** —— 同样的 16 步 / cfg 2.0 直接可用（34.1s），出纸白背景 + 球内小花 + 地面水彩倒影，无需降 turbo。**⚠️ 关键发现三：Gouache 会显著放大留白** —— 主体被推到右下角且偏小（它的卖点就是背景压平 + 负空间），要主体更大得配合 `comp` 或降权重。**用法**：① Mona's 直接点亮即可，**触发词 `@mona_watercolor` 要手填进提示词**（不填也能出，但风格弱）；② Gouache 要点亮必须先关 turbo 行、把步数/CFG/scheduler 换到 28 / 4.5 / sgm_uniform，否则崩图。备份 `*.bak-style-20261105-010*`。 |
+| **v5.0.25** | **加一条 2B→2.9B 转块支线（可开关）**（用户 2026-11-05 00:40：「2B 架构的 LoRA 要不要单独开一条转块通道」→ 要）。**为什么必须分**：`Power Lora Loader` 内部走标准 `LoraLoader`，**不做 28→40 块重映射**；用 Anima 2B 架构训练的 LoRA（Buns' MJ styles 21 套、Anima_Style 系列）塞进管理器会 key 不匹配或静默失效，必须走 `Anima2BTo29BLoraLoader`。**拓扑**：`UNET(1)`/`CLIP(2)` 各分两路 → `19 管理器` 与 `20 转块` → 两个 `LazySwitchKJ`(21 MODEL / 22 CLIP) → `5 SageAttention` / `7,8 文本编码`；开关源是 `23 easy boolean`（默认 False = 走管理器）。**⚠️ 三个坑（全踩过）**：① **开关必须用 `LazySwitchKJ`**，不能用 WAS 的 `Lora Input Switch` —— 后者非惰性，即使指向管理器一侧，转块节点照样执行；② **转块节点不能填 `lora_name="None"`** —— ComfyUI 会做 `value_not_in_list` 校验直接 400，必须指向一个**真实存在的文件**当占位（当前用 `anima-base-1-masterpiece-v51`，配合 `strict_lora_check=True`，误开时会明确报错而不是静默）；③ **反斜杠只能一个** —— `Anima\\anima-...` 在 JSON 里就是两个字符，写成四个会再次 400。**实测**：开关关闭 32.1s / 2304×1296 正常出图，惰性分支未执行（否则 strict 检查会因 masterpiece 非 2B 架构报错）。**用法**：要跑 2B LoRA → 在节点 20 选文件 → 打开节点 23 的开关；跑原生 2.9B LoRA → 开关保持关闭，全部在节点 19 里管。 |
+| **v5.0.24** | **工作流接入 LoRA 管理器（Power Lora Loader），统一开关**（用户 2026-11-05 00:24：「工作流使用lora管理器节点整合管理所有使用的lora，方便开启与关闭」）。原来 `turbo 0.85` 与 `light-concepts 0.3` 是两条串联的 `LoraLoader`，要关其中一条得断线或把强度归零。现在换成 **`Power Lora Loader (rgthree)` 一个节点四行**：`turbo 0.85`（开）/ `light-concepts 0.3`（开）/ `masterpiece-v51 0.6`（关，备用）/ `highres-aesthetic-boost 0.5`（关，备用）；每行自带 on/off 开关与独立强度，➕ Add Lora 可随时加行。链路改为 `UNET(1) → 19 → SageAttention(5)`、`CLIP(2) → 19 → 正向(7)/负向(8)`。**序列化依据 rgthree 前端源码**：`configure()` 只认 `widgets_values` 里**带 `lora` 字段的对象**（一行一个），表头与 ➕ 按钮由 `addNonLoraWidgets()` 自建，手写不会丢；后端 `load_loras(**kwargs)` 收 `lora_N = {on, lora, strength, strengthTwo?}`。**实测**：API 版跑通 **34.1s / 2304×1296**，PNG 元数据确认 `lora_1/lora_2` on、`lora_3/lora_4` off，下游 `5.model ← 19.0`、`7/8.clip ← 19.1`，旧节点 4/4b 已无残留。**⚠️ 兼容性硬限制**：Power Lora Loader 内部走标准 `LoraLoader`，**不做 2B→2.9B 块重映射** —— 给 29B 用 2B 架构训练的 LoRA（如 Buns' MJ styles 21 版、Anima_Style 系列）必须改走 `Anima2BTo29BLoraLoader`，不能放进这个管理器；2.9B 原生 LoRA（Gouache AN2.9B、Mona's Watercolor）才可以直接进。**产物**：`workflows/Anima-艺术构图_哑光人物_29B_16x9.json`（UI，GUI 用）+ `..._api.json`（API，脚本用），旧版备份 `*.bak-loramgr-20261105-002532`。 |
+| **v5.0.23** | **修「停在艺术构图关闭、重开却回到词库页」**（用户 2026-11-04 20:58：「停留在艺术构图界面后关闭界面再打开就不是停留的界面」）。**根因一行**：记忆还原的白名单 `_TABS = ["weights","chars","scenes","near"]` **漏了 `"art"`** —— `tab: _TABS.includes(_memo.tab) ? _memo.tab : "weights"` 直接把 art 判成非法值、回落到词库页。v5.0.21 加页签时只改了页签数组与 `syncTabs`，没同步这个守门数组。**改法**：`_TABS` 加 `"art"`，并在旁边立一条注释 —— **以后新增页签必须同步这个白名单**。**测试**：冒烟新增一整轮「停在艺术构图 → 关闭 → 重开」，钉死三件事 ① 关闭时 `weights._ui.tab === "art"` ② 重开落在艺术构图页签 ③ 重开时不渲染分组条（页签即分组）。**494 项全过**。⚠️ 同类隐患提醒：`ui` 里凡是「从 `_memo` 还原 + 有合法值白名单」的状态（tab / sceneGroup / sceneAspect / sceneBg / hairLenPick …），新增取值都要回头检查白名单，否则表现是「设置能存进去、重开却回到默认」。 |
+| **v5.0.22** | **修「场景搭配页仍残留艺术构图入口」**（用户 2026-11-04 20:38：「场景搭配内的艺术构图与有关背景筛选没有隐藏掉」）。v5.0.21 只加了页签，没把旧入口撤干净，三处残留一并处理：① **分组条**去掉「🎨 艺术构图」按钮（只剩 全部 / 🧎 姿势场景），`ui.sceneGroup` 的记忆值也回退成只认 `pose`；② **背景分类筛选条**加 `onlyArt` 条件 —— 之前只要当前列表里有 bg 值就渲染，而场景页里混着 art 卡，导致它在场景搭配页也冒出来；`ui.sceneBg` 同时改成只在 art 页生效，并在**切走页签时清空**（否则会带着一个界面上看不见的筛选，列表莫名变短）；③ **艺术构图卡片本身**从场景搭配页移除 —— 原来 `base0` 用 `!s.manual \|\| s.group === "art"` 把 art 捞回来（v5.0.9 为了不让它整批消失），现在它有自己的页签，再混排就是重复。**⚠️ 坑**：`base0` 必须**按页签分别取**（art 页 `group === "art"`，其它页 `!s.manual`）—— art 是 manual_only，若统一用 `!s.manual`，艺术构图页会被筛成空列表（实测 bgbar 直接 null）。**测试**：冒烟新增/改写 5 项（筛选条只剩 2 个按钮且无艺术构图 / 场景页无背景条 / 场景页零 sc_art_ 卡 / L0 计数口径回到 !manual），**490 项全过**。 |
+| **v5.0.21** | **UI 重排：艺术构图升为一级页签 + 面板内隐藏 NSFW 档位条**（用户 2026-11-04 20:13：「将UI界面更新，面板内NSFW等级隐藏。艺术构图与场景搭配、特写搭配同级，方便选择」，20:25 追加「NSFW等级只需要插件外面选择即可」）。**① 页签从 4 个变 5 个**：`词库与权重 / 角色库 / 🎬 场景搭配 / 🎨 艺术构图 / 🔍 特写搭配`。艺术构图页签复用同一份 `/scenes` 数据，强制只看 `group=art`；**分组条整条不再渲染** —— 页签本身就是分组，再摆一排「全部 / 姿势 / 艺术构图」属于重复入口（与 v3.44.0「同一个设置只留一个入口」同一条纪律）。背景分类筛选条（v5.0.20）在这一页照常出现，`花园俯拍 20` 一点就只剩那批。**② NSFW 档位条从面板隐藏**：档位本来就有节点控件（`NSFW 档位: sfw`），面板再摆一排 0/1/2/3/4/不限 是第二入口。实现用 `display:none` 而非删 DOM —— ① 前端冒烟的「切到过激档 → 2girls, yuri」用例还要点它；② 将来要挪进设置区只需去掉那一行样式。**③ 冒烟测试同步**：页签数 4→5、新增「艺术构图是独立页签」断言、新增 5 项艺术构图页签行为（不渲染分组条 / 只列 sc_art_ / 背景筛选条存在 / 点花园俯拍只剩那批 / 清空后回场景页）。**⚠️ 踩坑**：`sceneBg` 是**跨页签保留**的状态，冒烟里点完花园筛选必须显式清掉，否则后面「搜索命中 N 条」的基准全错（实测失败 3 项）。**⚠️ 另一个坑**：`ui.tab` 新增 "art" 后，所有 `ui.tab === "scenes"` 的渲染回调（`loadScenes` 完成、收藏刷新、取消套用、`persist`）都要带上 art，共 4 处；漏一处就会在艺术构图页点了收藏/取消按钮后画面不刷新。实测 `node tests/av3_ui_smoke.mjs` **488 项全过**。 |
+| **v5.0.20** | **艺术构图全面改造：背景五分类 + 20 条花园俯拍 + 4 条沙漏改玻璃球 + 102 条写死唯美表情**（用户 2026-11-04 19:12："继续更新艺术构图所有场景，部分场景可以改为俯视摄影花园背景，场景人物动作与表情要符合艺术唯美氛围，艺术构图场景按背景分类可以筛选"，19:14 追加"沙漏场景改为人物坐在圆形玻璃球内"）。**① 背景五分类（新增 `bg` 字段 + 面板筛选条）**：纯色棚拍 51 / 花园俯拍 20 / 室内实景 6 / 黑底逆光 13 / 双色对角 12。`bg` 与 `theme`（具体配色）是两个维度，可叠加筛选；`nodes.scenes_payload()` 透传 `bg`，前端在分组条下面加一条独立背景条（计数按当前分组算，点第二次取消，随 `weights._ui` 记忆）。**② 4 条沙漏改「人物坐在圆形玻璃球内」**（id 保持不变，用户已 pin 的工作流照旧可用）：`sc_art_hourglass` / `black_hourglass` / `gold_worm_hourglass` / `duo_hourglass`，extra 核心句 `one giant clear glass sphere resting on the floor, the sphere is taller than she is, she sits inside it on the lower inner wall, the curved glass wraps around her`。**首版失败教训**：只写 `colossal clear glass sphere` + `she sits on the curved inner bottom` 会被画成**马戏团平衡球**（人坐在球顶）——必须写「球比人高」+「inside it on the lower inner wall」两个坐标。**③ 20 条花园俯拍**（保留原巨物，只换环境与机位）：`viewpoint` 一律 `bird's eye view`，extra 首句 `the whole frame is a flat overhead view of a flower field, seen from directly above`。**首版失败教训**：`from above` 拉不出顶视（退化成 45° 斜视/平视），而且不写「人很小」模型会把人物放大占满画面 —— NL 必须补 `she is small among the flowers.`。**鸟笼例外**：立体笼体无法俯拍，改成「从笼顶正上方往下看」（`the round top of an enormous birdcage faces the viewer, gilded bars crossing the frame in a grid`），人物这才真的落在笼内。**④ 102 条写死唯美表情**：art 组原本**一个 emotion 标签都没有**，表情全靠随机池，实测出过 `crying` / `angry` / `frown`（还有 `licking lips`）。按 姿势→机位→景别 三级映射写入 `emotion` + `mouth` + `eye_gaze`，白名单只允许 `smile / expressionless / serious / embarrassed, blush` × `closed mouth / parted lips` × 7 种安静视线。**⑤ 手臂也管住**：实测 `sc_art_rose_window` 抽到 `hands up`（双手高举欢腾）→ 给 24 条缺省条目补 `own hands clasped`；另收 `hand up` 式挥手（句子真写到手的条目保留，如 `navy_clock` 站在指针上）。**⑥ 全部带正向唯一性句**：玻璃球（人在道具内部）与花园（环境包裹）都属于 v5.0.14 记过的双人诱因，`scene_nl` 一律以 `she is the only person in the picture.` 收尾。**⑦ 测试新增 12 项**：bg 合法/五类非空、玻璃球无 hourglass 残留、花园顶视+平面俯视+无白墙黑底、表情三项白名单、玻璃球与花园唯一性句。**⑧ 12 张验收**（29B + turbo 1.2 · 一采+二采 · 2304×1296）：玻璃球 4/4 全中（人确实在球内）、花园 keyhole / giant_book / rose_window / dandelion / birdcage 全中，均单人无分身。⚠️ **改 `nodes.py` 必须重启**（`clear_cache()` 只重载 JSON，不重载代码）；改数据可用 `POST /outfits/enable`（同值）触发清缓存免重启。 |
+| **v5.0.19** | **一采+二采定稿：二采必须走像素域，并做成可开关**（用户 2026-11-04 18:02："我还是想使用一采+二采方案…并且可以关闭二采使用"，18:03 追加"画面效果最好"）。**四组同 seed 实测**（880026 / 明日香 / `sc_art_navy_clock` / 29B + turbo 1.2 / 首采 16 步 / 目标 2304×1296）：`A` latent **bislerp** 1.5× + 6 步 d0.20 **48.1s** → 边缘仍软、地面墨点糊成团；**`B` 像素域 lanczos 1.5× → VAEEncodeTiled → 6 步 d0.20，18.2s → 刻度清晰、墨点分明、零涂抹（采用）**；`C` latent bilinear + 8 步 d0.32 **22.0s** → 罗马数字发虚重影；`E` latent bislerp + 8 步 d0.28 **22.1s** → 同 C。对照「一采直出 2304」40.1s：干净但自带较重红色色晕。**结论**：latent 空间插值把硬边抹成过渡带，denoise 越高只会把过渡带重画得更脏；**像素域放大后重新编码，二采只做轻微重绘，锐度与速度双赢**。**定稿链路**：首采 1536×864（16 步 / cfg2 / turbo 1.2）→ `ImageScaleBy` lanczos 1.5× → `VAEEncodeTiled`(512/64) → 二采 6 步 / cfg 2.0 / er_sde·beta / **d0.20** → 解码 → 保存；全链 **32.1s**（旧 latent 二采 48s+）。**开关**：`LazySwitchKJ`（惰性求值）—— `switch=True` 出二采 2304×1296；`switch=False` 直接出**首采原图 1536×864**，且 15/16/17 三个节点**根本不执行**（关闭态实测 2.0s，只剩首采缓存复用）。**⚠️ 中间解码节点不能省**：像素域路线若让同一个 VAE 解码既供首采又被 ImageScaleBy 引用，会报 `dependency_cycle`（12→15→14b→14→12），必须先单独解一次首采。**⚠️ 首采必须回 1536×864**：主工作流在 v5.0.17 被改成「一采直出 2304」，直接叠 1.5× 会跑出 3456×1944。**文件**：主工作流（API + UI 两份）已换成开关版，旧一采版备份 `*.bak-before-switch-20261104-181201`；latent 二采旧版留 `_二采版.json` 备查。 |
+| **v5.0.18** | **接管 SeedVR2 放大：一采后像素域放大 1.5×，替代二采**（用户 2026-11-04 17:36 给 `SeedVR2-7_3b-int8图像放大.json`，17:44 追加"你放大太多了，放大前记得卸载显存"）。**SDK 级分工确认**：`AnimaV5RandomPrompt` 只负责出正文，放大完全交给 SeedVR2 —— 它是**像素域修复式放大**（`VAEEncodeTiled → SeedVR2Conditioning → 1 步 KSampler / cfg 1 / denoise 1 → VAEDecodeTiled → PostProcessing`，文本条件不参与创意），所以不会像 latent 二采那样把平涂硬边磨成渐变。**实测**（绫波丽同族用例，`sc_art_navy_clock`，29B + turbo 1.2 / 16 步 / 2304×1296）：一采 + SeedVR2 **1.5×（→ 3456×1944）全程 143.3s**；2×（→4608×2592）全程 50.1s（模型已在显存时）／独立单跑 **157s**。**1:1 裁切核对**：钟面罗马数字与竹节边缘锐度与 2304 原图一致，色块纯净；图上那圈红边是 **29B 在 cfg2 下高对比硬边自带的色晕**，原图就有，不是放大引入的。**改动**：① 主工作流（API + UI 两份）保持"一采直出 2304×1296、无二采"；② 新增 `Anima-艺术构图_哑光人物_29B_16x9_内置放大.json` 一条龙（一采 → 存原图 `_raw/` → **卸载显存** → SeedVR2 1.5× → 存成品），用 `easy cleanGpuUsed`（`is_output_node=True`，强制 `cleanGPUUsedForce()`）串在 12 与放大链之间，避免 29B bf16 与 seedvr2 7B int8 同住打架；③ 原 `<SeedVR2-7_3b-int8图像放大>.json` 修好另存 `_已修` 版 —— **原件 `ResizeImageMaskNode` 的 `input` 口是空的（LoadImage 被删）**，已补 `LoadImage` + 卸显存节点 + 保存路径改 `图片/放大/` + 倍数 1.5。⚠️ **批量别用一条龙**：卸载节点会让每张图来回装卸两次模型（29B↔seedvr2，单次装载约 60–80s）；批量正确姿势是「先整批出图（29B 常驻）→ 再整批放大（seedvr2 常驻）」。⚠️ 7B int8 权重在 `models/diffusion_models/Krea-2/`，VAE 在 `models/vae/`；`models/SEEDVR2/` 只有 3B，别混用。 |
+| **v5.0.17** | **取消二采，改「首采直出 2304×1296」+ 修 UNET 被换成 12B**（用户 2026-11-04 17:29："我想要的是这种风格画面（26_钟面 · 深蓝底），这个是一采的效果，如果二采怎么调试都会改变风格就取消二采"）。**四组同 seed 判定**（seed 880026 / 明日香 / `sc_art_navy_clock` / 29B + turbo 1.2 / 16 步 / cfg 2.0，正负词零改动，只动放大环节）：`R0` 一采 1536×864 **18.1s** 平涂完好；`R1` 二采 **d0.20**/6 步 2304×1296 **18.1s** → 玻璃碎片发虚、罗马数字带毛边、对角分色变**渐变**；`R2` **一采直出 2304×1296（无二采）40.1s** → 平涂硬边**完全保留**、细节干净；`R3` 二采 **d0.12** **30.3s** → 碎片化成一圈白色虚影，**比 0.20 更糟**。**机理**：`LatentUpscale` 是**在 latent 空间做双线性插值**，硬边必然被抹成过渡带；二采只能在模糊底子上重画，denoise 越低越补不回锐度 —— 所以二采对「平涂 / 硬边 / 有限色」是**结构性**伤害，不是调参能救的（v5.0.16 的 0.20 只是"看起来接近"，放大看边缘全软）。**改法**：两份工作流都删掉节点 14/15，`VAE 解码` 直接吃首采 latent，首采分辨率 1536×864 → **2304×1296**（40.4s/张，实测）。⚠️ **附带修掉一个静默换模**：桌面 API 版节点 1 的**标题写着 `anima29B_v10_bf16`，值却是 `miaomiaoHarem_anima12`** —— 用户报「画面完全不对」那张 `构图__00031_` 就是跑在 12B 上（灰蓝柔光、白墙丢失），已改回 29B。⚠️ 更高分辨率交给用户自带的放大工作流，本工作流不再内置二采。⚠️ 用户需**重新打开工作流**，浏览器里旧图仍带 14/15 节点。 |
+| **v5.0.16** | **二采参数定稿：denoise 0.20 / 6 步 / cfg 2.0，保画风**（用户 2026-11-04："二采出来的效果不是我想要的""二采不改变画风"）。**漂移现场诊断**（用户自己那版 `(2).json`）：`KSamplerAdvanced` 走 `start_at_step 10 / 18 步` = 等效 denoise **0.44**，且二采 **cfg = 1.0** —— cfg 1 时负向词完全不生效，`oil painting style` / `glossy skin` / `blurry` 全部失效，于是平涂色块被重画成厚涂：光晕、漂浮粒子、玻璃高光变柔雾。**两条一起踩，画风必崩**。**四组对照**（同 seed / 绫波丽 / 巨型沙漏 / 29B + turbo 0.85 / 首采 16 步）：`base` 一采 12.0s、`A` latent 1.5× + **0.20/6 步/cfg2** 12.0s、`B` 像素放大 1.5× + 0.18/6 步/cfg2 16.0s、`C` latent + **0.40**/8 步 16.0s。结果：**A 与一采几乎一致、只多玻璃内壁与沙粒细节**；B 也行但边缘略软；**C 复现了光晕+粒子+柔雾**。**定稿**：`LatentUpscale`(bilinear 2304×1296) → `XB_ROCmKSampler` 6 步 / cfg **2.0** / er_sde / beta / denoise **0.20**，实测 **22.1s / 张**。API 版（桌面 `Anima-艺术构图_哑光人物_29B_16x9.json`，重建）与 `workflows/` UI 版（节点 15 同步）两处一致。⚠️ 想用 `KSamplerAdvanced` 也行，但必须 `start_at_step 15 / 18`（≈0.17）且 **cfg 2.0**，别用 cfg 1。⚠️ 低 denoise 下二采**几乎不新增构图**，它只补材质与边缘；要更实的细节就往 0.24 试，越高越容易回到厚涂。 |
+| **v5.0.15** | **修「每个场景都出婚纱」+ 绫波丽服装拆套 + 工作流加二采**（用户 2026-11-04 报障）。① **婚纱根因不是插件**：`AnimaV5RandomPrompt` 节点在 UI 格式工作流里存了**两份控件值** —— `widgets_values`（数组）与 `widgets_values_named`（字典），ComfyUI 加载读后者。v5.0.13 清 extra_body 时只改了数组那份，`named.extra_body` 仍是 `white wedding dress, bridal veil, tulle skirt, long train`、`named.disabled_sections` 仍是 `cloth_sfw`；而 `extra_body` 是**全局**的（与场景无关）→ 换任何场景都穿婚纱。修法：两份都清，`weights_json` 去掉 `cloth_sfw: 0`。⚠️ 改完必须**重新打开工作流**（浏览器里已加载的是旧值）。② **绫波丽「官方服装」预设原本把校服与驾驶服塞在同一套**（`tokyo-3 middle school uniform, white shirt, mecha pilot suit, bodysuit`），出图会半校服半驾驶服；已用 `save_outfit` 拆成「第三新东京校服」（`default`，保持启用）与「驾驶服（原作）」（`plugsuit`）。③ **工作流加二采**：`LatentUpscale`（bilinear，1536×864 → 2304×1296，1.5×）+ 第二个 `XB_ROCmKSampler`（8 步 / cfg 2.0 / er_sde / beta / denoise 0.40），VAE 解码接二采输出。API 版与 UI 版两份都改，链路 `5(加速) → 11(首采16步) → 14(放大) → 15(二采8步) → 12(VAE) → 13(保存)`。**实测**（29B + turbo，绫波丽 × 巨型沙漏）：**26.1s / 张**，输出 2304×1296，玻璃反射与沙粒层次明显变实。④ 附带记一笔：ComfyUI 对**相同 prompt** 会命中执行缓存（节点不重跑、SaveImage 不执行），验证改动用例时 seed 必须每次不同。 |
+| **v5.0.14** | **艺术构图：新增 12 条「双色对角线」变体 + 修「一大一小两个人」+ 远景闭麦人物细节**（用户 2026-11-04 三次追加口径）。① **双色对角只做变体，不动原 90 条**（用户："不要每个背景都改成这样的构图"）：新增 `sc_art_duo_*` 12 条，五主色（黑/深蓝/血红/翠绿/金黄）占左上、副色占右下，**白只做副色 → 白块永远压右下**（用户："白色背景在右下角"）。`extra` 五成分：`two-tone background` + `<A> fills the upper left` + `<B> fills the lower right` + `diagonal split from bottom left to top right` + `sharp diagonal color edge`；`theme` 写「主×副」直接显示在面板上。② **「一大一小两个人」根因两条**：(a) `freckles` / `colored eyelashes` / `french manicure` 这类**人物细节词**会把 29B 往大特写拉，与"人物极小"的远景打仗 → 画面分裂成「前景特写 + 远处小人」；修法：`wide shot` / `cowboy shot` 的 art 条目（80 条）`drop_fields += skin_detail / makeup / nails / leg`，`upper body` / `close-up` 保留。(b) `she stands tiny inside its centre hole` 这类**人物嵌在道具内部**的写法，会让模型把"道具里的她"画成第二个人形/标签剪影；修法：人物一律改成站在道具**之前**（`the record stands behind her like an archway`）+ 正向唯一性句 `she is the only person in the picture.`，共改 6 条（`vinyl_arch` / `duo_vinyl` / `filmstrip_ring` / `navy_filmstrip` / `duo_filmstrip` / `gold_vinyl_arch`）。⚠️ (c) **另起主语**：`a small girl stands at the centre…` / `a small figure low in the frame` 会被模型当成**第二个人**，实测 `white_framed_mirror` 出「前景大特写 + 框里站着的全身小人」；修法：一律改回 `she`，共 6 条（`mirror_frame` / `giant_book` / `gold_mirror_frame` / `navy_ots_clock` / `white_framed_mirror` / `duo_giant_book`）。⚠️ 光加唯一性句无效 —— 必须先把这三个诱因拆掉。`keyhole` / `envelope` 的"蜷在孔里/折口里"实测单人不犯病，保留。③ **实测**（明日香 · 驾驶服 · 29B + turbo 1.2 · 1536×864 · 16 步 · 单张 16–26s）：12 条双色变体 + 3 条改写的原条目**全部单人**，雀斑/彩色睫毛/美甲消失。④ **测试**：`check_v3_scenes` 新增 8 项（双色五成分 / theme 配色格式 / 白在右下 / 旧单色词已清 / 原 90 条未被双色改造 / 远景闭麦 / 特写保留不误伤 / 无"人物嵌道具"描述）。 |
+| **v5.0.13** | **艺术构图（group=art）口径统一 + 角色服装预设三处修复**（用户 2026-11-04）。**服装**：① **预设不再受「外貌对齐」开关管辖** —— 原先 `outfit_for()` 写在外貌对齐的 `if` 里，关掉官方发色/瞳色会把服装预设一起静默失效（实测 seed 12345 / 蒂法 / `appearance_follow=False`：`_outfit_tags` 为空，正文退回随机皮裤）；② **预设标签改走新通道 `collect(body_extra=)`** —— 原先并进 `tail_extra`，落点是「场景自然语言句之后」，实测蒂法的 `white tank top, black skirt, suspenders…` 全排在 `a colossal hourglass stands…` 之后，会被 T5 当散文读；③ **预设 `fields` 与 `tags` 去重** —— 手写 fields 的 14 套同时给 `fields.bottom=skirt` 与 `tags` 的 `black skirt`，正文里两个粒度的裙子词并存（新判据 `_covered_by_tags()`，只对 `GARMENT_FIELDS` 生效，`cloth_color` 等调色板锚点不参与）。**场景**：90 条艺术构图修 12 条缺 `viewpoint`/`pose_base`（视角姿势原本彻底随机，巨物构图会翻成平视）、3 条 `extra` 重复粒子词、金色标本框「从里面贴/从外面贴」自相矛盾、单人越肩 + wide shot 冲突、黑伞 `wide shot` 与「只有肩与手臂在画内」打架、白底破镜框道具没进正文、黑底条目的正文直接复制白底版；组描述改成实际口径（六色底 + **不内置角色服装**：服装由角色预设决定，未启用则随机）；**画幅全组锁 landscape**（原 31 条被判竖屏或通用，选到那条就是巨物被裁一半，`build_scene_aspects.py` 加 group=art 规则）。**工作流**：`Anima-艺术构图_哑光人物_29B_16x9` 恢复 `cloth_sfw` 段（权重 0 → 1、移出 `disabled_sections`）并清空手写的婚纱 `extra_body`。**测试**：`check_v3_scenes` 新增 7 项（艺术构图 90 条 / 姿势视角写死 / tags 与 drop 零交集 / 无服装词 / extra 无重复 / 画幅横屏 / 组描述），`check_v3_outfits` 新增 4 项（标签位置 / 关外貌对齐仍生效 / 不重复 / 覆盖判据只认整词）。端到端 5 张 16:9 实图逐条核对正文通过。 |
+| **v5.0.12** | **修「换了角色预览图但面板不更新」**（用户 2026-11-04 截图：新面板图已生成，但部分角色仍显示旧图）。**根因两条，都不是图没生成**：① `/thumb/{name}` 的响应头写着 `Cache-Control: public, max-age=604800`（**7 天强缓存**），文件名又不变（`texas_arknights.webp`），浏览器一次都不回源 —— 服务端 `Last-Modified` 已是新时间，浏览器照旧吃缓存；② 路由**先查 `presets/user_thumbs/` 再查内置目录**（v3.4.0 的设计，为了让用户手动换的图优先），而「惣流·明日香」「远坂凛」两张是 2026-10-27 手动上传的，所以它们始终显示旧图。**修法**：缓存头改 `no-cache`（每次带 ETag 回源验证，内容没变时 aiohttp 的 `FileResponse` 自动回 304，2402 张图的加载速度不受影响，换图立刻生效）；那两张手动图按用户决定删除，改用新面板图。**排查结论**：2390 个内置角色的 `thumb` 字段与 `presets/thumbs/*.webp` **逐个比对 0 缺失、0 命名不一致**，12 个自定义角色也全部有图 —— 图是齐的，纯粹是浏览器缓存 + 用户目录优先级。⚠️ **已经缓存过旧图的浏览器需要强刷一次**（Ctrl+Shift+R），之后换图不需要。**新增工具**：`tools/build_char_panels.py`（`bench` / `run [N]` / `thumb`，断点续跑，`ROLE_UNET` 环境变量切底模）、`tools/enable_all_outfits.py`（`on`/`off`/`status`）、`tools/跑角色面板图.bat`、`workflows/Anima_V5_角色面板_miaomiaoHarem_anima12_8步.json`（工作流归档）。**素材**：2402 张 608px 原图在 `output/图片/角色1比1图片/<作品中文名>/<角色中文名>.png`，缩略图 2414 张（29MB，已在插件 `presets/thumbs/` 内 = 已内置），旧缩略图备份 `presets/thumbs.bak-before-panel`。 |
+| **v5.0.11** | **角色正文格式按 Anima 官方文档修正**（用户 2026-11-03 追问「官方要求的格式是什么」）。**v5.0.10 做错了方向**：当时把正文改成 danbooru 原始 tag `texas_(arknights)`，而官方明确**禁止下划线**。**官方原文**（`circlestone-labs/Anima` 模型卡 + Anima-2.9B 作者 prompting guide）：① 「Use lowercase for tags, and **spaces instead of underscores**. **Score tags are the only tags that use underscores.**」；② 「**Don't use underscore except for score tags.**」；③ 顺序 `[quality/meta/year/safety] [1girl/1boy] [character] [series] [artist] [general]`；④ 「Characters should (think "**must**" in this case) be **follow by their series/copyrights** (think of these like anchors), follow by their appearances」；⑤ 官方完整示例 `... 1girl, oomuro sakurako, yuru yuri, @nnn yryr, smile, ...` —— **角色与作品是两个独立 tag**。**真正的根因**：`strip_role_works()`（v3.18.6「正文只写角色名、不写作品 IP」）把作品名整个删掉了，等于抽掉官方说的「anchor」—— 实测 seed=42：`texas_(arknights)` → 正文只剩 `texas`。**改法三处**：① 映射表 `out` 改存 **Anima 写法**（`texas, arknights`，另存 `ref` 溯源 danbooru tag），`is_work_layer()` 判作品层（先按与 work 名互相包含匹配 `nikke`/`league`，再按 danbooru `category=3` 兜底 `kancolle`，**不看投稿数**——`kancolle` 是 0 投稿的旧别名但仍是作品层），作品名若为 0 投稿别名则换成 `works` 表全名（`kancolle` → `kantai collection`）；② `collect()` 的 role 分支把整串塞进 character 桶、由拍平阶段按逗号拆成两个相邻 tag（顺序正好对上官方 `[character] [series]`）；③ `strip_role_works()` 改成**直通**（保留函数兼容调用点）。`apply_mutex` 的 keep 按逗号拆开逐个登记（`asuna (bunny)` 含 `bunny` 会被服装互斥剔掉）。**输出对照**：`texas_(arknights)` → `texas, arknights` / `kaga_(kancolle)` → `kaga, kantai collection` / `ade_(nikke)` → `ade, goddess of victory: nikke` / `byleth_(female)_(fire_emblem)` → `byleth (female), fire emblem` / `abigail_williams_(swimsuit_foreigner)_(fate)` → `abigail williams (swimsuit foreigner), fate`。**验证**：`check_v3_role_output` 重写为 25 项全绿（含「全表零下划线 / 零大写」「作品紧跟角色之后」「形态括号在角色段」）；`check_v3_roles` 14 组（两处旧断言「正文不写作品名」按官方口径反转成「必须写作品名」）；`check_v3_repair` / `check_v3_near` 通过；全表自检 `下划线 0 / 大写 0 / 多逗号 0`，仅 6 条作品名缺失（`ib` 等库内 work 为空）。⚠️ **同 seed 结果会变**：角色从 1 个 token 变回 2 个（角色 + 作品），标签数 +1，密度重抽轮次随之改变。 |
+| **v5.0.10** | **角色正文改成 danbooru 正式 tag**（用户 2026-11-03：「更新角色库所有角色标签格式为 `texas_(arknights)`，之前是 `texas, arknights`，部分人物识别不了」）。**根因不在库、在输出层**：库里 `tag` 字段本来就是 `xxx_(作品)`，但引擎正文走的是 `trigger`（`name, work` 逗号写法），`role_output_name()` 还会把作品名丢掉、只有重名角色才保留 —— 实测 seed=42：`texas_(arknights)` → 正文写 `texas`（作品名整个丢失）、`fubuki_(kancolle)` → 正文写 `fubuki, kantai collection`（逗号写法）。**口径（用户拍板）**：① **只改输出层**，库内 trigger / 收藏 / 服装预设 2318 键 / 别名表一律不动（旧工作流零影响）；② 作品名以 **danbooru 官方 API 逐条核验**；③ 括号是形态/职阶的角色输出**形态+作品双层**。**实现**：新增构建脚本 `tools/build_char_output_tags.py` 产出 `presets/char_output_tags.json`（2342 条），引擎新增 `char_output_tag_map()` / `role_output_tag()` / `role_output_tags()`；`collect()` 的 `role` 分支改走新函数且**整条不按逗号拆**，`state["role"]` 保持 trigger 不动（外貌/发型/服装/特征四张表都拿它当 key，改了会全查空）。**踩了四个坑，均实测确认**：① `safebooru` 全站 Cloudflare 挑战 → 改走 `danbooru.donmai.us` 直连；② 只校验「tag 存在 + `category=4`」不够 —— `kaga_(kantai_collection)` 存在但**投稿 0**（空壳），真在用的是 `kaga_(kancolle)`（22249 张）→ 加 **`post_count > 0` 硬门槛**；③ **50 组 trigger 撞车**（`hakurei reimu, touhou` 同时对应 `hakurei_reimu` 与 `hakurei_reimu_(pc-98)`），按原顺序写入会把正牌映射成 PC-98 版 → 改成**无括号正牌优先**（跳过 61 条）；④ `works` 表的作品名 ≠ danbooru 括号里的缩写（`akali` 的真 tag 是 `akali_(league)`，不是 `akali_(league_of_legends)`）→ 加**模糊反查兜底**（15 条命中）。另修多层括号解析 —— 旧的 `^(.+?)_\((.+)\)$` 会拼出 `abigail_williams_(swimsuit_foreigner)_(fate)_(fate)` 这种作品名重复的垃圾。**同步放行四处**：`repair()` 的下划线归一（否则 `texas_(arknights)` 会被改回 `texas (arknights)`）、自检 F11 长标签、F12「不应含下划线」、`apply_mutex` 的 keep 集（角色 tag 是显式指令；`asuna_(bunny)_(blue_archive)` 含 `bunny`，不加保护会被服装互斥组剔掉）。**验证**：`check_v3_role_output` **18/18**；`check_v3_roles` 的正文断言按新口径更新（`hakurei_reimu`）；正文实测 `texas_(arknights)` / `ganyu_(genshin_impact)` / `kaga_(kancolle)` / 双人 `ganyu_(genshin_impact), raiden_shogun` 全部正确；映射分布 `same 2090 / layered_forced 220 / fuzzy 15 / canon_unverified 11 / canon 5 / bare 1` —— **89% 的原 tag 本来就是正式格式，病灶确实只在输出层**。⚠️ **已被 v5.0.11 推翻**（下划线违反官方规范）。 |
+| **v5.0.9** | **① 修「角色服装预设新增一套会覆盖上一套」** —— **根因**：`js/anima_wardrobe_v4_studio.js` 的保存按钮里写的是 `id: idIn.value.trim() \|\| "default"` —— 新增时 id 输入框是空的，兜底成 `"default"`；而 `save_outfit()` 的语义是「同 id = 更新」，于是每次"新增"都在改同一套，上一套被静默顶掉。数据可证：2316 个角色里 **2315 个只有一套 `id=default`**。**修法（两层兜底）**：① 后端新增 `_unique_outfit_id()` —— `save_outfit(..., new=True)` 时 id 撞车自动改名 `default` → `default_2` → `default_3`，绝不覆盖；`/outfits/save` 接口把 `new` 透传给后端。② 前端「＋ 新增一套」显式传 `new: isNew`（`isNew = !o.id`，编辑态不传，保持原地覆盖语义）。**顺带修**：`delete_outfit()` 删空后把角色键一并摘掉 —— 以前会留下 `{"enabled":"", "list":[]}` 的空壳，表现为"有预设记录但一套都没有"。**⚠️ 改动后必须重启 ComfyUI**（Python 模块已在内存里，改文件不会热重载；实测重启前 HTTP 层仍走旧逻辑）。**同时把 `tests/check_v3_outfits.py` 换成带 `atexit` 夹具的版本**：旧版硬依赖"蒂法/芙宁娜已启用"这个**用户数据**，用户一改启用对象就必红 7~8 项；新版自备夹具、跑完原样还原。**验证**：隔离测试（假角色，跑完清理）①旧逻辑复现覆盖 ②`new=True` 三套分别拿到 `default/default_2/default_3` ③编辑已有仍是原地改名、套数不变 ④空 id 正确报错；重启后 **HTTP 全链路**再验一遍（新增×3 全保留 / 编辑 / 启用 / 取消启用 / 逐套删除，删空后角色键消失）；`check_v3_outfits` **17 项全绿**（用户 8 个启用角色前后一致，未被夹具污染）；`run_all` **失败 3 / 24** = 既有基线（词库零漂移 / 场景库 / 发型对齐）；前端冒烟 **481 / 0**。 **② **新分组「🎨 艺术构图」90 条 + 哑光人物工作流**（（同版本另一项）用户 2026-11-03：巨构道具 + 极小人物 + 白墙硬光的平面设计感构图；并要求"不要图2那种人物太油的风格"）。**① 数据**：`anima_v4_scenes.json` 271 → **361 条**，新增 `group=art` 90 条（乐器巨物 20 / 古典乐器 10 / 上半身·特写 8 / 黑白蓝绿红金六底 49 等），全部 `manual_only=True`、`level=0`、16:9 横构图。新增分组元数据 `groups[art]`，`build_scenes` 校验 0 错误、重跑无漂移（L0 127 → 217）。**② 语义修正**：`manual_only` 不再等于「特写」—— `nodes.py` 的部位条只收 `group=near`（`counters.near` 仍为 60），前端场景页新增「🎨 艺术构图」筛选条，特写页排除 art 条目（两个库不混排的规则不变）。**③ 修掉一条真硬伤**：`sc_art_hourglass` 的 `scene_nl` 内含逗号，会被 `collect` 拆成 tag 碎片（`check_v3_scenes` 第 ④ 段报红），已改成句号断句。**④ 哑光人物工作流** `workflows/Anima-艺术构图_哑光人物_29B_16x9.json`（骨架取自实际出图工作流，非手搓）：锁定 `sc_art_mirror_frame` 为底图构图，**选项级去油**（`makeup` 的水光唇/腮红/眼线/眼影/泪痣/口红、`nails` 的美甲、`skin_detail` 的湿润光泽肌、`hair_fx` 的湿发/光泽发、`leg` 的长腿、`figure` 的丰腴、`skin` 的苍白/晒痕、`emotion` 的害羞脸红、`mouth` 的微张唇共 9 字段 N 选项权重归 0），负向词补 `glossy skin / shiny skin / oily skin / glistening / wet look / heavy makeup`。**验证**：引擎 80 抽人物油感标签 2.55 → **0.00 次/抽**，构图关键标签完整度 **80/80**，标签总数 38.8 → 38.0（几乎无损）；真机 API 出图 1 张（1536×864，`output/图片/艺术构图_哑光/`），同 seed 复现正文油感命中 **无**、构图 6 项全在。`check_v3_near` 全绿；`check_v3_scenes` 失败 3 项 = 既有基线。 **③ 服装填写便利化（用户 2026-11-03「有没有更方便的填写方法」）**：原本 `fields` 是一坨自由文本（`top: crop top\nbottom: skirt`），用户得手打英文，写错会被 `outfit_for()` **静默丢弃**（不报错、只是不生效）。现在**① 下拉选择**：10 个服装字段各自一个下拉，选项直接来自 `/pools`（与引擎同源），显示成「中文名 → 英文值」，留空 = 不锁交给随机；出现词库外的旧值时该选项标注「会被引擎丢弃」。旧的手打文本保留在「高级」折叠区，两边共用同一个 `fields` 字典、实时同步。**② 一键模板**：新增界面加六个按钮（露肩针织衫 / 卫衣短裤 / 牛仔短衫 / 开衫铅笔裙 / 宽大T恤居家 / 夏水手服），点一下把 id / 中文名 / tags / fields 全填好，可直接保存或微调（只在新增时出现，不覆盖已有条目）。**③ 批量导入接口** `POST /outfits/import`：一次请求写多套，逐套走 `save_outfit(new=True)`，单套失败不中止整批、返回 `errors` 明细。模板文件随包发布：`presets/outfit_templates_日常六套.json`（同时复制到 `ComfyUI/user/default/`）。**验证**：六套 fields 逐项对照词库 opts **非法项 0**（下拉选出来一定生效）；真实角色（violet_evergarden）批量导入 **6/6 成功**、id 不撞车、总套数 1→7，测完完整还原；`run_all` **失败 3 / 24** = 既有基线；前端冒烟 **481 / 0**。 |
+| **v5.0.8** | **「双女 · 合照自拍」去掉手机**（用户 2026-11-03 截图：画面左下角举着一台手机）。**手机来源有两处**：① `tags.device = "selfie"` —— device 池只有 `selfie`（自带举机）与 `film grain` 两项，写死 selfie 就等于点名要手机；② `scene_nl` 里明写 `the girl on the left holds the phone out toward them`。**改法**：删 `device` 写死值 → 改用 `drop_fields: ["device"]` 整段闭麦（只删 tags 不够，随机还会抽到 selfie）；`ban_tags` 补 `phone`（prop 池里的 1/40 概率）与 `selfie`；`scene_nl` 重写成"贴脸相拥看镜头"、不再提手机。**顺带闭麦 `action` 与 `viewpoint`**：实测这两个字段在这个场景里全是噪声 —— 抽到 `drinking` 会在两人中间多出一杯饮料，抽到 `fisheye` 会把腿拉成竹竿（两张验证图的对比就是这个差别）。`extra` 补 `front view` 把机位钉在正面。**验证**：`build_scenes --check` 通过（271 条 / 档位分布不变）；扫 seed 命中该场景（seed 23）确认正文**零 phone / smartphone / selfie 词**；实出两图（12B + turbo 8 步）：第一版无手机但有鱼眼畸变与饮料杯，闭麦后第二版干净（`output/图片/Anima/V5合照自拍验证/`）。 |
+| **v5.0.7** | **修「双人 + 服装预设」不生效**（用户 2026-11-02 实测：ganyu 与 raiden_shogun 两人都启用了官方服装，出来是随机皮衣黑裙）。**根因**：`_collect_with_feat()` 里那段 `if appearance_follow and int(st.get("_role_count") or 1) < 2:` —— 判断本意是「多人各有各的官方配件，对齐其中一个是错的」，但 **`outfit_for()` 和 `char_feat_for()` 就写在同一个 if 里**，双人时整块不执行：服装预设连读都没读。**修法**（沿用双人外貌的绑定句机制）：新增 `duo_outfit_text()` / `duo_feat_text()` —— 每人一句「谁穿什么 / 谁有什么」（`ganyu wears goat horns and black gloves. raiden shogun wears purple kimono and neck ribbon.`），走 `_duo_outfit` / `_duo_feat` 通道拼进 `tail_extra`，并登记进 `_nl_dynamic` 放行集合（否则 `repair()` 会把整句当超长标签剔掉）。同时**清空共享服装字段**（outfit / top / bottom / cloth_color / cloth_mat / cloth_state_sfw）—— 平铺的 `jeans` 会和整句「谁穿什么」打架，模型通常两件都画。`duo_feat_text` 还必须**排除服装句已写过的标签**：甘雨的服装套里就有 `goat horns`，两处都写会画出两对角。报告口径也改了：双人从「已锁定服装 · 服装字段全部闭麦」改成「已启用服装 · 按人绑定成整句」（双人时并不全闭麦）。⚠️ 单角色路径**一行没动**（`len(triggers) >= 2` 分支之外），`check_v3_near` 60 条特写零影响对拍全等。**验证**：`check_v3_charfeat` 通过；`check_v3_near` 通过（同时把「role_ok 恰好 11 条」更新为 12 条 —— 上一版把「手指抚唇」也标了 role_ok）；实出两图（12B + turbo 8 步 / 800×1424，seed 与用户那张同）：甘雨出羊角 + 手套、雷电将军出**紫色和服 + 红色蝴蝶结 + 星形发饰**，两人各穿各的（`output/图片/Anima/V5双人服装验证/`）。⚠️ 遗留：甘雨的预设 tags 只有 `goat horns / black gloves / bow`，**不含衣服**，所以她的"衣服"仍是随机 —— 这是数据本身如此，不是没生效。 |
+| **v5.0.6** | **修「手指抚唇」特写套用后不是选定人物**（用户 2026-11-02 截图：选了人，出来一张没身份的侧脸）。**根因**：手部组在 `NEAR_DROP_ROLE` 里是 `true` —— 套用时执行 `writeSelected([])` + `force_role=""` + 往锁定表塞 `role`，把已选人物**静默清空**；同时 `NEAR_DROP_SECTIONS["手部"]` 关掉 ②③④⑤ 四段，发型 / 瞳色 / 肤色一个都进不了正文，出来自然是一张"通用脸"。图片元数据可证：`_nearBase.at = sc_near_hand_lip`、`sections` 四段全 0、`force_role` 与 `selected_roles` 皆空。**修法**（用户口径：这条要手也要脸、默认带角色）：① 场景加 `role_ok: true`；`shot_size` 从 `extreme close-up` 放宽到 `close-up`（原景别装不下脸，实测 12B 直接把整张侧脸画了出来）；补 `eye_gaze: looking at viewer`；`extra` 去掉 `teeth`（它在诱导张嘴特写）改 `face visible`；`scene_nl` 重写成"手指抵下唇 + 视线留在镜头 + 手框住下半张脸"。② 前端新增 `NEAR_VISIBLE["手部·有脸"]` 白名单（手部可见字段 ∪ 头发/五官/肤色），`nearSlim()` 的 role_ok 分支从「仅成人向」放宽到**任意部位** —— 命中即 `dropRole: false` 并走有脸白名单。③ 特写页「手部」也显示「🎭 角色来源」栏，否则用户根本不知道这一条带的是谁。⚠️ **只改这一条**，其余手 / 腿 / 脚 / 臀条目仍按原设计清角色（套用后状态条会写明「清空角色并锁住 role」）。**验证**：前端冒烟 **481 / 0**（新增 6 条：role_ok 标记、景别、白名单、nearSlim 分支、手部角色栏、角标从「清角色」改成「角色生效」）；实出两图（12B + turbo lora 8 步 / 800×1424）：海梦金发红眼、卡芙卡紫发紫眼，都是手指抵唇 + 整脸近景，**角色一眼认得出**（`output/图片/Anima/V5特写修复验证/`）。 |
+| **v5.0.5** | **服装预设补交互「✕ 取消启用」**（用户 2026-11-02 截图反馈：「角色服装预设界面只有启用服装没有取消启用，请增加取消启用服装预设交互按钮」）。**根因**：启用用的是 radio，而 **radio 天然只能换、不能空** —— 换一套就把前一套顶掉，只有一套预设时用户根本没有退路（只能删掉这套，或者去手改 JSON）。新增两条退路，都走同一个请求 `POST /outfits/enable` + `id: ""`（后端 `set_outfit_enabled()` 收到空串即停用，**预设本身保留**，随时可再启用）：① 弹窗底部在「当前有启用」时出现 **「✕ 取消启用」**（未启用时不显示 —— 常驻会让人以为背后还有隐藏状态）；② **再点一次已选中的圆点**也能取消（`onclick` 单独兜住，因为 radio 再点一次不会触发 `onchange`，只靠 onchange 永远等不到）。另外状态行补了一句「要恢复随机：点下面的「✕ 取消启用」，或再点一次已选中的圆点」—— 这个入口不提示的话很难被发现。**验证**：前端冒烟 **475 / 0**（新增 8 条：按钮出现/消失、状态文案、圆点 tooltip、后端收到空 id、预设未被删除）；真机 `/outfits/enable` 传空 id 后 `enabled` 变空串、两套预设仍在。 |
+| **v5.0.4** | **角色库作品 IP 收藏：星标 + 置顶**（用户 2026-11-02：「为角色库作品IP增加收藏功能，收藏的作品IP显示星形形状标志并且优先排在前面，目的是方便查看收藏的作品IP角色」）。**数据**：新增 `presets/user_work_favorites.json`（schema `anima-wardrobe-v4/work-favorites@1`，值域是**作品 slug**）—— 这是第三份独立收藏文件，理由与场景收藏同源：角色收藏的值域是角色 tag、场景收藏是 `sc_*`、这里是 `kantai_collection`，混在一个数组里任何一个消费方都会拿到永远命中不了的脏 key。上限 **200**（作品库现在 284 个）。⚠️ slug 正则必须含**冒号** —— 真实库里 `persona_5:_the_phantom_x` 是 284 个作品中唯一带冒号的，正则少写一个字符只有它收藏不进去，肉眼极难发现；`check_v3_workfav.py` ① 段专门钉这条。**接口**：`GET /works/favorites`、`POST /works/favorites/toggle`（body `{work, on}`），挂 v5 / v4 / v3 三前缀。**UI**：作品行尾新增星标 —— 已收藏**常驻 ★**（金色），未收藏只在 hover 时浮出 ☆（284 行不必每行挂图标）；星标点击 `stopPropagation`，只切收藏不切当前 IP；收藏的 IP 整体置顶，组内仍按角色数降序，其余作品原样跟在后面（用户口径：**不折叠**）。收藏 / 取消后**只重填左栏作品列表**（新抽出的 `buildWorkList()`），不重建右侧网格，滚动位置与分页都不丢。**同时撤掉 `target`（保底收录的目标作品）的 ★** —— 用户口径「星形只归收藏」，两个星同屏会分不清哪个是自己收藏的；数据字段保留、CSS 留着，恢复只需前端加一行 class。**验证**：新增 `tests/check_v3_workfav.py`（21 项：真实库 slug 合法性 / 切换幂等 / 非法值拒绝且不落盘 / 上限 / 三份收藏互不污染 / 脏数据容错），已接入 `run_all`；前端冒烟 **467 / 0**（新增 8 条：星标控件存在、空心 ☆ → 实心 ★、收藏置顶、点星不切 IP、取消后还原）。 |
+| **v5.0.3** | **两条 SFW 场景搭配：樱花道·回眸微笑 / 白色婚纱·捧花等待**（用户 2026-11-02 两条文案）。**① `sc_sakura_street_lookback`（L0，竖屏）**：`place=street` + `weather=cherry blossoms` + `shot_size=full body` + `pose_base=standing` + `action=looking back` + `eye_gaze=looking back` + `emotion=smile` + `viewpoint=from behind` + `light_fx=soft lighting`；「略微弯腰 / 一点透视 / 两侧樱花树 / 花瓣飘落 / 自然光」词库没有对应选项 → 全走 `extra`（`leaning forward slightly, one-point perspective, vanishing point, road stretching into distance, cherry blossom trees on both sides, falling petals, petal storm, natural daylight`）；`drop_fields=['arms_hands']` 把**手部交给变体池**，3 条变体只改 `extra` + `nl_extra`（双手背后·回眸微笑 / 双手背后·侧后机位 / 双手背后·微微抬头），主句不动。**② `sc_wedding_bouquet_wait`（L0，竖屏）**：`outfit=wedding dress` + `shot_size=full body` + `pose_base=standing` + `emotion=smile` + `eye_gaze=looking away` + `light_fx=soft lighting`；捧花不在 `arms_hands` 的 20 个选项里 → `extra` 写 `holding bouquet, flower bouquet, bridal bouquet`；`drop_fields=['top','bottom','socks','accessory','arms_hands']` 防「婚纱 + 短裤 + 项链」叠穿（沿用 `sc_under_shower` 的做法）；**地点按用户口径不锁**（保持随机）；3 条变体 = 双手捧花于胸前 / 单手垂花 / 低头看花。⚠️ **主句不得写死手部或持花方式**：第一稿主句写了 `with her hands behind her back`、`in her arms`，与「单手撩发」「单手垂花」变体拼在一起自相矛盾（实测同现），改成手部只由变体表达。**数据**：场景 269 → 271（sfw 98 → 100，L0 125 → 127）；`anima_v4_scene_aspects.json` 重跑，竖 116 → 118（两条都判 portrait）。**验证**：`build_scenes --check` 通过（271 条 / L0:127 L1:58 L2:25 L3:36 L4:25）；引擎层对拍 6 个变体（`variant_pick=0.0/0.5/0.99`）字段与正文拼接全部正确、服装字段零泄漏；`check_v3_scenes` 变体计数同步 56 → 62（追加型 22 → 28）。**真机验证**：`/roll` 400 抽（sfw + `scene_pick` + `role_pick`，单线程）零错误，樱花道命中 1 次（seed 255）、婚纱 7 次（seed 57 / 96 / 219 / 265 / 318 / 367 …）；拿抽到的正文直接喂 12B + turbo 8 步实出两图（`output/图片/Anima/V5场景验证/`）—— 樱花道 9 项要素全中（全身 / 双手背后 / 回眸 / 两侧樱花树 / 花瓣飘落 / 街道一点透视 / 自然光），婚纱 6 项中 5（地点随机抽到暗背景，这是「不锁地点」的预期代价）。**顺手修掉一个真 bug**：`/roll` 在「勾随机场景 + 允许自动抽角色 + 抽到双人」时稳定 500 —— `state._nl_dynamic`（多人外貌绑定句）是 `set`，`web.json_response` 序列化时抛 `TypeError: Object of type set is not JSON serializable`，而 aiohttp 的 traceback 不进 ComfyUI 日志文件，外部只能看到「500 Server got itself in trouble」。修法：新增 `_jsonable()` 递归把 set/tuple 转 list，`tags` 与 `state` 出门前各过一遍；同时给 `R.draw` 包一层 try/except，异常写 `_roll_error.log` 并回 `{error, traceback}`，前端不再只拿到白屏 500。⚠️ 这个坑从 v5.0.1 引入 `scene_pick` 就潜伏着（单人场景不产生 `_nl_dynamic` 所以无感），与本版两条单人场景无关。 |
+| **v5.0.2** | **角色服装预设：给角色锁一套官方服装**（用户 2026-11-02：「角色编辑界面增加服装预设，有几套预设几套；启用后优先于随机权重，目的是锁定人物服装」）。**数据**：新增 `presets/character_outfits.json`（用户数据，不是构建产物 —— `build_characters` 重跑不会覆盖），结构 `{role_tag: {enabled, list:[{id, zh, level, tags, fields, drop, verified, note}]}}`。**引擎**：`outfit_for()` 返回 `(extras, drops, sets)`，与 `char_feat_for()` **同一个三元组**，在 `_collect_with_feat()` 里合并（outfit 覆盖 char_feat）—— 复用既有的「extra 尾部通道」，**不动字段抽取循环**。启用后 13 个服装字段全部闭麦，只出这套标签；未启用保持随机（零漂移）。⚠️ **服装 tag 基本都是词库外的**（实测 `white tank top` / `plugsuit` / `top hat` / `blue jacket` 都不在 `pools.json` 的选项池里，outfit 只有 70 项、accessory 只有 13 项）—— 所以走 extra 而不是塞进池子，否则会污染 2000+ 角色的随机抽取。**UI**：角色卡片右下角新增「👗」按钮（与编辑按钮并排），弹出服装弹窗：单选启用 / 增 / 删 / 改 + 「已实测」标记。**路由**：`GET /outfits`、`POST /outfits/{save,delete,enable}`（写操作后必 `clear_cache()`）。**实测**（29B / turbo 1.2 / 24 步 / 3 种子，手写正文不走抽卡）：蒂法白背心黑裙、明日香驾驶服、明日香校服、芙宁娜枫丹礼服 **4/4 一眼认得出**（图在 `output/图片/Anima/V5服装预设实测/`）。**验证**：新增 `check_v3_outfits.py`（17 项：数据 / 三元组 / 锁定 / 零影响 / 闸门）已接入 `run_all`；`check_v3_roles` / `check_v3_charfeat` 通过；前端冒烟 455/0。 |
+| **v5.0.1** | **四项功能：同类型权重 3 互斥 / 场景画幅标注 / 画幅筛选 / 场景抽取改成明确开关**（用户 2026-11-01 四条口径）。**① 同类型互斥只能有一个必现**：同一字段两个选项都设 3.0（必出）时，前端点第二个 3 会**立刻**把前一个降为 1.0 并在弹窗里说明；后端 `draw()` 里 `enforce_option_mutex()` 再兜一层（每字段只留字典里最后一个 3.0，其余降到 1.0，报告可见）—— 外部脚本拼的 weights_json、旧预设、手改 JSON 三条绕过前端的路都堵上。⚠️ 只处理**同字段**互斥；跨字段（如「全裸 × 整套服装」）仍交给 `apply_mutex` 的 keep 优先级裁决，不自动降权。**② 场景推荐画幅**：269 条逐条标 `portrait / landscape / both`，新增旁挂映射 `presets/anima_v4_scene_aspects.json`（生成器 `tools/build_scene_aspects.py`）—— **不写进 scenes.json**，因为那是 build_scenes 的产物，重跑会整份覆盖。判定口径：场景自带 `comp` 优先 → 特写/上半身取景判「通用」→ 多人 / wide shot / 躺卧贴地判横 → 其余（人物题材默认）判竖。产出 **竖 116 / 横 74 / 通用 79**；卡片标题行显示「竖 / 横 / 通」徽标（折叠也看得见）。**③ 画幅筛选**：场景页搜索栏后加三段按钮「全部 / 竖屏·通用 / 横屏·通用」（竖屏·通用 = portrait + both，横屏·通用 = landscape + both），与搜索 / 收藏 / 档位分组 AND 叠加，「清空筛选」一并复位；只在场景页出现（特写页几乎全是「通」）。**④ 取消 60% 场景概率，改成明确开关**：`draw(scene_pick=...)` 取代 `SCENE_APPEAR_P` 抽签 —— 不勾 = **一条场景都不出**（含 SFW 档），勾上 = **必出**且从所选档位锁档抽一条（`scene_level_layered` 兜底）。`SCENE_APPEAR_P` / `SCENE_TARGET_APPEAR` / `SCENE_ALWAYS` 三个常量**全部废弃**（留在原处只为回滚，代码不再读取）。节点新增控件 `scene_pick`（BOOLEAN，默认 False，**追加在末尾** ⇒ 老工作流无需迁移），界面入口只有场景页顶部那一个复选框「🎬 随机抽取场景搭配（按当前 NSFW 档位）」。⚠️ 「点名了姿势/体位 3.0」时自动场景仍然让路（v4.2.1 的保护保留），报告里会写明原因。**验证**：`check_v3_scenelevel` ⑦ 段按新口径重写（不勾 0 条 / 勾上 100% 且锁档，**43 项全绿**）；`check_v3_near` 通过（60 条特写 · 零影响对拍全等）；`check_v3_scenes` 失败 3 项 = 既有基线；前端冒烟 **455 / 0**（新增画幅徽标、三段筛选、随机场景复选框、互斥降级共 11 条断言）。 |
+| **v5.0.0** | **插件改名 Comfyui-Anima-Wardrobe-V6：对外身份全改 V5，旧名全部保留可用**（用户 2026-11-01：「更新插件名字为 Comfyui-Anima-Wardrobe-V6」）。**改法**：① 目录 `Comfyui-Anima-Wardrobe-V4` → `Comfyui-Anima-Wardrobe-V6`，`__version__` `4.5.46` → `5.0.0`；② **节点类名**新增 `AnimaV5*` 为主名，`AnimaV4*` / `AnimaV3*` 仍留在 `NODE_CLASS_MAPPINGS` 里作别名 —— 工作流 JSON 存的就是节点类型名，删别名会让 300+ 张旧工作流全部报「节点缺失」；三种类名都配了显示名（不配的话旧节点标题会退回英文类名）；③ **节点分类** `SECTION_NAME` `AnimaWardrobeV3` → `AnimaWardrobeV5`（分类不存盘，旧工作流不受影响）；④ **HTTP 路由**前缀升 `/anima-wardrobe-v5/`，`_PREFIXES` 一次挂 **v5 + v4 + v3** 三份 —— 浏览器缓存的旧 JS、用户自己的外部脚本都不会 404；⑤ **前端面板** `NODE_TYPES` 改成集合，V5 / V4 / V3 三种节点都挂「打开随机面板」按钮 （只认主名的话，打开任何旧工作流节点上都没有按钮）；`NS` 常量 → `anima-wardrobe-v5`；⑥ PNG 元数据 `plugin` 字段、`contract_payload().plugin`、`locales/zh|en` 节点显示名、`tools/make_workflows.py` 的 `cnr_id` 全部改 V5；旧工作流的夹具 `tests/fixtures/anima_v4_workflow.json` **故意原样保留** V4 节点类型，用来证明兼容性。⚠️ **改动目录名后必须重启 ComfyUI**（模块已加载在内存里，改名不会热加载）。⚠️ 节点菜单里会出现 V5 / V4 / V3 三套同名节点，这是兼容的代价 —— 新工作流请用 V5，别为了菜单干净去删别名。**验证**：`run_all` 失败 3 = 既有基线（词库零漂移 / 场景触手·余韵抽到 hetero / charhair 11 幽灵角色）；前端冒烟新增 2 条断言（V5 与 V3 节点类型都能挂上面板，V4 由原有那条覆盖），`/health` 回 `5.0.0`，v5 / v4 / v3 三个前缀各自返回同一份数据。 |
+| **v4.5.46** | **P5X 正式并入内置角色库 + 角色 tag 改名兼容表**（用户 2026-10-31：「P5X 正式并入内置库」）。**背景**：内置库是联网从 safebooru + 造型台池子构建的，覆盖不到 2024 年后的新游；P5X 之前只有 19 条手加的「自定义角色」，而且其中 17 条 trigger 把姓名写成西式顺序（`motoha_arai` ← danbooru 是 `arai motoha`），模型认不出 → 出无关路人（同 seed 对照：`motoha arai` 出蓝发路人 / `arai motoha` 出有角色感的设计）。**改法**：① 新增 `tools/manual_characters.json`（手工补录表，含作品中文名「女神异闻录：夜幕魅影」），`build_characters.py` 的 `render()` 每次合并 —— 重跑构建不会丢；② 19 条写进 `presets/anima_v4_characters.json`（tag 用 danbooru 写法：`arai_motoha` / `yui_(p5x)` / `natsukawa_mio` …，作品行 count=19、zh 已填）；③ 从 `user_characters.json` 的 custom 里摘掉（避免同名两条），custom 31 → 12；④ 新增 `presets/char_aliases.json`（旧 tag → 新 tag）：用户已存的工作流里是 `user_motoha_arai`，`expand_roles()` 先查这张表，否则那些工作流会静默退化成一条垃圾 tag。⚠️ 别名不能塞 `user_characters.json._meta` —— 那份覆盖层读写会被 `_norm_overlay` / `_save_overlay` 重建成只剩 edits+custom，`_meta` 下一次保存就没了（实测踩到）。**验证**：`check_v3_chars` 全绿（角色 2390 / 作品 284，P5X 19 条 work_id 全部命中、count 一致）；新 tag 与旧 tag 走同一 seed 产出**逐字相同**的正文（`arai motoha, short hair, blonde hair, … blue eyes`）；`/anima-wardrobe-v4/characters` 冒烟返回 19 条 + 中文作品名；真机 20 张验证图归档在 `output/图片/V4角色库角色验证/<IP>/<中文名>_20261031.png`；`run_all` 失败 3 = 既有基线。 |
+| **v4.5.45** | **新增场景「悬吊 · 大字形插入」**（`sc_msb_suspension_dildo`，nsfw 组，L4，场景 268 → **269**）。用户 2026-10-31：人物被悬吊呈大字形、随机丝袜、随机胸部道具、生殖器被插入透明假阳具。**定稿**：`count_lock=1girl, solo`、`viewpoint=from below`（正面略仰）、`shot_size=full body`、`comp=landscape`、`place=ruins`、`n_theme=dildo`、`n_exposure=pussy`、`n_orgasm=orgasm, trembling`、`mouth=open mouth`；`extra` 写 `suspension, suspended in the air, spread eagle, tied up, rope bondage, bound arms, bound legs, transparent dildo, dildo in pussy, mounted on a stand, clothes on the floor`；`scene_nl` 写「四肢被绳拉向四角、身体成 X 形、脚不落地、透明假阳具立在杆上顶进去、正面略仰全身入画」。⚠️ **插入动作不能放 `n_act`**：`penetration` 不在 `SOLO_OK_PARTNER_OPTS`，solo 下会被人数相容整段剔掉（报告里那句「剔除 N 项需要伴侣的选项」），所以走 `extra`。丝袜 6 款 `random_fields` + 胸部道具 4 选 1 `random_variants`（与「双女 · 穿戴式后入」同一套池，变体计数 34/18 → **34/22**）。**真机 2/2（横屏 1424×800 / 24 步）**：四肢被绳拉开成 X、悬空脚不落地、透明假阳具立杆顶入、丝袜与胸部道具各就位、解剖清晰。`run_all` 失败 3 = 既有基线。 |
+| **v4.5.44** | **「RBQ · 壁尻共用」重做：绳缚悬吊 + 前后夹击 + 横构图**（用户 2026-10-31，附 蝴蝶忍-257 实拍：巷子里两人叠在一起、两根无头阴茎从画外伸进来，没有隔断也没有关系）。**试错过程**：① 旧版 `glory hole` + `through wall` + `from behind` + `no_role` → 根本没有墙；② `wooden wall` / `hole in a wooden wall` → 画成破木栅栏、洞口消失、还漏出角色默认服饰（红领巾/背心）；③ `stuck in a wooden board` + `wooden plank with a hole` + `stockade` → 3/3 能画出「立板 + 洞 + 身体穿过」，但 1/3 会退化成「板子像盾牌挡在身前」；④ **最终改悬吊**（用户 2026-10-31 03:50 决定）：结构服从度最高，2/2 稳定。**最终定义**：`n_theme=shibari`、`n_state=completely nude`、`viewpoint=from side`、`shot_size=full body`、`comp=landscape`、`place=ruins`、`n_orgasm=mind break`、`n_cum=bukkake`、`mouth=open mouth`；`extra` 写`suspension, suspended in the air, tied up, rope bondage, bound arms, legs spread, blowjob, fellatio, sex from behind, anal, two men, one in front and one behind, clothes on the floor`；`scene_nl` 写清「绳绕胸与大腿把整个人吊起、双臂绑在头顶、双腿被拉开、脚不落地、绳子承重 / 面前一人按头、身后一人后入 / 侧视机位两人与全身都在框内 / 地上堆着她脱下的衣服」；动作全部走 `extra`（多人模式下 `n_act`/`n_pos` 会被引擎清空 —— 这是旧版「设了体位却没动作」的真因）；闭麦 22 个字段（衣物 / 鞋袜 / 动作 / 手机等）。**真机**：横屏 1424×800 / 24 步，悬吊版 2/2 全部成立 —— 绳缚悬空、双腿被绑开、前后各一人、地上散落衣物、解剖清晰；`run_all` 22 项失败 3 = 既有基线。 |
+| **v4.5.43** | **穿戴式只在双女时抽取 + 「分屏对照」重做成双女穿戴式场景**（用户 2026-10-31 连续五轮口径）。**① 引擎规则**：`strap-on` / `futanari` 需要「一名女性佩戴 + 另一名承受」，以前是反的 —— 随机抽到后由 `YURI_TOY_TAGS` 把人数**改成** `2girls, yuri`，于是异性场景突然变双女、solo 场景更荒谬。现在三处同改：draw 的 `n_theme` 候选池（人数不是双女就剔掉）、`level_floor_candidates` 的保底锚点、`apply_count_toy_rule` 的兜底清空（单人/群交）。⚠️ 用户**显式点名**（权重 3.0）时让路（人数优先、主题保留并写进报告）；`sex toys` / `dildo` 不受影响（自慰/玩具展示场景本来就是 solo）。**② 场景** `sc_ccc_ntr_split`（id 不变，收藏不受影响）：名字改「双女 · 穿戴式后入」。原「左右分屏」实测两轮全部崩：`split screen` + 两人触发同一个她画两遍、`video call` / `phone screen` 把整张画布变成手机通话 UI。用户最终口径：不分屏、无手机、只有一名女性佩戴、两人穿丝袜、胸部道具随机。落法：`n_theme=strap-on` + `n_state=topless` + `pose_base=all fours`；动作写进 `extra`（双女下 `n_act`/`n_pos` 会被「多人模式」清空 —— 这是分屏版第一轮完全没动作的真因）；丝袜 `random_fields`（6 款 thighhighs 系，不含 pantyhose —— 连裤袜 + 赤足会被 sanitize 改成高跟）；胸部道具 `random_variants` 4 选 1（乳夹垂链 / 乳环 / 胸绳 / 不戴）；句子写清「双手撑起上半身、乳房外露、只有身后那名佩戴、后方女生脸出画」；闭麦 22 个字段（衣物 / 鞋袜 / 手机 / 分屏 UI 相关）。**验证**：`check_v3_link` 新增 7 条（三种人数下一场都抽不到、双女仍抽得到、两个 solo 场景不被误伤、场景写死的不被清）；真机 4+4+4+3+3 张逐轮收敛 —— 手机 UI 消失、动作出现、只有一人佩戴、丝袜与胸部道具各自 30 抽分布均匀；`run_all` 失败 3 = 既有基线。 |
+| **v4.5.42** | **「舔阴特写」改中景 + 双女口吻 + 闭麦崩坏字段**（用户 2026-10-31，附 蝴蝶忍-235 实拍：两个头错缠、身体结构读不出来）。**诊断**：① `count_lock: 2girls, yuri` 却配句子 `his head / his tongue`（男性代词）→ 全女构图里塞男人；② `close-up` + 「only her hips and his mouth are in frame」→ 两个人挤特写必然头身错位；③ `action`/`pose_risque`/`dof`/`texture_fx`/`n_theme`/`n_shoes_keep` 没闭麦 → 躺姿抽出 `spinning`/`running`/`focus on face`/`strap-on`/`pixel art`/`ankle boots`；④ `cloth_state_sfw` 漏词（`off shoulder`/`unbuttoned collar`）与 `socks`（`black bodystocking`）在全裸场景里画出衣服。**改法**：`shot_size` `close-up` → **`cowboy shot`**（膝上，两人都在画框里）；`scene_nl` 重写成双女 + 谁对谁做什么（`one girl lies on her back … the other girl kneels between her thighs … keeps licking her … both bodies fill the frame from head to knee`，零逗号零器材名）；锁 `n_exposure=pussy`、`shoes=bare feet`；闭麦 `pose_base/accessory/prop/figure/weather/action/pose_risque/dof/texture_fx/n_theme/n_shoes_keep/light_fx/device/comp/cloth_state_sfw/cloth_color/cloth_mat/top/bottom/arms_hands/socks/n_body`。⚠️ 反转了 v3.38.x 的「特写必须 close-up」判断（当时怕中景看不清舌与生殖器，但双人代价更大），测试同步改写。**真机 4 张**（蝴蝶忍 + 甘露寺蜜璃 / 24 步）：4/4 两人头身分明、无错缠、无一帧衣物/鞋子/穿戴具，舌在股间的接触点清楚。近距断言 40 抽零崩坏词；`run_all` 失败 3 = 既有基线。 |
+| **v4.5.41** | **场景搭配页改版：3 列网格 + 收藏默认收起 + 说明折叠**（用户 2026-10-31：简化界面、方便浏览；收藏只在交互后展开）。① 卡片排进 `.av3-scenegrid`（`repeat(auto-fit,minmax(280px,1fr))`）—— 1100px 三列、700px 两列、更窄一列；**用 auto-fit 而不是 `@media`**：面板宽度由 litegraph 决定，媒体查询量的是浏览器窗口，窄面板会硬排 3 列。② 展开的那张 `grid-column:1/-1` 横跨整行（字段列表与预览框在 350px 里没法看）；③ 「🎲 套用并预演」标 `.av3-act2`，折叠时 CSS 隐藏，展开才出现 —— 3 列里塞不下三个按钮；④ **收藏区默认只留一行标题**，收起时收藏卡根本不渲染（置顶区本来就是「收藏不重复出现」的唯一出口）；点标题才展开，点「⭐ 只看收藏」强制展开，刚点 ★ 收藏的那条自动展开（否则卡片会凭空消失）；状态存 `_ui.sceneFavOpen` 跨会话；⑤ 四行用法说明收进「▸ 用法说明」按钮（`_ui.sceneTipOpen`）。首屏从 7 层压到 4 层左右。冒烟 429 → **437 全绿**（新增收藏展开/收起、网格归属、act2、说明折叠 8 条）。 |
+| **v4.5.40** | **修「场景搭配搜索栏打不了中文」**（用户 2026-10-31：打字时自动填成字母）。**根因不是按键被拦，是输入框节点被重建**：`q.oninput` 每次都走 `renderScenes()`，而它第一行就是 `left.innerHTML = ""` —— 整列连搜索框一起重画，输入法的拼音还在组合串里没上屏，节点就没了 → 浏览器把原始拼音（`JiaoShi` 这种）提交成明文。对照：角色库搜索走的是 `renderGrid()`（只重画网格），所以那里从来没这个毛病。**修法**：`compositionstart` → `compositionend` 之间**一次重绘都不做**（同时认 `input.isComposing`），上屏后再按最终中文过滤；监听用 `addEventListener` 而不是 `oncompositionstart` 属性 —— jsdom 没实现这两个 IDL 属性，赋值等于没挂。场景页与特写页共用 `sceneSearchBar()`，两页一起修好。新增 4 条冒烟断言（组合中不重绘 / 组合中不过滤 / 上屏后按中文命中 / 上屏后值不是拼音），冒烟 425 → **429 全绿**。 |
+| **v4.5.39** | **屏蔽池库里「会画出硬件相机」的词条**（用户 2026-10-31：避免画面中抽象相机）。删 4 条：`prop` 的 `camera`（凭空一台相机，最典型的抽象相机来源）、`device` 的 `polaroid frame`（拍立得白框）/ `security camera footage`（监控 REC UI + 机身）/ `webcam footage`（摄像头画框）。**保留** `selfie`（只是「手臂伸出」的构图角度、不画机身，且 `sc_duo_selfie` 锁了它）与 `film grain`（胶片颗粒）。走的是零漂移正路：改源 HTML（`S:/ComfyUI/提示词/ANIMA提示词生成器.html`）→ `export_v3_pools.mjs` → `classify_v3_levels.py` → `check_v3_pools.EXPECT` **1138 → 1134**（选项数）→ `dump_ui_fixtures` → `run_all`。面板影响：镜头段「设备质感」5 项 → 2 项（手机自拍 / 胶片感）、场景段「环境元素」去掉「相机」。新增 2 条检查（池库零相机词条 / 40 抽五档轮换零 `polaroid`·`footage`·`webcam`·`camera`）；真机 3 张随机抽查无相机/手机/监控 UI。`run_all` 22 项失败 3 = 既有基线。 |
+| **v4.5.38** | **「种付位 · 压制」改成真第一人称（POV）**（用户 2026-10-31，附 蝴蝶忍-212 那张）。**现象**：男方整条上身连同脸都在画框上方、她的脸反倒倒扣在最下方 —— 这是「从她头顶往后 180 度」的机位，不是 POV。**根因三条**：① extra 写了 `boy on top` + 人数锁 `1boy`，模型必须把男方画成主体，而第一人称拍不到自己的脸 → 只能后退成第三人称；② 景别 `close-up` 装不下「脸 + 折叠腿 + 按压的手」；③ 正文主语是 `he presses her shoulders`，全篇没有一处告诉模型镜头在哪。**改法**：`viewpoint` 保持 `pov, sexual intercourse`，`shot_size` **`close-up` → `cowboy shot`**；`extra` 去掉 `boy on top` / `my hands` / `hands on her body` 等自由短语，换成 `from above` + `pov hands` + `his forearms reach into the view` + `his face out of frame` + `knees beside her head`；正文改成 `seen from his eyes as he leans over her … her head lies far away at the end of the mattress … only his hands and forearms reach into the view`（句内零逗号）；**压制落点做成 5 选 1 的变体池**（用户追加「几种压制动作可以随机抽取」）：按膝 / 按小腿 / 一手按膝一手压腹 / 按肩 / 按脚踝，每条自带 `extra` + `nl_extra`；闭麦 `action`(walking) `device`(selfie/webcam) `dof` `comp` `texture_fx`(pixel art/monochrome) `pose_risque` `arms_hands` `n_theme` `n_body` `n_fabric` `n_shoes_keep`；丝袜走 `random_fields`（5 款，**不含 pantyhose** —— 连裤袜 + 赤足会被 sanitize 改成高跟）。**真机 18 张（24 步 / 12B）**：第一批 5/6、第二批（掐胯变体）5/6 —— 失败的正好是「掐住腰胯」那条（拽胯会把机位带到她身后 → 退回第三人称），已换成「按住肩膀」，第三批 **6/6 全 POV**：男方只有双手与前臂、她的脸恒在画面上方朝镜头、折叠腿在两侧。新增 11 条检查（含 30 抽 5 种压制动作全覆盖）；`run_all` 22 项失败 3 = **既有基线三项**（词库零漂移 / 场景触手·余韵抽到 hetero / charhair 11 个幽灵角色），与本次改动无关。 |
+| **v4.5.37** | **「第一人称 · 俯视自身」→「第三人称 · 坐床沿俯视」**（用户 2026-10-31：场景改为第三人称摄影）。id 不变（`sc_ccc_pov_self_body`，收藏/日志不受影响）。① `viewpoint` `first-person view, pov` → **`from above`**（斜上方俯拍）；② `shot_size` 恢复 **`cowboy shot`**（第三人称要含头，不再需要「头出画」）；③ **撤掉 `no_role`** —— 第三人称画框里本来就该有人，角色与面部标签恢复随机；④ 画框去掉第一人称措辞（`head out of frame` / `own breasts in the foreground`），改为 `sitting on the edge of a bed, looking down at her own lap, breasts, lap, thighs, floor below`；⑤ 正文改为第三人称叙述 `seen from above she sits on the edge of a bed and looks down at her own lap …`；⑥ 保留「低头看腿」的动作与「手搭大腿」的两条变体、丝袜 6 款池。顺带：删掉与 `from above` 重复的 `viewed from above`，避免标签数冲到 31–34 触发重试（现 24–29）。 |
+| **v4.5.36** | **「第一人称 · 俯视自身」椅子 → 床沿**（用户 2026-10-30：不想用椅子）。`extra` 与正文里的 `sitting on a chair` → `sitting on the edge of a bed`，其余构图不动（前景胸 / 中景丝袜大腿 / 远景地板）。真机 12 张（选角色 + 负面词 `face, eyes, nose, mouth`）：人体结构稳定、床沿与地板层次清楚、脸基本不入画（多数只到下巴）。新增 1 条检查（extra/正文零 chair）。 |
+| **v4.5.35** | **「第一人称 · 俯视自身」真机画面崩坏 → 定位并修正**（用户 2026-10-30 第十六轮）。崩坏形态：躯干融化、手臂变两只浮手、肩颈消失、双腿错位。**根因三条**：① **不选角色时模型没有人体先验** —— 对照 24 张：有角色（yae_miko）画面干净、无角色躯干塌；② **`faceless female`** 在 Danbooru 里是「不露脸的女性」，模型常直接画成**无头**，颈肩失去锚点 → 躯干塌（已去掉）；③ **`cowboy shot` 与 `head out of frame` 自相矛盾**（前者定义是「膝上含头」）→ 已闭麦 `shot_size`。修正后最佳组合（真机 24 张）：**选角色 + 画框 head out of frame + 负面词加 `face, eyes, nose, mouth`** → 画面干净且多数无脸。⚠️ 推翻了 v4.5.34 的「不选角色」建议：那条只解决脸，代价是画面崩。 |
+| **v4.5.34** | **`no_role` 场景被显式选角色时，报告给出明确警告**（用户 2026-10-30 拍板选 A：这个场景不选角色）。引擎**不阻止**显式选择（用户可能就要这个人），但会在报告里写清楚：手填 → 「该场景声明『画框里没有脸』，但手填了角色 —— 角色名会把镜头拉回脸部，建议清空『指定角色』」；角色库已选 → 同样的警告并附真机对照结论（不选角色 24/24 无脸，选了多数带脸）。场景 `desc` 也直接写明「用这个场景时不要选角色」。新增 3 条检查。**⚠️ 勘误**：v4.5.30–32 那段「不选角色 → 24/24 零人脸」的对照**取样有误** —— 当时用的基准图 `%_00029_.png` 节点里自带 `selected_roles = yae_miko`，所谓「不选角色」那组其实也带了角色（实际对比的是八重神子 vs 蝴蝶忍）。v4.5.34 已用「清空 selected_roles」的方式重测：**真·无角色 24/24 零人脸**（正文里 0 张含角色名），且坐姿三层构图（前景胸 / 中景丝袜大腿 / 远景地板）达成；带角色时仍会画脸。结论不变，证据已换。 |
+| **v4.5.33** | **「第一人称 · 俯视自身」改为坐姿低头看大腿（三层构图）**（用户 2026-10-30 第十五轮）。构图：**前景自己的胸 → 中景穿丝袜的大腿 → 远景地板**，坐椅子，手只搭在大腿上（不自抚），脸不入画。① `pose_base` 从随机池收回、写死 `sitting`；`shot_size` 用 `cowboy shot`（要容得下三层）；② 画框：`faceless female, head out of frame, looking down at own lap, own breasts in the foreground, lap, thighs, floor below, foreshortening`；③ 正文：`first person view from her own eyes as she sits on a chair and looks down … her own breasts fill the foreground … her thighs in stockings lie across the middle … the floor shows far below past her knees`；④ 手部池 8 → 2（双手 / 单手搭大腿），自抚类全撤；丝袜走 6 款候选池（长筒 / 连裤 / 网眼 / 蕾丝 / 吊带）；⑤ **补闭麦 `n_body` / `bottom` / `n_shoes_keep`** —— 不闭会混入 `anus` / `sarong` / `thigh boots`（坐着低头看腿时全是灾难）。真机 24 张：三层构图达成，约 20/24 无脸；**显式选角色时仍会带回脸**（见 v4.5.30–32 的对照结论）。 |
+| **v4.5.30–v4.5.32** | **「第一人称 · 俯视自身」修正：真机出成第三人称俯拍 + 完整人脸**（用户 2026-10-30 第十四轮）。① `viewpoint`：`pov crotch`（Danbooru 里偏「镜头贴近胯部」）→ `first-person view, pov`；② 正文改为 `first person view from her own eyes looking down her bare body … her head and face stay outside the top edge of the frame`；③ 画框补 `faceless female` + `head out of frame` + `face not visible` + `chin out of frame`；④ **决定性发现（对照实验各 24 张）**：场景本来就有 `no_role: true`，引擎默认不塞角色 —— **不选角色时 24/24 零人脸**；面板里**显式选角色**会覆盖 `no_role`，角色名一进 prompt 就把镜头拉回脸（强制蝴蝶忍时多数带脸）。所以「脸」不是提示词长度问题：Anima 的 tokenizer 是 `max_length=99999999`（`comfy/text_encoders/anima.py`），**不截断**；实测该场景正文 711 字符 / 164 个 Qwen 词元；插件的 `tag_cap` 只削标签字段（`_scene_nl` 以 `_` 开头，永不参与削），当前 27–29 个也没触发。⑤ 景别按特写搭配的「焦点」写法改成 `extreme close-up` + `lower body` / `midriff`（只写 head out of frame 压不住脸）。 |
+| **v4.5.27–v4.5.29** | **单个遥控器 + 遥控器改到袜口内侧 + 腿环固定丝袜与遥控器 + 允许吊带袜**（用户 2026-10-30 第十一～十三轮，真机 3 轮 72 张）。① **双遥控器的根因**：`extra` 里有 `pink switch` 标签、自然语言又描述一次「长方形无线遥控器」——**同一物件两处描述，模型就画两个**。删掉 extra 里的开关标签，只留自然语言一个描述源 → 真机 24 张**全部单个遥控器**。② **位置改到袜口内侧**：`tucked inside the top of her thighhighs ... so the stocking covers its upper half and only the lower half of the remote shows below the band`，再加 `a thin strap is buckled over the stocking to pin the stocking and the remote in place`（腿环压住丝袜+遥控器）。③ **袜口必须在裙摆下方**：补 `the top of her thighhighs sits below the hem of her skirt`，否则袜口会被画到裙子里、遥控器无处可露。④ **丝袜池放开**：加回 4 款吊带袜（`black/white/lace-trimmed/fishnet thighhighs, garter straps`）—— 之前排除是因为吊带竖线会和粉色线混淆，线取消后限制解除，共 12 款。⑤ **`blush` 的漏点**：除 `emotion`/`mouth` 外，`makeup` 字段里也有 `blush`（`blush, half-closed eyes, eyeliner`）—— 补进 `drop_fields`。⚠️ 遗留：真机里遥控器仍主要画在**丝袜表面**（腿环压着它），而不是「被丝袜盖住上半截」——不透明丝袜本身与「看得见下半截」冲突。 |
+| **v4.5.26** | **开关改成「长方形无线遥控器」+ 裙摆滑落遮一半的叙事**（用户 2026-10-30 第十轮）。用户要求：正文要能看出是**无线遥控器开关**（不是抽象色块）、裙子遮住它一半、表达「不小心从裙底露出开关」。自然语言改为（结尾两句）：`a small rectangular pink wireless remote with a single button is strapped flat to her outer thigh. the hem of her skirt has slipped down over its upper half so only the lower half shows by accident.` —— `rectangular` + `single button` 给形状识别度，`slipped down over its upper half` 给「遮一半」，`shows by accident` 给「不小心露出」。真机 24 张：**形状识别 24/24**（长方形 + 按钮清晰），「遮一半」约 1/4 真正压住上沿、其余是裙摆边缘贴着开关上沿（读作「刚要从裙下露出来」）。⚠️ 测试里的「不许出现 wire」踩了子串坑 —— `wireless` 含 `wire`，必须用词边界 `\bwire\b`。 |
+| **v4.5.19–v4.5.25** | **「丝袜里的跳蛋开关」线的七轮迭代 → 最终取消线 + 表情随机**（用户 2026-10-30 第五～九轮，全部在真机 ComfyUI 上逐轮出图验收，共 150+ 张）。**结论：细线的长度无法用正向提示词约束。** 依次试过 ①「没入裙摆」→ 6/18 拖到地面绕圈、1/18 在长椅上多出一个手持遥控器；②「止于袜口」→ 方向反了（袜口在开关下方，线等于往下垂）；③「往上走 / 从开关顶部出线 / 上端被裙摆压住」→ 最好的也只有约 2/3 合格，其余甩出大弧或整根消失；④「创可贴压线」→ 线照样飞，还多出「创可贴被贴三四个」和「开关跑到手里」两个新毛病。**用户拍板：干脆不要线。** 最终形态：`thigh strap` + `pink switch`，**裙子盖住开关上半部**（`the hem of her skirt covers the upper half of it`），不写线、不贴创可贴。**表情改为 `mood` 池二选一随机**：`隐忍`（`expressionless, clenched teeth`）/ `快要高潮`（`torogao, parted lips, heavy breathing`），各带一句 `nl_extra` 追加在正文末尾；**取消脸与耳朵发红**（删 `embarrassed, blush` 与 `both ears burn deep red`，`emotion` / `mouth` 一并闭麦）。另修：`legs together` 治「三条腿」（侧身靠墙 + 裙摆叠加时远侧腿被画重）；`holding own skirt` 换成 `hand on own knee / hand on own hip / hand on wall`（前者在 Danbooru 里常被画成「撩裙」，会把裙子撩到胯部）。真机 24 张（v4.5.25）：零飞线、零创可贴、零三条腿、表情两档都抽得到。用户工作流的负面提示词已确认在跑（`worst quality ... extra toes`）。 |
+| **v4.5.18** | **「丝袜里的跳蛋开关」真机 18 张后修正：线给近端终点 + 手部 tag 去掉「撩裙」语义**（用户 2026-10-30 第五轮，ComfyUI 真机验收）。① **线的失败已定位**：v4.5.17 写的 `a short length of pink cable curls out from the switch and disappears under the hem of her skirt` 在真机 18 张里 **6/18 拖到地面绕圈、1/18 在长椅上凭空多出一个手持遥控器、若干垂出画面** —— 原因是 `holding own skirt` 会把裙摆撩起来，「没入裙摆」失去落点，模型只能把线往下画。改为**近端终点**：`only a short stub of pink cable shows at the switch and it ends at her thighhighs`（`only ... shows` 收口 + 终点在袜口），第二轮 18 张降到 **4/18 略长、0 张第二个道具**。② **`remote control` → `pink switch`**：`remote control` 会画出**手持遥控器**（真机 1/18 在长椅上多出一个），开关本体交给句子的 `small pink switch`。③ **撤掉 `holding own skirt`**：它在 Danbooru 的常见画法就是「撩起裙子」，第一轮 18 张里大多数把裙子撩到胯部、大腿与臀部大面积露出（虽无生殖器）。改成三个「手不碰布料」的动作：坐/蹲 `hand on own knee`、站立 `hand on own hip`、靠墙 `hand on wall`，另一手仍是「按在胸口」。④ 真机两轮结论：**手部 36/36 全部合格**（扶墙 / 搭膝 / 叉腰 / 按胸口，没有一张把手放到下身或去拿线）。新增 2 条检查、改 2 条旧检查。 |
+| **v4.5.17** | **「丝袜里的跳蛋开关」定稿：公共场所忍耐 + 手不参与自慰 + 取消风掀裙摆**（用户 2026-10-30 第四轮）。① **撤掉 `n_act = masturbation`** —— 它是 Danbooru 语义里「手在自慰」的标签，写进正文等于直接命令模型把手放到下身，正是「手握线 / 手在胯间 / 顺带把跳蛋本体画出来」的根源；`n_act` 重新闭麦，档位仍稳在 **L2**（`no panties under skirt` L2 + `aroused` L2 两个锚点都在）。② **手部只留「捏裙角 / 扶墙」**：变体 `extra` 每条恰好一个手部 tag（`holding own skirt` / `hand on wall`），另一只手从「捂嘴」改成「按在胸口」——两手都远离下身，模型没有理由去拿线。③ **取消风掀裙摆**：户外三条（公园长椅 / 夜街 / 公交站）删掉全部 `wind` / `gust`，改成「一手把裙角按在大腿上」，裙摆靠自重垂落 —— 风掀裙摆等于给模型开了一个「裙下走光」的入口，与「不露生殖器」直接冲突。④ **开关清楚可见 + 线只露一小段**：`the small pink switch flat on her outer thigh` + `a short length of pink cable curls out from the switch and disappears under the hem of her skirt`；沿用 v4.5.15 的教训，**绝不写 `the rest` / `remaining`**（先提「剩余部分」＝先暗示线很长，模型就会画一根垂到椅子上的长线）。⑤ 每条 nl 补 `her skirt stays down and covers her thighs`。结构：6 变体 × 6 服装 × 8 丝袜，正文标签 27–28（F1 上限 30）。新增 7 条检查、改 3 条旧检查。 |
+| **v4.5.15** | **「丝袜里的跳蛋开关」：开关改由腿环绑在大腿 + 线只露一小截 + 补「裙子盖住大腿」的自慰暗示**（用户 2026-10-30 三轮追加）。① **腿环锚点**：`extra` 加 `thigh strap`（L0）—— 之前开关「卡在袜口」经常画飞（6 张里 1 张掉在长椅上），改腿环绑住后 6/6 都贴在大腿上；② **线的写法是决定性变量**：`the rest slips under the hem`（先说「剩余」）会让模型画一根长线往下垂，真机 0/6 对；改成 `only a tiny loop of pink cable shows above the strap and her skirt hides the rest`（**先说只露一小截**）后 5.5/6 对。③ **吊袜带干扰**：丝袜池里 4 款 `garter straps` 会在袜口往上画竖带、与粉线混成「吊带线」，全部摘掉换成纯色/闪粉款；④ **自慰暗示**：`masturbation` 是 `n_act` 选项且判 **L2**（与场景同档）—— 但 n_act 原本整段闭麦（防抽到 fingering 等露骨项），extra 带它会被过滤；正解是 **tags 锁 `n_act=masturbation`**（单选项锁死 = 其他性行为进不来），句子写「手把裙子压平在大腿上 / 布料在动 / 大腿在裙子下发抖」。⚠️ `vibrator` / `egg vibrator` / `clothed masturbation` 都是 **L3**，写一个就升档；单独 `trembling` 也是 L3（要写 `trembling thighs`）。另：extra 去 `under skirt`（会诱导裙下走光视角）与 `pink cord`（线交给句子）；面部与耳朵赤红写进每条 nl（`ear blush` L0 + `both ears burn deep red`）。真机三轮 18 张：腿环绑开关 6/6、线正确率 0/6 → 3/6 → 5.5/6、脸耳赤红 6/6。新增 6 条检查。 |
+| **v4.5.14** | **「丝袜里的跳蛋开关」：线只画「两端都被挡住」的一段 + 户外三条改夜景**（用户 2026-10-30：线看着没连上开关和裆部 / 户外要晚上）。**线的位置无法真正控制** —— tag 表达不了「A 连到 B」这种几何关系，能做的是**把两个端点都藏进物体里**：一端在袜口的遥控器上，另一端「往上没入裙摆下缘」。原写法 `runs up from it beneath the skirt` 常被画成**往下垂到椅子上**，落单成一截；现改为 `a short pink cord runs up from it and disappears under the hem of her skirt`。⚠️ 这句话里**不能有逗号**（`collect()` 会按逗号把整句拆成 tag 碎片，F11 立刻报「超长且未登记」——这次又踩了一次）。**户外三条**（公园 / 夜街 / 公交站）extra 加 `night`、nl 改「at night … under the street lamp」，并**闭麦 `weather`**（否则随机 `clear sky` 与夜里打架）。另清理：base `extra` 去掉与 `pink cord` 重复的 `remote control in thighhighs`，把标签数从偶尔 31 压回 25–30（F1 上限 30）。40 抽零自检红灯。新增 3 条检查。 |
+| **v4.5.13** | **「丝袜里的跳蛋开关」补完四件事**（用户 2026-10-30 三轮追加）。**① 粉色开关 + 粉线**：`extra` 改 `pink remote control, pink cord`，六条变体的 `nl` 全部改成「粉色遥控器卡在袜口、粉色线往上钻进裙子」。**② 表情定死**：`eye_gaze = looking away`（原来 40 抽里 36 抽是空的、偶尔还抽到 `one eye closed` 眨眼），配 `embarrassed, blush` + `biting own lip`。**③ 丝袜与服装款式多变**：`top` / `bottom` / `socks` 从 `tags` 撤出并闭麦，服装改由 **`random_variants.outfit` 池**给（上装+下装**成对** 6 套：白衬衫+百褶裙 / 水手领衬衫+百褶裙 / 开衫+A 字裙 / 露肩衬衫+迷你裙 / 针织衫+铅笔裙 / 衬衫+高腰裙），丝袜改由 **`random_fields.socks`** 抽 9 款（全部 thighhighs 系 —— 连裤袜/堆堆袜没有袜口，粉色开关卡不住，刻意排除）。**④ 户外露出刺激感**：户外三条变体（公园长椅 / 夜街 / 公交站）的 `nl` 写「风掀起裙摆、她一只手按住」＋「心虚地看四周」，只靠风与动作传达到大腿与袜口为止，不写走光。**结构**：`random_variants` 改成多池 `{scene: 6, outfit: 6}` —— 姿势与地点必须成对（不能用两个 `random_fields` 分抽，否则拼出「教室里躺着」）。⚠️ `socks` 不能同时出现在 `drop_fields` 与 `random_fields`（build_scenes 会判非法）。档位仍 L2，30 抽零露骨词、零相机、姿势 6 种 / 丝袜 / 服装组合各自 ≥4 种。新增 12 条检查。 |
+| **v4.5.12** | **「自慰 · 裙下真空」→「自慰 · 丝袜里的跳蛋开关」，改成第三人称 + 隐晦**（用户 2026-10-30 口径：第三人称摄影 / 裙子 + 丝袜 / 大腿丝袜内固定跳蛋开关 / 表达隐晦 / 场景名更新）。**改名不改 id**（`sc_msb_skirt_vacuum` 保持不变，收藏与日志不受影响）。**机位**：`viewpoint` 由 `from below`（桌下仰视）改 **`from side`**。**服装**：锁 `top = blouse` / `bottom = pleated skirt` / `socks = black thighhighs`，并闭麦 `outfit`（否则整套随机服装会盖掉裙子）。**隐晦的关键**：**不写 `n_theme = vibrator`** —— 那是 **L3**，且会把跳蛋本体画出来；改为 `extra` 写 `remote control in thighhighs`（词库外标签 → L0）。**同时闭麦所有会「露」的 NSFW 字段**：`n_act / n_pos / n_exposure / n_body / n_fabric / n_cum / n_fluid / n_shoes_keep` —— 实测不闭麦时抽到过 `n_body = clitoris`、`n_fabric = wet cotton`、**`n_shoes_keep = otherwise nude`（只穿这四件、其余全裸）**，隐晦直接破功。另闭麦 `action / pose_risque / cloth_state_sfw / accessory / device`（实测抽到「eating」「leg up」「草帽」「拍立得框」）。`n_orgasm` 锁 `aroused`（L0）保留隐忍发情感。**姿势与地点可变**（用户追加口径：例如站立、例如户外）：`pose_base` / `place` / `prop` 一并从 `tags` 撤出并闭麦，改由 `random_variants` 承担 —— **5 个「姿势 × 地点」变体**，每条自带 `extra`（姿势 + 地点 tag）与 `nl`（整句替换场景句）：教室·坐椅 / 走廊·背靠墙站立 / 公园·长椅坐着 / 夜街·站立 / 楼梯间·蹲着。⚠️ **不能用两个 `random_fields` 分头抽姿势和地点** —— 那样会拼出「教室里躺着」这种组合，姿势必须和地点成对出现。**档位仍是 L2**（由 `no panties under skirt` 撑住），30 抽零露骨词、零相机、零自检红灯，5 个变体全部能抽到。新增 10 条检查。 |
+| **v4.5.11** | **「第一人称 · 仰望站立」的姿势与神态按用户参考图钉死**（用户 2026-10-30 口径：正面摄影、上身前倾、双手撑在大腿上、害羞、低头看向镜头）。**改法**：新增 `emotion = embarrassed, blush`（害羞脸红，判 0 档）、`extra` 补 **`leaning forward`**（前倾，判 L1 —— 场景本来就 L1，不抬档）、`scene_nl` 重写成「躬身越过观者 / 双手撑在大腿上 / 头微低对上视线 / 身体填满画框」；`hands on own thighs` 原本就在 `pose_risque` 里，不用动。**另加 `ban_tags: [profile, landscape, handbag]`** —— 实测 20 抽里 `comp` 抽到 `profile`（侧脸）1 次、`landscape`（横构图）2 次，与「正面竖幅」直接冲突；`handbag` 则在真机里抽到 1 次（金链黑包挂在身上，与沙滩排球同一个来源）。其余 symmetry / bokeh / vignetting 与耳环项链照常。闭麦后 20 抽神态·撑腿姿势恒定、无侧脸无横构图、零 handbag、零自检红灯。 |
+| **v4.5.10** | **「第一人称 · 仰望站立」画面里不再出现相机本体与取景 UI**（用户 2026-10-30 现场发现：`蝴蝶忍-178_L1_第一人称-仰望站立` 画框底部多了一台单反，左上角还叠着 REC 红点 + 电量图标，人物被挤成背景）。**根因不是 `scene_nl`**（那句里没有任何器材词），而是 `device` 字段随机抽到了 `security camera footage` / `webcam footage` / `polaroid frame` —— 40 抽里 **9 次**带相机类词（22.5%）。**改法**：`drop_fields: [device]`，`scene_nl` 补一句「her body fills the whole frame from the thighs up」把重心钉在人物身上。闭麦后 20 抽正文**零**相机类词。**新增 2 条检查**（device 闭麦 / 20 抽零 camera·footage·webcam·polaroid·dslr·lens）。⚠️ 同类风险还在其他 `sc_cam_*` 模板上（`sc_cam_wide_low_side` 等 8 条都没闭麦 device），只是用户还没撞到。 |
+| **v4.5.9** | **「沙滩排球 · 跃起扣杀」的姿势改成真扣杀**（用户 2026-10-30 现场发现：`蝴蝶忍-141_L1_沙滩排球-跃起扣杀` 画成**正面一字马**，腿竖到头顶、左脚还多画一只，双手交叉抱胸，球飘在旁边没人碰）。**根因**：`pose_risque = leg up` 被模型读成劈叉，且没有锁手部动作（随机抽到交叉）。**改法**：`pose_risque` 换成 **`arched back`**（后仰 —— 正是扣杀时的躯干姿态，且同样判 **L1**，所以擦边档不变）、新增 `arms_hands = hand up`（引拍那只手）、`drop_fields` 补 `pose_base / prop / device`（否则会抽到「站立」与跳跃打架、沙滩上摆书架窗帘、拍立得相框）、`scene_nl` 重写成「双膝后屈腾空 / 右臂后引过头 / 左臂展开平衡 / 球停在举起的右手前」；**另加 `ban_tags: handbag`** —— 实测 4 张里 2 张拎着手提包扣杀（`accessory` 抽到的），只 ban 这一个值，耳环 / 项链 / 草帽照常随机。⚠️ **`leg up` 是这条场景唯一撑 L1 的标签**（bikini / jumping / sweat 都判 0 档），直接删会掉档。新增 8 条检查。 |
+| **v4.5.8** | **8 条泳装场景加「披肩」概率（约 57%）**（用户 2026-10-30 反馈：`蝴蝶忍-144_L1_浮床-仰面漂流水` 里那件敞开的和风羽织很好看，v4.5.6 闭麦 `top` 之后就再也出不来了）。**为什么不能直接放开 `top`**：放开就是整池 40 件随机（牛仔外套 / 羽绒服 / 皮夹克）。**改法**：每条加 `random_variants` 池 7 条 = **4 披 + 3 不披**，每轮抽一条往 `extra` 追加。披肩款：`open haori + japanese clothes`（日式开襟羽织）/ `open cardigan`（针织开衫）/ `capelet`（短披肩）/ `shawl + beach cover-up`（海滩罩衫）。⚠️ **「不披」必须给中性 L0 标签**（`shoulders` / `collarbone`）—— `_items()` 会丢掉 `extra` 为空的条目，写空等于这条消失。⚠️ **款式只能用 L0**：`open kimono` / `sheer shawl` / `sheer sleeves` 都是 **L2**，写进来会把整条场景抬到 L2。实测 `sc_float_ring` 30 抽披肩 18 次 = **60%**，档位分布不变。新增 3 条检查（变体数 / 变体档位 / 出现率落在 30–80%）。 |
+| **v4.5.7** | **8 条泳装场景的泳装款式改成随机池**（用户问「其他泳装款式能抽到吗」）。**现状实测**：这 8 条把 `outfit` 写死，20 抽 20 次同一款；不套场景时泳装本身只有 **10%** 命中率（选「泳装」风格则 90%）。**改法**：`tags.outfit` 撤掉，改成 **`random_fields.outfit`**（同一字段抽一个，真正替换款式）—— ⚠️ 不能用 `random_variants`：那是往 `extra` **追加**标签，两条 outfit 会同时出现在正文里，模型会画出两层泳装。**候选池**：L0 十条（连体 / 竞泳 / 比基尼 / 白比基尼 / 运动比基尼 / 仅比基尼上衣 / 死库水四款）；两条 L1 场景额外带 `micro bikini`；`sc_poolside_microbikini` 因名字点名微距比基尼，给它 **3 份加权**保身份。**⚠️ 候选计入档位派生**（`build_scenes.scene_level`），所以 L0 场景里绝不能放 `micro bikini`，否则整条被抬到 L1。改后档位分布**不变**（L0 125 / L1 58 / L2 25 / L3 36 / L4 24）。**验证**：20 抽里 `sc_pool_ladder` 出 9 种款式、`sc_beach_midsummer` 出 9 种、`sc_poolside_microbikini` 微距比基尼占 10/20。新增 3 条检查（不再写死 / 候选不超档 / 12 抽 ≥3 种）。 |
+| **v4.5.6** | **8 条泳装场景统一闭麦「上装 / 下装 / 叠穿」，鞋子锁赤足**（用户 2026-10-30 现场发现：`蝴蝶忍-127_L1_泳池阶梯-出水瞬间` 画的是连体泳衣 + **牛仔裤** + 运动鞋）。**根因**：这些场景只锁 `outfit`（泳衣本身），`top / bottom / cloth_state_sfw / cloth_mat` 全随机 —— 实测同一场景三次抽出 `swim briefs`+`striped thighhighs`、`coat on shoulders`+`sneakers`、`bomber jacket`+`toeless legwear`。**全库排查**：`outfit` 含 swim/bikini 的 8 条（`sc_beach_midsummer` / `sc_poolside_summer` / `sc_poolside_microbikini` / `sc_beach_volley` / `sc_pool_ladder` / `sc_surf_board` / `sc_float_ring` / `sc_pose_poolside_kneel`）全部中招。**修法**：8 条统一 `drop_fields += top / bottom / cloth_mat`（`cloth_state_sfw` 除 `sc_surf_board` 自己写了 `off shoulder` 外也闭麦）+ `tags.shoes = bare feet`。⚠️ **`socks` 刻意不闭麦** —— 用户明确「丝袜可以出现」。**新增 4 条检查**（闭麦清单 / 鞋子赤足 / socks 未被闭麦 / 8 条 × 6 抽零泄漏）。 |
+| **v4.5.5** | **「鞋跟特写」去掉画面里的人像 + shoes 池补 10 款高跟鞋**（用户 2026-10-30 现场发现：`蝴蝶忍-118_L0_鞋跟特写_00001` 画框里塞进一个弯腰的整人 + 脸）。**三个来源**：① **没锁人数** —— 实测抽到 `1girl, 1boy, hetero`；② **没设 `no_role`** —— 写了角色名（蝴蝶忍）+ 发色/瞳色/胸围，模型自然去画脸画上身；③ `arms_hands` 在随机，脚部特写里多出一只叉腰的手。**修法（与特写页前端 `NEAR_VISIBLE["脚部"]` 同口径）**：`count_lock = 1girl, solo`、`no_role = true`、`drop_fields` 补 `arms_hands / action / device / dof / comp / texture_fx` + 头发五官妆容身材全套（`hair_len` 等 13 项），`scene_nl` 改成「画框内只有高跟鞋与脚踝」。**新增 10 款高跟鞋**（细高跟 / 尖头 / 露趾 / 绑带 / 露跟 / 厚底 / 粗跟 / 猫跟 / 坡跟 / 透明，全部判 0 档、登记 `STYLE_OF`），shoes 字段 14 → 24 项；场景加 `random_variants` 10 选 1，每次换一款。**链路**：源 HTML → `export_v3_pools`（选项 1128 → 1138）→ `classify_v3_levels` → `check_v3_pools.EXPECT` 同步。⚠️ 代价：日常/校园穿搭抽到高跟的概率从 1/14 升到 11/24（用户确认接受）。 |
+| **v4.5.4** | **「城市桥 · 夜景」删掉凭空浮在空中的红绿灯**（用户 2026-10-30 现场发现：`蝴蝶忍-092_L0_城市桥-夜景_00001` 画面上方左右各浮着一盏红色信号灯）。**根因**：`extra` 里写了 `traffic lights` —— 这个词在 danbooru 是**红绿灯本体**，不是车灯光轨；而 `desc` 的原意是「城市天际线与**车流灯轨**占据画面」。**修法**：`extra` 的 `traffic lights` 换成 `light trails`（车灯光轨的正确标签，与已有的 `long exposure` 配合），`scene_nl` 里的 "the traffic lights draw long red lines" 改成 "the headlights far below pull long red trails into the distance"。**保留**：桥面、天际线、红色长曝光光轨、人物小剪影与尺度感全部不动，仍 L0。**新增 2 条全库硬检查**：① 任何场景的 `extra` / `scene_nl` 都不许出现 `traffic light` / `traffic signal` / `signal light`；② 本条 `extra` 必须含 `light trails`。 |
+| **v4.5.3** | **「手放膝上」改成第三人称摄影**（用户 2026-10-30 提需求）。**原来的三处毛病**：① 这条特写**没锁视角** —— 40 抽里机位乱跳（`from behind` / 空 / `looking down`），其中 `looking down` 读起来就是"低头看自己"的第一人称；② **没锁人数** —— 实测直接抽到 `1girl, 1boy, hetero`，一个只框手和大腿的画框里凭空多出个男的（60 条特写里 53 条都没锁，靠特写页前端 `countBagFor()` 兜）；③ `action` 未闭麦，会给坐姿塞 `dancing` / `spinning` / `swimming`。**改法**：`shot_size` 由 `extreme close-up` 抬成 `cowboy shot`（脸入画）、锁 `viewpoint = from above`（斜上方俯拍，第三人称）、`count_lock = 1girl, solo`、`drop_fields` 加 `action`；`scene_nl` 重写成"她坐着、两手掌心向下放在膝上、斜上方俯拍、脸和大腿都在画框内、背挺直"。**顺带修测试口径**：`check_v3_near` 原来断言"特写 `count_lock` 只许 `2girls, yuri`"，现放宽成"必须是 `count` 字段的合法选项原文" —— 前端本来就按 `1girl, solo` 兜底，场景侧写同一个值是让**自动/点名套用**这条路径同口径，不是新语义。**40 抽全部恒定**（人数 / 机位 / 景别），零自检红灯。 |
+| **v4.5.2** | **「双腿分开站」改成「双手叉腰 + 微笑」，并修掉场景内部的自我矛盾**（用户 2026-10-30 提需求）。**根因**：这条场景原本不锁 `arms_hands` / `emotion`，而 `desc` 与 `scene_nl` 写死「双臂自然下垂」—— 实测 seed1 抽到 `hand on own hip`（叉腰）、seed2 抽到 `covering own mouth`（捂嘴），**标签与句子各说一套**，画面自然「哪里不对」。**修法**：`tags` 锁 `arms_hands = hand on own hip` + `emotion = smile`，`scene_nl` 改写成「双腿分开、两只手都扶在腰上、肘部外张、对着镜头微笑、下巴微抬」。**顺带补锁两项**：`mouth = closed mouth`、`eye_gaze = looking at viewer` —— 本库联动表**没有** smile × mouth 的互斥规则（`L.bans_for({'emotion':'smile'}, 'mouth')` 返回空集），不锁的话 10 抽里有 2 抽是 `smile` + `frown`（抿嘴皱眉还在笑）。机位/景别按用户口径**保持仰拍 + 全身**（双腿分开的主体是腿）。**真机 4 张全部符合**：双手叉腰、抿嘴微笑、双腿分开、无多余肢体，仍 L0。**新增 3 条硬检查**（`check_v3_scenes`）：锁项断言、`scene_nl` 不再含 `loose at her sides`、20 抽手部/情绪恒定且口部不出 `frown`。 |
+| **v4.5.1** | **「第一人称 · 手持自拍」修掉前景多出来的一只手**（用户 2026-10-30 现场发现：`蝴蝶忍-001_L0_第一人称-手持自拍_00001` 画出三只手）。**根因**：一条场景同时开了两套手 —— `viewpoint = pov hands`（danbooru 语义是**观众的两只**手入镜）+ `arms_hands = v`（她自己比耶），`extra` 又写了 `arm extended towards viewer` / `v sign`，`scene_nl` 再把「一只手比 V」说一遍；等于「比耶」三处、手两套，模型照单全收。**修法**：删 `pov hands`、`viewpoint` 进 `drop_fields`（关掉随机视角，否则机位会跑到背后或侧面）；`v sign` 从 `extra` 移除，比耶只留 `arms_hands = v` 一个出口；`scene_nl` 改成**逐肢体点名**（一只手比耶、另一只手臂从左缘伸进画面，各说一次）。**结果**：20 抽正文 `pov hands` 0 次、`v` 标签恰好 1 次，仍 L0，全库仅此一条 POV 手部场景受影响。**新增两条硬检查**：① 全库扫描「POV 手部视角 + 角色自己的手部动作」共存即报错（其他 `pov hands` 场景都是手持道具、自己的手被绑着，不冲突）；② `scene_nl` 句内**不许有逗号** —— `collect()` 按逗号把整句拆成 tag 碎片，碎片不在 `nl_sentences()` 的精确集合里，F11 立刻报「超长且不在词库内」（本次改写真踩到）。 |
+| **v4.5.0** | **双女补齐 + 关系与行为分档**（用户 2026-10-30 拍板三件事）。**① 关系 ≠ 行为**：`yuri` 在判定表里与接吻同属「百合」分类（2 档），但它管的是**关系**，于是「擦边档两个女孩牵手/拥抱」根本拼不出来 —— 全库 9 条双女全在 L2+，**L0/L1 零覆盖**。现在把 `count` 字段的双女选项降到 **1 档**（`LEVEL_DEMOTE`），`kiss` / `french kiss` 等行为词**不动**（仍在 2 档）：全年龄档走中性写法 `2girls`、擦边档起写 `2girls, yuri`。**② 新增 6 条双女日常互动**：L0 三条（牵手同行 / 背后环抱 / 合照自拍，人数锁 `2girls`）+ L1 三条（膝枕 / 喂食 / 编发，人数锁 `2girls, yuri`），每条带 `scene_nl`（无器材词、无逗号，按"谁对谁做什么"写）。⚠️ 中性写法 `2girls` **刻意不进人数随机池**（加第 7 个选项会重排所有未锁人数的抽取），只作场景 `count_lock`，走 `COUNT_LOCK_EXTRA`。⚠️ 旧的 `2girls, multiple girls` 已弃用 —— `girl_count_for()` 先命中 `multiple girls`（→ 3 位）、`is_yuri_count()` 也判它为非双女，等于一直在正文里塞了个"群像"标签。**③ `count_lock` 计入档位派生**（`build_scenes.scene_level`）：人数锁写进正文就是画面内容，实测对原有 262 条**零影响**。**④ 多角色外貌独立对齐**：两位以上角色不再"跳过对齐"，改成按角色名绑定的整句（`artoria has blonde hair and green eyes. rin has black hair and blue eyes.`），并让共享的 `hair_color` / `eyes_color` 让位（平铺标签分不清哪个颜色是谁的）；整句走 `nl_sentences(extra=)` 动态放行，`repair()` / F11 不会误剔。**副作用（已知，已确认）**：两条"隔衣揉胸 / 贴胸搂抱"因 `yuri` 降档从 L2 派生为 L1（内容本就是擦边向的隔衣描写）。 |
+| **v4.4.7** | **新增「跪坐 · 低角度侧后」构图（`sc_pose_seiza_rear_low`）**（用户提需求，先评估后实施）。**评估结论**：全库 25 条低角度（`from below`）条目里**没有一条** `pose_base` 是 `seiza`；而 10 条跪坐条目的机位全是俯拍或侧后方 —— 「日式跪坐 + 臀部朝向镜头 + 机位低于膝盖」这个组合是空白。**新增条目**：`pose_base=seiza` + `viewpoint=from below` + `shot_size=cowboy shot` + `eye_gaze=looking back`，`scene_nl` 写「机位在膝盖以下偏一侧、臀线与小腿后侧入画」。⚠️ 派生档位由 `build_scenes.py` 定为 **L0**（`ass` / `hips` / `thighs` 都是 L0 词，不抬档），所以全年龄档可用。**真机 2 张全部符合**：跪坐、臀部朝向镜头、机位低于膝盖、无相机器材、无多余肢体。 |
+| **v4.4.6** | **点名正戏动作/主题时，闭麦「动态动作」与「情绪」**（用户问「姿势与动作（SFW）的 action 要不要加自然语言」，结论是**不要**）。**依据**：上一轮 8 条完全无效的词条里有 3 条正是被 `action` 抽到的日常词抢了画面 —— `irrumatio`→「水下游泳」、`hypnosis`→「蹲着」、`gag ball`→「打哈欠`。日常动词（`walking` / `eating` / `swimming` …）在 CLIP 里权重远高于 `irrumatio` 这类长尾动作短语，tag 堆打不过，补自然语言更打不过。**所以方向反过来**：不给 action 加码，而是在 n_act / n_theme 有选项被点名 3.0 时，跳过 `action` 与 `emotion` 的随机写入（只在点名路径生效；全默认权重下集合为空 → 零漂移，由 check_v3_near 对拍钉住）。 |
+| **v4.4.5** | **变体级自然语言：41 个动作型变体各自有句子**（用户要求）。场景库有 17 个条目带 `random_variants`（共 141 个变体），但一个场景只有一句 `scene_nl` —— 比如「舌与唾液」7 种舌部形态（直伸/上卷/下落/深伸×失神/舌钉）共用一句"舌头伸出、唾液拉丝"，模型只会画其中一种。**两种键**：① 变体 `nl` **替换**场景 `scene_nl`（主维度：姿势/器械/口型/机位——与场景那句并列，同时进正文会互相打架）；② 变体 `nl_extra` **追加**（副维度：手里拿什么/手指在做什么/触手碰哪——不冲突，两句都要）。覆盖：舌头 7（替换）+ 口交 5（替换）+ POV 自身手部 8（追加）+ 护士姿势 5（替换）+ 触手束缚 3（替换）+ 触手口部 3（追加）+ 托腮 3（替换）+ 乳交 2（替换）+ 椅缚器械 3（替换）+ 木马机位 2（追加）= **41**。纯外观池（内裤 16 / 袜子 24 / 情趣服装 3 / 高跟鞋 5 …）不写 —— 写进去也只是重复。`nl_sentences()` 同步收纳变体句子（否则 `repair()` 会把它们当超档 tag 剔掉）。零漂移：没写 nl 的变体一个字节都不变（断言钉住）。**另补 `term_hints` 剩下 10 条「部分有效」词条**：`sex from behind` `mating press` `prone bone` `leg lock` `anal` `sumata` `masturbation`（n_act）+ `sex toys` `time stop` `foursome`（n_theme），覆盖 13/31 与 13/20。 |
+| **v4.4.4** | **场景自然语言补全到 261 / 261（L2 18 + L0 85），并修两处由此暴露的老账**（用户要求「继续写 L2 与 L0」）。**① 写满全库**：L2（自慰/正戏混合档）18 条 —— 双人互慰点出「两人 + 手在对方腿间」、POV 自身写「第一人称沿自己身体往下」、偷窥写「从门缝看进去且她不知道」；L0 85 条 —— 日常/姿势/丝袜补动作与光位，**远景 16 条只写「她 × 环境尺度」不写表情**（脸在画面里只有几个像素）。② **F17 假红修复**：`scene_nl` 整句喂回 `grade_nsfw` 会被关键词判成 1~2 档，L0 场景的 F17 直接报「未登记超档」——`check()` 里 `over_tags` 现在排除 `nl_sentences()`（与 `real` / `repair()` 同一份精确集合）。③ **测试口径**：`scene_nl` 是元数据键，不进 `state` 普通字段（走 `_scene_nl`），`check_v3_scenes` 的「字段全部写入 state」「压 cap 不被裁」两处比对已排除它，并新增一条断言钉住 `_scene_nl`。④ **新增防线**「`scene_nl` 不写镜中倒影（reflection / in the glass）」—— 那会画出**第二个身子**，与 `viewpoint="mirror, reflection"` 同源；`sc_hotel_mirror` / `sc_gym_mirror` 两句已改写。⑤ **远景主语事故**：nl 写 `a small figure stands...` 时，模型会**额外画一个远处的小人**（湖畔那张左边水面上多一个人影）——16 条主语统一改成 `she`，尺度交给 `extra` 的 `distant figure / small figure`。 |
+| **v4.4.3** | **贴地超广角画出了相机 —— `scene_nl` 的机位描述改成无人称视角**（用户现场发现）。根因：句子主语写成 `the camera / the lens looks up at her` 时，模型会**把机器画进画面**（上一版把 `the camera` 换成 `the lens` 反而更糟 —— 模型老老实实画了一台躺在地板上的镜头）。**改法**：31 条 `scene_nl` 的机位描述统一改成 `seen from above / below / behind / just above the floor` 这类**无人称视角短语**，全库 `scene_nl` 零器材名词；`sc_ccc_pov_self_body` 的 `near the camera` → `near the viewer`。**防线**：`check_v3_scenes` 的 `BADW` / `CAM` 名单加入 `lens`，并新增一条硬检查「`scene_nl` 一律不含摄影器材名词」。 |
+| **v4.4.2** | **场景/特写也能补一句自然语言（场景条目可选键 `scene_nl`）**（用户提议）。先做 A/B：8 条场景（L0×2 / L1×2 / L4×2 / 特写×2）同 seed 各出「无 nl / 有 nl」一对 —— **4 条明显改善**（图书馆原来**没有书** → 手里有书在读；更衣间原来没有帘也没有镜 → 手拉幕帘 + 镜中背影 + 裙半掀；示众柱原来枷在胸前 → **头和手腕真锁进木枷**、周围一圈人围观；闭眼特写原来**眼睛是睁的** → 闭眼）、**3 条略好**、**1 条持平**（健身房本来就准）。**实现**：① 场景条目新增可选键 `scene_nl`（整句），`scene_preset()` 透传 → `apply_preset()` 存进 `_scene_nl` → `_collect_with_feat` 拼进 `tail_extra`（不过 cap、不过互斥、不进随机池）；没写的条目零改动（校验：除 `scene_nl` 外 261 条 0 差异）。② 修 `repair()`：**自然语言整句不是 tag** —— `tag_level()` 拿整句去查判定表会误判档位（实测 L0 场景那句被判 1 档，在 `sfw` 里被整句剔除，等于白加），现在按 `nl_sentences()` 精确集合放行。③ ⚠️ 键名**必须叫 `scene_nl` 不能叫 `nl`**：词库已有 `nl` 字段（⑫ 自然语言补位），同名会被 `field_by_key("nl")` 认成真实字段写进 `state["nl"]`，实测正文里反而看不到、报告里还多一条假填充记录。基线：`check_v3_weights` ㉓ 新增 4 条全 PASS，`run_all` 仍 3 个历史红灯。 |
+| **v4.4.1** | **「穿戴式」与「扶她」改成双女交互动作**（用户口径 10-30 00:27）。这两条原本只是**道具名 / 身体状态**：`strap-on` 的 hint 只写「她戴着束带和假阳具」、`futanari` 连 hint 都没有，而且**不要求有对方** —— `1girl, solo` 时也会抽到，画面只能是「单人扶着腰站着戴道具」，没有任何交互。**改法**（按用户选择：hint + 人数联动，不动词库文本）：① `term_hints` 里把 `strap-on` 改成「她用穿戴式插入另一位女性」，并给 `futanari` 新增同样的双女句；② 新增 `COUNT_YURI = "2girls, yuri"` 与 `YURI_TOY_TAGS`，`forced_sex_count_target()` 在这两条被点名时把人数抬到**双女**（优先级：群交 > 异性 > 双女，有明确 `n_act` 点名时以动作为准）。顺带把三处人数判据（`_one_pass` 抬升 / `apply_preset` 的 count_lock 冲突 / draw 末尾的角色联动复核）统一收进 `count_satisfies()` —— 以前各写一遍，加 `COUNT_YURI` 漏一处就会「抬了又被改回去」。**验收**：`check_v3_weights` ㉒ 新增 9 条全 PASS（两条目标人数=双女 / 实际人数被抬 / hint 含交互 / 点名一男一女时人数优先且 strap-on 保留 / 双女正戏不重复补道具）；真机两张都是 `2girls, yuri` 且画面双人交互（`av4_yuritoy/`）；`run_all` 仍 3 个历史红灯。 |
+| **v4.4.0** | **复杂词条的自然语言补充（`presets/term_hints.json`）**（用户提议「在结尾描述一段自然语言看模型能否理解」）。先做了对照实验：`n_act` 31 条 + `n_theme` 20 条各出 1 张（同角色 / 同 seed / 8 步 / 每条 3.0），**正文命中 51/51，但画面严格一致只有 26/51**；其中 8 条**完全画不出来**（`irrumatio` 画成水下游泳、`facesitting` 画成樱花街拍照、`double penetration` 画成双女自拍、`netorare` 画成骑摩托喝饮料、`hypnosis` / `netorase` / `intercrural` / `nipple clamps` 全跑偏）。提到 20 步只有 2 条改善（`facesitting` / `nipple clamps`）→ **不是步数问题**。原因分三类：叙事/状态概念单图无法表达、被 `swimming`/`yawning`/`boy on top` 这类日常词抢画面、构图太复杂 12B 画不出。**解法**：给这些词条在 `extra_body` 补一句英文自然语言（例：`two men penetrate her at the same time. one takes her from the front and one from behind.`），同样的 15 条从 **严格一致 0/15 → 10/15**，完全无效 8 → 0。**实现**：新增 `presets/term_hints.json`（`{field: {en: 句子}}`）+ `term_hint_text()`，引擎在 `n_act` / `n_theme` 的选项被点名 3.0 **且抽中**时，把对应句子拼进 `tail_extra`（与 `char_feat` 同通道：不过 cap、不过互斥、不进随机池；句内用句号分句，避免被 `collect()` 按逗号拆成 tag 堆）。没点名时不加一个字 → `check_v3_near` 零影响对拍仍全等。基线：`check_v3_weights` ㉑ 新增 6 条，`run_all` 仍 3 个历史红灯。 |
+| **v4.3.0** | **权重调节真正生效（三个根因一起修）+ 越档词自动抬档**（用户现场：「姿势与动作」「体位与性行为」里的词条调到 3 却抽不到）。**根因一**：`place` / `outfit` / `top` / `bottom` / `arms_hands` / `pose_risque` 六个字段走**预抽**路径（`_pre_place` / `_pre_outfit` / `_pre_hands`），预抽里没有 `forced_option_pool()` 收窄，主循环看到 `key in pre` 就直接采用 —— 3.0 完全作废（实测 place 8/15、outfit 6/15、arms_hands 6/15、pose_risque 9/15）。**根因二**：预抽抽中 3.0 也不写 `_forced_tags`，紧接着的 `sanitize()`（「全裸 × 整套服装」、上肢单槽）和场景 `drop_fields` 把它清掉，报告里能看到「抽到了又被删」。**根因三**：中间值看起来没效果，是因为**自动场景**把字段写死了 —— `n_act` 的 `missionary` 设 0.5 / 1.0 / 2.0，120 抽分布**完全一致**（都是 4 次、top3 相同）。**修法**：① 三处预抽全部接入 `forced_option_pool()` 收窄 + 登记 `_forced_tags`（照旧消耗 1 次 rng，无强制项时零漂移）；② `sanitize()` 开头就并入 `_forced_tags`，`yield_random()` 在「两侧都是显式」时按选项权重裁决；③ 自动场景排除扩到 `POSE_WEIGHT_FIELDS` 全部 10 个字段（姿势 4 + 体位 5 + 主题 1），**仅 3.0 触发**（中间值不排除场景，如实报告「该字段由场景决定」）；④ **越档词不再放行，而是整张图自动抬档**：点名 L3/L4 词时 `lv` 直接抬到词条档位再抽（只升不降，报告写明「explicit → hardcore」），档位闸门仍是唯一准入点；⑤ 新增 `swept_zero_weight()`：`0 = 永不出现` 的最后一道闸（场景 `tags` / 保底锚点 / 外貌对齐写回来的都清，绑定角色时的发色/发型除外）。基线：`check_v3_weights` 新增 ⑯–⑳ 共 27 条（预抽六字段必现 / 3.0 才排场景 / 0 零出现 / 手部冲突权重高者赢 / 抬档与只升不降），`run_all` 仍只有那 3 个历史红灯。 |
+| **v4.2.3** | **角色库点选 + 点名性行为：人数改写不再压垮点名项**（用户现场：`%_00065/68/69_.png` 三连，选雷电将军 + 「舔肛=3」，正文里一个都没有）。根因是**两条既有机制的先后打架**：字段循环里 v4.2.1 的人数抬升是生效的（`1girl, solo` → `1girl, 1boy, hetero`），但循环结束之后 `apply_selected_roles` 按"选中 1 位角色"又把人数**改写回 `1girl, solo`**（v3.2.0 的既有语义：人数跟着角色数走），紧接着"人数相容"把 `anilingus` 清掉。**修法**：角色联动之后补一道"人数下限复核"——`count_satisfies()` 判当前人数是否满足 `forced_sex_count_target()`，不满足且**角色数只有 1 位女性**（1 位 → hetero 兼容）且人数不是用户自己点名的 → 抬回去并写报告；**2 位双女 + 点名异性行为**属于真矛盾（两个角色 tag 在正文里），不硬抬、保持双女让动作让路。**UI**：权重细则里调过权重的选项**文字变色**（中文名 / 英文 tag / 数值框三处变金色 `#ffd479`），打开抽屉即回显、快捷按钮 / 手输 / 底部批量按钮三处都会刷新 —— 一眼看出"这套细则动过谁"。基线：`check_v3_weights` 新增 2 条（选角色 12/12 / 双女不硬抬），`run_all` 仍只有那 3 个历史红灯。 |
+| **v4.2.2** | **「穿戴式道具 ↔ 人数」联动**（用户口径：双女性行为使用穿戴式道具，一男一女不使用）。新增 `apply_count_toy_rule()`，在 sanitize **之后**执行（人数此时已是最终值）：① **双女**（`2girls` / `yuri`，非群交、无男性伴侣）+ 正戏进行中（`n_act` / `n_pos` 有内容）→ `n_theme` 补 `strap-on`（词库现成的 L3 选项），并标记 `_toy_rule` 让 `trim_to_cap` 豁免该字段；② **一男一女** → 清掉 `n_theme` 里的玩具类（strap-on / dildo / sex toys），**不要求正戏进行中**（人数已经是一男一女，画面里再出现穿戴式就是矛盾）；③ **solo / 群交不干预**（`dildo riding` 本来就是 solo 动作）；④ 用户显式点名（`_forced_tags`）优先于本规则（点名冲突写进报告）；⑤ 档位闸门照常生效（strap-on 是 L3 词，L0~L2 的双女不会硬塞）。注意双向口径不对称是刻意的：双女是"补"（需要正戏才补），一男一女是"清"（只要人数对就清）。基线：`check_v3_weights` ⑮ 新增 8 条（双女 10 抽全玩具类 / 异性 20 抽零玩具 / 纯函数两向 / 点名优先 / L2 不硬塞），`run_all` 仍只有那 3 个历史红灯。 |
+| **v4.2.1** | **未套场景时，性行为的权重也必须生效（含 L3~L4）**（用户口径）。修复前实测：`n_act=missionary=3` 只中 **1/12**、`n_pos=boy on top=3` **0/12** —— 四个环节各丢一次：① 人数抽到 `1girl, solo` 时，`PARTNER_GATED_FIELDS` 的"人数相容"过滤把 **27 个需要伴侣的动作一次剔光**，点名的选项连候选都进不去；② 抽完之后 `ensure_level_floor`（L4 保底）又把人数改成 `1girl, 1boy, hetero`、甚至把点名的动作**换成别的**（`mating press` 被 L4 保底换成 `double penetration`）；③ **自动场景**（用户没套场景时引擎也会按档位抽一条）的 `count_lock`（人数·1girl, solo）与 `闭麦·n_pos` 再盖/清一次；④ 联动是单向的（n_act → n_pos），先抽到的动作会把点名的体位判成矛盾剔掉；`count_has_partner` 不认 `orgy`，导致点名 `bukkake` 时 3/20 被"人数不符"清掉。**修法**：① 新增 `forced_sex_count_target()` —— 点名性行为时把人数**提前**抬到能承载它的档（`bukkake`/群交类 → `1girl, multiple boys, group sex`；其余 → `1girl, 1boy, hetero`；`masturbation` 等 solo 白名单 → 不动），在人数相容过滤**之前**生效，且**人数自己也被点名时人数优先**（报告写明矛盾）；② `ensure_level_floor` 跳过被点名的字段（保底改抬别的载体）；③ 点名了性内容（`SEX_CONTENT_FIELDS` 四字段任一 3.0）且用户**没有**自己点名场景 → **本次不自动套场景**（自动场景的人数/闭麦声明会覆盖点名项；`user_pinned_scene()` 能识别面板套用的 `sc_xxx=3`）；④ 联动反向求逆：点名体位时，会禁掉该体位的动作（cowgirl / full nelson / masturbation / dildo riding / facesitting）一并从 n_act 池剔除；⑤ `count_has_partner` 把 `orgy` 算作"有对方"（群交向精液表现不再被误清）。所有点名冲突都会写进报告（`⚠️ …与当前状态矛盾，本次未生效` / `人数让路…`）。基线：`check_v3_weights` ⑭ 新增 8 条（5 组字段 20/20 / bukkake 抬群交 / masturbation 保住 / 人数冲突让路），`run_all` 仍只有那 3 个历史红灯。 |
+| **v4.2.0** | **选项权重 3.0 的作用域 + 场景档位决定「表情谁说了算」**（用户现场：`%_00045_/_00046_.png` 里「情绪 = 哭泣」调到 3.0，正文却是 `smile`）。查出**两个独立原因**：① v4.1.1 把"3.0 必现"一刀切按 `role_pick` 关掉了 —— 连**非人物特征**（情绪 / 嘴部 / 眼神 / 姿势 / 服装 / 指甲）也一起关掉；② 就算抽到了，**套用的场景预设会把它覆盖**（`sc_pose_wariza` 写死 `emotion=smile`），`apply_preset` 只认 `locks`、不认"选项点名"。**修法**：① 作用域从"整个 `role_pick`"收窄到 `CHAR_APPEAR_FIELDS`（= `apply_appearance` 的 5 个 + `apply_hair_style` 的 4 个：发色 / 瞳色 / 体型 / 肤色 / 脸型 / 发型四项）—— 只有**人物特征**在有角色时让路，其余字段**勾不勾「不指定角色」都必现**；② `apply_preset` 新增"被选项点名的字段不得覆盖 / 人数钉死不得覆盖"，`sanitize` 把点名字段加进 `protected`（显式 > 预设，与 `locks` 同级）。**③ 表情按场景档位分治**（用户口径）：`EXPRESSION_FIELDS` = 情绪 / 嘴部 / 眼神 —— **L0~L1 场景里权重 3.0 说了算**（点哭泣就哭），**L2 及以上场景优先**（成人向正戏的表情与动作绑死，被权重改成哭会毁掉场景立意），且报告会如实写 `场景表情优先（L3 场景）→ 权重点名的 哭泣 已让路`，不再出现"说明里有、正文里没有"的自相矛盾。⚠️ "强制出现"的说明挪到**场景填充之后**，并把 `n_canon`（不进正文的填充器字段）从说明里剔除。基线：`check_v3_weights` 新增 11 条（两种 role_pick 下 20 抽情绪全中 / 人物特征仍让路 / L0 覆盖 / L3 让路 / 报告如实），`run_all` 仍只有那 3 个历史红灯。 |
+| **v4.1.1** | **选项权重 3.0 = 真必现**（用户现场：勾「不指定角色」后把发色 / 头饰 / 发长三个选项都点到 3.0，连抽两张一个都没中）。根因是**三个环节各丢一次**，而文档一直写着「三层权重…3.0 = 必现」：① 字段先被 `base_prob` 门槛跳过（`hair_color` 实测 2/2 没进 `drawn`，选项权重根本没机会生效）；② 字段抽到了，但 3.0 在 `weighted_pick` 里只是个乘数 —— 15 个选项里 3/(3+14) ≈ 18%、30 个选项只剩 10%（`%_00034_.png` 的 `pixie cut` 就这么输给了 `medium hair`）；③ 抽到了又被 `trim_to_cap` 的密度裁剪削掉（`%_00033_.png` 的 `maid headdress`：`drawn` 里有、正文里没有）。**修法**：新增 `forced_option_pool()` —— 池子里权重 ≥ `WEIGHT_MAX` 的项，① 让字段短路成必抽，② 把 `weighted_pick` 的候选**收窄到这几项**，③ 字段进 `trim_to_cap` 的 `protected`、标签进 `apply_mutex(keep=)`、场景 `drop_fields` 对它闭麦失效（显式 > 预设）。⚠️ 仍然照旧消耗 1 次 rng，**没有 3.0 选项时逐字节零漂移**（`check_v3_near` 零影响对拍仍全等）。**作用域（用户 2026-10-29 明确要求）**：只在 `role_pick=False`（勾了「🚫 不指定角色」）时生效 —— 有角色时人物特征归角色官方设定（外貌 / 发型对齐），权重不该给官方角色硬塞配件；实现上就是把 `_forced` 的取值处包一层 `[] if role_pick else …`，`trim` / `drop` 两处只认 `_forced_tags`（该键只在无角色那条路写入）。档位闸门仍然**优先**：越档选项点到 3.0 也进不来（`blindfold` × SFW 10 抽 0 命中）。报告新增一行 `按选项权重 3 强制出现：…`。基线：`check_v3_weights` 新增 8 条（40 抽三项全中 / 同字段多 3.0 / 2.9 不算 / 越档不开口子 / 有角色时不强制…），`run_all` 仍只有那 3 个历史红灯。 |
+| **v4.1.0** | **「🚫 不指定角色」开关**（用户需求：角色库 UI 加一个"不抽角色"的勾选，人物特征改由词库权重决定）。① **控件**：新增 `role_pick`（BOOLEAN，默认 `True`，**追加在控件末尾** —— 控件顺序是契约，老工作流 `widgets_values` 不错位）；节点上**隐藏**（`HIDDEN` 表），入口只有面板「角色库」页签那一个复选框 —— 与「段开关只有面板一个入口」同一条房规。② **语义**：勾掉 = 这一抽**一个角色都不抽**。它是**模式开关，压过一切**：`force_role`（手填）与 `selected_roles`（角色库点选）都让路 —— 留例外就会变成"有时候抽有时候不抽"，用户永远猜不到规律；但两者**都不销毁**，只写进报告（`⚠️ 手填的 xxx 本次不生效` / `⚠️ 已选 N 位本次不生效`），取消勾选立刻恢复。发色 / 瞳色 / 体型 / 发型全部按**词库权重**随机 —— 就是"没有 IP 的纯词库人物"。③ **顺手补一个坑**：`/roll` handler 之前**没接 `hair_picks`**（JS 一直在发、节点也一直传），"面板预演"与"节点实跑"在显式发型下不一致；本次一并接上，并把 `role_pick` 也透传 —— 否则勾上之后就是"预演没角色、实跑有角色"。④ **发型选择器在无角色时也生效**：`apply_hair_style` 原来只在 `st["role"]` 存在时调用，显式选了「双马尾」却勾了不指定角色会静默失效 → 新增 `elif _hp_exp` 分支（只有显式项才走，"角色标签发型/随机"在没有角色时本就等价于随机，零漂移）。⑤ **人数标签不受影响**：`count` 照旧抽（`1girl, solo` / `双女` / 一女多男 / 群像），不因为"没有角色"就退回单人。⑥ 基线：`check_v3_roles` 新增 8 条（12 seed 零角色 / `role_pick=True` 零漂移 / 手填与已选让路且不销毁 / 特征仍在抽 / 显式发型生效 / 人数不被改写 / roll 透传），冒烟 414 → **425 条**（开关默认关 / 勾选写 `role_pick=false` / 已选不被清 / 预演请求带参 / 取消即恢复）。⚠️ 实测口径：**发色 / 瞳色并不是每张都有**（`base_prob` 门槛），想让它们必现就把该字段权重拉到 3.0。 |
+| **v3.47.1** | **发型下拉选项带中文 + 退役控件隐藏**。① 选项文本改成 `中文｜英文标签`（取词库的 zh 那半，如 `及腰超长发｜very long hair`），取值时由 `hair_pick_strip()` 还原成纯英文 —— 判据是「哪半是 ASCII」，所以拼装顺序反了也不会坏；**裸标签仍然接受**（老工作流存的就是裸的）。② `big_breasts`（已被「胸部大小」取代）与 `hair_follow`（已被 4 个发型下拉取代）在界面**隐藏**：只设 `widget.hidden + computeSize=()=>[0,-4]`，**控件位保留、值照常序列化**，绝不能删 —— 删了 `widgets_values` 会整体错位，老工作流全废。③ 原生控件的显示名中文化：改 `widget.label`，不动 `widget.name`。`check_v3_charhair` 增 3 条断言，`run_all` 22 项全绿。 |
+|---|---|
+| **v3.47.0** | **发型选择器：4 个下拉接管 `hair_follow`**。每个下拉的值域 = `角色标签发型`（取 `char_hair_style.json` 的角色官方发型）+ `随机`（该项交给常态随机）+ 该字段词库全部取值。四项全选「角色标签发型」时**与旧 `hair_follow=True` 逐字一致**（零漂移，`check_v3_charhair` 有对拍）。**背后的四层坑**（每一层都会让"选了没反应"）：① `char_feat.json` 的 `drop` 里 12 个角色含 `hair_tie`/`hair_len`（拉姆雷姆等），`_collect_with_feat` 在 collect 前执行 drop，把选择器写的值**无声清掉** → 显式指定的字段豁免 drop；② 互斥组 **G2** `short hair × twintails/long hair/very long hair`，角色是短发却选双马尾时 `apply_mutex` 会剔掉双马尾 → 显式束法需要长发且长度仍是「角色标签发型」时自动改成 `long hair`；③ `char_feat` 的 extras 里有 5 个角色写死了发长/束法（胡桃 twintails、拉姆雷姆 short hair、希格莉德 ponytail）→ 显式指定同维度时把这些按标签剔掉，否则会同时出现 `bob cut` + `short hair`；④ `trim_to_cap` 清空 state 里的发型字段是**既有设计**（`collect` 在它之后执行、值已进 tags），调试时别误判成 bug。⚠️ 加控件只许**追加**在末尾（控件顺序是契约）。 |
+|---|---|
+| **v3.46.2** | **节点支持从 `weights_json` 读 `forced`（场景可定点锁定）**。**为什么必须加**：场景搭配库那 260 条的场景 id（`sc_xxx`）**不在** `n_canon` 字段的选项池里 —— 那 14 个选项是法典场景 `c1..c14`。所以给 `options.n_canon` 加权永远抽不到指定场景（实测 `state["n_canon"]` 会落到 `c3` 之类的法典条目，正文变成完全不相干的画面）。而引擎 `draw(forced={"n_canon": "sc_xxx"})` 是有效的，只是节点没把这个参数接出来，于是「按场景 id 定点出图」从节点层根本做不到。**改法**：`weights_json` 支持一段 `{"forced": {"n_canon": "sc_ccc_voyeur_cam"}}`，节点解析后透传给 `draw(forced=)`。**不动控件顺序**（契约安全，旧工作流不受影响）。**验收**：190 张按场景定点出图全部落盘，正文里能读到该场景的特征词（如「第三人称·俯视」→ `security camera footage`）。⚠️ **已知问题**：部分 L4 场景（如 `sc_ccc_pet_play`，定义写的是 `count_lock: 1girl, solo` + `extra: alone`）实际出图出现两个角色，`count_lock` 未生效，待查。 |
+|---|---|
+| **v3.46.1** | **修 trigger 重名导致「选本体却命中皮肤」+ 补 8 个角色的缺失外观**。**根因**：`char_by_trigger()` 原先写 `m[trig] = c`，而全库有 **50 组 trigger 被多个形态共用**（`hatsune miku, vocaloid` 同时属于本体与 Append；`ye shunguang, zenless zone zero` 同时属于本体与 `_(enlightened_state)`）—— **后出现的那条覆盖前面的**，于是选中叶瞬光时命中的是空数据的皮肤形态，`appearance_for()` 直接返回空表、发色瞳色全随机。**改法**：改 `setdefault` 先到先得（库里本体排在皮肤前面）。**同时补齐 8 个角色原本完全为空的外观**（阿格莱雅 金发/青渐变绿瞳、浮波柚叶 红发/蓝绿渐变瞳、橘福福 金发挑染/绿瞳、维琳娜 白发/紫瞳、凯撒·金 墨绿发/金瞳、伊德海莉·墨菲 黄发/紫瞳、奥菲斯 橙发/绿瞳、卡提希娅 金发/蓝瞳）—— 这些角色此前 `hair`/`eyes`/`tags`/APPEAR **四处全空**，所以每次出图特征都在变，不是"没锁定"而是根本没有数据可锁。**另修**：昔涟去掉头上的角；席德 `mechanical arms` → `white gloves`（用户指出是白手套不是机械手）；蕾赛 APPEAR 表写成 `purple hair` → `set` 强盖黑发；阿尔托莉雅 4 条同名条目全部加注区分（〔Saber〕/〔Lily〕/〔星铁联动〕）并给空的星铁联动补金发绿瞳；叶瞬光白形态中文名改「叶瞬光·白色形态」。`check_v3_charfeat` 扩到 **43 个角色**，`run_all` 22 项全 PASS。 |
+|---|---|
+| **v3.46.0** | **角色固定特征表（精灵耳 / 机械眼罩 / 巫师帽 / 双辫）**（用户需求：连续指定 36 个角色要"改角色标签"——爱蜜莉雅要精灵耳、扳机要黑色金属眼罩+随心情变色的灯带、大黑塔要巫师帽、菲比要紫瞳、菲欧妮要双辫、绯英要粉色兔耳、翡翠要巫师帽+熟女气质、胡桃要黑色高帽+梅花瞳、红莲要银白长发+红花发饰、藿藿要狐耳+发光狐尾、拉姆/雷姆要短发+单眼遮挡、琳奈要高马尾+耳机、灵砂要金色香炉发饰、帕瓦要红色鬼角+鲨鱼牙+十字瞳孔、戎韬将军要白狐耳+额头金印、昔涟要精灵耳+双角、知更鸟/晴歌要光环+头翼、卢西娅要黑羊角+方瞳、洛克茜要眼镜+尖耳、千夏要侧马尾并改名、希格莉德要马耳+马尾、希希芙要蛇尾、席德要编发、叶瞬光要白色弯角+改名、仪玄要中式发饰、心/明照/月狐三个形态要狐耳狐尾但配色各不同、莫宁要三角发饰+特殊双腿、清宵/守岸人/穗穗/秧秧玄翎/折枝各按图定特征）。**根因（反直觉）**：**改角色库 `tags` 没用**。`appearance_for()` 只输出 5 个槽位（hair / eyes / figure / skin / face），`pointy ears`、`black goggles` 这类词被直接丢弃 —— 爱蜜莉雅的 tags 里本来就有 `pointy ears`，扳机和大黑塔的 `tags` 甚至是空数组。而词库里根本没有 `pointy ears` / `visor` / `goggles`；`blindfold` 只存在于 `n_theme`（中文「蒙眼」）且 **tag_level=3**，拿它当眼罩会直接把画面抬到硬核档并清掉 `n_orgasm`。**改法**：① 新增 `presets/char_feat.json`，每角色四类键 —— `extras`（词库外标签，走 extra）、`pick`（变体池，如灯带颜色）、`set`（强写词库内字段，用于纠正 APPEAR 表写错的瞳色）、`drop`（压制字段：看不见的眼睛、与固定配件打架的随机发饰）；② 新增 `char_feat_for(trigger, seed)` → `(extras, drops, sets)`，`pick` 用 `derive_seed(seed,"charfeat:池名",0)` 派生、**不消耗 pass_rng**；③ `draw()` 内新增 `_collect_with_feat()`，把 extras 拼进 `collect(tail_extra=)`（这是词库外标签唯一合规入口：不过 cap、不过互斥、**不进任何随机池**）—— 若塞进 `hair_acc` 之类随机字段词库，2000+ 角色会随机长出精灵耳/戴上眼罩；④ **不新增控件**（加控件会让 `POST /prompt` 返回 400），跟随 `appearance_follow`，多人角色跳过对齐。**三十六条数据**：爱蜜莉雅 `pointy ears`；扳机 `black goggles` + `glowing` + 七色灯带池（黄/浅蓝/蓝紫/绿/红/橙/粉，对应官方情绪色）+ 清 `eye_gaze`/`eyes_color`（官方模型解包无眼睛）；大黑塔 `witch hat` + `black choker` + `purple hair ribbon`；菲比 `black hair bow` + `blue hair ornament` + `black choker` + **`set: eyes_color=purple eyes`**（APPEAR 表把她写成 `blue eyes`，那张表优先级最高、覆盖层改不动）；菲欧妮 `twin braids` + `hair ornament`；绯英 `rabbit ears` + `red bow` + `black choker`；翡翠 `witch hat` + `blue bow` + `necklace` + `mature female`；胡桃 `top hat` + `flower-shaped pupils` + `twintails` + `red hair flower`；红莲 `red hair flower`（另在 `user_characters.edits` 里把 hair/eyes 写死，绕过 `appearance_for()` 把 `hair between eyes` 误当发色的缺陷）；藿藿 `fox ears` + `fox tail` + `paw-shaped pupils` + `glowing`；拉姆/雷姆 `hair over one eye` + `short hair` + `hair flower` + `purple hair bow`（闭麦 `hair_tie` 与 `hair_len`，否则会被抽成长马尾）；琳奈 `high ponytail` + `headphones around neck` + `skull hair ornament`；灵砂 `gold hair ornament` + `red hair flower`；帕瓦 `red horns` + `cross-shaped pupils` + `sharp teeth`；戎韬将军 `fox ears` + `forehead mark`；昔涟 `pointy ears` + `horns` + `hair rose` + set 紫瞳；知更鸟与知更鸟·晴歌 `halo` + `head wings` + **set 强盖 `aqua hair`**（APPEAR 表把她写成 green hair）；卢西娅·艾洛温 `curved horns` + `square pupils` + `pointy ears`；洛克茜 `glasses` + `pointy ears` + `cross hair ornament` + `hairband`；千夏 `side ponytail` + `gradient eyes` + `pointy ears` + `hair ornament`（覆盖层 zh 改「千夏」，旧名「千夏蕾米尔」）；希格莉德 `horse ears` + `ponytail` + `goggles`；希希芙 `snake tail` + `side ponytail`；席德 `braid` + `mechanical arms` + **set 强盖 `green eyes`**（库里写 blue eyes）；叶瞬光（昵称小光）`horns` + `hair ribbon` + `choker` + set 发色瞳色兜底（`appearance_for` 对该 trigger 返回空）+ 覆盖层 zh 改「叶瞬光」；仪玄 `hair ornament` + `chinese clothes` + `blue rose`；心 `fox ears` + `fox tail` + `huge tail` + set 橙瞳；心·明照形态同款狐耳狐尾但 **set 黄瞳**（与「心」的差别只在配色）；心·月狐形态同款狐耳狐尾但 **set 蓝瞳**；莫宁 `triangle hair ornament` + `prosthetic leg`；守岸人 `hood` + `pointy ears` + set 蓝发紫瞳；清宵 `hair ornament` + `chinese clothes`；秧秧·玄翎 `feathers` + `hair ornament` + set 蓝瞳；穗穗 `hair stick` + `hair ornament`；折枝 `glasses` + `hair ribbon` + `streaked hair` + `chinese clothes` + set 黑发紫瞳（APPEAR 把她写成 green hair + golden eyes，完全不符）。**验收**：新增 `tests/check_v3_charfeat.py`（8 组语义：表结构 / key 是真角色 / extras 与 pick 全 L0 / set 是词库真选项 / 开启后真的写入 / 关闭一字不加 / **pick 池真的抽出多种颜色** / **表外角色返回空三元组且 state 不长 `_char_feat`**），`run_all` 21 → **22 项**。⚠️ 特征表进进程缓存，改完必须重启后端；这张表是「加角色特征」的唯一入口，以后补角色只改 JSON，不动 py。 |
+| **v3.45.0** | **角色官方发型对齐（新控件 `hair_follow`，默认开）**（用户需求：人物发型增加控件功能，开启后对齐官方发型、关闭后随机）。**为什么需要**：`appearance_follow` 只对齐发色 / 瞳色 / 体型 / 肤色 / 脸型，**发型一直完全随机** —— 实测 2B 被画成长波浪、帕瓦被画成低双麻花辫。**改法**：① 新增 `presets/char_hair_style.json`（`{tag: {hair_len / hair_tie / hair_curl}}`），由 `tools/derive_char_hair_style.py` 从**官方特征 tags** 推导初稿（2395 个角色 → 2090 条，`hair_len` 2084 / `hair_tie` 461 / `hair_curl` 73，冲突 540 条记进 `_meta.ambiguous` 供人工校）；② 节点新增布尔控件 `hair_follow`（**追加在末尾** —— 控件顺序是契约），`draw(hair_follow=)` → `apply_hair_style()`，与 `appearance_follow` **互相独立**；③ `trim_to_cap` 把这三项加进 protected（否则爆 cap 时会被当低权重字段削掉，表现为"勾了却没生效"）；④ 表里**空项 = 该子项继续随机**，绝不猜；⑤ `/roll` 预演同步带 `hair_follow`（否则又是"预演 ≠ 实跑"）。**验收**：新增 `tests/check_v3_charhair.py`（7 组语义：表内 key 是真角色 / 值是真选项 / 开启后 2B 写成 `short hair` / 关闭不写 / 权重 0 让路 / 无数据角色开/关逐字段相同），`run_all` **21 项全 PASS**；前端冒烟新增 4 处接线断言。⚠️ 发型表进进程缓存，改完必须重启后端；旧工作流 widgets_values 缺末位时按后端默认（追加式契约，不需要迁移脚本）。 |
+| **v3.44.4** | **角色覆盖层支持改发色 / 瞳色**（用户报障：明日香出图发色不对）。**根因**：`appearance_for()` 取值优先级是 ① APPEAR 表 → ② 角色库 `hair`/`eyes` **字段** → ③ 官方特征 tags；而覆盖层只允许改 `trigger/zh/work/thumb/tags` —— **只能改 tags 打不过 ②**。明日香内置库同时有 `orange hair` + `brown hair`（抓取噪声，`hair` 字段写成 `brown`），删掉 tags 里的 `brown hair` 后出图**仍是** `brown hair`。**改法**：`EDITABLE_KEYS` 加 `hair`/`eyes`；`save_user_character` 落 `cur["hair"]`/`cur["eyes"]`（空 = 清除覆盖、回退内置值，与 `zh/work/tags` 同语义）；`_merge_overlay` 允许键加 `hair`/`eyes`。**验收**：`appearance_for('souryuu asuka langley, neon genesis evangelion')` 由 `brown hair` 变 **`orange hair`**；`run_all` 20 项全 PASS。⚠️ 全库 **414 个角色**（17%）有同款发色冲突（`black`+`brown`、`grey`+`white`、`pink`+`purple`…），按需逐个修，不要批量猜。 |
+| **v3.44.3** | **「镜前 · 丝袜下的真空」换成玄关 + 顺带修三条旧镜面机位**（用户报障：画面容易崩坏）。**根因**：`prop = mirror` + `viewpoint = mirror, reflection` + `full body` —— 模型会把「人物 + 镜中反射」画成两个身子，8 步 turbo 下几乎必然多手多腿；`contrapposto` 站姿 + 全身竖构图是第二个崩坏源。**改法**：① **换背景**：`place` 浴室 → **`hallway`（玄关走廊）**、`prop` 镜子 → **`door`**、删掉 `mirror, reflection` 机位改 **`from below`（仰拍）**；② **收画框**：`shot_size` 由 `full body` 改 **`cowboy shot`** —— 仰拍保留，但脚留在画外（脚是仰拍+全身组合里最常崩的部位）；③ **同步改名**：「镜前 · 丝袜下的真空」→ **「玄关 · 丝袜下的真空」**，id `sc_sock_mirror_nopanty` → **`sc_sock_hallway_nopanty`**（收藏表当时为空，无引用损失）；④ **顺手修另外三条**同样把「镜中反射」当机位的旧条目（保留 `prop: mirror` 当背景道具，只换机位）：`sc_mirror_dressing` → `from side, from behind`、`sc_bathroom_mirror` → `from side`、`sc_msb_mirror_watch` → `from above`。**验收**：全库 `viewpoint == "mirror, reflection"` **归零**；档位仍 L2（`no panties under skirt` 撑着）；`build_scenes` 零派生漂移；`run_all` 20 项全 PASS；实跑 6 张见正文。⚠️ 这类「镜子当机位」的写法在 8 步下不建议再用 —— 要镜面质感就把镜子当 `prop` 背景，别写进 `viewpoint`。 |
+| **v3.44.2** | **丝袜候选扩到「该档全集」+ 亮丝星点加权**（用户口径：丝袜要能随机抽到各种款式，点名白色亮丝星点过膝袜 / 白色亮丝星点袜 / 淡粉亮丝星点吊带袜）。候选由每场景 3–4 款改成 **L0 54 / L1 58 / L2·L3 65 款**（剔掉赤足·短袜·袜套等棉袜）；亮丝星点只有 15 款、占全集 28%，为拉到 ~1/3 采用**重复占位加权**（抽取是等概率取列表元素，场景 schema 无逐项权重），公式 `(15+k)/(N+k)=1/3 → k=(N-45)/2`，并在 `_meta.rules` 写明「重复项是刻意加权，别当手误去重」。**验收**：600 抽出现 **63 种不同款式**；真机 30 张出 **24 种**（改前 4–5 种）、亮丝星点 33%、腿环 33%；`check_v3_scenes` 丝袜组扩到 16 条。 |
+| **v3.44.1** | **场景库 +10 条「服装一定出现丝袜」**（用户需求，含追加「大腿有概率抽到腿环」）。10 条 `sc_sock_*`、`theme` 统一「丝袜」，L0:4 / L1:3 / L2:2 / L3:1。**四条硬口径**：① 必须**同时锁** `socks` + `shoes` —— 只锁 socks 会被随机到的过膝长靴整段盖掉；② 候选只能是丝袜类（`loose socks` 是棉袜）；③ `sock_color` 必须闭麦（候选已带色）；④ 腿环走 `random_fields.accessory` 候选（3 选 1）。**验收**：真套用 120 抽 `state["socks"]` 100% 命中候选、腿环 34%、档位 4/3/2/1。 |
+| **v3.44.0** | **题材 / 部位筛选条整条可收起**（用户需求）。条首加 `▾ 🏷 题材 62` / `▸ 🏷 部位 8`，收起后只留一行摘要 + `✕ 取消`，**收起态仍显示当前选中项**（否则「列表被筛掉一半却看不出原因」）；与条内的「更多题材 / 只显示常用的」是**两级**，文案刻意分开；状态随面板记忆、首次默认展开。 |
+| **v3.43.0** | **场景页检索 / 收藏 / 浏览**（用户需求）。① 🔎 搜索（空格分词 AND，匹配中文名/题材/描述/字段中英标签/extra/变体/id）；② ⭐ 收藏（**独立文件** `presets/user_scene_favorites.json`，场景页与特写页共用；与角色收藏分开是硬要求 —— 混用会让「仅收藏内随机」拿场景 id 去角色库比对而空池）；③ 🏷 题材快捷筛选条；④ 档位分组可折叠；⑤ 首屏 60 条懒加载；⑥ 紧凑模式（不藏动作行）。详情见正文「四之七」。 |
+| **v3.42.26** | **两条场景 L2 → L1 降档**（用户需求：`sc_pose_*_disdain` 两条改成 L1）。去掉唯一的 L2 标签 `pose_risque=skirt lift`，画面里的双手提裙继续由 extra 的 `both hands on skirt` 描述。**ⓐ 必须同步闭麦 `arms_hands`** —— 原先是 `skirt lift` 占着上肢单槽才把随机的「撩发/指着/捂嘴」挡在外面，删掉它不闭麦就会泄漏；**ⓑ 必须补 L1 锚点 `clothing aside`** 进 extra —— 否则 `scene_level(tags, extra)` 复算是 **0**（撑到 L1 的只有内裤池里的 `black thong`/`red g-string`），一旦依赖变体池撑档，将来删掉这两款场景会悄悄掉到全年龄；**ⓒ group `nsfw` → `pose` 且 id 改 `sc_pose_` 前缀、theme 改「姿势·」开头** —— 面板约定是 L1 场景必须落在 `sfw`/`pose` 组，且 pose 组的卡必须 `sc_pose_` 开头、带【姿势·】角标。三条漏一条都会红不同的测试（分别是 check_v3_scenes 的擦边组断言 ×2 与前端冒烟的分组断言）。新名称：`sc_pose_skirt_lift_disdain`（仰视 · 掀裙鄙视）、`sc_pose_sole_stomp_disdain`（虫视 · 脚踩镜头）。验收：`run_all` **20 项全 PASS**；L1 forced 60 抽两条均 60/60 命中、核心标签 0 缺失、上肢 0 泄漏、内裤 0 缺失。 |
+| **v3.42.25** | **长筒丝袜补上亮丝星点款式**（用户需求：连裤袜有了，长筒袜也要）。把 v3.42.24 定的五色（黑/白/淡粉/淡紫/淡酒红）平移到 `thighhighs`：**五色过膝袜** `X glittery thighhighs` + **五色吊带版** `X glittery thighhighs, garter straps`，共 **+10 项**，`socks` 71 → **81**，选项 1114 → **1124**，十款 **`tag_level=0`**。仍走完整五件套（HTML 真源 → `export_v3_pools.mjs` → `classify_v3_levels.py` → `EXPECT.options` → `STYLE_OF["socks"]` 全部登记 `night`）。场景 `sc_pose_sole_stomp_disdain` 的袜子池**同步加满十款** 14 → **24 款**（其中亮丝星点 15 款），这个以脚部为卖点的场景现在能直接抽到长筒与吊带版。⚠️ 中文命名口径：`thighhighs` 译「过膝袜」、`thighhighs, garter straps` 译「吊带袜」，颜色前缀沿用既有写法（黑**色**/白**色** 带「色」字，淡粉/淡紫/淡酒红**不带**）。验收：`run_all` **20 项全 PASS**；`/pools` 返回 `socks` 81 项含十款；场景 200 抽十款均匀分布、脚部 0 缺失。 |
+| **v3.42.24** | **亮丝星点袜调色 + 扩到五色**（用户需求：实拍反馈淡粉色偏深洋红，同时增加淡紫与淡酒红）。① 粉色 `light pink` → **`pale pink`**（比 light 更淡一档）；② 新增 **`lavender`**（淡紫）与 **`pale burgundy`**（淡酒红）—— `lavender`/`burgundy` 是 danbooru 标准色名，`pale` 只负责淡化，不用自造 `pale purple`。同步走完 **加选项五件套**：HTML 真源 `socks` 69 → **71** → `export_v3_pools.mjs`（选项 1112 → **1114**）→ `classify_v3_levels.py`（五款均 **`tag_level=0`**，任何档位可抽）→ `tests/check_v3_pools.py` 的 `EXPECT.options` → **`anima_v4_outfit_style.py` 的 `STYLE_OF["socks"]`**（三款新登记 `night`；旧 `light pink` 必须从表里**删掉**否则「风格表无词库外键」检查会红）。③ **补上一个此前的遗漏**：`sc_pose_sole_stomp_disdain` 场景级 `legwear` 池里那三款一直还是旧写法 `X shiny pantyhose, glitter`（`shiny` → 乳胶质感、`glitter` → 闪点撒到背景），上次恢复完整池时被备份覆盖回旧版，与全局词库不一致 —— 现已全部改为 `glittery` 合成词并加两款新色，**场景袜子池 12 → 14 款**。验收：`run_all` **20 项全 PASS**（含 check_v3_color 全通过）；五款 `tag_level=0`；`/pools` 返回 `socks` 71 项含五款；场景 200 抽脚部 0 缺失。 |
+| **v3.42.23** | **三款「织入亮丝细碎星点」连裤袜进全局 `socks` 词库**（用户需求：把上一轮场景级的三款袜子提升为词库选项，任何场景都能抽到）。走完整「加选项四件套」：① **HTML 真源** `S:/ComfyUI/提示词/ANIMA提示词生成器.html` 的 `socks` 字段尾部插 3 项（66 → 69）；② `node tools/export_v3_pools.mjs` 重出（选项 1109 → 1112）；③ `python tools/classify_v3_levels.py` 重分级（三款 `tag_level` = **0**，`glittery` 不抬档）；④ 同步 `tests/check_v3_pools.py` 的 `EXPECT.options` 1109 → 1112 与注释。三款写法：`black / white / light pink glittery pantyhose` —— 用 **`glittery` 合成词**而不是 `shiny + glitter` 两个独立标签（后者实测把丝袜画成乳胶高光裤、且把闪点撒到背景空气里，见 v3.42.22）。**⚠️ 踩出一条此前没记过的必需项**：`anima_v4_outfit_style.py` 的 `STYLE_OF["socks"]` 必须为**每个新选项登记风格归属** —— 漏登记会让 `check_v3_color` 的「服装六类每个选项都登记了风格」直接红，`run_all` 从 20 绿掉到 1 红。三款与 `shiny pantyhose` 同归 `night`（闪亮材质＝夜场单品），不新开风格组。**面板不需要改 JS**（按 pools 动态渲染），前端 362 断言照旧全过。**验收**：`/pools` 返回 `socks` **69 项**且含三款；`eligible_options("socks", 2)` 命中三款（抽取池真源，证明真能抽到）；`run_all` 20 项全 PASS。词库选项 1109 → **1112**（段 15 / 字段 57 不变，角色 222 / APPEAR 221 / 法典 14 不变）。⚠️ 词库进进程级缓存，改完必须重启后端。 |
+| **v3.42.22** | **场景库 +1 条「虫视 · 脚踩镜头」**（用户需求：基于「仰视 · 掀裙鄙视」再做一条 —— 虫视仰视 + 不穿鞋 + 单脚踩向镜头，表情与手部姿势照旧；之后连续追加「可以有袜子」「视角能不能再低，贴地仰视」「增加抽到丝袜的概率」「丝袜库加三款织入亮丝细碎星点的黑/白/淡粉」）。`sc_pose_sole_stomp_disdain`（**L2**，nsfw 组，进随机池也可显式套用）：`viewpoint=worm's eye view` + `shot_size=full body`（**七分身会把脚切掉**，踩镜头必须含脚）+ `pose_base=standing on one leg` + `pose_risque=skirt lift` + `bottom=pleated skirt` + `emotion=disgust` + `mouth=frown` + `eye_gaze=looking at viewer` + `makeup=light makeup`。**表情与手部完全沿用上一条**（extra 的 `disdain / looking down on viewer / narrowed eyes` + `both hands on skirt`），只换机位与脚下动作。**① 贴地压到最低**：`worm's eye view` 已是词库 `viewpoint` 里最低的一档，再低只能靠 extra。先试 `extreme low angle, ground level` → **6 张里 2 张背景塌成异空间**（1 只巨眼 / 一堆漂浮眼球，环境从室内变紫雾），这两个词都不是 danbooru 标准标签、CLIP 没有稳定锚点。改用 **`sole focus`（脚底对焦，danbooru 标准标签）+ `foreshortening`（前缩透视）** —— 镜头贴在脚底、脚掌占满前景、身体向后压缩，机位同样贴地但背景干净（5 张里 4 张干净，剩 1 张仍有轻度光斑，属 8 步 turbo 在极端透视下的偶发）。**② 脚部状态整体改由 `legwear` 池接管**：`shoes` 词库里唯一的「没穿鞋」选项就是 `bare feet`，而赤足在 danbooru 里是「无鞋无袜」—— 一旦配丝袜就成了 `bare feet + black pantyhose` 自相矛盾（实测 60 抽里 7 张丢了 `bare feet`，正好等于赤足变体的数量）。所以 **`shoes` 与 `socks` 双双撤出 tags 并闭麦**，脚部 100% 由 `random_variants.legwear` 决定；鞋的来源已全封（`shoes` / `n_shoes_keep` / `outfit` / `prop`）。**③ 丝袜概率 12% → 85.5%**：原来 `socks` 是普通随机字段，60 抽只有 7 张抽到袜子。改为「闭麦字段 + variant 池必抽一条」后 200 抽实测 **有袜子 171/200 = 85.5%、赤足 29/200 = 14.5%**（12 款均匀，保留一条赤足维持用户先前「可以有袜子」的弹性，不是强制）。**legwear 池 12 款**：黑色/素色/白色/珠光/渔网连裤袜、黑色/渔网/蕾丝过膝袜、赤足，外加三款**织入亮丝细碎星点**的 —— 黑色亮丝星点袜 / 白色亮丝星点袜 / 淡粉亮丝星点袜。**④ 三款星点袜的写法迭代**（用户要求「同时验证这三款图片是否正确」）：先试 `black shiny pantyhose, glitter` → **丝袜被画成乳胶/塑胶高光裤**（粉色那张尤其过火），而且 `glitter` 是全局标签、**把闪点撒到了背景空气里**（游乐园那张满屏光斑）。改用合成词 **`{black|white|light pink} glittery pantyhose`** 之后：材质回到薄透丝袜、闪点绑在袜面上、背景干净。粉色还必须写 `light pink` 而不是 `pink`（`pink + shiny` 会被画成艳粉乳胶）。**闭麦 19 项**：上一条 16 项 + `n_shoes_keep` + `socks` + `shoes`。**验收**：本地 forced 60 抽 16 个核心标签 **60/60**、内裤 16 款无缺失、脚部状态 **0 缺失**、零鞋类泄漏；真机分三轮出图 —— 6 张构图验证（全达标）、5 张贴地版（4 张干净）、**6 张三款星点袜各 2 张逐一肉眼确认**（淡粉星点最明显、白色次之、黑丝上偏弱但材质正确）；`run_all` 20 项全 PASS（前端 362 断言）。⚠️ 8 步 turbo 在极端透视下仍偶发背景异化，建议 20–30 步验收。场景库 249 → **250**（nsfw 69 / L2 27）。⚠️ 场景库是进程级缓存，改完必须重启后端。 |
+| **v3.42.21** | **场景库 +1 条「仰视 · 掀裙鄙视」**（用户需求逐步定为：仰视摄影 + 双手撩起裙子展示内裤 + 表情必须是鄙视；内裤款式 / 景别 / 分组 / 眼神方向四个口径经 AskUserQuestion 确认，之后又追加「视角改仰视」「表情一定鄙视」「内裤加款式配色」「双手提裙不要单手拿东西」四轮）。`sc_pose_skirt_lift_disdain`（**L2**，nsfw 组，既进随机池也支持面板显式套用）：`viewpoint=from below` + `shot_size=cowboy shot` + `pose_risque=skirt lift` + `bottom=pleated skirt` + `emotion=disgust` + `mouth=frown` + `eye_gaze=looking at viewer` + `makeup=light makeup` + `dof=deep focus`（浅景深会把裙内虚掉）。**七分身是唯一能兼顾脸与裙内的景别** —— `full body` 下脸太小、鄙视表情读不出来；`upper body` 则根本不含裙子。**词库事实**：`panties` 系列**没有任何字段选项**（`bottom` 只有 `thong` / `g-string`，那是下装不是内裤），只能走 `extra`；实测 `panties` / `white panties` / `black lace panties` / `side-tie panties` 等**全判 L0**，不影响档位派生（L2 由 `skirt lift` 决定）。**内裤 16 款随机**（`random_variants.panty`，8 种配色 × 10 类款式）：白色纯棉 / 粉色纯棉 / 浅蓝纯棉 / 黑色纯棉 / 蓝白条纹 / 黑白格纹 / 白色蕾丝 / 黑色蕾丝 / 粉色蕾丝 / 紫色蕾丝 / 侧系带 / 荷叶边 / 小熊印花 / 爱心图案 / 黑色丁字 / 红色细带。**为什么只能枚举不能双池**：danbooru 内裤标签是合成词（`white lace panties`），而 `random_variants` 的 extra 是固定字符串、不支持占位拼接，两个池抽出来拼不成一个合法标签。避开 `see-through panties`（L2，半透明削弱「内裤本身可读」）与 `polka dot`（裙内小面积糊成噪点）。**鄙视表情靠 extra 三词而非字段**：词库 `emotion` 最接近的只有 `disgust`（厌恶），`disdain`（蔑视，L0）+ `looking down on viewer`（居高临下看镜头，与仰视同向）+ `narrowed eyes`（眯眼，L0）补足轻蔑感 —— 只写 `frown` 会被画成「生气」。**双手提裙**：`skirt lift` 单手抓一侧也算，实测出现过一只手提包、一只手扶裙 → 补 `both hands on skirt`（L0）。⚠️ **绝不能写 `holding own skirt`** —— 它是 `arms_hands` 的真实选项，进 extra 会被上肢单槽判成第二条手部指令清掉，且 arms_hands 优先级高于 pose_risque，会反过来顶掉 `skirt lift`。**闭麦 16 个字段，依据 200 抽实测分布而非拍脑袋**：`outfit`（会抽连衣裙跟百褶裙双写）、`n_state`（`completely nude` 按 G1 互斥清裙子；`dress lift` 与 `skirt lift` 抢上肢单槽）、`n_exposure` / `n_body` / `n_fabric` / `n_theme`、`n_act`（**24%**：masturbation 21 / dildo riding 14）、`n_pos`（**27.5%**：`head down` 18 与 `looking at viewer` 打架）、`n_orgasm`（**31%**：`after sex` 10）、`n_fluid`（**30.5%**：`saliva string` 21，垂涎＝发情与鄙视反向）、`device`（**29%**：`selfie` 11 让仰视失效）、`action`（**31%**）、`cloth_state_sfw`（**29%**：`oversized clothes` 盖住裙子）、`skin_detail`（`glistening skin` 带发情感）、`accessory`（池里有 **`sunglasses` → 墨镜挡眼，表情彻底看不见**，另有 `handbag` 被画成单手拎着）、`prop`（cup / book / dessert 会被画成单手端着）。**`makeup` 写死 `light makeup`** 而不是闭麦：妆容池里 `腮红` 与 `地雷妆 / 病娇妆 / 泪痣妆` 三项都带 `blush`，而 **`病娇妆` 的 extra 直接含 `half-closed eyes`** —— 会把眼神压成「困倦」，实测第 9/10 张眼睛半闭就是它。**验收**：本地 forced（`fields.n_canon=3.0` + 其余选项权重**全部清零**）60 抽，12 个核心标签 **60/60 全中**、16 款内裤全覆盖、互斥项 **0**；真机 8 张（800×1424 / 8 步 turbo）提示词 **8/8** 达标、抽到 6 种不同内裤款式、肉眼抽检 4 张均为「仰视 + 双手提裙 + 内裤清晰 + 眯眼皱眉鄙视 + 单人无崩坏」；`run_all` 20 项全 PASS（前端 362 断言）。⚠️ **两个踩出来的坑**：① 首版只把目标选项顶到 3.0、其余留默认，命中率只有 **2/60** —— 几百条各占 1.0 把权重摊薄，且「选项权重 ≥3.0」会触发场景分层**不干预**、池子退回全档并集；② **`n_canon` 的池子是「249 条场景库 + 14 条法典(c1..c14)」合并后的 263 条**，`/scenes` 路由只给 249 条 —— forced 验证漏掉法典时它们仍按默认权重 1.0 参与，实测 4 张里 1 张跑成法典 c4（`2girls, yuri`）。锁场景要用 `/pools` 的 `canon` 全池。场景库 248 → **249**（nsfw 68 / L2 26）。⚠️ 场景库是**进程级缓存**，改完必须重启后端。 |
+| **v3.42.11** | **四条调教场景按用户口径改版**（改法与随机项都经 AskUserQuestion 确认）。**① 木马骑罚·高吊骑坐**：改第三人称、取消手持拍板、双手举过头顶吊住（`wrists bound above her head` + suspension）；胸部道具与拍摄角度**随机**——`random_variants` 双池（chest：胸部绳缚/乳夹/乳夹+铃铛；angle：from side/facing viewer），被变体接管的 `viewpoint` 字段加进 `drop_fields`、由变体 extra 提供角度词（danbooru 无 `from front` 标签，正面用 `facing viewer`）。**② 贞操带·手持钥匙**：姿势改「躺床分腿」——`pose_base=on back` + `legs spread` + 双腿绑床角 + 双手举过头顶固定；手持钥匙保留。**③ 乳夹吊重·重物垂链**：改第三人称侧面、情趣服装**随机**（`random_variants` outfit 池：吊袜带长筒袜 / 蕾丝连体 / 渔网袜），`n_state=partially undressed`。**④ 束缚灌肠·背后球囊**：改背后视角（对齐肛珠场景），取消 POV 手套与手持动作，器材改为「已接好、球囊垂在腿侧」；脸出画 → `n_orgasm=orgasm, trembling`。第三人称可见脸的三条摘掉 `no_role`（改抽随机角色），灌肠保持。实测：变体随机生效（乳夹吊重 3 张抽到 3 套不同服装）。`run_all` 20 项全 PASS。 |
+| **v3.42.9** | **+1 条「束缚肛珠 · 手持珠串」+ 两处实测修复**（用户追加肛珠串场景；实测发现的问题一并修）。`sc_les_sm_anal_beads`：`anal beads` 实测 **L3**，L4 载体 `slave` + shibari 反绑 + `holding beads` + 黑皮手套；表情同 3.42.8 口径（ahegao + tongue out + drool/tears）。**修复①**：「悬吊缚·双女对悬」随机 outfit/top/bottom 与 `completely nude` 矛盾（实拍两人穿着裙子）——solo 路径的裸体清空没覆盖 2girls → 该条补服装类字段闭麦（outfit/top/bottom/socks/shoes/accessory），并把 `full body` 改 `cowboy shot`（full body 下脸太小画不出翻白眼）。**修复②**：「束缚灌肠」`bottomless` 与随机 `bottom`（yoga pants）矛盾 → 同样补服装类闭麦。**表情事实**：`n_orgasm="ahegao, rolled back eyes"`（L3）+ 随机 `eye_gaze/n_theme/emotion` 三字段闭麦（`looking at viewer` 与翻白眼互斥、随机 blindfold 会触发眼罩互斥清 ahegao）。场景库 244 → **245**（L4:21）。`run_all` 20 项全 PASS。⚠️ L4 随机序列重排。 |
+| **v3.42.8** | **10 条 L4 调教场景统一「极端表情 + 表情复合场景」**（用户口径：表情为极端表情且与场景复合）。**机制**：每条显式 `tags.n_orgasm="ahegao, rolled back eyes"`（极端表情最稳写法）+ 按场景配 `mouth`（张口哭喊 / 伸舌失神 / 微张喘息）+ extra 追加 tears/drool/sweat/blush（挨鞭→泪、宠物→吐舌口水、滴蜡→泪+汗、绳缚→脸红+汗）；同时 `drop_fields=["n_theme","eye_gaze","emotion"]` 闭麦三个会把表情拉回去的随机字段（随机 `eye_gaze=looking at viewer` 与翻白眼互斥、随机 `blindfold` 触发眼罩互斥清 ahegao——舌场景踩过的同款坑、随机 `emotion` 微笑/认真直接破坏极端表情）。**验证**：10 场景 × 10 张（种子唯一、100 条提示词全不同），ahegao 100/100 张在正向词里；画面上表情强度随脸的可读性浮动（8 步 turbo 下远距离小脸弱，建议 20–30 步验收）。 |
+| **v3.42.7** | **10 条 L4 SM 场景：黑皮手套 + 明确握鞭 + 三条替换**（用户口径：①皮鞭场景里手持皮鞭必须明确；②所有第一人称手部 = 戴黑色皮质手套的女性手；③「木枷·手持拍板」「蒙眼·手持羽毛」「蒙眼·手持冰块」替换为束缚滴蜡 / 束缚灌肠 / 束缚+乳夹拉拽，场景名同步更新）。**① 手套**：9 条 POV 场景统一 `black leather gloves, black gloves, leather gloves, female hand`（材质词给两遍，单靠 black gloves 易画成棉手套）。**② 握鞭**：`holding whip, leather whip`，desc 明确「五指紧扣握柄、鞭梢垂在她背后」；红色鞭痕保留。**③ 三条替换**：`sc_les_sm_wax_bound` 悬吊滴蜡·手持蜡烛（L4 载体 suspension bondage + candle wax L3）；`sc_les_sm_enema_bound` 束缚灌肠·手持灌肠器（先试 stocks，8 步下木枷被画成地上的木板 → 改 slave + shibari + 反绑 + 灌肠球囊）；`sc_les_sm_clamp_pull` 乳夹拉拽·手持链条（slave 载体 + nipple clamps L3 + pulling nipple clamps L2 + chain between nipples；首版 `bound wrists` 会额外画一只手 → 换 shibari）。**档位事实**：candle wax L3 / nipple clamps L3 / anal enema L2 / pulling nipple clamps L2 都撑不到 L4，每条必须保留一个 L4 载体词。**逐条 forced 实测**：滴蜡（蜡烛+蜡油+手套 ✓A）、握鞭（手套扣握柄+鞭梢+红痕 ✓A）、乳夹拉拽（乳夹+链条+拉拽 ✓A/B）、灌肠（注射器+反绑 ✓A/B）。`build_scenes --check` 244 条 L4:20；`run_all` 20 项全 PASS。 |
+| **v3.42.6** | **10 条 L4 SM 场景：降崩坏 + 第一人称调教 + 手持道具 + 鞭痕**（用户提供 24 张实测图指出「容易崩坏」，并追加三条口径：手里必须有道具不空手、场景名跟随内容、有皮鞭就要有红色鞭痕）。**① 降崩坏**：24 张双女图的评估结果是「没有融合/多手多脚，但约 6 成轻微级」——两人胸腹贴太近、轮廓互相吃掉；根因是 `2girls + 贴身 + 全身` 在 8 步 turbo 下分不清两具身体。→ **9 条改单人 + POV**（`viewpoint=pov hands` + `no_role`，画面里只有她 + 我的手），只留 1 条双女（`悬吊缚·双女对悬`，两人吊开有间距，实测 A 级）；`sc_les_sm_pillory_duo` 原本双人比例失调（前景人巨大、背景人缩小）→ 也改单人。**② 手持道具**：删掉会画出空手/多手的 `own hands`，换成 `holding <道具>`——画面里是**一只手握着一件道具**，视觉重心落在道具与她身上，手不抢镜。**③ 命名**：中文名统一成「主题 · 手持X」（悬吊缚·手持皮鞭 / 示众枷·手持锁链 / 木枷·手持拍板 / 系腕·手持绳头 / 背缚·手持手铐 / 宠物调教·手持牵绳 / 项圈·手持牵绳 / 蒙眼·手持羽毛 / 蒙眼·手持冰块）。**④ 鞭痕**：凡 extra 里带鞭类词的条目强制加 `whip marks, red welts`（两者实测都 L0，不影响 L4 派生），并写了全库扫描，以后新增「带鞭无痕」的条目会直接报错。**工具从 6 种扩到 18 种**（riding crop / paddle / spreader bar / shackles / bondage tape / handcuffs / tail plug / bell collar / ring gag / nipple clamps / feather / ice cube / clothespin / gloved hand…）。**⑤ 工具可见度**：每条 extra 从 6–8 个词精简到「2–3 件核心工具 + holding + gloved hand + pov」，否则模型只画得出 1–2 件。**逐条实测（10 条各 forced 1 张）**：9 张 A 级、1 张 B 级；鞭痕、拍板、牵绳、链条、羽毛均在画面里可见。`build_scenes --check` 244 条 L4:20；`run_all` 20 项全 PASS。 |
+| **v3.42.2** | **场景库 +10 条「L4 双女 SM」**（用户要求：五类 SM 各 2 条、着装各半、进随机池）。新增 `sc_les_sm_*` 10 条：悬吊缚 2（`suspension bondage` / `suspension`）、枷锁示众 2（`pillory` / `stocks`）、互相捆绑 2（`slave` / `collar and leash`）、项圈主奴 2（`pet play` / `leash in mouth`）、感官剥夺 2（`collar and leash` / `squirting`）；全裸 5 + 束缚装 5 交错。**关键机制**：双女的 `count_lock = 2girls, yuri` 只判 L2，所以**每条都在 `extra` 里带一个 L4 词撑档位**（`build_scenes.scene_level()` 会把 `extra` 的每个词算进档位）——顺带纠正一条错误认识：之前以为"档位派生只看 `tags` 不看 `extra`"，实际 `scene_level()` 明确把 `extra` 计入；那 3 条"擦边却判 L0"的场景，是因为它们的 extra 词本身判 L0。**池变化**：L4 随机池 9 → **19 条**，场景库 234 → **244**（随机池 174 → 184），L4 候选池 188 → 198。**实测（200 抽，用户工作流）**：L4 有场景 57.0%，其中抽到新增双女 SM **26.5%**（理论 30%，1.3σ 内）。10 条全部 `forced` 抽验通过（L4 / `2girls, yuri`）。`check_v3_scenes` 的"必要多人白名单"登记这 10 条（双女是设计前提）；`run_all` 20 项全 PASS。⚠️ L4 随机序列重排。 |
+| **v3.42.1** | **场景出现率调到 60% 且不再"看 seed 脸色"**（用户要求：30 张这种小批量也别掉到 50% 以下）。**根因**：v3.42.0 的 best-of-8 是 `(标签数, 有无场景)` 排序 —— 只有同分才偏向场景，于是**只有第 1 轮的抽签真正生效**：第 1 轮没抽到场景而它标签数更漂亮时，后面几轮即便抽到也赢不了。实测同一批 seed 上把 `SCENE_APPEAR_P` 从 0.67 提到 0.72 仍只有 **50%**，且两段不同 seed 能差 17pp。**修法**：① 排序改为**场景优先** `(有无场景, 标签数)`，让每一轮的抽签都算数；② 提前收工条件加上"必须带场景"（`score==0 and has_scene`），否则无场景轮一落窗就 break，后面根本没机会补；③ `SCENE_APPEAR_P` 改为**单轮**概率 **0.12**（最终出现率 ≈ 1−(1−p)^有效轮数，不再需要"淘汰补偿"标定）。**`lv=0` 保持旧排序** —— 否则 SFW 出现率会从 33% 飙到 87%，零漂移立刻破功。**实测（收藏角色模式）**：段 A（600 抽）**59.2%**、段 B（600 抽）**64.2%**，两段差异由 17pp 收窄到 5pp；**同档 740/740 = 100%**、零越档。标定表 `0.08→44.7 / 0.09→48.0 / 0.10→52.5 / 0.11→55.8 / 0.12→59.4`。SFW 档与改动前**逐字节相同 80/80**；`run_all` 20 项全 PASS（`check_v3_scenelevel` 39 条断言）。 |
+| **v3.42.0** | **场景搭配「锁档 + 60% 出现率」**（用户需求：选哪个档，抽到的场景搭配就必须是哪个档；且每张图有 60% 概率抽到该档的某一条）。**改前**：`n_canon` 不是必填字段，实测命中率只有 **26%–36%**（被 `tag_cap=自动` 的 best-of-8 反选吃掉 —— 场景写死 5–8 条标签，标签数更容易冲出 F1 窗口上沿，于是带场景的轮被判成"更差"），且分层只给 p=**50%**，实测"抽到该档场景"每张图只有 **13.7%–18.4%**。**修法**：① `SCENE_LEVEL_MATCH_P` 0.5 → **1.0（锁档）**，`lv≥1` 时只在「`canon_level == lv`」里抽，**低档兜底层不再启用**（`lower` 分支代码保留，改一个数即可回来）；② 新增 `SCENE_APPEAR_P`（标定值 **0.67**）接管 `n_canon` 的出现判定，不再吃 `base_prob`；③ 密度二分的 best-of-8 加**次级键**（同分优先带场景的那一轮），避免边界情况下场景被无场景轮挤掉。**`SCENE_TARGET_APPEAR = 0.60` 是对外承诺值**，0.67 是它的密度补偿（实测设定 0.58/0.62/0.66/0.70 → 实际 49–53 / 54–56 / 59–60 / 63–66）。**验收（800 抽/档）**：抽到本档场景 **L1 61.1% / L2 60.0% / L3 59.1% / L4 61.5%**，同档率 **100%**、零越档、零低于档；`L0` 保持"可缺席"（34%，SFW 档与改动前**逐字节相同 80/80**）。`check_v3_scenelevel` 新增第 ⑦ 段（11 条断言，共 39 条），`run_all` 20 项全 PASS。⚠️ `lv≥1` 随机序列必然重排。 |
+| **v3.41.2** | **solo 场景不再抽"需要伴侣"的动作**（用户实拍验收拍板）。**证据**：放开多人选项后跑的 50 张里 **7 张**出现 `1girl, solo` + `blowjob` / `penetration` / `deepthroat` / `facesitting` / `ass job` —— 画面上只能画成"低头张嘴"，档位标签对了但内容立不起来。**修法**：① 抽取期在 `n_act` / `n_cum` 的候选池上按人数过滤（`SOLO_OK_PARTNER_OPTS` 放行 `masturbation` / `fingering` / `dildo riding`），只在人数**已定死**时做（`selected_roles` / `force_role` 会在循环后改写人数，那时过滤会误伤双人）；② `sanitize` 兜住抽取期看不见的来源（场景 `tags` 写死 / `forced` / 法典场景）。**顺带修三个**：③ `apply_preset` 的场景 `extra` 现在登记进 `_preset_fields` —— 否则超上限时 `trim_to_cap` 会把 `tongue` 这类场景补充词削掉（实测「舌与唾液」20 抽里 6 张丢 `rolled back eyes` 的诱因）；④「舌与唾液」特写补 `drop_fields: n_theme` —— 随机抽到 `blindfold` 时「眼罩互斥」会清掉 `ahegao`，而极端表情正是那条的全部卖点；⑤ `check_v3_scenes` 的骑乘断言改为**按标签比对并排除角色名**（有角色叫 `stocking`，子串匹配把她的作品名当成了袜子）。**验收**：2500 抽零「solo + 需伴侣」泄漏、五档到位率仍 100%；L3/L4 各重跑 10 张 **20/20 达标、solo 带一对一动作 0**；`run_all` 20 项全 PASS（保底测试 19 → 22 条断言）。 |
+| **v3.41.1** | **修「单人却写三人元素」**（v3.41.0 的验收实跑发现：extreme 档 10 张里 2 张出现 `1girl, solo` + `threesome`/`foursome`）。**根因**：`MULTI_CLEAR_OPTIONS`（3P/4P/群交）只在**角色数 ≥ 2** 时生效，solo 时根本不会触发 —— 而 L4 的 `n_theme` 只剩 `3P / 4P / 群交 / 项圈牵绳` 四项可挑，保底把前三个补给了单人。**修法**：新增 `GROUP_ONLY_TAGS`（`threesome` / `foursome` / `gangbang` / `bukkake` / `excessive cum` / `multiple creampie`）与 `count_is_group()`；① 保底候选对非多人组合直接剔除；② `sanitize` 兜底清掉随机抽到的同型矛盾。**验收**：五档 600 抽零泄漏、到位率仍 100%；实跑 5 档 × 10 张 **50/50 档位一致**。`check_v3_levelfloor` 15 → **19 条断言**，`run_all` 20 项全 PASS。 |
+| **v3.41.0** | **「选了高等级却出低等级画面」修复 + 多人规则按选项判**（用户报障：选成人/过激/极端时画面实际等级不足）。**根因四条**：① 整套准入只有**上限**（`option_level<=lv`），从不校验"达到没有"；② L3/L4 的载体全挤在 `pose_nsfw`+`special_nsfw` 五个字段，各自独立抽签（~65%），同时缺席概率高（未达标样本里 `n_act` 填充率仅 9%）；③ **多人清空规则一刀切过头** —— L3 档能用的 `count` 只有「双女」（判 L2），而规则把 `n_act/n_pos/n_orgasm/n_cum/n_fluid/n_theme` 全清 → **L3 的多人样本 82% 恒落 L2**（占全部 L3 抽取的 24%）；④ 场景 `drop_fields` 闭麦部分载体。改前实测（600 抽/档）：L1 掉 24%、L2 掉 13%、L3 掉 **39%**、L4 掉 **59%**。**修法**：① 新增 `effective_level()` / `level_floor_candidates()` / `ensure_level_floor()` —— 抽完看「**画面真能成立**的档位」，不够就补一条**正好本档**的锚点，载体按 `n_act→n_pos→n_orgasm→n_cum→n_theme→pose_risque→n_exposure→n_state→n_body→n_fabric→cloth_state_sfw` 依次尝试，全部被锁/闭麦时**写进报告**不静默降级；② 多人清空改为**按字段语义**：只清 `n_act/n_pos/n_cum`（一对一正戏），保留 `n_orgasm/n_fluid`（个人状态）与 `n_theme` 17 项（只清 `3P/4P/群交` 三个"必须多男"的）；③ 新增 `count_has_partner()` 做人数相容判定 —— solo 场景**不拿** `n_act/n_cum` 当"已达标"证据（`1girl, solo` + `missionary` 一个人做不到，实测占 solo 样本 25–35%，这是"标签判 L3 但画面不是 L3"的主因）。**三个踩出来的位置坑**：保底**不能**放在 `_one_pass` 里（v3.39.0 的上肢单槽会在 `arms_hands` 占手时清掉整个 `pose_risque`，而它是 L1 唯一载体，先补后清＝白补）、**不能**放在 `trim_to_cap` 之前（同样会被清）、锚点必须**同时**满足 `tag_level==lv` 与 `option_level<=lv`（`bent over` 判定表判 1、段下限抬到 2，只补它会被超档回滚当场 pop）。**验收**：L0–L4 各 600 抽**全部落在所选档**（100%，改前 76/87/61/41%）；零越档；SFW 档与改动前**逐字节相同**（60/60）。新增 `tests/check_v3_levelfloor.py`（15 条断言），`run_all` 19 → **20 项全 PASS**。⚠️ `lv≥1` 随机序列必然重排，统计基线已重新对拍。 |
+| **v3.40.0** | **场景搭配按档位分层抽取**（用户需求：选了某个 NSFW 档位，场景搭配里也要有概率抽到**对应档位**的场景）。**改前的问题不是"抽不到"而是"被低档淹没"**：`n_canon` 的候选是「`canon_level <= lv`」的整套并集、逐条等权，低档条目数量压倒性多 —— 实测（600 抽/档，`n_canon` 权重顶格）擦边档 **65%** 是全年龄场景、成人档 57%、过激档 44%、极端档 42% 都是 L0，而 L4 自己只有 **5%**。**修法**：新增 `scene_level_layered()` + `scene_level_match_p()`，把候选按档位**切成两层**（`== lv` / `< lv`），用一个**派生骰子**（`derive_seed(_variant_seed, "scene_level", 0)`）决定本轮走哪层：命中率 p 的那一半只在「== lv」里抽（不受池子大小稀释），1-p 那一半只在「< lv」里抽（低档兜底，画面不被同一批高档场景锁死）。p = **50%**，该档可用条目 < 15 条时自动降到 **35%**（`extreme` 只有 10 条）。**四条不干预**：`lv=0`（池里本来全是 L0）、池子只有一条、某一侧为空、**有显式套用（选项权重 ≥ 3.0）**—— 面板「一键套用」点的那条永远听用户的。**为什么不用"保留全池再给该档加权"**：总体命中率会变成 `p + (1-p)×低档占比`，擦边档算出 67% 而不是 50%，数字与口径对不上。**验收**：命中率 L1/L2/L3 = 52%（目标 50）、L4 = 35%（目标 35）、L0 仍 100% L0；五档 600 抽零越档；显式套用 20/20 命中；**SFW 档与改动前逐字节相同（60/60）**—— 骰子走派生种子，不消耗 `pass_rng`。新增 `tests/check_v3_scenelevel.py`（22 条断言），`run_all` 18 → **19 项全 PASS**。⚠️ `lv≥1` 的随机序列必然重排（这正是本功能的目的），固定 seed 的统计基线已重新对拍。 |
+| **v3.39.0** | **修「手部动作互相矛盾」**（用户报障：SFW 与擦边档下人物手部动作提示词互相打架）。**根因**：上肢描述散在三个字段里却共享**同一个视觉槽位** —— `arms_hands` 全 20 项、`pose_risque` 14 项、`pose_base` 3 项（`arms at sides` / `hands on own knees` / `head rest`），外加 `n_state` 的 4 个撞名值（`shirt lift` / `dress lift` / `clothes pull` / `undressing`）；而 `mutex_groups` 六组（裸体×服装 / 发型 / 体位 / 视角 / 景别 / 天气）与 `sanitize` 的硬规则里**都没有上肢这一维**，成品自检 F1–F17 也不查它 —— **既不拦也不报**。实测 600 抽/档：sfw **2.5%**、擦边 **14.5%**、成人 **13.0%** 同时出现两条互斥手部动作（`hands on own knees` + `finger to mouth`、`arms at sides` + `hand on own cheek`、`covering own mouth` + `hugging own legs` …），8 步 turbo 下模型只能二选一，表现为"手长在奇怪的位置"。**修法**：① 新增 `anima_v4_link.HAND_SLOT / HAND_PRIORITY`，保留优先级（与用户确认）= **场景/预设显式 > arms_hands > pose_risque > pose_base > n_state**；② 抽取期新增 `_pre_hands()` **按优先级倒序预抽** `arms_hands → pose_risque`（`pose_risque` 抽前先剔已被占的手部项），`pose_base` 与 `n_state` 留在自己的段里吃 `bans_for` 剔除 —— 不预抽的话 `pose_base` 先抽先占位，等 `arms_hands` 想剔它已经晚了；③ 成品层 `sanitize` 兜住抽取期看不见的三个来源：场景/预设双写、`forced`、以及场景 `extra` 里的同名短语（`sc_yoga_mat` 的 `stretching`）；④ 自检新增 **F18 上肢互斥**（按 state 判，`check_text` 走标签串兜底）。另修 4 条**自身双写**的预设：`sc_rooftop_stretch` / `sc_changing_room_peek` / `sc_rain_wetshirt` / `sc_pool_ladder` 各删 `arms_hands`、保留决定档位的 `pose_risque`（这 4 条的 L1 全由 `pose_risque` 那一项撑着，删它会把条目降回全年龄）。**验收**：四档各 600 抽 **零冲突**；SFW 档 `arms_hands` 命中率 67.3% 与修复前逐字相同（过滤没有把字段杀掉）；`n_state` 的 4 个撞名值在 `arms_hands` 占手时自动改抽另外 13 个非手部选项。新增 `tests/check_v3_hands.py`（27 条断言），`run_all` 17 → **18 项全 PASS**；前端 362 断言不变。⚠️ 候选池变化会重排 rng 序列，固定 seed 的统计基线已重新对拍（F1 无落空）。 |
+| **v3.37.0** | **「骑乘位 · 女方在上」赤足 + 结合处插入**（用户口径：「保证人物不穿鞋，生殖器插入」）。**不穿鞋**：`shoes = bare feet`（词库里这一项就是"赤足"），`socks = barefoot` —— 只钉鞋子不够，`socks` 会抽 `thighhighs`，光脚穿长袜照样矛盾；另闭麦 `n_shoes_keep`（`thigh boots` 是从这里漏的，不在 `shoes` 里）。**插入**：`cowgirl position` 只是"骑乘"，不写 `penetration` 时结合处常年被身体挡住 —— 补 `penetration` + `deep penetration` + `pussy stretched around him` 三句才清楚。**顺手清干净**：闭麦 `n_fabric / cloth_mat / outfit / top / bottom / cloth_*`（全裸下仍抽 `latex` / `poncho` / `garter belt`）、`pose_risque`（`top-down bottom-up` / `bent over` 与跪跨打架）、`device / comp / texture_fx`（`polaroid frame` / `sepia`），`n_state` 由 `topless` 改 `completely nude`、`pose_base` 钉 `kneeling`。**验收**：40 抽**零鞋类零袜类零服装残留**；8 步实跑 4/4 张都是「女方在上跨坐 + 赤足 + 结合处清晰插入」。`check_v3_scenes` 新增 4 条；`run_all` 17 项全 PASS。 |
+| **v3.36.0** | **「隐奸 · 被子下」加乳夹 + 生殖器插入**（用户口径：「增加乳夹，生殖器插入」）。**乳夹**：`n_theme = nipple clamps`（词库里唯一带"夹"的主题），链条细节写两句 —— `nipple clamps with chain` + `chain between nipple clamps`。只写 `nipple clamps` 时模型会把夹子画成"贴在乳头的贴纸"，没有链子连接、也没有"夹住"的张力。**插入**：把上一版那组"外阴展示"词全部换掉 —— `spread pussy lips` / `clitoris` / `pussy visible` / `implied sex` 都是**未插入 + 只做暗示**的语义，与"正在插入"直接打架（模型只能二选一）；换成 `penetration` + `deep penetration` + `pussy stretched around him`，结合处才是"撑开含住"的状态。**验收**：8 步实跑 4/4 张都是「被子只罩头 + 双乳夹带链条 + 结合处清晰插入 + 仰视跨坐」。`check_v3_scenes` 隐奸一组扩到 13 条；`run_all` 17 项全 PASS。 |
+| **v3.35.1** | **「隐奸 · 被子下」被子不再挡胸、私处清晰可见**（用户口径：「被子不要遮挡胸部，并且生殖器清晰可见」）。**被子**：上一版写的是 `blanket draped over her head` + `tented blanket over her body`（罩头 + 帐篷盖身），模型顺手把被子画成披肩盖住胸。改成**只当兜帽**：`blanket draped over her head like a hood` + `blanket hanging behind her shoulders` —— 后半句是把被子"推"到背后的关键，只写前半句仍会盖胸。删掉 `tented blanket` / `covering her body`（被子整块罩住身体的写法）。**私处**：骑乘位天然被身体挡住，只写 `pussy visible` 实测只是"隐约可见"。三件事一起做才有用：① `leaning back`（后仰，把胯推到镜头正前方）；② `pussy visible` + `clitoris`；③ `spread pussy lips`。另把 `n_body` 钉成 `hairless pussy`、`n_exposure` 钉成 `exposed breasts`，胸与私处两头都点名。**验收**：8 步实跑 4/4 张都是「被子只罩头 + 胸全露 + 私处清晰 + 仰视跨坐」。`check_v3_scenes` 隐奸一组扩到 10 条；`run_all` 17 项全 PASS。 |
+| **v3.35.0** | **「隐奸 · 被子下」改成第一人称「她顶着被子坐在我身上」**（用户口径：「改为第一人称她顶着被子坐我身上」）。原来是第三人称侧面（`from side` + `on side` + `sex from behind`），画面像"旁观两个人在床上"。**修法**：① 机位与体位一起换成 **`pov, cowgirl position`** + `cowgirl position` + `pose_base = kneeling`（镜头=躺着的男方，从下往上仰视）；② 被子改成**罩在头上、撑成帐篷**：`blanket draped over her head` + `tented blanket over her body` —— 原来写的 `only her head and shoulders visible`是"被子盖满全身"，那样既看不到"坐"也看不到人；③ 补 **`faceless male`**，否则模型会把男方正脸也画进来，变成面对面对话构图；④ 闭麦 `device` —— POV 场景抽到 `webcam footage` / `polaroid frame` 会带手机 UI 和画框；顺手闭麦 `n_shoes_keep`（`thigh boots` 漏网）、服装十一类、`arms_hands`、`action`、`comp`、`pose_risque`（实测会抽 `waving` / `sleeping` / `on one knee`，跟骑乘打架），`n_exposure` 钉 `exposed breasts`。**验收**：20 抽零杂物（靴子/拍立得/监控/外套/单膝跪）；8 步实跑 4/4 张都是「仰视 + 被子罩头 + 跨坐」。`check_v3_scenes` 新增 6 条；`run_all` 17 项全 PASS。 |
+| **v3.34.1** | **「事后 · 余韵」放开成中景 / 全身 + 6 种姿势；顺带修掉一个引擎 bug**（用户口径：「保证能够出现中景画面的各种姿势全身照」）。**场景侧**：`shot_size` 从 `close-up / upper body` 改成 **`cowboy shot` / `full body`**（中景到全身）；`pose_base` 从写死 `on side` 放开成 **6 选 1**（侧躺 / 仰躺 / 俯卧 / 坐起 / 蜷缩 / 屈膝）；`dof` 从写死 `focus on face` 改成 `deep focus` / `depth of field` 二选一 —— **焦点钉在脸上会把镜头一路拉回特写**，全身照根本不成立；`viewpoint` 去掉 `from behind`（事后余韵要看得见表情，且背面视角下 `cowboy shot` 会退化成臀部特写）。**引擎侧（真 bug）**：`trim_to_cap` 的 `protected` 只收了 `canon()` 里的字段 —— 而 `canon()` 的场景预设**只有 `tags` + `n_extra`，不含 `random_fields`**。于是标签数超限时，「景别·全身」「姿势」「景深」「眼神」这些由 `random_fields` 抽出来的字段被当成软字段削掉，正文里只剩 `depth of field, blurry background` 却没有 `full body` —— 用户看到的就是"选了全身照却出特写"。修法：`protected |= set(state["_preset_fields"])`（`_preset_fields` 正是 `apply_preset` 记下的"本轮由预设显式写入"的字段清单）。**验收**：60 抽**景别零丢失**、6 种姿势全覆盖；8 步实跑 9 张（full body 4 + cowboy shot 5）均为单人全身/中景。`check_v3_scenes` 余韵一组改成 11 条（含"60 抽景别一次都没被削掉"这条回归断言）；`run_all` 17 项全 PASS。 |
+| **v3.34.0** | **「异种 · 触手」加束缚 / 高潮 / 触手入口 + 「事后 · 余韵」改单人**（用户口径：「使人物状态更有被束缚感等符合场景的表情与状态，并且有概率使触手插入口部」「口球不要加入到提示词内了」「顺便更新事后 · 余韵场景，保证只有一人出现在画面中」）。**① 触手**：`n_orgasm` 从写死 `body writhe` 改成 **6 选 1**（`body writhe` / `orgasm, trembling` / `ahegao, rolled back eyes` / `mind break` / `moaning` / `aroused`），`emotion` 收进失控侧 4 选 1（`tears` / `crying` / `scared` / `surprised`，去掉 `embarrassed, blush` —— 实测它会被画成"从容地脸红"）；新增 **束缚池 3 选 1**（双手吊起 / 手臂反绑 / 缠满全身）× **口部池 3 选 1**（触手贴脸 / 绕颈 / **入口，约 1/3**）；`n_pos` 2 选 1、闭麦 `n_act / n_cum / pose_risque` 与服装八类。⚠️ **`tentacle gag` 是个陷阱**：它会被画成「一根触手横着穿过嘴」—— 就是口球的样子，用户直接反馈「口球不要加入到提示词内了」；换成 **`tentacle in her mouth, oral, deepthroat`** 之后才是真的含在嘴里。另外 `spread-eagle` 会让身体翻转成**倒吊**（头朝下、入口画不出来），换成「缠满全身 + 腿被拉开 + 脚离地」才稳。**② 余韵**：原来挂的是 `1girl, 1boy, hetero` —— 改 `1girl, solo` + extra 补 `alone, empty bed`；闭麦 `n_act / n_pos / pose_risque / action / device / comp` 与服装八类（全裸下还抽 `fur-trimmed coat`）；`viewpoint` 限定 `from above / from side / dutch angle`、`shot_size` 只留 `close-up / upper body`（`cowboy shot` 与 `focus on face` 打架）、`eye_gaze` 去掉 `looking at another`。**验收**：触手 30 抽零双人词零 gag 词、余韵 40 抽零双人词零 pov；8 步实跑各 4~6 张均为单人、触手入口那张确实含在口中（不是口球）。`check_v3_scenes` 新增 14 条；`run_all` 17 项全 PASS。 |
+| **v3.33.0** | **「第一人称 · 俯视自身」放开姿势与手部动作 + 「束缚 · 口球垂涎」改成单人**（用户口径：「人物增加更多姿势，不再固定为躺姿，同时手部增加更多动作例如按摩胸部、抚摸生殖器等」「优先保证是人物自身视角」「继续更新束缚 · 口球垂涎场景保证画面只有一人」）。**① 俯视自身**：姿势从"锁死 on back"放开成 **3 选 1**（`on back` / `on side` / `knees up`），手部动作新增 **8 条自由短语池**（`random_variants.hand`，与姿势字段正交、各自独立抽）：单手揉胸 / 一手托胸揉乳尖 / 一手揉胸一手向下 / 一手按摩胸部 / 手指抚摸 / 两指分开 / 手指进入 / 一手放小腹。为什么 `arms_hands` 那 20 个选项不行：里面全是叉腰 / 比耶 / 敬礼，根本没有"揉胸 / 抚摸生殖器"这类动作，所以只能走自由短语（字段仍闭麦，两套手部指令会打架）。⚠️ **两条实测红线**：`sitting` / `crossed legs` / `all fours` / `fetal position` 全都会被画成「对面有个人在揉她」（正面平视、双手从画面左右伸入），`kneeling` 会露半张脸 —— 五种姿势只有`on back` / `on side` / `knees up` 能守住自身视角；**「双手同时在胸上」也是同样的坑**（`both hands kneading her own breasts` 实测 4 张里 3 张跑成第三人称），所以手部池一律改成单手。压相机 UI 的词也从 `traditional media` 升级为 **`traditional media, painted style, illustration`** —— 手部动作进来后 UI 又回到约 1/4，`painting` 虽有效但会把"墙上的画"真的画出来（还常是裸女像）。**② 口球垂涎**：原来挂的是 `1girl, 1boy, hetero`，且 `n_act` / `n_pos` / `n_orgasm` 照抽 —— 正文实测出现 `cum on breasts` / `mating press` / `against wall, sex` / `after sex`，模型必画第二个人。改成 **`1girl, solo` + 单人自缚**：闭麦 `n_act / n_cum / n_pos / n_orgasm / pose_risque / device / comp / prop / action`（外加服装七类 —— `completely nude` 下还抽 `fur-trimmed coat` / `ankle boots`，自相矛盾）；机位限定 `from side / from above / dutch angle`（`pov, cowgirl position` 这类会直接带出第二个人）；眼神限定 `looking at viewer / looking up / half-closed eyes / looking down`（`looking at another` 等于画面里/外有别人）；extra 加 `self-bondage, rope marks`。**验收**：40 抽零双人词、零 pov 机位；8 步实跑 4/4 张都是「单人 + 口球 + 垂涎 + 绳缚 + 无第二人 + 无 UI」。`check_v3_scenes` 新增 6 条（口球）+ 改 2 条（俯视自身）；`run_all` 17 项全 PASS。 |
+| **v3.32.0** | **「第一人称 · 俯视自身」改成真正的代入视角 + 画面里不要相机 UI**（用户口径：「视角是代入人物视角，提示词内应该没有人物面部特征」「一定要是第一人称，只能看见自己的乳头与下半身」「画面中不要有相机UI界面」）。原状态：正文还有 `eye_gaze = looking down`，而且**每次都会抽一位角色名**（`herta` / `siege` …）—— 角色 tag 本身就是一张脸；实图是**从上方俯拍她**，不是本人视角。**修法**：① **新增场景级开关 `no_role`**（不再只是特写页的 `dropRole`）：引擎 `scene_says_no_role()` 只认布尔 `true`，`_one_pass` 的角色分支见它就**不自动抽角色**（面板点选 / 手填 `force_role` 仍优先，用户显式点名的人不该被场景静默否决）；`scenes_payload` 下发该键，前端 `applyScene` 对普通场景也做「清空角色三件套 + 锁 role」，撤销套用随 `_nearBase` 还原。② **闭麦 12 个面部 / 头发字段**（`eyes_color / emotion / eye_gaze / mouth / makeup` + 7 个 `hair_*`），并删掉 tags 里的 `eye_gaze`；顺手堵住从别的字段漏出面部语义的入口：`n_orgasm`（`moaning` / `bedroom eyes` / `ahegao` 全是脸）、`n_pos`（`head down`）、`n_fabric`、`outfit / top / cloth_*`（`topless` 下抽 `bathrobe`）、`comp`（`portrait` / `profile`）、`dof`（`focus on face`）、`device`、`action`、`accessory`、`pose_risque`、`texture_fx`（`monochrome` / `sepia` / `pixel art` 会让验收图失去意义）、`skin_detail`（`mole under eye` / `freckles` 在脸上）；`n_fluid` 写死 `sweat`（`pussy juice` / `love juice trail` 实测会带出**第二个人**）。③ **第一人称靠「透视」而不是靠 `first-person view`**：`pov crotch` + `looking down along own body` + `own nipples near the camera` + `crotch below` + `legs in the distance` + **`foreshortening`**（近大远小），姿势**锁 `on back`**、景别**锁 `extreme close-up`** —— 实测只有躺姿能出「自己的眼睛在低头」，站 / 坐都会被理解成俯拍别人。④ **去掉 `first-person view`**：这个词会把画面变成「手机第一人称拍摄」，这个模型必然补上 HDR 条 / 对焦框 / 录像按钮 / 日文菜单；实测 8 步下换 8 种写法（`pov` / `from above` / `close-up` / 双手空着 / 插画风 / 提高 cfg / 在负词里堆 UI 词）**全部压不住**（cfg=1 时负词本身就没作用），唯一有效的是加 **`traditional media`** —— 把画面从「拍出来的」拉回「画出来的」，且不改动漫画风（`painted texture` 会变厚涂、`comic` 会分格）。**验收**：40 抽正文**零面部/头发标签、零角色名**；8 步实跑 **5/5** 张都是「低头看自己乳头 → 腹 → 内裤 → 双腿朝上」且**无相机 UI、无脸**。`check_v3_scenes` 断言改为 10 条（姿态/景别/乳头写死、不含 `first-person view`、必须带 `traditional media`、闭麦清单、40 抽零泄漏）；`run_all` 17 项全 PASS。 |
+| **v3.31.0** | **「自慰 · 镜前检视」去掉镜子**（用户需求）。① 机位 `mirror, reflection` → **`from side`**（第三人称侧面平视）：按用户口径不要 POV，同时避开与已有「第三人称 · 俯视」重复；② 删 `prop = mirror`，并**闭麦 `prop`** —— 不闭麦的话随机还会把镜子（或其它物件）抽回来，等于白改；③ extra 删掉 `mirror reflection`，保留 `looking at self` 的自视语义；④ **改名**「自慰 · 镜前检视」→ **「自慰 · 侧面检视」**（id `sc_msb_mirror_check` 不变，已存工作流不受影响）。档位仍 L2；手部固定为「双手掰开」的口径（v3.30.0）不变。**验收**：20 抽正文**零镜面词**、20/20 仍带「双手掰开」、姿态仍只在坐 / 跪 / 正座内；实跑 3 张（无镜）。`check_v3_scenes` 新增 6 条断言（改名 / 机位 / 无 prop / 闭麦 prop / extra 无镜 / 20 抽零镜面词）；`run_all` 17 项全 PASS。 |
+| **v3.30.0** | **「自慰 · 镜前检视」手部固定为「双手掰开展示」**（用户需求）。原状态：`arms_hands = hand in own hair`（手在头发里），`pose_base` 站/坐/跪/正座/单膝五选一，extra 里还写着 `legs apart`。**修法（按确认口径：双手掰开 / 闭麦手部 / 坐跪正座 / 保留镜面）**：① 删 `arms_hands` 并**闭麦该字段** —— 它的 20 个选项里没有「掰开」这类动作，动作只能写进 extra（`spread pussy, two hands spreading, both hands between her legs`），否则两套指令会打架；② **`legs apart` 换成 `n_pos = spread legs`** —— `legs apart` 本身是 `pose_base` 的选项，写在 extra 里会和随机姿势冲突；③ 姿势候选缩到 `sitting / kneeling / seiza`（这三种能空出双手且重心稳，站立掰开容易倒）；④ 顺手闭麦 `n_act / n_cum`（实测抽到 `anilingus` / `cum string`，单人场景不成立）。档位不变仍是 **L2**（`spread pussy` 在词库里判 L2，不需要提档）。**验收**：20 抽 **20/20** 带「双手掰开」、零双人向词、姿态只在三种内；实跑 3 张（坐 / 跪 / 正座）；`check_v3_scenes` 新增 8 条断言；`run_all` 17 项全 PASS。⚠️ 8 步下「正座」那张手位容易偏外（手撑地而不是掰开），坐姿与跪姿最稳。 |
+| **v3.29.0** | **拆分「俯视自身」：原条目改名 + 新增一条真正的第一人称**（用户需求）。① `sc_ccc_pov_crotch_self` 改名 **「第三人称 · 俯视」**，**id 不变**（已存工作流不受影响）；按确认口径**内容同步改成真正的第三人称**：`viewpoint = from above` + `shot_size = full body`，删掉 `pov crotch` 与 `first-person view / own body` 这类自视语义；theme 由「第一人称」改为「俯视」。② 新增 `sc_ccc_pov_self_body` **「第一人称 · 俯视自身」**（L2，`1girl, solo`）：`viewpoint = pov crotch` + 低头看自己，画幅**胸以下到大腿**、下巴在画幅顶边；`pose_base` 站 / 坐 / 躺三选一；`extra` 带 `one hand resting on her stomach`（轻度抚摸，与「自慰 · 第一人称自身」分层）。③ 两条都做了**合理性闭麦**：改名条关掉 `n_act / n_pos / prop / action / accessory / pose_risque / comp`（实测否则会抽出 `handjob`、`bent over`（与 on back 打架）、`dessert`、`handbag`、`negative space`）；新条关掉 `n_cum / n_act / prop / weather / arms_hands`（单人却抽出 `cum on breasts`、`looking at another`）。④ **实测约束**：`cowboy shot` 会把整张脸带进画幅，改 `extreme close-up` + `chin at the top edge of the frame` 后眼睛与鼻梁出画；8 步 turbo 的极限是「下巴在顶边」，要完全无脸需更紧裁切（会丢掉胸口），或 20–30 步。⑤ 场景库 219 → **220**（nsfw 52 → 53）；`check_v3_scenes` 新增 12 条断言（改名 / 内容同步 / 两条闭麦 / 画框文字 / 姿态候选 / 中文名不重复）；`run_all` 17 项全 PASS。 |
+| **v3.28.0** | **修「偷窥 · 监控视角」画面里出现相机 + 机位多样化**（用户报障，附实拍）：实图是「床边放着一台实体摄像头」＋ 四角 REC / 时间码 / 电量。**根因**：extra 里的裸标签 `hidden camera` 等于直接要求「把一台隐藏摄像头画进画面」；四角 UI 则来自 `device: security camera footage`。**修法（按确认口径：画内不要相机 / 不要监控 UI / 机位多样化 / 只有她一人）**：① extra 改 `peeping through the doorway, unaware, candid`（只说被偷看，不提任何拍摄设备）；② 去掉 `device` 并闭麦它（否则随机又抽回 selfie / 监控）；同时闭麦 `prop`（池里有 camera / phone）与 `n_cum`（单人自慰抽到 `cum in mouth` 不成立）。③ **关键实测**：`covert recording` / `voyeurism` / `recording` 这几个词**会把监控 UI 画出来**（三组措辞探针对比：只有 `peeping + unaware + candid` 那组既无 UI、又保留了门框偷看构图）。④ **机位 5 选 1**（用户追加「摄影视角多样化」）：`from above` 俯视 / `from side` 平视 / `from behind` 背后 / `dutch angle` 斜角 / `framed by foreground` 门框前景框住，各 1/5。⑤ 顺手：`accessory` 池里有 `sunglasses / beret / straw hat / handbag`（床上戴礼帽墨镜不合理），改为只从 `earrings / necklace / choker / thigh strap` 抽。**验收**：40 抽机位 5 种全出、正文零相机类词、配饰全在贴身项内；实跑 5 张（每种机位一张）；`check_v3_scenes` 新增 6 条断言；`run_all` 17 项全 PASS。 |
+| **v3.27.1** | **护士查房：手里也可以什么都不拿**（用户追加口径）+ **确保画面合理性**：道具池从 3 项扩为 **4 项（空手 / 夹病历板 / 听诊器 / 小托盘）**，各 1/4 概率。⚠️ 关键：空手不能写成 `both hands free` —— 那会和姿势里的「一只手扶墙 / 撑床」直接矛盾。所以把 5 个姿势统一成**只钉一只手**（扶墙 / 撑床 / 叉腰），另一只手留空，空手池只写 `empty hands` → 有道具时另一只手在支撑、空手时也有合理的手部去处，两种情况下都不出现「手悬空」或「手穿过道具」。验收：40 抽空手占 6 次（≈1/4）、手里至多一件、零杂道具；实跑 5 张（空手 × 4 姿势 + 托盘对照）画面合理；`check_v3_scenes` 断言改为「至多一件」+「空手能抽到但不是多数」，并新增「池里有空手」；`run_all` 17 项全 PASS。 |
+| **v3.27.0** | ① **`random_variants` 升级为多池**（用户需求：「护士查房」要姿势随机 × 道具随机，两个**正交**维度）。原来只支持数组＝单池抽一条，4 姿势 × 3 道具得写 12 条全排列；现在 `random_variants` 可写成对象 `{"pose": {...}, "tool": {...}}`，每个键一个池、**各自独立抽一条**，每池的随机数按 `derive_seed(seed, "variant:池名", 0)` 派生 —— 互不干扰、也不受 8 轮密度二分影响。数组写法（乳交的坐/躺）保持兼容，仍解析为 1 个池。② **修「护士 · 抬腿查房（擦边）」手里好几样东西**（用户报障，附 4 张实拍）：实图出现「一手冰淇淋一手夹簿」「一手高脚杯一手夹簿」。**根因**：`prop` 字段是随机的，池里有 `ice cream` / `wine glass` / `cake` / `balloon`…；外加裸标签 `clipboard`（无所有者）与随机的 `pose_base`（抽到 `on stomach` 趴着）/`action`（`reading`）/`weather`（走廊下雪）互相打架。**修法**：闭麦 `prop / pose_base / arms_hands / place / weather / action / device`，道具改成**医疗道具池三选一**（夹簿 / 听诊器 / 小托盘，带 `holding …` 归属写法），姿势池 5 组（扶墙抬腿 / 背墙单腿提 / 坐床沿抬腿 / 跪床抬腿 / 走廊回眸抬腿），**每组自带匹配背景**（走廊或病房）—— 满足用户「背景与姿势匹配，合理即可」的口径。③ 验收：30 抽覆盖 **14 种组合**、手里恒定**只有一件**、零杂道具（冰淇淋/高脚杯/蛋糕/气球）、零下雪与监控味；实跑 6 张（5 姿势 × 3 道具交错）画面合理；`check_v3_scenes` 新增 7 条断言（多池结构 / 单池兼容 / 已闭麦 / 只有一件 / 必带道具 / 零杂道具）；`run_all` 17 项全 PASS。 |
+| **v3.26.0** | **修「雨中 · 透衫回眸（擦边）」出现两把伞**（用户报障，附实拍）：实图是「她左手拎一把收起的伞 + 左上角一把凭空撑开、没人拿的伞」。**根因**：这条的 extra 写的是**裸标签** `umbrella` —— 只说「画面里有一把伞」，没说是谁的、什么状态，于是模型按两件事各给一把（雨里的人物「应该」撑着伞 → 一把；标签又要求有一把 → 再一把）。加重因素：`pose_risque = hair flip` 已占住一只手；`prop` 字段是随机的，而 prop 池里**正好有 `umbrella` / `parasol`**，还能再抽一把。**修法（按用户确认口径：不要伞、纯淋雨、一手撩发）**：① 删掉裸 `umbrella`，extra 改 `wet hair, rain drops, puddle, shirt clinging to body, drenched clothes, rain on skin`；② `drop_fields: ["prop"]` 堵掉第二个入口；③ 锁 `arms_hands = hand in own hair`（一手撩发），并补 `pose_base = standing`（原来随机，会抽到 `on side` 在雨里躺下）。⚠️ **换词时踩到的档位坑**：`wet clothes` / `wet` / `wet shirt` / `see-through` 在词库里都判 **L2**，一写就把这条从「擦边」抬成「情色」；改用判 L0 的 `shirt clinging to body` / `drenched clothes` 才保住 L1。**验收**：30 抽正文零伞类词、手部 30/30 锁定、档位仍 L1；实跑 4 张画面合理（站姿、一手撩发、透衫、无伞）；`check_v3_scenes` 新增 5 条断言；`run_all` 17 项全 PASS。 |
+| **v3.25.0** | **面板记住「上次关在哪里」**（用户需求）：关掉面板再打开，回到上次那一幕 —— **页签 / 两列滚动位置 / 段与场景卡的展开折叠 / 各类筛选**（场景「全部·姿势场景」、特写部位、角色作品与搜索词）全部还原。**存哪**：`weights_json._ui`（按节点、随工作流保存，引擎忽略下划线键），所以 A 工作流停在特写页不会影响 B 工作流。**三个实现要点**：① 滚动存**比例 0–1** 不存像素 —— 中间改过筛选、内容高度变了，像素值两次打开不可比；② 角色库 / 场景库是懒加载，还原时左列还是「正在加载…」占位（高度 0）→ `restoreUiScroll()` **等内容到位再重试**（100ms × 最多 40 次，约 4 秒后放弃，不阻塞面板）；③ 记忆必须在**建 `ui` 之前**读出来，否则后面的默认值会把记忆盖掉。按确认口径**不加**「恢复默认界面」按钮（永远以最后一次关闭为准）。前端冒烟新增 10 条（关闭前设成「场景搭配 + 姿势筛选」→ 关闭 → 校验 `_ui` 五项 → 重开 → 页签与筛选都还是那个），**362 / 0**；`run_all` 17 项全 PASS。 |
+| **v3.24.0** | ① **新增 `random_variants` 机制**（用户口径：乳交「我坐着 / 我躺着」两种构图随机）：条目可给一组「构图变体」，套用时**抽一条**把它的短语并进 `extra`。与 `random_fields` 的分工 —— 后者抽的是**词库里存在的字段选项**，前者抽的是**自由短语**，用于「男方坐着还是躺着」这种第一人称下根本没有对应字段的差异。变体短语同样过档位闸门（合进 extra 一起 `split_by_level`）。② **修一个隐蔽的分布 bug**：`draw()` 会跑最多 8 轮密度二分并取「最接近靶心」的一轮，而两个变体标签数不同（躺 6 / 坐 8）→ 得分系统性偏向一侧，实测 **150 抽里 149 次都是同一个变体**。修法：变体在 `draw()` 里**一次定好**（`derive_seed(seed,'variant',0)`）再传进 `apply_preset`，不跟随重试；修后 100 抽 55 / 45。③ **乳交按确认口径重写**：`pov, sexual intercourse` + `upper body`，脸在画内抬眼看镜头，**不加**乳房变形 / 压痕 / 体液这类解剖词（只留最低限度的夹持关系，否则会画成抱胸）。④ **贴地超广角按确认口径重写**：坐处 `random_fields.prop = stairs / chair / couch`；机位真贴地（`worm's eye view` + `ground level` + `extremely low angle`）；`full body` 含脚；**去掉 `leaning back`**（贴地仰拍 + 后仰会画成仰倒），改 `pose_risque = hands on own thighs`（顺带保住「擦边」L1 档位：去掉后仰后派生档位会掉到 L0）。⑤ **画面内不得出现相机**（用户追加口径）：删掉 extra 里的 `camera on the ground`（正是它会把相机画在地上），并**闭麦 `device`** —— 该字段随机抽到 `selfie` / `webcam footage` / `security camera footage` 会带出设备感。⑥ 验收：10 张实跑（乳交 坐 / 躺 各 2、贴地 台阶 / 椅 / 沙发 各 2），`check_v3_scenes` 新增 4 条断言（变体名、坐处候选、device 闭麦、20 抽零相机词）；`run_all` 17 项全 PASS。 |
+| **v3.23.0** | ① **新增「套用场景自动同步 NSFW 等级」**（用户需求）：面板场景页 / 特写页顶部多一条勾选「套用时自动同步 NSFW 等级」——**只升不降**（场景档位高于当前等级才抬，已经更高就不动，免得选个全年龄场景把你手调到 L4 的设置悄悄拉回 0）；**只在手动套用**时生效（随机抽中的场景不改等级）；状态栏明写「等级已自动从 X 升到 Y」；取消套用时，只要等级还停在自动升上去的那档就还原，你手动改过就不动。开关与撤销基线存 `weights_json._autoLevel` / `_levelBase`（引擎忽略下划线键，随工作流持久化）。② **按 25 条清单批量修场景**（用户逐条点名，实跑验收）：**人数** 日式绳艺→单人自缚 · 物化残骸→单人 · 调教宠物→单人 · RBQ 壁尻→群交（`multiple girls, orgy`）；**第一人称** 种付位（+双手按压）/ 传教士 / 乳交（+仅上身）；**男脸消失** 衣着性交 / NTR 窗外（`faceless male` + 剪影）；**构图** 隐奸→躺姿盖被只露头肩 · 压墙→巷子实体墙 + 侧机位 · 站立抱起→补「抱起后入」· 贴地超广角→强化仰视 · 下犬式→改背影拍臀 · 天台蹲坐→锁晴天并闭麦栏杆 · 风掀裙摆→改仰拍 + `skirt blowing up`（原来是手拉裙摆）· 淋浴→浴巾并闭麦上下装 · 手持自拍→闭麦 device（不再画手机边框）；**杂项** 单车后座换 `clear sky`、厨房围裙由 `office lady` 改 `apron only`、伸懒腰去留白改侧面全身、NTR 通话删「手机屏幕可见」；**姿势随机** 镜前检视 / 镜前自慰 / 后穴玩具 用 `random_fields`（5 选 1）；**删除** 「男娘 / Futa」（场景 158 → 157）。③ 修 `RBQ·壁尻` 的 `n_act/n_pos` 在群交下必被引擎清空 → 搬进 `extra`；`n_pos` 无 `standing sex` 选项，抱起后入改写进 `extra`。④ 验收：27 条 × 3 组重出图（`anima_verify/fix_sheets/fix_01–07.jpg`），绝大多数达标；**仍不稳定的 4 条属 8 步 turbo 的构图服从度问题**（男方剪影 / 压墙 / 盖被 / 裙摆掀起的命中率约 1/3），建议这 4 类用 20–30 步。⑤ `run_all` 17 项全 PASS。 |
+| **v3.22.3** | **人数策略：非必要多人的场景一律只有一名女性**（用户口径）。原状态：非特写场景里 106 条**根本没声明人数**，人数交给随机池（含 `2girls, yuri` / `multiple girls, orgy`），于是单人写真会随机出两个女孩、单人自慰变双人 —— 与上一版修的「多人清空体位」是同一个坑的入口。**修法**：给 106 条补 `count_lock: "1girl, solo"`（sfw 69 + pose 36 + 另类日常 1），加上原有的双人正戏 22（`1girl, 1boy, hetero`）与一女多男 4（`1girl, multiple boys, group sex`），**全部 158 条都有显式人数**；多女只保留白名单内 1 条（双女互慰）+ 特写双女组 7 条。校验升级：`build_scenes` 现在**强制**非特写场景必须声明 `count_lock`（漏写直接报错）；`check_v3_scenes` 新增 3 条断言（非特写必须声明 / 多女只在白名单 / sfw+pose 全为 `1girl, solo`）。**只校验提示词、未跑图**（用户要求）：474 组（158×3）全量回放 → `count` 与声明 100% 一致、非白名单多女 0、写死标签落地 474/474、档位越界 0；人数分布 单人 393（83%）· 一女一男 66（14%）· 一女多男 12（2.5%）· 双女 3（0.6%）。 |
+| **v3.22.1** | ① **修：场景搭配的写死标签大面积没落地**（用户要求「用我的工作流核对场景搭配」）。全量 158 条按用户 8 步 turbo 链跑了一遍 + 逐条回放正文，**24 条**有字段整段消失，其中 **21 条同一个根因**：人数随机抽到 `2girls, yuri` / `multiple girls, orgy` → 引擎按规则「多人模式清空单人向的体位 / 特殊主题字段」→ 场景立意（`n_act` 肛交 / `n_pos` 四肢着地 / `n_theme` 项圈 / `n_orgasm`）被抹掉，**肛交变群交、单人自慰变双人**（实拍证实）。根因不在引擎（那条规则是对的），而在**场景库没声明人数**：`_meta.rules` 规定预设不得写 `count`，于是「双人正戏＝1男1女」「自慰＝单人」这些隐含人数从没被钉住；库里其实早有 `count_lock`，但**只有特写页在用**（前端 `countBagFor`），普通场景完全没接。**修法**：`apply_preset` 接上 `count_lock`（引擎级），按条目声明钉人数 —— 52 条写入：`1girl, 1boy, hetero` 22 · `1girl, solo` 25 · `1girl, multiple boys, group sex` 4 · `2girls, yuri` 1（+ 原有双女 7）。② **`drop_fields` 从「只在前端」扩到引擎**：它原来只在特写页的 `slimFieldsFor` 里生效，普通场景点套用根本不经过那段 —— 「别把 device 抽成自拍」这类声明等于没写。现在 `apply_preset` 兜一层，把已抽到的值撤回。③ 4 条闭麦 `device`（晨光倚窗 / 办公室加班 / 床上手指 / 拉开内裤），修掉「自拍设备 × 专业景深」互斥导致的 `dof` 丢失。④ 「双人互慰」的 `n_act`/`n_orgasm`/`n_fluid` 属单人向字段、在 2girls 下必被清 → 改放 `extra`（语义不变）。⑤ `build_scenes` 新增 `count_lock` 校验（必须是合法 count 选项、且档位不得高于条目档位，否则会被闸门静默跳过）。⑥ 验收：写死标签落地率 **134/158 → 158/158**（0 缺失、0 越档）；158 张 9:16 实图 + 11 张对照表，抽查 60 条对应关系基本正确（002 肛交由「3 人群交」变成 1男1女后入）。⚠️ 剩下的是**模型能力边界**、不是逻辑问题：8 步下 `fetal position` / `lying` / `head rest` 这类姿势 tag 会被退化成跪坐或站姿，一字马正面仰拍偶发双人 —— 姿势类验收建议 20–30 步。 |
+| **v3.22.0** | ① **修：口交特写不是第一人称、画面里冒出多余身体部位**（用户报障）。**根因**（引擎复刻 + 实跑复现三重）：`viewpoint` 写的是 `from side`（正侧面第三人称）；`pose_base: kneeling` 把整具身体钉成跪姿，`extreme close-up` 与它互相打架而模型按姿势走；`extra` 只有动作词（`fellatio` / `teeth`）**一个取景词都没有**。**修法**：视角改 `pov, fellatio`（L3「第一人称口交」专用选项）、景别 `close-up`、`dof=focus on face`；`extra` = `solo focus, penis, face, shoulders, head and shoulders, saliva, lips, blush, looking up at viewer`；删掉 `kneeling`。② **新增 `drop_fields` 机制**（`["pose_base"]`）：条目可**点名让某字段闭麦**，套用时该字段权重清零 —— 因为光"不写进 tags"不够（可见白名单里有它 = 权重仍 1.0，照样随机抽到 `all fours`）。③ **新增 `random_fields` 机制**（用户口径：口交的状态与表情也要能随机）：条目给某字段列候选，套用时**从候选里抽一个**。口交特写 = 口部 5 态（张口 / 伸舌 / 微张 / 舔唇 / 咬唇）× 表情 5 种（羞耻 / 含泪 / 兴奋 / 失神 / 惊讶）；20 轮实抽覆盖率 5/5 + 5/5，**零空值**（联动矛盾的候选会重抽，不会像 `sanitize` 那样整字段清空 —— 旧路径 12 抽里有 2 次 mouth 直接消失）。④ **姿势场景 +12 条**（24 → **36**）：一字马 3（侧向 / 正面仰拍 / 逆光剪影）+ 靠墙而立 / 对立式站姿 / 双手扶膝 / 托腮 / 双腿分开站 / 趴卧 / 卧室仰躺 / 踮脚伸展（L1）/ 抱膝蜷坐（L1）。⑤ **实跑验收 20+ 张**（Anima aesthetic v1.1 · 896×1152 · 30 步）：口交特写女方只剩「脸 + 肩」、生殖器按用户新口径**必须在画面里**（显式写 `penis`）；一字马 3 条姿势全部可辨。⑥ 场景库 **208 → 220**（L0 89→99 · L1 48→50 · L2/L3/L4 不变）。⚠️ 两条实测出来的经验：`solo focus` 不能省（省掉时 4 张里 2 张跑出对方的手 / 露胸）；**生殖器与"只拍脸"是两条独立约束** —— 前者写 `penis` 保证出现，后者靠 `solo focus` + 取景词把**女方**的其它部位挡在画外。 |
+| **v3.18.6** | ① **正文不再输出作品 IP 名**（用户需求）：选中 / 随机 / 限定 IP 抽到的角色，正文只写角色名（`hu tao` 而不是 `hu tao, genshin impact`）；**重名角色例外** —— 库里 109 组同名跨作品（`fubuki` 分属 3 部），去掉作品名会被画成另一个同名角色，这类保留完整 trigger。实现：`role_name_works()` / `role_needs_work()` / `role_output_name()`，`collect()` 只对 `role` 字段做转换；`state.role` 与 `report.role_full` 仍是完整 trigger（外貌对齐 APPEAR 表 + 自检 F10 依赖它）。实测 `hu tao` 单独即可准确认出角色。② **角色库支持删除内置角色**（用户需求）：`POST /characters/delete` 从"只能删自定义"扩为**内置也删** —— 完整记录先写 `presets/_retired/anima_v4_characters.removed.json`（tombstone，可找回），再原子写回角色库；同时清 `edits` 覆盖；匹配同时接受**记录 tag**与**trigger**（面板传前者、`selected_roles` 存后者，只认一种会"删了没反应"）。③ **多选批量删除**：角色库顶部「☑ 多选」→ 点卡片是勾选（**不写 `selected_roles`**）→「🗑 删除所选（N）」两步确认；自定义与内置可混选；单条入口在编辑弹窗（内置同时保留「↺ 恢复默认」）。④ 基线：`check_v3_roles` 增 ⑦去作品名（含重名例外 / 限定 IP / 报告溯源）与 ⑧删除（临时副本，**不动真实库**：条数 -1 / tombstone / 重复删除报错 / 批量 ok+bad）；冒烟 327 → **339 项**（多选开关 / 勾选不改 selected_roles / 两步确认 / 删除后消失 / 自动关闭）；run_all 16 项全通过 |
+| **v3.18.5** | ① **修 bug：腿部特写的腿部服装（袜 / 鞋）随机不生效**（用户报障）。**根因**（已复现）：不是白名单漏了 `socks` / `shoes`，而是**字段权重残留 0** —— 套用其他部位（面部 / 成人向）时白名单不含袜鞋，它们被设 0 并随 `weights_json` 持久化；而"清零前的原值"只存在内存 `ui.nearRestore`，页面刷新 / 节点重开即丢，切回腿部时 `socks` / `shoes` 恒为 0。实测：干净权重下 8/8 都抽出袜鞋；`fields.socks=0` 下 8/8 全无。**修法**：基线改存 `weights_json._nearBase`（随工作流持久化），**每次套用前无条件先还原再清零**；`loadWeights` / `saveWeights` 透传该键（引擎 `parse_weights` 只读 sections/fields/options，多一个下划线键零影响）；② **新增 2 条擦边双女**（用户需求：双人女性按摩胸部擦边场景）：`隔衣揉胸` / `贴胸搂抱` —— 用 `clothed` / `covered breasts`（均 L0）不露点，`count_lock: "2girls, yuri"` + `role_ok`；⚠️ 档位仍是 **L2**（`yuri` 判 2 档，双女下限），已在 README 写明；③ 场景库 182 → **184**（特写 60 → **62**，成人向 16 → **18**；档位 L0 66 · L1 47 · L2 27 · L3 34 · L4 10）；④ 基线：`check_v3_near` 62 条 / 双女 6 条 / 擦边标签不含露点 口径，冒烟 320 → **327 项**（`_nearBase` 写入 / 换套恢复 / 取消清理），run_all 16 项全通过 |
+| **v3.18.4** | ① **修 bug：成人向「有脸」条目的随机角色与作品 IP 抽角色不生效**（用户报障）。**根因**（已实测复现）：不是引擎不抽，而是节点控件 `lock_fields` 里残留了 `role` —— 套用腿 / 脚 / 臀 / 无脸成人向条目时前端会把 `role` 写进去，它写在节点控件上、随工作流持久化，而解除只靠内存里的 `nearRestore` 快照，页面刷新 / 节点重开 / 换工作流就丢；引擎见 `role in locks` 直接跳过「自动抽角色」，只有手填 `force_role` 在锁之前判断 → 表现正是「只有指定角色生效」。**修法**：套用「要角色」的条目（面部 / 眼与唇 / 上半身与胸 / `role_ok` 成人向）时**自动摘掉残留的 role 锁**（快照记录、取消套用原样还回），状态栏明说「已解除残留的 role 锁」；② **面板补可见出口**：特写页顶发现 `lock_fields` 含 `role` 就显示诊断行 `⚠️ role 被锁 → 随机角色与作品 IP 抽角色都不会生效` + `🔓 解除 role 锁` 按钮（此前 `lock_fields` **没有任何可见入口**，用户无从察觉）；③ **新增「双女」胸部 4 条**（用户需求：双人女性按摩胸部吸乳头特写）：L2 双女按摩胸部 / L2 双女口含乳头 / L3 双女吸乳吐舌 / L4 双女泌乳 —— 全部 `count_lock: "2girls, yuri"` + `role_ok`（有脸，支持随机与作品 IP），档位下限受 `yuri` 判 L2 限制；④ 场景库 178 → **182**（特写 56 → **60**，成人向 12 → **16**；档位 L0 66 · L1 47 · L2 25 · L3 34 · L4 10）；⑤ 基线：`check_v3_near` 60 条 / 双女胸部组 / role_ok 9 条口径，冒烟 312 → **320 项**（新增诊断行 / 一键解除 / 套用自动解锁），run_all 16 项全通过 |
+| **v3.18.3** | ① **成人向按条区分"有没有脸"**（用户需求：口交/舔阴这类有角色面部的条目也要能抽角色）：新增预设级标记 `role_ok`，给 5 条（口交 / 舔阴 / 舌与唾液 / 胸沟俯视 / 薄纱透视）开"有脸档" —— **保留角色 + 保留 ②头发 ③五官**，只关 ④身材 ⑤妆容，可见白名单换成 `🔞 成人向·有脸`（多留发/瞳/表情）；其余 7 条仍清角色 + 锁 role；卡片角标 `🎭 角色生效` / `🧹 清角色` 一眼可分，成人向筛选下也出现「🎭 角色来源」栏；② **舔阴特写改为双女**（用户拍板）：预设自带 `count_lock: "2girls, yuri"` + `extra` 补 `yuri`，套用时人数钉死双女，引擎自动抽**两位**角色（实测限定 `genshin impact` → `dodoco` + `sangonomiya kokomi`，自检 16/16）；已选角色 < 2 位时**清空已选**并明说原因；③ 载荷 `/scenes` 增 `role_ok` / `count_lock`；④ 基线：`check_v3_near` 增 role_ok 与双女断言、冒烟 300 → **312 项**、run_all 16 项全通过 |
+| **v3.18.2** | ① **特写页新增「🎭 角色来源」栏**（用户需求：面部/眼唇/上半身 的角色要支持随机与限定作品 IP）：留空=全库随机、填作品=该 IP 内随机、已选角色优先；写的是**同一个 `role_works` 控件**（与角色库「🔁 随机池」同源），实测 `genshin impact` → 抽出 `clorinde, genshin impact` 且构图仍是脸+肩；② **腿部 +6 条**（坐姿/单腿伸向镜头方向）：椅上并腿 / 屈膝坐地 / 床沿垂腿 / 沙发翘腿 / 侧躺抬腿（L1）/ 仰卧抬腿伸向镜头（L1，POV 机位）；③ **新增「🔞 成人向」组 12 条**：L1×4（胸沟/情趣丝袜/舌与唾液/足底）· L2×4（乳首/内裤/薄纱/大腿根）· L3×4（四足后视/口交/舔阴/局部射精），走极简 + 清角色，`figure`/`skin_detail` 留白名单；④ 场景库 160 → **178**（特写 38 → **56**；档位 L0 66 · L1 47 · L2 23 · L3 33 · L4 9）；⑤ 基线：`check_v3_near` 56 条与部位/档位口径、冒烟 295 → **300 项**、run_all 16 项全通过 |
+| **v3.18.1** | ① **特写搭配按部位分级收紧取景**（用户拍板：面部/眼唇/上半身「按组分级」；腿脚手「极简」；臀部「6 条含 L2」）：新增 `NEAR_VISIBLE` **可见字段白名单** —— 每个部位只保留"画框里真能看见"的字段，其余全部权重 0（预设自己写的字段自动保留），落实用户口径「**特写只描述画面里能看见的**」；② **面部组修好"只剩上半身"**：关 ④身材 ⑤妆容 + 清零 服装/鞋袜/姿势/动作/设备/构图 → 实测出「脸 + 肩 + 颈」（此前会带 `pantyhose / slippers / legs together` 这类画面外描述）；**角色与 ②③ 段保留**（角色库选择在面部/眼唇/上半身三组照常生效）；③ **腿/脚/手/臀 走极简**：关 ②③④⑤ 段 + 清空角色并锁 `role` + 只留 部位/袜鞋/姿势/机位/景深/地点/光影 → 实测「头完全出画」的纯腿部特写（对比：半极简仍出全身，H_leg 图）；④ **新增「臀部」组 6 条**（L0 2 背影站姿/正坐侧后 · L1 2 弯腰/跪姿弓背 · L2 2 裸臀俯卧/内裤薄透），场景库 154 → **160**（特写 32 → **38**）；⑤ **数据修**：`sc_near_foot_bare` 补 `socks=barefoot`（防"条纹过膝袜 + 赤足"）、脚部三条与 `hip_bent` 补 `pose_base`（防 `head rest` 把镜头拉成俯卧全身）；⑥ **恢复更彻底**：段权重 / 字段权重 / 人数袋 / 角色三件套 / 锁定表整套快照还原；⑦ 基线：`check_v3_near` 38 条口径、冒烟 282 → **295 项**、run_all 16 项全通过 |
+| **v3.18.0** | ① **新增第四个页签「🔍 特写搭配」+ 32 条按部位取景的固定组合**（用户需求：面部 / 腿部等局部特写；用户拍板：**独立页签不与场景搭配混排** · 数据落同一库 · **只允许手动套用**）：面部 8 · 眼与唇 4 · 上半身与胸 6 · 手 4 · 腿 6 · 脚 4，一级按**部位**分组 + 顶部部位筛选；② **`manual_only` 机制**：`scene_options(include_manual=False)` 默认排除，`draw()` 只对「该选项权重 ≥ 3.0」（面板点套用）开一条通道 —— **随机候选池里一条都没有**，含/不含特写两版同 seed 输出 **SHA256 全等**（5 档 × 100 seed 对拍）；③ **关 ③ 段**：腿 / 脚 / 手 组套用时自动把「③ 五官与表情」段权重设 0（实测依据：带 `emotion`/`eye_gaze` 的腿脚特写会被拉回上半身，腿只剩底边一条），取消套用恢复原值，卡片带 `✂ 关③段` 角标 + 状态栏明写（不静默）；实测关 ③ 不影响自检 F10（`hair_color` 在 ② 段）；④ **部位词走 `extra` 自由标签**（`face / eyes / iris / eyelashes / thighs / knees / calves / ankles / feet / toes / soles` 全部实测 **L0**），**不碰词库真源**、零漂移对拍不受影响；⚠️ 踩到 README 老坑 —— 判定表对 `^wet` 一律判 2 档，湿脸改用 `damp skin`（`wet face` 会把 3 条 SFW 配方顶到 L2）；⑤ **修**：`validate_weights` 把合法的 `sc_*` 场景 id 误报成"不存在的选项"（v3.9.0 起的**假告警**，套用任何场景搭配都会出现）—— 只减消息不增消息，非法 id 照样报；⑥ 场景库 122 → **154**（L0 60 · L1 39 · L2 17 · L3 29 · L4 9；特写 32 条 = L0 30 · L1 1 泪光 · L2 1 湿衣），`build_scenes --check` 零派生漂移；⑦ 面板：页签 `flex-wrap` 防 4 页签溢出、状态条补 `id="av3-status"`（测试可读）、两个页签互相不覆盖对方的渲染；⑧ 基线新增 `tests/check_v3_near.py`（**27 项**：结构 / 随机隔离 / 显式套用 / **零影响对拍** / 载荷 / 关③段），`check_v3_scenes` 候选口径同步（面板 = 随机候选 + 特写），冒烟 254 → **275 项**，run_all 15 → **16 项** |
+| **v3.17.2** | ① **新增「镜头实验」场景模板 10 条**（用户需求：镜头语言 × 姿势组合；用户拍板：批量 +10 · 全进擦边组 · **纯镜头模板不带地点**——`place` 留空交给随机抽取，与已有 112 条零重题）：广角仰视侧身对峙步 / 中景俯视跪趴朝镜头 / 鱼眼仰视蹲姿 / 鸟瞰全景仰躺 / 第一人称仰望 / 仰视踮脚伸懒腰 / 侧身全景甩发 / 斜角靠墙抬腿 / 过肩回眸 / 贴地超广角坐姿长腿；② **表达口径**：广角用 `wide angle`（extra，0 档）+ `fisheye`/`worm's eye view`，仰视 `from below`/`low angle view`，中景 ≈ `cowboy shot`，「跪趴臀部朝镜头」在擦边档用 `all fours` + `from behind` + `arched back` 表达（`presenting` 判 **L3** 不入擦边）；③ 写前双预检（派生档位 + opts 精确存在性）：修正 `arms at sides`/`hand on own chest` 属 pose_base/pose_risque 不属 arms_hands 的跨字段错值；④ 场景库 **112 → 122**（L1=38），`build_scenes --check` 零漂移；⑤ 基线 `check_v3_scenes` ⑧ 节扩至 10 条断言（+模板在库 / 不带 place / theme=镜头实验） |
+| **v3.17.1** | ① **场景搭配「擦边」组扩充：3 → 28 条**（用户需求 +25，四方向全要）：**日常擦边混合 10**（更衣间 / 宽松睡衫 / 浴后裹巾 / 阳台晾衣 / 雨中透衫 / 沙发小憩 / 便利店深夜 / 厨房围裙 / 风掀裙摆 / 旅馆镜前）· **泳装夏日 6**（沙滩排球 / 泳池阶梯 / 冲浪 / 浮床 / 淋浴间 / 水枪湿身）· **制服职业 5**（OL 加班 / 女仆奉茶 / 护士查房 / 学园开窗 / 单车后座）· **运动健身 4**（瑜伽 / 健身房 / 体操站立一字马 / 慢跑休息）；② 大量使用 v3.14.0 的**暗示姿势 `pose_risque`**（弯腰 / 提裙 / 抬腿 / 弓背等 14 项 L1 池）；③ **写前双预检**：用引擎同口径（`scene_level`）预验派生档位（修正 `wet clothes` 判 L2 / `clothespins` 判 L3 等越档值 10 条）+ 词库 opts 精确存在性预检（修正跨字段错值 24 处 —— `sunbeam` 属 weather、`steam`/`water drop` 属 weather、`top-down bottom-up` 属 pose_risque、`living room` 不存在等）；④ 场景库 **87 → 112**（L0=30 · L1=28 · L2=16 · L3=29 · L4=9），`build_scenes --check` 零派生漂移；⑤ 基线 `check_v3_scenes` 新增「⑧ 擦边组」7 条断言（组规模 / sfw 组归属 / 派生档位复算 / pose_risque 使用率 / 25 条全在库 / 真实套用路径 F15 不越档 —— ⚠️ 断言必须走 **state**（apply_preset 同源），`check_text` 纯文本反推会把 `bent over` 误归 `n_pos` 假越档） |
+| **v3.17.0** | ① **「巨乳开关」升级为「胸部大小」六档下拉**（用户需求）：`不指定 / 平胸 / 小胸 / 中等 / 大胸 / 巨乳 / 爆乳`，映射 `flat chest / small breasts / medium breasts / large breasts / huge breasts / gigantic breasts`；② **tag 实证**：`giant_breasts` 在 danbooru 是 **0 帖、无 wiki、无别名的无效 tag**，极限档必须用 `gigantic breasts`（16,886 帖）；flat/medium 分别 240,190 / 1,233,828 帖；③ **词库**：`figure` 末尾追加「平胸 / 中等胸部 / 爆乳」3 项（984 → **987**，全 0 档），纯词库追加免迁移；④ **兼容（用户拍板「追加新控件+旧开关退役」）**：新控件 `breast_size` 追加到控件**末尾**（老工作流 widgets_values 不错位、缺失位由默认值填充），旧 `big_breasts` 从面板撤下但 INPUT_TYPES 保留；**双层兜底** —— 前端打开面板时旧开关=True 即一次性平移为「巨乳」并退役旧开关；后端 `breast_size=不指定 且 big_breasts=True` 时视为巨乳（面板没打开过就跑工作流的情况）；⑤ **语义**（用户拍板）：「不指定」= 原开关关闭行为（figure 参与随机、可被角色 APPEAR 对齐覆盖）；指定档位 = **最高优先级**锁定 figure（排在角色对齐之后写入，覆盖官方设定与权重）；⑥ 预设保存/恢复、预演请求体同步改发 `breast_size`（老预设的 `big_breasts:true` 恢复时映射为「巨乳」）；⑦ 基线：`check_v3_roles` 新增「⑪之二 胸部大小等级」**13 条断言**（六档锁定+词库对拍 / 覆盖角色对齐 / 新旧双参时新值优先 / 不指定不强锁 / 文案 / 不越档），冒烟重写 10.9 节 + 兼容平移 2 条 → **256 条** |
+| **v3.16.0** | ① **修「实际落档」与所选等级不一致**（用户实测：选 SFW 显示落档 2 档 23% / 选 explicit 显示落档 3 档 40%）：根因是**两层档位口径不一致** —— 抽取准入走校准链（`LEVEL_DEMOTE`/`LEVEL_RAISE` 折算），报告「实际落档」却用 `grade_nsfw` 判定表裸口径，于是 `wet hair`（字段层降 0 档、判定表原始 2 档）与 `paizuri`/`cum on breasts`（字段层有意归入成人层、判定表原始 3 档）在报告里"越档"；② **修复 = 口径统一**（用户拍板）：`check()` 的 `real_level` 改按 `tag_level()`（校准口径）计算，报告新增 `raw_level` 保留裸口径供对拍排查；F17 判档一致性仍按裸口径裁决"真越档"（三档处理不变）；③ **`Assemble` 的 `max_level` 过滤同步统一**：从裸口径改为 `tag_level` —— 否则选「2·成人」会把合法的 2 档校准词当超档丢掉，与随机抽取自相矛盾；④ **判定表 `grade_nsfw` 一字未动**（与造型台逐字对拍不变，`check_nsfw_parity` 照常通过）；⑤ **「等级=上限」语义保持**（用户拍板：低档内容混入属正常随机）；⑥ 回归断言：报告落档 ≤ 所选档（30 轮 × 5 档）+ 湿发 SFW 落档 0，加入 `check_v3_repair` |
+| **v3.15.1** | 基础姿势 `pose_base` 末尾追加「**站立一字马 `standing split`**」（danbooru 有效 general tag，post_count 13,779，判定 0 档 SFW）——词库 **983 → 984**，纯词库追加，无需迁移 |
+| **v3.15.0** | ① **新增字段联动层 `anima_v4_link.py`**（三张人工维护的语义表，与引擎逻辑分开）：**体位配对**（`n_act` × `n_pos`，24 条矛盾规则）· **表情配套**（`emotion` × `eye_gaze`/`mouth`，16 条）· **场景倾向**（7 个场景主题 × 服装/姿势的加权 ×4~10 + 硬剔除）；② **`place` 预抽**（`_one_pass` 开头）—— 它原本排在服装/姿势**之后**的 ⑨ 场景段，不预抽的话两条场景联动永远读不到它（静默失效）；③ **L2 露骨档补非插入行为**：`SECTION_FLOOR['pose_nsfw']` **3 → 2** + 32 项逐选项降档（口交/手交/乳交/足交/指交/自慰/素股/腿交/颜骑 + 相应体态/高潮/体液），补上「露骨档能露体却一个行为都抽不出来」的断层；**插入类仍锁 3 档**（另加 25 条 `LEVEL_RAISE` 批量抬回 —— 段下限降档会让判定表的盲区词一起掉下来）；④ **场景段扩充 76 项**（`place` 32→61 · `prop` 15→41 · `weather` 12→21 · `comp` 3→7 · `texture_fx` 4→11）；⑤ **表情段重做**：删掉 danbooru 里**没有对应概念**的「脸型 `face_shape`」「气质 `temperament`」两个字段（19 项**全无效**），`emotion` 11→18 · `eye_gaze` 8→14 · `mouth` 8→10；⑥ **修 39 项无效 tag**（表情/场景段 31%）：`golden eyes`→`yellow eyes` · `drooping eyes`→`tareme` · `calm`/`melancholy`/`teary-eyed` → `expressionless`/`sad`/`tears` · `slightly open mouth`→`parted lips` · `biting lip`→`biting own lip` · `under shower`→`showering` · `inside elevator`→`elevator` · `sofa`→`couch` · `water drops`→`water drop` 等；⑦ **修 `tag_level` 的档位错位**：`LEVEL_DEMOTE` 是字段级的，成品层折算没算回来 → `wet hair` 字段层判 0、成品层判 2（既有缺陷，被预抽改变的随机序列撞出来），新增 `level_ceiling_tags()` 与上抬折算对称合成；⑧ 场景搭配库同步修 **48 处换值 + 14 处删除**（61 处引用失效）；⑨ 词库 **913 → 983 选项**，字段 **57 → 55**；⑩ 新增基线 `tests/check_v3_link.py`（**20 项**），run_all 14 → **15 项** |
+| **v3.14.0** | ① **姿势段扩充：37 → 84 项**（基础姿势 17→27 · 手部 13→20 · 动作 7→15）；② **新增「暗示姿势 `pose_risque`」字段**（22 项，L1 暗示 14 / L2 擦边 8：弯腰撅臀 / 前倾 / 弓背 / 抬腿 / 手抚胸前 / 抱膝蜷坐 / 撩起裙摆 / 拉扯内裤 / 宽衣 / 事后余韵…）—— 补上了 **L1/L2 两档原本一个姿势都没有**的断层；③ **修段级闸门**：`section_allowed()` 从「段内最高档 ≤ 目标档」改为「**段内最低档 ≤ 目标档**」—— 旧判据在混合档位段上会误伤，`pose_sfw` 加了 L1/L2 后 `section_max` 从 0 变 2，**SFW 档姿势会整段消失**（本次实测发现的真 bug）；④ **修 21 项无效/废弃姿势 tag**（39%）：`lying on back` → `on back` · `peace sign` → `v` · `arms crossed` → `crossed arms` · `covering mouth` → `covering own mouth` · `hand on hip` → `hand on own hip` · `crouching` → `squatting` · `chin rest` → `head rest` · `hugging own knees` → `hugging own legs` · `twirling` → `spinning` · `on all fours` → `all fours` · `looking back, turning` → `looking back`；删掉 5 项 danbooru 上**不存在**的（`leg muscles` / `by the window` / `lying on desk` / `pinned down` / `ankles locked behind`）；⑤ 词库 **867 → 913 选项**，字段 **56 → 57**（`--check` 零漂移）；⑥ 场景搭配库同步修 **33 处改名 + 3 处搬家 + 3 处丢弃**（否则引用失效、静默不生效）；⑦ 新增基线 `tests/check_v3_pose.py`（**22 项**：段闸门语义 / 档位分布 / 实抽 SFW 零泄漏 / tag 无废弃写法 / 场景引用合法），run_all 13 → **14 项**；⑧ 修 `check_v3_repair` 的反推断言 —— 改为**锁场景字段**而不是"事后剔除 extra"（后者会把与字段同名的 extra 标签一起剔掉，实测 `mirror, reflection` 既是 extra 又是 viewpoint 合法取值）；⑨ 附**词库与生成逻辑评估报告**（其它待扩充维度 + `n_act`×`n_pos` 组合不协调等 3 处逻辑问题）|
+| **v3.13.0** | ① **绝区零 / 崩铁 / 妮姬三家改用 danbooru 官方「角色列表」页白名单**（`tools/playable_roles.json`），照鸣潮的口径只收可玩角色 —— NPC / 杂兵 / 声骸 / 周本 BOSS / 邦布全部剔除，保底作品从 761 条瘦到 **379 条**（绝区零 230 → **52** · 崩铁 227 → **67** · 妮姬 239 → **199**）；② **补齐最新女性角色**：绝区零 3.2/3.3 的克拉蕾 / 洛克茜 / 菲欧妮 / 希格莉德 / 维琳娜 / 蕾米埃尔 / 诺姆 / 南宫羽，以及**此前一直漏收的**橘福福 / 星见雅 / 波可娜 / 奥菲丝 / 耀嘉音 / 薇薇安 / 艾莲 / 朱鸢 等（它们在三家**不带作品后缀**，旧枚举永远拿不到）；③ **收联动角色** 21 条（妮姬 × PERSONA / Nier / 电锯人 / Re:Zero / EVA / 生化危机）；④ 新增 `tools/build_playable_roles.py`（一键重生成 + `--check` 对拍）+ `tools/playable_roles.json`；⑤ **修①**：`fetch_work_tags` 只按 `*(作品slug)` 枚举 → 加「按白名单直查」；⑥ **修②**：去重逻辑会把正牌裸名角色挤掉（**这是"最新角色收不进来"的真因**）→ 加白名单豁免；⑦ **修③**：safebooru 的 `search[name]` 多参数只认最后一个 → 改为逐个查 + 缓存；⑧ **修④**：造型台的 `work` 是粗分类（`honkai (series)`）导致绕过白名单 → `_allow_of()` 三级回退 + 命中后修正 `work`；⑨ 角色库 2757 → **2383**，缩略图 99.2%；⑩ `--prune` 清掉 420 张孤儿图 |
+| **v3.12.0** | ① **词库扩充 113 条**（754 → **867 选项**，字段 54 → **56**）：`socks` 腿上 7→16（黑丝/白丝/渔网连裤袜/菱格纹/抽丝/条纹过膝/及膝/单腿/堆堆袜）· `outfit` 33→55（死库水三式 + 白/运动比基尼 + 挂脖泳衣 + 太阳裙/针织连衣裙/水手连衣裙/无袖连衣裙/背心裙/泡泡裙 + 汉服/袴/西装/燕尾服 + 连体裤/连体衣/背带裙/背带短裤）· `shoes` 6→14（乐福/凉鞋/短靴/及膝长靴/高跟长靴/木屐/室内鞋/拖鞋）· `accessory` 12→13（**腿环 `thigh strap`**）· `hair_acc` 6→10 · `cloth_mat` 8→10 · `cloth_state_sfw` 5→13；② **新增「上装与外套 `top`」「下装 `bottom`」两个字段**（30 + 29 项）；③ **角色库「鸣潮」进保底作品**：2 → **65 条**（46 可玩 + 19 官方异格/限定皮肤各自成条）；④ 新增 **`PLAYABLE_ROLES` 可玩角色白名单**（NPC/怪物/声骸/周本 BOSS 全部剔除 —— danbooru 把它们和可玩角色都标成 character 类，程序分不出来，只能人工列）；⑤ 新增 `FORM_VARIANTS` **形态白名单机制**；⑥ **中文名一律简体**（wiki 默认变体常是繁体；`to_simplified()` + 167 字兜底表 + `ZH_FIX` 人工校正，"鸣潮日月组"这类 wiki 分类名已修正）；⑦ 角色库 2687 → **2757**，缩略图补齐 + 新增 `--prune` 清孤儿图（清掉 101 张）；⑧ **修**：`FIELD_SLOT` 漏登记新字段（F16 槽位映射会静默丢标签，本次被新字段触发）；⑨ **修**：`check_v3_repair` 的反推断言被**场景库 `extra`** 塞进来的视角标签污染（成品层本质无法消歧）；⑩ 基线：`check_v3_pools` 计数同步、`check_v3_chars` 加鸣潮覆盖下限、`check_v3_repair` 加"识别场景 extra"一条 |
+| **v3.11.0** | ① 场景搭配库 **65 → 87 条**：新增 **22 条「自慰」主题**（L2 展示 6 · L3 自慰行为 13 · L4 潮吹 3），含用户点名的「拉开内裤展示生殖器」与「假阳具自慰」；② 自慰类的**单人**用 `extra` 里的 `solo` 表达 —— 预设仍不写 `count`/`role`，人数抽到多人时由 `repair` 自动去掉 solo（优雅降级）；③ 场景页 **卡片默认折叠**（点标题行展开字段）+ 顶栏 **▸ 全部展开 / ▾ 全部收起**，动作行移到 `.bd` 外**常驻**（折叠时也能一键套用）；④ 新增 **👁 预览 = 只看不套用**（临时权重发 `/roll`，不碰权重表，结果渲染在卡片内联框）；`runRoll` 的请求体抽成 `rollOnce` 供两者共用；⑤ 基线：`check_v3_scenes` 新增「自慰主题」一节（9 条断言），冒烟 240 → **252 条** |
+| **v3.10.0** | ① 新增节点控件 **`role_works`（限定作品 IP）** —— 未选角色时只从指定作品的角色里抽，配合 `seed=-1` 即**每跑一次自动换人**；作品名认 slug / 英文名 / 中文名，多个用 `|` 分隔；认不出的写法不报错只提示，池子为空**回退全库并写明原因**；② 面板角色库新增 **🔁 随机池**（多作品 chips + 加入/移除/清空 + 「已选角色优先」提示）；③ 与 v3.8.0 的 🎲 分成**两种模式**并写进文档与面板提示；④ 场景搭配库 **33 → 65 条**（新增 15 全年龄 + 15 NSFW + 2 擦边），每条加**题材标签**；⑤ 场景页**改为按 NSFW 档位分组**（L0–L4 五组、带条数、标出当前档位、空组也渲染）；⑥ 新增 `tools/fix_workflows_v303.py`（控件 12 → 13，先 `--dry`）；⑦ 基线：`check_v3_roles` 11 → 12 组、`check_v3_scenes` 加档位分组/题材断言、冒烟 223 → **240 条** |
+| **v3.9.0** | ① 新增**场景搭配预设库** `presets/anima_v4_scenes.json`（**33 条**：全年龄 17 / NSFW 跨槽位配方 16，按 `ANIMA3提示词优化专家` 文档 §5 / §9.6 / §11.5 / §14 改写）—— 一键套用**姿势/场景/表情/动作的固定组合**，套用到的字段不参与随机；② 新增面板第三页签「🎬 场景搭配」（分组卡片 + 一键套用 + 套用并预演 + 取消）；③ 新增 `tools/build_scenes.py`（校验字段/选项真实存在 + **派生档位** + `--check`）；④ **复用**法典场景机制：`canon()` 合并两条来源、`apply_preset` 不变，自动继承档位/权重/锁定三闸门；⑤ `trim_to_cap` 把**预设写入的字段加入不可裁剪名单**（"真固定"）；⑥ `option_level` 对 `n_canon` 走 `canon_level`，F15 现在能拦"被强制指定的超档预设"；⑦ **修**：预设 id 当标签混进正文（v3.0.0 起的真 bug，实测 32.5% 的 NSFW 抽样中招）；⑧ **修**：文本框（`n_extra`）误套 canon 段下限 2 档 → 统一到公开判据 `field_value_num`；⑨ **修**：`apply_preset` 里 n_extra 被两条路重复处理；⑩ 基线新增 `check_v3_scenes.py`，冒烟 206 → **223 条** |
+| **v3.8.0** | ① **需求：视角新增第一人称 / FOV 词条** —— 「视角」字段 12 → 22 条（`fisheye` `perspective` `panorama` `pov hands` 等全年龄项 + `pov breasts/legs/crotch` + `pov, fellatio / sexual intercourse / cowgirl position`），词库 744 → **754 选项**；② 新增**逐选项上抬表 `LEVEL_RAISE`**（只升不降，精确到字段+选项并写理由）—— 判定表没收录 `crotch`/`breasts`/`legs` 单字，不补档位 SFW 档会抽出「第一人称下体视角」；③ 新增**成品检查 + 自动修复 `repair()`** —— 在成品标签串上做档位剔除 / 六组结构互斥 / 格式归一，**手写补句与预设自带标签也一视同仁**；④ 新增第 4 个节点「**Anima 提示词检查与修复（V4）**」—— 对任意提示词跑同一套 17 F / 10 S 并自动修（新增节点，老工作流零影响）；⑤ 角色库新增「**🎲 按当前作品 IP 随机抽角色**」（位数可选，追加进已选角色，**零控件改动、无需迁移**）；⑥ **修**：面板「全部随机（预演）」不带 `selected_roles` / `lock_fields` → 预览 ≠ 实跑；⑦ **修**：法典场景预填充不尊重 `lock_fields`（锁了还会被写回）；⑧ **修**：段「本档不参与」用段最高档判定，段内混入分档词条后会误标（⑧镜头 / ④身材在全年龄档被误标）；⑨ 修正报告里「5 轮密度自适应」的文案（实际 8 轮）；⑩ 基线新增 `check_v3_repair.py`，冒烟 190 → **206 条** |
+| **v3.7.0** | ① **修到位**：v3.6.0 之后看图工具里「正向提示词」**仍然只显示质量词** —— 用对照实验问出工具（ComfyUIGallery v1.4.6）**实际读的是「正向往上游 `StringConcat` 的 `widgets_values[0]`」**，而不是我们 v3.6.0 写的终点编码；② 新增第 4 个落点「上游拼接位」，把该链的完整正向写进那位；③ 补**幂等守卫**（写进去的字面量会被链路解析重新拼一遍，不守会越写越长）；④ 基线新增第 ⑨ 组「**复刻看图工具的读法**」；⑤ **未动任何控件**，老工作流零影响。⚠️ 只对**之后新出的图**生效 |
+| **v3.6.0** | ① **修**：出图后元数据里「正向提示词」不完整（只显示质量词 `masterpiece, best quality`）—— 根因是插件正文只在连线里流动、**一个字都没进元数据**；现由节点在运行时把正文注入 `extra_pnginfo`，原生 SaveImage 照常写进 PNG；② 新增专用 tEXt 块 `anima_v4_prompt`（正文原值 + 尽力完整正向 + **配对读回的负向**）；③ 新增基线 `tests/check_v3_pngmeta.py` 与真实出图导出的回归夹具；④ **未动任何控件**（用 hidden 输入），老工作流零影响 |
+| **v3.5.0** | ① 角色编辑新增**特征标签（tags）的查看与增删改**（列表型字段，逐行编辑 + 一键恢复内置标签）；② **修**：列表接口漏发 `trigger`，导致 v3.4.0 打开编辑弹窗时「角色标签」是空的（不手填就被"不能为空"拦住）；③ 新增 `GET /characters/detail`（按需拉全量标签 + 内置原始标签，列表载荷只带 8 条）；④ 新增基线断言，冒烟 158 → 190 条 |
+| **v3.4.0** | ① 角色库支持**编辑已有角色**（角色标签 / 中文名 / 作品 / 预览图）；② 角色库支持**添加自定义角色**（可自填全部字段 + 本地上传预览图）；③ 新增**用户角色覆盖层** `presets/user_characters.json`（内置角色库保持只读，重跑 `build_characters.py` 不会冲掉你的改动）；④ 新增用户图片目录 `presets/user_thumbs/` 与 5 条角色写路由；⑤ 新增基线 `tests/check_v3_userdata.py`，冒烟 118 → 158 条 |
+| **v3.3.0** | ① 未选角色时**按人数组合抽对应数量的女性角色**（原先被压成单人，是 bug）；② 面板最底部新增**巨乳开关**（`figure` 锁定 `huge breasts`）；节点控件 11 → 12，配 `tools/fix_workflows_v302.py` |
+| **v3.2.0** | ① 取消角色权重，角色选择统一由「角色库」页签负责；② 未选角色时必定从角色库随机抽 1 位；③ **修**：点 IP 作品后角色列表空掉（`work_id` / `work` 混淆）；④ 新增**收藏**（⭐ + 我的收藏筛选）；⑤ 新增**预设**保存与一键恢复；⑥ 新增**免责声明**交互弹窗；⑦ **修**：基准抽取概率显示 0；⑧ 缩略图抓齐 2602/2687 |
+| v3.1.0 | 角色库 222 → 2687、角色浏览器（作品筛选 / 搜索 / 缩略图 / 多选）、界面中文化 |
+| v3.0.0 | 首版：15 段 / 744 选项、五级档位闸门、三层权重、3 节点 + 面板 |

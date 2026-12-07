@@ -1,11 +1,12 @@
 {
  "_meta": {
   "schema": "anima-v6/official-outfits-extra@1",
-  "updated_at": "2026-11-23",
+  "updated_at": "2026-12-05",
   "purpose": "手工补「有官方皮肤、但库里没有对应换装角色条目」的那批（--auto 抓不到）。由 tools/expand_char_outfits.py --extra 合并进 presets/character_outfits.json。",
   "source": "官方公告 / 官方时装展示 / 官方衣装描述（版本号写在每条的 note 里）。safebooru 已被 Cloudflare 全站挑战，无法自动取 tag。",
   "rule": "verified 一律 false —— 这些 tags 是按公告描述写的，没在真机上跑过。跑过一批、看对了再改 true。",
-  "garment_whitelist": "tags 仍要过 expand_char_outfits.GARMENT_WORDS，命中不了「穿什么」的词（如 halo / horns）会被丢掉；写之前先想清楚这条 tag 是不是衣服。"
+  "garment_whitelist": "tags 仍要过 expand_char_outfits.GARMENT_WORDS，命中不了「穿什么」的词（如 halo / horns）会被丢掉；写之前先想清楚这条 tag 是不是衣服。",
+  "batch_20261205": "约会大作战 28 位 + BanG Dream! 45 位的官方服装。校服按 safebooru 的 `<school>_school_uniform` 命中定归属；灵装 / 演出服按官方造型的元素组合。"
  },
  "outfits": {
   "barbara_(genshin_impact)": [
@@ -2890,6 +2891,2135 @@
      "sandals"
     ],
     "note": "鸣潮 3.5「蜜桃冰」（Peach Parfait）。按**官方服饰文案**写：格纹布料贴合腰侧、白色贝雷帽、长发用缎带束起、花瓣缀于鬓发。未看图、未真机。"
+   }
+  ],
+  "toyama_kasumi": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。户山香澄 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_poppin_party",
+    "zh": "Poppin'Party 演出服",
+    "level": 0,
+    "tags": [
+     "white shirt",
+     "red necktie",
+     "plaid skirt",
+     "star hair ornament",
+     "sleeveless"
+    ],
+    "note": "PoPiPa 演出服：白衬衫 + 红领结 + 格纹裙 + 星星发饰。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "ichigaya_arisa": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。市谷有咲 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_poppin_party",
+    "zh": "Poppin'Party 演出服",
+    "level": 0,
+    "tags": [
+     "white shirt",
+     "red necktie",
+     "plaid skirt",
+     "star hair ornament",
+     "sleeveless"
+    ],
+    "note": "PoPiPa 演出服：白衬衫 + 红领结 + 格纹裙 + 星星发饰。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "ushigome_rimi": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。牛込里美 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_poppin_party",
+    "zh": "Poppin'Party 演出服",
+    "level": 0,
+    "tags": [
+     "white shirt",
+     "red necktie",
+     "plaid skirt",
+     "star hair ornament",
+     "sleeveless"
+    ],
+    "note": "PoPiPa 演出服：白衬衫 + 红领结 + 格纹裙 + 星星发饰。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "yamabuki_saya": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。山吹沙绫 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_poppin_party",
+    "zh": "Poppin'Party 演出服",
+    "level": 0,
+    "tags": [
+     "white shirt",
+     "red necktie",
+     "plaid skirt",
+     "star hair ornament",
+     "sleeveless"
+    ],
+    "note": "PoPiPa 演出服：白衬衫 + 红领结 + 格纹裙 + 星星发饰。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "hanazono_tae": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。花园多惠 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_poppin_party",
+    "zh": "Poppin'Party 演出服",
+    "level": 0,
+    "tags": [
+     "white shirt",
+     "red necktie",
+     "plaid skirt",
+     "star hair ornament",
+     "sleeveless"
+    ],
+    "note": "PoPiPa 演出服：白衬衫 + 红领结 + 格纹裙 + 星星发饰。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "udagawa_tomoe": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。宇田川巴 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_afterglow",
+    "zh": "Afterglow 演出服",
+    "level": 0,
+    "tags": [
+     "black jacket",
+     "red shirt",
+     "black skirt",
+     "belt",
+     "boots"
+    ],
+    "note": "Afterglow 演出服：黑外套 + 红衣 + 黑裙 + 靴（摇滚）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "uehara_himari": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。上原绯玛丽 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_afterglow",
+    "zh": "Afterglow 演出服",
+    "level": 0,
+    "tags": [
+     "black jacket",
+     "red shirt",
+     "black skirt",
+     "belt",
+     "boots"
+    ],
+    "note": "Afterglow 演出服：黑外套 + 红衣 + 黑裙 + 靴（摇滚）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "hazawa_tsugumi": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。羽泽鸫 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_afterglow",
+    "zh": "Afterglow 演出服",
+    "level": 0,
+    "tags": [
+     "black jacket",
+     "red shirt",
+     "black skirt",
+     "belt",
+     "boots"
+    ],
+    "note": "Afterglow 演出服：黑外套 + 红衣 + 黑裙 + 靴（摇滚）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "shirasagi_chisato": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。白鹭千圣 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_pasupare",
+    "zh": "Pastel*Palettes 演出服",
+    "level": 0,
+    "tags": [
+     "frilled dress",
+     "pink dress",
+     "white gloves",
+     "idol clothes",
+     "hair ornament"
+    ],
+    "note": "PasPare 演出服：粉彩荷叶边偶像装 + 白手套。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "wakamiya_eve": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。若宫伊芙 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_pasupare",
+    "zh": "Pastel*Palettes 演出服",
+    "level": 0,
+    "tags": [
+     "frilled dress",
+     "pink dress",
+     "white gloves",
+     "idol clothes",
+     "hair ornament"
+    ],
+    "note": "PasPare 演出服：粉彩荷叶边偶像装 + 白手套。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "yamato_maya": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。大和麻弥 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_pasupare",
+    "zh": "Pastel*Palettes 演出服",
+    "level": 0,
+    "tags": [
+     "frilled dress",
+     "pink dress",
+     "white gloves",
+     "idol clothes",
+     "hair ornament"
+    ],
+    "note": "PasPare 演出服：粉彩荷叶边偶像装 + 白手套。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "minato_yukina": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。凑友希那 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_roselia",
+    "zh": "Roselia 演出服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "frills",
+     "lace",
+     "black gloves",
+     "blue rose"
+    ],
+    "note": "Roselia 演出服：黑色哥特裙 + 蕾丝 + 蓝玫瑰。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "imai_lisa": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。今井莉莎 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_roselia",
+    "zh": "Roselia 演出服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "frills",
+     "lace",
+     "black gloves",
+     "blue rose"
+    ],
+    "note": "Roselia 演出服：黑色哥特裙 + 蕾丝 + 蓝玫瑰。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "shirokane_rinko": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。白金燐子 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_roselia",
+    "zh": "Roselia 演出服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "frills",
+     "lace",
+     "black gloves",
+     "blue rose"
+    ],
+    "note": "Roselia 演出服：黑色哥特裙 + 蕾丝 + 蓝玫瑰。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "udagawa_ako": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。宇田川亚子 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_roselia",
+    "zh": "Roselia 演出服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "frills",
+     "lace",
+     "black gloves",
+     "blue rose"
+    ],
+    "note": "Roselia 演出服：黑色哥特裙 + 蕾丝 + 蓝玫瑰。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "okusawa_misaki": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。奥泽美咲 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_hhw",
+    "zh": "Hello, Happy World! 演出服",
+    "level": 0,
+    "tags": [
+     "multicolored dress",
+     "frilled dress",
+     "colorful hair ornament",
+     "white gloves"
+    ],
+    "note": "HHW 演出服：五彩荷叶边马戏团风。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "matsubara_kanon": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。松原花音 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_hhw",
+    "zh": "Hello, Happy World! 演出服",
+    "level": 0,
+    "tags": [
+     "multicolored dress",
+     "frilled dress",
+     "colorful hair ornament",
+     "white gloves"
+    ],
+    "note": "HHW 演出服：五彩荷叶边马戏团风。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "seta_kaoru": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。濑田薰 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_hhw",
+    "zh": "Hello, Happy World! 演出服",
+    "level": 0,
+    "tags": [
+     "multicolored dress",
+     "frilled dress",
+     "colorful hair ornament",
+     "white gloves"
+    ],
+    "note": "HHW 演出服：五彩荷叶边马戏团风。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "kitazawa_hagumi": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。北泽育美 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_hhw",
+    "zh": "Hello, Happy World! 演出服",
+    "level": 0,
+    "tags": [
+     "multicolored dress",
+     "frilled dress",
+     "colorful hair ornament",
+     "white gloves"
+    ],
+    "note": "HHW 演出服：五彩荷叶边马戏团风。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "michelle_(bang_dream!)": [
+   {
+    "id": "stage_hhw",
+    "zh": "Hello, Happy World! 演出服",
+    "level": 0,
+    "tags": [
+     "multicolored dress",
+     "frilled dress",
+     "colorful hair ornament",
+     "white gloves"
+    ],
+    "note": "HHW 演出服：五彩荷叶边马戏团风。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   },
+   {
+    "id": "mascot_costume",
+    "zh": "米歇尔玩偶装",
+    "level": 0,
+    "tags": [
+     "kigurumi",
+     "bear",
+     "pink fur"
+    ],
+    "note": "美咲的玩偶服（HHW 演出时的米歇尔熊）：全身熊玩偶装（kigurumi）。",
+    "verified": false
+   }
+  ],
+  "kurata_mashiro": [
+   {
+    "id": "school_uniform",
+    "zh": "月之森女子学园制服",
+    "level": 0,
+    "tags": [
+     "tsukinomori school uniform",
+     "white shirt",
+     "sailor collar",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。仓田真白 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_morfonica",
+    "zh": "Morfonica 演出服",
+    "level": 0,
+    "tags": [
+     "blue dress",
+     "white dress",
+     "frilled dress",
+     "hair ribbon"
+    ],
+    "note": "Morfonica 演出服：蓝白古典荷叶边 + 发带。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "kirigaya_touko": [
+   {
+    "id": "school_uniform",
+    "zh": "月之森女子学园制服",
+    "level": 0,
+    "tags": [
+     "tsukinomori school uniform",
+     "white shirt",
+     "sailor collar",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。桐谷透子 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_morfonica",
+    "zh": "Morfonica 演出服",
+    "level": 0,
+    "tags": [
+     "blue dress",
+     "white dress",
+     "frilled dress",
+     "hair ribbon"
+    ],
+    "note": "Morfonica 演出服：蓝白古典荷叶边 + 发带。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "hiromachi_nanami": [
+   {
+    "id": "school_uniform",
+    "zh": "月之森女子学园制服",
+    "level": 0,
+    "tags": [
+     "tsukinomori school uniform",
+     "white shirt",
+     "sailor collar",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。广町七深 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_morfonica",
+    "zh": "Morfonica 演出服",
+    "level": 0,
+    "tags": [
+     "blue dress",
+     "white dress",
+     "frilled dress",
+     "hair ribbon"
+    ],
+    "note": "Morfonica 演出服：蓝白古典荷叶边 + 发带。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "futaba_tsukushi": [
+   {
+    "id": "school_uniform",
+    "zh": "月之森女子学园制服",
+    "level": 0,
+    "tags": [
+     "tsukinomori school uniform",
+     "white shirt",
+     "sailor collar",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。二叶筑紫 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_morfonica",
+    "zh": "Morfonica 演出服",
+    "level": 0,
+    "tags": [
+     "blue dress",
+     "white dress",
+     "frilled dress",
+     "hair ribbon"
+    ],
+    "note": "Morfonica 演出服：蓝白古典荷叶边 + 发带。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "yashio_rui": [
+   {
+    "id": "school_uniform",
+    "zh": "月之森女子学园制服",
+    "level": 0,
+    "tags": [
+     "tsukinomori school uniform",
+     "white shirt",
+     "sailor collar",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。八潮瑠唯 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_morfonica",
+    "zh": "Morfonica 演出服",
+    "level": 0,
+    "tags": [
+     "blue dress",
+     "white dress",
+     "frilled dress",
+     "hair ribbon"
+    ],
+    "note": "Morfonica 演出服：蓝白古典荷叶边 + 发带。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "asahi_rokka": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。朝日六花 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_ras",
+    "zh": "RAISE A SUILEN 演出服",
+    "level": 0,
+    "tags": [
+     "black jacket",
+     "black pants",
+     "red shirt",
+     "choker",
+     "boots"
+    ],
+    "note": "RAS 演出服：黑外套 + 黑裤 + 红衣 + 颈环（赛博摇滚）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "nyubara_reona": [
+   {
+    "id": "stage_ras",
+    "zh": "RAISE A SUILEN 演出服",
+    "level": 0,
+    "tags": [
+     "black jacket",
+     "black pants",
+     "red shirt",
+     "choker",
+     "boots"
+    ],
+    "note": "RAS 演出服：黑外套 + 黑裤 + 红衣 + 颈环（赛博摇滚）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "wakana_rei": [
+   {
+    "id": "stage_ras",
+    "zh": "RAISE A SUILEN 演出服",
+    "level": 0,
+    "tags": [
+     "black jacket",
+     "black pants",
+     "red shirt",
+     "choker",
+     "boots"
+    ],
+    "note": "RAS 演出服：黑外套 + 黑裤 + 红衣 + 颈环（赛博摇滚）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "misumi_uika": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。三角初华 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_avemujica",
+    "zh": "Ave Mujica 演出服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "corset",
+     "capelet",
+     "black gloves",
+     "frills"
+    ],
+    "note": "Ave Mujica 演出服：黑裙 + 束腰 + 短披肩 + 黑手套（剧场哥特）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "yuutenji_nyamu": [
+   {
+    "id": "stage_avemujica",
+    "zh": "Ave Mujica 演出服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "corset",
+     "capelet",
+     "black gloves",
+     "frills"
+    ],
+    "note": "Ave Mujica 演出服：黑裙 + 束腰 + 短披肩 + 黑手套（剧场哥特）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "mortis_(bang_dream!)": [
+   {
+    "id": "stage_avemujica",
+    "zh": "Ave Mujica 演出服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "corset",
+     "capelet",
+     "black gloves",
+     "frills"
+    ],
+    "note": "Ave Mujica 演出服：黑裙 + 束腰 + 短披肩 + 黑手套（剧场哥特）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "doloris_(bang_dream!)": [
+   {
+    "id": "stage_avemujica",
+    "zh": "Ave Mujica 演出服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "corset",
+     "capelet",
+     "black gloves",
+     "frills"
+    ],
+    "note": "Ave Mujica 演出服：黑裙 + 束腰 + 短披肩 + 黑手套（剧场哥特）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "viola_(bang_dream!)": [
+   {
+    "id": "school_uniform",
+    "zh": "秋叶学园制服",
+    "level": 0,
+    "tags": [
+     "akiha school uniform",
+     "white shirt",
+     "blazer",
+     "black skirt",
+     "pleated skirt"
+    ],
+    "note": "秋叶学园制服：白衬衫 + 西装外套 + 黑裙。薇奥拉 的校服归属按 safebooru 200 帖里 `akiha school uniform` 命中最高确定。",
+    "verified": false
+   }
+  ],
+  "fuji_miyako": [
+   {
+    "id": "school_uniform",
+    "zh": "秋叶学园制服",
+    "level": 0,
+    "tags": [
+     "akiha school uniform",
+     "white shirt",
+     "blazer",
+     "black skirt",
+     "pleated skirt"
+    ],
+    "note": "秋叶学园制服：白衬衫 + 西装外套 + 黑裙。fuji_miyako 的校服归属按 safebooru 200 帖里 `akiha school uniform` 命中最高确定。",
+    "verified": false
+   }
+  ],
+  "minetsuki_ritsu": [
+   {
+    "id": "school_uniform",
+    "zh": "秋叶学园制服",
+    "level": 0,
+    "tags": [
+     "akiha school uniform",
+     "white shirt",
+     "blazer",
+     "black skirt",
+     "pleated skirt"
+    ],
+    "note": "秋叶学园制服：白衬衫 + 西装外套 + 黑裙。minetsuki_ritsu 的校服归属按 safebooru 200 帖里 `akiha school uniform` 命中最高确定。",
+    "verified": false
+   }
+  ],
+  "nakamachi_arale": [
+   {
+    "id": "school_uniform",
+    "zh": "秋叶学园制服",
+    "level": 0,
+    "tags": [
+     "akiha school uniform",
+     "white shirt",
+     "blazer",
+     "black skirt",
+     "pleated skirt"
+    ],
+    "note": "秋叶学园制服：白衬衫 + 西装外套 + 黑裙。nakamachi_arale 的校服归属按 safebooru 200 帖里 `akiha school uniform` 命中最高确定。",
+    "verified": false
+   }
+  ],
+  "kotohira_nagi": [
+   {
+    "id": "school_uniform",
+    "zh": "水无濑学园制服",
+    "level": 0,
+    "tags": [
+     "minase school uniform",
+     "white shirt",
+     "grey cardigan",
+     "skirt",
+     "necktie"
+    ],
+    "note": "水无濑学园制服：白衬衫 + 灰开衫 + 领带。kotohira_nagi 的校服归属按 safebooru 200 帖里 `minase school uniform` 命中最高确定。",
+    "verified": false
+   }
+  ],
+  "ushigome_yuri": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。牛込百合 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   }
+  ],
+  "shiomi_hotaru": [
+   {
+    "id": "casual",
+    "zh": "白裙常服",
+    "level": 0,
+    "tags": [
+     "white dress",
+     "scarf",
+     "grey scarf",
+     "necktie"
+    ],
+    "note": "常服：白裙 + 围巾（统计 white_dress 高）。",
+    "verified": false
+   }
+  ],
+  "suga_raika": [
+   {
+    "id": "casual",
+    "zh": "常服",
+    "level": 0,
+    "tags": [
+     "white shirt",
+     "purple jacket",
+     "black choker",
+     "skirt"
+    ],
+    "note": "常服：白衬衫 + 紫外套 + 黑颈环（jacket/choker 统计高）。",
+    "verified": false
+   }
+  ],
+  "mahashi_miku": [
+   {
+    "id": "casual",
+    "zh": "常服",
+    "level": 0,
+    "tags": [
+     "white shirt",
+     "purple jacket",
+     "black choker",
+     "skirt"
+    ],
+    "note": "常服：白衬衫 + 紫外套 + 黑颈环（与同组同款）。",
+    "verified": false
+   }
+  ],
+  "miyanaga_nonoka": [
+   {
+    "id": "casual",
+    "zh": "常服",
+    "level": 0,
+    "tags": [
+     "pink cardigan",
+     "grey hoodie",
+     "shirt",
+     "skirt"
+    ],
+    "note": "常服：粉开衫 + 灰连帽衫（pink_cardigan 33% / hoodie 24%）。",
+    "verified": false
+   }
+  ],
+  "sengoku_yuno": [
+   {
+    "id": "casual",
+    "zh": "常服",
+    "level": 0,
+    "tags": [
+     "pink cardigan",
+     "grey hoodie",
+     "shirt",
+     "skirt"
+    ],
+    "note": "常服：粉开衫 + 灰连帽衫（与同组同款）。",
+    "verified": false
+   }
+  ],
+  "yakura_yomogi": [
+   {
+    "id": "casual",
+    "zh": "常服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "black choker",
+     "o-ring choker",
+     "off-shoulder dress"
+    ],
+    "note": "常服：黑裙 + O 环颈环（black_dress 26% / o-ring_choker 20%）。",
+    "verified": false
+   }
+  ],
+  "shinomiya_shizuku": [
+   {
+    "id": "casual",
+    "zh": "常服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "brown dress",
+     "black choker",
+     "off-shoulder dress"
+    ],
+    "note": "常服：黑/棕连衣裙 + 颈环（black_dress 28% / brown_dress 31%）。",
+    "verified": false
+   }
+  ],
+  "yatogami_tohka": [
+   {
+    "id": "school_uniform",
+    "zh": "来禅高中制服",
+    "level": 0,
+    "tags": [
+     "raizen high school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。夜刀神十香 的校服按 safebooru 统计命中 `raizen high school uniform`。",
+    "verified": false
+   },
+   {
+    "id": "spirit_form",
+    "zh": "神威灵装·十番",
+    "level": 0,
+    "tags": [
+     "purple dress",
+     "armored dress",
+     "gold trim",
+     "frills",
+     "thigh boots"
+    ],
+    "note": "十香灵装：紫金装甲裙（armor 13% / armored_dress 统计）。紫金配色按设定。",
+    "verified": false
+   }
+  ],
+  "itsuka_kotori": [
+   {
+    "id": "school_uniform",
+    "zh": "来禅高中制服",
+    "level": 0,
+    "tags": [
+     "raizen high school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。五河琴里 的校服按 safebooru 统计命中 `raizen high school uniform`。",
+    "verified": false
+   },
+   {
+    "id": "spirit_form",
+    "zh": "神威灵装·五番",
+    "level": 0,
+    "tags": [
+     "red dress",
+     "armored dress",
+     "gold trim",
+     "black thighhighs",
+     "boots"
+    ],
+    "note": "琴里灵装（炎魔）：红金装甲裙 + 黑过膝袜。红发红瞳为精灵形态，与 hair 字段一致。",
+    "verified": false
+   }
+  ],
+  "tobiichi_origami": [
+   {
+    "id": "school_uniform",
+    "zh": "来禅高中制服",
+    "level": 0,
+    "tags": [
+     "raizen high school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。鸢一折纸 的校服按 safebooru 统计命中 `raizen high school uniform`。",
+    "verified": false
+   },
+   {
+    "id": "spirit_form",
+    "zh": "神威灵装·一番",
+    "level": 0,
+    "tags": [
+     "white dress",
+     "armored dress",
+     "white gloves",
+     "thigh boots"
+    ],
+    "note": "折纸灵装：白色装甲裙 + 白手套（white_dress 18% / gloves 28%）。",
+    "verified": false
+   }
+  ],
+  "yoshino_(date_a_live)": [
+   {
+    "id": "spirit_form",
+    "zh": "神威灵装·四番",
+    "level": 0,
+    "tags": [
+     "white dress",
+     "blue dress",
+     "animal hood",
+     "rabbit hood",
+     "white legwear",
+     "boots"
+    ],
+    "note": "四糸乃灵装：蓝白裙 + 兔耳兜帽（animal_hood 25% / bunny_hood 12%）。",
+    "verified": false
+   }
+  ],
+  "yamai_kaguya": [
+   {
+    "id": "school_uniform",
+    "zh": "来禅高中制服",
+    "level": 0,
+    "tags": [
+     "raizen high school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。八舞耶俱矢 的校服按 safebooru 统计命中 `raizen high school uniform`。",
+    "verified": false
+   },
+   {
+    "id": "spirit_form",
+    "zh": "神威灵装·八番",
+    "level": 0,
+    "tags": [
+     "purple dress",
+     "armored dress",
+     "detached sleeves",
+     "thigh boots"
+    ],
+    "note": "八舞灵装（耶俱矢）：紫金装甲裙 + 分离袖。",
+    "verified": false
+   }
+  ],
+  "yamai_yuzuru": [
+   {
+    "id": "school_uniform",
+    "zh": "来禅高中制服",
+    "level": 0,
+    "tags": [
+     "raizen high school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。八舞夕弦 的校服按 safebooru 统计命中 `raizen high school uniform`。",
+    "verified": false
+   },
+   {
+    "id": "spirit_form",
+    "zh": "神威灵装·八番",
+    "level": 0,
+    "tags": [
+     "purple dress",
+     "armored dress",
+     "detached sleeves",
+     "thigh boots"
+    ],
+    "note": "八舞灵装（夕弦）：与耶俱矢同款，靠发型（辫子 vs 双马尾）区分。",
+    "verified": false
+   }
+  ],
+  "izayoi_miku": [
+   {
+    "id": "school_uniform",
+    "zh": "来禅高中制服",
+    "level": 0,
+    "tags": [
+     "raizen high school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。诱宵美九 的校服按 safebooru 统计命中 `raizen high school uniform`。",
+    "verified": false
+   },
+   {
+    "id": "spirit_form",
+    "zh": "神威灵装·九番",
+    "level": 0,
+    "tags": [
+     "white dress",
+     "frilled dress",
+     "white gloves",
+     "idol clothes",
+     "hair flower"
+    ],
+    "note": "美九灵装：白色歌姬裙 + 白手套（dress 47% / white_gloves 13%）。",
+    "verified": false
+   }
+  ],
+  "natsumi_(date_a_live)": [
+   {
+    "id": "witch_form",
+    "zh": "神威灵装·七番（魔女装）",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "witch hat",
+     "cape",
+     "frilled dress",
+     "bodysuit"
+    ],
+    "note": "七罪灵装：魔女帽 + 斗篷 + 黑裙（witch_hat 43% / cape 20%）。",
+    "verified": false
+   }
+  ],
+  "hoshimiya_mukuro": [
+   {
+    "id": "spirit_form",
+    "zh": "神威灵装·六番",
+    "level": 0,
+    "tags": [
+     "china dress",
+     "gold trim",
+     "hair ornament",
+     "white gloves"
+    ],
+    "note": "六喰灵装：中国风旗袍 + 金饰（setting；统计里 dress 32% 中国风同人占多）。",
+    "verified": false
+   }
+  ],
+  "takamiya_mio": [
+   {
+    "id": "white_dress",
+    "zh": "白色长裙",
+    "level": 0,
+    "tags": [
+     "white dress",
+     "sundress",
+     "sun hat",
+     "braid",
+     "bare shoulders"
+    ],
+    "note": "澪的标志造型：白裙 + 草帽（white_dress 51% / sun_hat 16%）。",
+    "verified": false
+   }
+  ],
+  "honjou_nia": [
+   {
+    "id": "nun",
+    "zh": "神威灵装·二番（修女服）",
+    "level": 0,
+    "tags": [
+     "nun",
+     "habit",
+     "nun headdress",
+     "cross necklace",
+     "black dress"
+    ],
+    "note": "二亚灵装：修女服（nun 16% / habit；设定为修女造型）。",
+    "verified": false
+   }
+  ],
+  "itsuka_shiori": [
+   {
+    "id": "school_uniform",
+    "zh": "来禅高中制服",
+    "level": 0,
+    "tags": [
+     "raizen high school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。五河士织 的校服按 safebooru 统计命中 `raizen high school uniform`。",
+    "verified": false
+   },
+   {
+    "id": "casual",
+    "zh": "私服",
+    "level": 0,
+    "tags": [
+     "white shirt",
+     "cardigan",
+     "pleated skirt",
+     "hair ornament"
+    ],
+    "note": "士织日常私服：白衬衫 + 开衫 + 百褶裙（cardigan 23%）。",
+    "verified": false
+   }
+  ],
+  "mayuri_(date_a_live)": [
+   {
+    "id": "school_uniform",
+    "zh": "来禅高中制服",
+    "level": 0,
+    "tags": [
+     "raizen high school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。万由里 的校服按 safebooru 统计命中 `raizen high school uniform`。",
+    "verified": false
+   },
+   {
+    "id": "white_dress",
+    "zh": "白色连衣裙",
+    "level": 0,
+    "tags": [
+     "white dress",
+     "black thighhighs",
+     "elbow gloves",
+     "hair ribbon"
+    ],
+    "note": "万由里：白裙 + 黑过膝袜（school_uniform 38% 说明校服也是主造型，两套都留）。",
+    "verified": false
+   }
+  ],
+  "sonogami_rinne": [
+   {
+    "id": "school_uniform",
+    "zh": "来禅高中制服",
+    "level": 0,
+    "tags": [
+     "raizen high school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。园神凛祢 的校服按 safebooru 统计命中 `raizen high school uniform`。",
+    "verified": false
+   },
+   {
+    "id": "casual",
+    "zh": "私服",
+    "level": 0,
+    "tags": [
+     "white shirt",
+     "sweater vest",
+     "blue skirt",
+     "crown braid"
+    ],
+    "note": "凛祢私服：白衬衫 + 毛背心 + 蓝裙（sweater_vest 16%）。",
+    "verified": false
+   }
+  ],
+  "murasame_reine": [
+   {
+    "id": "lab",
+    "zh": "白大褂",
+    "level": 0,
+    "tags": [
+     "labcoat",
+     "black skirt",
+     "black pantyhose",
+     "white shirt",
+     "necktie"
+    ],
+    "note": "令音：白大褂 + 黑裙 + 黑丝（pantyhose 24% / necktie 16%）。",
+    "verified": false
+   }
+  ],
+  "takamiya_mana": [
+   {
+    "id": "dem_suit",
+    "zh": "DEM 战斗服",
+    "level": 0,
+    "tags": [
+     "black bodysuit",
+     "armor",
+     "thigh boots",
+     "gloves"
+    ],
+    "note": "真那：DEM 对精灵部队战斗服（黑紧身 + 装甲）。",
+    "verified": false
+   }
+  ],
+  "white_queen_(date_a_live)": [
+   {
+    "id": "royal",
+    "zh": "白之女王礼服",
+    "level": 0,
+    "tags": [
+     "white dress",
+     "military hat",
+     "white gloves",
+     "epaulettes",
+     "boots"
+    ],
+    "note": "白之女王：白礼服 + 军帽 + 肩章（white_dress 71% / military_hat 26%）。",
+    "verified": false
+   }
+  ],
+  "arusu_maria": [
+   {
+    "id": "white_dress",
+    "zh": "白色礼服",
+    "level": 0,
+    "tags": [
+     "white dress",
+     "frilled dress",
+     "hairband",
+     "white thighhighs"
+    ],
+    "note": "或守鞠亚：白礼服 + 发带（white_dress 44% / hairband）。",
+    "verified": false
+   }
+  ],
+  "ellen_mira_mathers": [
+   {
+    "id": "suit",
+    "zh": "DEM 制服",
+    "level": 0,
+    "tags": [
+     "business suit",
+     "black jacket",
+     "skirt",
+     "necktie",
+     "high heels"
+    ],
+    "note": "艾伦：DEM 西装制服（business_suit 23%）。",
+    "verified": false
+   }
+  ],
+  "yatogami_tenka": [
+   {
+    "id": "school_uniform",
+    "zh": "来禅高中制服",
+    "level": 0,
+    "tags": [
+     "raizen high school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。天香 的校服按 safebooru 统计命中 `raizen high school uniform`。",
+    "verified": false
+   },
+   {
+    "id": "spirit_form",
+    "zh": "神威灵装·十番（暗色）",
+    "level": 0,
+    "tags": [
+     "purple dress",
+     "armored dress",
+     "gold trim",
+     "frills"
+    ],
+    "note": "天香（十香另一人格）：灵装与十香同款但配色更暗（armored_dress 33%）。",
+    "verified": false
+   }
+  ],
+  "arusu_marina": [
+   {
+    "id": "black_dress",
+    "zh": "黑色礼服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "frilled dress",
+     "hairband",
+     "black thighhighs"
+    ],
+    "note": "或守鞠奈：黑礼服 + 发带（black_dress 38%）。",
+    "verified": false
+   }
+  ],
+  "sonogami_rio": [
+   {
+    "id": "pink_dress",
+    "zh": "粉色连衣裙",
+    "level": 0,
+    "tags": [
+     "pink dress",
+     "hair bow",
+     "braid",
+     "white thighhighs"
+    ],
+    "note": "园神凛绪：粉裙 + 蝴蝶结 + 编发（dress 50% / braid 60%）。",
+    "verified": false
+   }
+  ],
+  "nibelcol": [
+   {
+    "id": "black_dress",
+    "zh": "黑色短裙",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "headband",
+     "black thighhighs",
+     "boots"
+    ],
+    "note": "尼贝尔科尔：黑裙 + 发箍（black_dress 44% / headband 44%）。",
+    "verified": false
+   }
+  ],
+  "artemisia_bell_ashcroft": [
+   {
+    "id": "white_dress",
+    "zh": "白色礼服",
+    "level": 0,
+    "tags": [
+     "white dress",
+     "white gloves",
+     "elbow gloves",
+     "braid",
+     "boots"
+    ],
+    "note": "阿尔缇米希亚：白礼服 + 白手套（white_gloves 38% / gloves 50%）。",
+    "verified": false
+   }
+  ],
+  "yamauchi_sawa_(date_a_live)": [
+   {
+    "id": "school_uniform",
+    "zh": "来禅高中制服",
+    "level": 0,
+    "tags": [
+     "raizen high school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。山内小夜 的校服按 safebooru 统计命中 `raizen high school uniform`。",
+    "verified": false
+   }
+  ],
+  "fujibakama_mii": [
+   {
+    "id": "school_uniform",
+    "zh": "来禅高中制服",
+    "level": 0,
+    "tags": [
+     "raizen high school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。藤袴美衣 的校服按 safebooru 统计命中 `raizen high school uniform`。",
+    "verified": false
+   }
+  ],
+  "yamabuki_ai": [
+   {
+    "id": "school_uniform",
+    "zh": "来禅高中制服",
+    "level": 0,
+    "tags": [
+     "raizen high school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。山吹亚衣 的校服按 safebooru 统计命中 `raizen high school uniform`。",
+    "verified": false
+   }
+  ],
+  "ren_(date_a_live)": [
+   {
+    "id": "kimono",
+    "zh": "紫色和服",
+    "level": 0,
+    "tags": [
+     "purple kimono",
+     "top hat",
+     "bandage over one eye"
+    ],
+    "note": "莲：紫和服 + 礼帽（kimono / top_hat 各 1 帖，样本极少，仅 3 帖）。",
+    "verified": false
+   }
+  ],
+  "tokisaki_kurumi": [
+   {
+    "id": "school_uniform",
+    "zh": "来禅高中制服",
+    "level": 0,
+    "tags": [
+     "raizen high school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。时崎狂三 的校服按 safebooru 统计命中 `raizen high school uniform`。",
+    "verified": false
+   },
+   {
+    "id": "spirit_form",
+    "zh": "神威灵装·三番",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "red dress",
+     "armored dress",
+     "frills",
+     "thigh boots"
+    ],
+    "note": "狂三灵装：黑红装甲裙（库里原本只有一套「官方服装」常服）。",
+    "verified": false
+   }
+  ],
+  "chihaya_anon": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。千早爱音 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_mygo",
+    "zh": "MyGO!!!!! 演出服",
+    "level": 0,
+    "tags": [
+     "white shirt",
+     "black necktie",
+     "grey skirt",
+     "black jacket"
+    ],
+    "note": "MyGO 演出服：灰蓝制服系。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "nagasaki_soyo": [
+   {
+    "id": "school_uniform",
+    "zh": "月之森女子学园制服",
+    "level": 0,
+    "tags": [
+     "tsukinomori school uniform",
+     "white shirt",
+     "sailor collar",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。soyo桑 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_mygo",
+    "zh": "MyGO!!!!! 演出服",
+    "level": 0,
+    "tags": [
+     "white shirt",
+     "black necktie",
+     "grey skirt",
+     "black jacket"
+    ],
+    "note": "MyGO 演出服：灰蓝制服系。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "shiina_taki": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。椎名立希 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_mygo",
+    "zh": "MyGO!!!!! 演出服",
+    "level": 0,
+    "tags": [
+     "white shirt",
+     "black necktie",
+     "grey skirt",
+     "black jacket"
+    ],
+    "note": "MyGO 演出服：灰蓝制服系。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "takamatsu_tomori": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。高松灯 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_mygo",
+    "zh": "MyGO!!!!! 演出服",
+    "level": 0,
+    "tags": [
+     "white shirt",
+     "black necktie",
+     "grey skirt",
+     "black jacket"
+    ],
+    "note": "MyGO 演出服：灰蓝制服系。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "kaname_raana": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。要楽奈 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_mygo",
+    "zh": "MyGO!!!!! 演出服",
+    "level": 0,
+    "tags": [
+     "white shirt",
+     "black necktie",
+     "grey skirt",
+     "black jacket"
+    ],
+    "note": "MyGO 演出服：灰蓝制服系。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "mitake_ran": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。美竹兰 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_afterglow",
+    "zh": "Afterglow 演出服",
+    "level": 0,
+    "tags": [
+     "black jacket",
+     "red shirt",
+     "black skirt",
+     "belt",
+     "boots"
+    ],
+    "note": "Afterglow 演出服：黑外套 + 红衣 + 黑裙 + 靴（摇滚）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "aoba_moca": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。青叶摩卡 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_afterglow",
+    "zh": "Afterglow 演出服",
+    "level": 0,
+    "tags": [
+     "black jacket",
+     "red shirt",
+     "black skirt",
+     "belt",
+     "boots"
+    ],
+    "note": "Afterglow 演出服：黑外套 + 红衣 + 黑裙 + 靴（摇滚）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "hikawa_hina": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。冰川日菜 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_pasupare",
+    "zh": "Pastel*Palettes 演出服",
+    "level": 0,
+    "tags": [
+     "frilled dress",
+     "pink dress",
+     "white gloves",
+     "idol clothes",
+     "hair ornament"
+    ],
+    "note": "PasPare 演出服：粉彩荷叶边偶像装 + 白手套。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "maruyama_aya": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。丸山彩 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_pasupare",
+    "zh": "Pastel*Palettes 演出服",
+    "level": 0,
+    "tags": [
+     "frilled dress",
+     "pink dress",
+     "white gloves",
+     "idol clothes",
+     "hair ornament"
+    ],
+    "note": "PasPare 演出服：粉彩荷叶边偶像装 + 白手套。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "hikawa_sayo": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。冰川纱夜 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_roselia",
+    "zh": "Roselia 演出服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "frills",
+     "lace",
+     "black gloves",
+     "blue rose"
+    ],
+    "note": "Roselia 演出服：黑色哥特裙 + 蕾丝 + 蓝玫瑰。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "tsurumaki_kokoro": [
+   {
+    "id": "school_uniform",
+    "zh": "花咲川女子学园制服",
+    "level": 0,
+    "tags": [
+     "hanasakigawa school uniform",
+     "white shirt",
+     "blue sailor collar",
+     "red ribbon",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。弦卷心 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_hhw",
+    "zh": "Hello, Happy World! 演出服",
+    "level": 0,
+    "tags": [
+     "multicolored dress",
+     "frilled dress",
+     "colorful hair ornament",
+     "white gloves"
+    ],
+    "note": "HHW 演出服：五彩荷叶边马戏团风。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "togawa_sakiko": [
+   {
+    "id": "school_uniform",
+    "zh": "羽丘女子学园制服",
+    "level": 0,
+    "tags": [
+     "haneoka school uniform",
+     "white shirt",
+     "grey jacket",
+     "black necktie",
+     "plaid skirt"
+    ],
+    "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。豊川祥子 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_avemujica",
+    "zh": "Ave Mujica 演出服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "corset",
+     "capelet",
+     "black gloves",
+     "frills"
+    ],
+    "note": "Ave Mujica 演出服：黑裙 + 束腰 + 短披肩 + 黑手套（剧场哥特）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "wakaba_mutsumi": [
+   {
+    "id": "school_uniform",
+    "zh": "月之森女子学园制服",
+    "level": 0,
+    "tags": [
+     "tsukinomori school uniform",
+     "white shirt",
+     "sailor collar",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。若叶睦 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_avemujica",
+    "zh": "Ave Mujica 演出服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "corset",
+     "capelet",
+     "black gloves",
+     "frills"
+    ],
+    "note": "Ave Mujica 演出服：黑裙 + 束腰 + 短披肩 + 黑手套（剧场哥特）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
+   }
+  ],
+  "yahata_umiri": [
+   {
+    "id": "school_uniform",
+    "zh": "月之森女子学园制服",
+    "level": 0,
+    "tags": [
+     "tsukinomori school uniform",
+     "white shirt",
+     "sailor collar",
+     "blue skirt",
+     "pleated skirt"
+    ],
+    "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。海铃立希 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。",
+    "verified": false
+   },
+   {
+    "id": "stage_avemujica",
+    "zh": "Ave Mujica 演出服",
+    "level": 0,
+    "tags": [
+     "black dress",
+     "corset",
+     "capelet",
+     "black gloves",
+     "frills"
+    ],
+    "note": "Ave Mujica 演出服：黑裙 + 束腰 + 短披肩 + 黑手套（剧场哥特）。按乐队官方造型的元素组合，未真机。",
+    "verified": false
    }
   ]
  }

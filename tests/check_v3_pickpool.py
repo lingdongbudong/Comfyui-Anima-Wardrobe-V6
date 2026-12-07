@@ -133,8 +133,20 @@ def main():
     ND = _boot.load("nodes")
     cls = ND.AnimaV4RandomPrompt
     opt = cls.INPUT_TYPES().get("optional") or {}
-    ck(list(opt)[-2:] == ["pick_pool_mode", "pick_pool_ids"],
-       "两个新控件必须追加在 optional 末尾", list(opt))
+    # v6.33.0：assertions 改成「pick_pool 两个控件相邻、且之后只允许出现
+    # 更新版本追加的控件」—— 原来写死「必须是最后两个」，每加一个新控件就要改
+    # 一次测试（force_white_bg 就撞上了）。要守的是**不插队**，不是永远垫底。
+    _keys = list(opt)
+    ck([k for k in _keys if k.startswith("pick_pool")]
+       == ["pick_pool_mode", "pick_pool_ids"]
+       and _keys.index("pick_pool_mode") == _keys.index("pick_pool_ids") - 1,
+       "pick_pool 两个控件相邻且顺序正确", _keys)
+    _after = _keys[_keys.index("pick_pool_ids") + 1:]
+    # v6.35.0：白名单追加 lora_outfit_mode（同样是"追加在末尾"，没有插队）
+    ck(set(_after) <= {"force_white_bg", "lora_outfit_mode"},
+       "pick_pool 之后只允许是更新版本追加的控件（v6.33.0 force_white_bg / "
+       "v6.35.0 lora_outfit_mode）",
+       _after)
     ck(opt["pick_pool_mode"][1].get("default") == ""
        and opt["pick_pool_ids"][1].get("default") == "",
        "默认必须是空串（关闭 = 零漂移）")

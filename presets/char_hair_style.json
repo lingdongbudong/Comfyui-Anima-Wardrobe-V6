@@ -3039,7 +3039,8 @@
    "at": "2026-11-07",
    "count": 11,
    "sidecar": "_orphan_hair_styles.json"
-  }
+  },
+  "batch_20261205": "约会大作战 28 位 + BanG Dream! 45 位的发型对齐。统计来自 safebooru 200 帖，同框污染（双马尾/兽耳）用设定校对覆盖。"
  },
  "styles": {
   "2b_(nier:automata)": {
@@ -3459,10 +3460,6 @@
   },
   "aragaki_ayase": {
    "hair_len": "long hair"
-  },
-  "aranara_(genshin_impact)": {
-   "hair_len": "long hair",
-   "hair_tie": "side ponytail"
   },
   "araragi_karen": {
    "hair_len": "long hair",
@@ -4089,10 +4086,6 @@
   "crow_(la+_darknesss)": {
    "hair_len": "very long hair"
   },
-  "crystalfly_(genshin_impact)": {
-   "hair_len": "long hair",
-   "hair_tie": "side ponytail"
-  },
   "cure_beauty": {
    "hair_len": "long hair"
   },
@@ -4216,9 +4209,6 @@
    "hair_len": "short hair"
   },
   "doctor_(arknights)": {
-   "hair_len": "long hair"
-  },
-  "dodoco_(genshin_impact)": {
    "hair_len": "long hair"
   },
   "don-chan_(usada_pekora)": {
@@ -4732,10 +4722,6 @@
   "gumi": {
    "hair_len": "short hair"
   },
-  "guoba_(genshin_impact)": {
-   "hair_len": "short hair",
-   "hair_tie": "twin braids"
-  },
   "gwen_(league_of_legends)": {
    "hair_len": "long hair",
    "hair_tie": "twintails"
@@ -4991,9 +4977,6 @@
   "hilda_valentine_goneril": {
    "hair_len": "long hair",
    "hair_tie": "twintails"
-  },
-  "hilichurl_(genshin_impact)": {
-   "hair_len": "long hair"
   },
   "himari_(blue_archive)": {
    "hair_len": "long hair"
@@ -8093,10 +8076,6 @@
   "rouge_the_bat": {
    "hair_len": "short hair"
   },
-  "rover_(wuthering_waves)": {
-   "hair_len": "long hair",
-   "hair_tie": "low ponytail"
-  },
   "roxy_ifrita_pryce": {
    "hair_len": "short hair"
   },
@@ -8724,9 +8703,6 @@
   "slime_(dragon_quest)": {
    "hair_len": "long hair"
   },
-  "slime_(genshin_impact)": {
-   "hair_len": "long hair"
-  },
   "smart_falcon_(umamusume)": {
    "hair_len": "medium hair",
    "hair_tie": "twintails"
@@ -9285,9 +9261,6 @@
   },
   "tracer_(overwatch)": {
    "hair_len": "short hair"
-  },
-  "trailblazer_(honkai:_star_rail)": {
-   "hair_len": "long hair"
   },
   "trianne_(honkai:_star_rail)": {
    "hair_len": "bob cut"
@@ -9971,6 +9944,438 @@
   "zundamon": {
    "hair_len": "long hair",
    "hair_tie": "low ponytail"
+  },
+  "yatogami_tohka": {
+   "hair_len": "very long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair ribbon"
+  },
+  "itsuka_kotori": {
+   "hair_len": "long hair",
+   "hair_tie": "twintails",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair ribbon"
+  },
+  "tobiichi_origami": {
+   "hair_len": "short hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "yoshino_(date_a_live)": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "none"
+  },
+  "yamai_kaguya": {
+   "hair_len": "long hair",
+   "hair_tie": "twintails",
+   "hair_curl": "drill hair",
+   "hair_acc": "hair ribbon"
+  },
+  "yamai_yuzuru": {
+   "hair_len": "long hair",
+   "hair_tie": "braid",
+   "hair_curl": "wavy hair",
+   "hair_acc": "none"
+  },
+  "izayoi_miku": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "wavy hair",
+   "hair_acc": "hair flower"
+  },
+  "natsumi_(date_a_live)": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "wavy hair",
+   "hair_acc": "none"
+  },
+  "hoshimiya_mukuro": {
+   "hair_len": "very long hair",
+   "hair_tie": "double bun",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair flower"
+  },
+  "takamiya_mio": {
+   "hair_len": "long hair",
+   "hair_tie": "braid",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair flower"
+  },
+  "honjou_nia": {
+   "hair_len": "short hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "none"
+  },
+  "itsuka_shiori": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "mayuri_(date_a_live)": {
+   "hair_len": "long hair",
+   "hair_tie": "side ponytail",
+   "hair_curl": "straight hair",
+   "hair_acc": "none"
+  },
+  "sonogami_rinne": {
+   "hair_len": "short hair",
+   "hair_tie": "braid",
+   "hair_curl": "wavy hair",
+   "hair_acc": "none"
+  },
+  "murasame_reine": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "none"
+  },
+  "takamiya_mana": {
+   "hair_len": "long hair",
+   "hair_tie": "high ponytail",
+   "hair_curl": "straight hair",
+   "hair_acc": "none"
+  },
+  "white_queen_(date_a_live)": {
+   "hair_len": "long hair",
+   "hair_tie": "twintails",
+   "hair_curl": "wavy hair",
+   "hair_acc": "hairband"
+  },
+  "arusu_maria": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairband"
+  },
+  "ellen_mira_mathers": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "none"
+  },
+  "yatogami_tenka": {
+   "hair_len": "very long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair ribbon"
+  },
+  "arusu_marina": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairband"
+  },
+  "sonogami_rio": {
+   "hair_len": "long hair",
+   "hair_tie": "braid",
+   "hair_curl": "wavy hair",
+   "hair_acc": "hair bow"
+  },
+  "nibelcol": {
+   "hair_len": "long hair",
+   "hair_tie": "twintails",
+   "hair_curl": "straight hair",
+   "hair_acc": "headband"
+  },
+  "artemisia_bell_ashcroft": {
+   "hair_len": "long hair",
+   "hair_tie": "braid",
+   "hair_curl": "wavy hair",
+   "hair_acc": "none"
+  },
+  "yamauchi_sawa_(date_a_live)": {
+   "hair_len": "long hair",
+   "hair_tie": "braid",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair ribbon"
+  },
+  "fujibakama_mii": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "yamabuki_ai": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "ren_(date_a_live)": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "none"
+  },
+  "toyama_kasumi": {
+   "hair_len": "long hair",
+   "hair_tie": "half updo",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "ichigaya_arisa": {
+   "hair_len": "long hair",
+   "hair_tie": "twintails",
+   "hair_curl": "wavy hair",
+   "hair_acc": "hair ribbon"
+  },
+  "ushigome_rimi": {
+   "hair_len": "short hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "yamabuki_saya": {
+   "hair_len": "long hair",
+   "hair_tie": "high ponytail",
+   "hair_curl": "wavy hair",
+   "hair_acc": "hair ribbon"
+  },
+  "hanazono_tae": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "none"
+  },
+  "uehara_himari": {
+   "hair_len": "long hair",
+   "hair_tie": "twintails",
+   "hair_curl": "wavy hair",
+   "hair_acc": "hairclip"
+  },
+  "udagawa_tomoe": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "hazawa_tsugumi": {
+   "hair_len": "short hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "shirasagi_chisato": {
+   "hair_len": "long hair",
+   "hair_tie": "half updo",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair ribbon"
+  },
+  "yamato_maya": {
+   "hair_len": "short hair",
+   "hair_tie": "none",
+   "hair_curl": "wavy hair",
+   "hair_acc": "hairclip"
+  },
+  "wakamiya_eve": {
+   "hair_len": "long hair",
+   "hair_tie": "twin braids",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair ribbon"
+  },
+  "minato_yukina": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "none"
+  },
+  "imai_lisa": {
+   "hair_len": "long hair",
+   "hair_tie": "half updo",
+   "hair_curl": "wavy hair",
+   "hair_acc": "hairclip"
+  },
+  "udagawa_ako": {
+   "hair_len": "long hair",
+   "hair_tie": "twintails",
+   "hair_curl": "drill hair",
+   "hair_acc": "hair ribbon"
+  },
+  "shirokane_rinko": {
+   "hair_len": "very long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "none"
+  },
+  "seta_kaoru": {
+   "hair_len": "long hair",
+   "hair_tie": "high ponytail",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "kitazawa_hagumi": {
+   "hair_len": "short hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "matsubara_kanon": {
+   "hair_len": "long hair",
+   "hair_tie": "half updo",
+   "hair_curl": "wavy hair",
+   "hair_acc": "hairclip"
+  },
+  "okusawa_misaki": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "kurata_mashiro": {
+   "hair_len": "short hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "kirigaya_touko": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "wavy hair",
+   "hair_acc": "none"
+  },
+  "hiromachi_nanami": {
+   "hair_len": "long hair",
+   "hair_tie": "half updo",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "futaba_tsukushi": {
+   "hair_len": "long hair",
+   "hair_tie": "twintails",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair ribbon"
+  },
+  "yashio_rui": {
+   "hair_len": "short hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "nyubara_reona": {
+   "hair_len": "long hair",
+   "hair_tie": "twintails",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair ribbon"
+  },
+  "asahi_rokka": {
+   "hair_len": "long hair",
+   "hair_tie": "twintails",
+   "hair_curl": "drill hair",
+   "hair_acc": "hairclip"
+  },
+  "wakana_rei": {
+   "hair_len": "long hair",
+   "hair_tie": "twintails",
+   "hair_curl": "straight hair",
+   "hair_acc": "none"
+  },
+  "misumi_uika": {
+   "hair_len": "medium hair",
+   "hair_tie": "half updo",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair ribbon"
+  },
+  "yuutenji_nyamu": {
+   "hair_len": "long hair",
+   "hair_tie": "half updo",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair ribbon"
+  },
+  "mortis_(bang_dream!)": {
+   "hair_len": "long hair",
+   "hair_tie": "half updo",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair ribbon"
+  },
+  "doloris_(bang_dream!)": {
+   "hair_len": "medium hair",
+   "hair_tie": "half updo",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair ribbon"
+  },
+  "ushigome_yuri": {
+   "hair_len": "short hair",
+   "hair_tie": "high ponytail",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "viola_(bang_dream!)": {
+   "hair_len": "long hair",
+   "hair_tie": "hair bun",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "fuji_miyako": {
+   "hair_len": "long hair",
+   "hair_tie": "hair bun",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "minetsuki_ritsu": {
+   "hair_len": "short hair",
+   "hair_tie": "twintails",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "nakamachi_arale": {
+   "hair_len": "long hair",
+   "hair_tie": "twintails",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "kotohira_nagi": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairband"
+  },
+  "shiomi_hotaru": {
+   "hair_len": "long hair",
+   "hair_tie": "none",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairband"
+  },
+  "suga_raika": {
+   "hair_len": "long hair",
+   "hair_tie": "half updo",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "mahashi_miku": {
+   "hair_len": "long hair",
+   "hair_tie": "half updo",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "miyanaga_nonoka": {
+   "hair_len": "long hair",
+   "hair_tie": "braid",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "sengoku_yuno": {
+   "hair_len": "long hair",
+   "hair_tie": "braid",
+   "hair_curl": "straight hair",
+   "hair_acc": "hairclip"
+  },
+  "yakura_yomogi": {
+   "hair_len": "medium hair",
+   "hair_tie": "half updo",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair ribbon"
+  },
+  "shinomiya_shizuku": {
+   "hair_len": "long hair",
+   "hair_tie": "half updo",
+   "hair_curl": "straight hair",
+   "hair_acc": "hair ribbon"
   }
  }
 }

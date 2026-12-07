@@ -888,7 +888,12 @@ def main():
                "tube top", "camisole", "sundress", "high heels"}
     _bad_top, _bad_bot, _bad_summer = [], [], []
     for _sd in range(20):
-        _r = R.draw(level=0, seed=_sd, forced={"n_canon": "sc_wide_snow_field"})
+        # v6.33.0：角色库 +45（BanG Dream!）后，随机角色会换人 —— 抽到**有官方
+        # 服装预设**的角色（实测 seed 12 → violet evergarden）时，v6.30.0 的
+        # 「官方预设最高权重」会把场景的冬装整套让路（top/bottom 留空）。
+        # 这条断言要验的是**雪原场景自己的冬装**，与抽到谁无关 → 显式关掉角色。
+        _r = R.draw(level=0, seed=_sd, role_pick=False,
+                    forced={"n_canon": "sc_wide_snow_field"})
         if _r["state"].get("top") not in _WINTER_TOPS:
             _bad_top.append((_sd, _r["state"].get("top")))
         if _r["state"].get("bottom") != "long skirt":
@@ -1148,7 +1153,12 @@ def main():
                     base_prob=0.9, forced={"n_canon": "sc_ccc_afterglow"})
         _t = rr["text"].lower()
         _toks = {x.strip().lower() for x in _t.split(",")}
-        _h = [w for w in ("1boy", "hetero", "penis", "cum in", "another", "pov") if w in _t]
+        # ⚠️ v6.35.0：必须按**逗号分隔的整条 tag** 比，不能用 `w in _t` 子串 ——
+        #    加进「挽昼」三位分身之后，她们的异色瞳标签 `heterochromia eyes`
+        #    让 `"hetero" in _t` 恒真，seed 54 当场误报（实测 2026-12-06）。
+        #    `heterochromia` 是 danbooru 标准 tag，不能为了迁就测试去改数据。
+        _h = [w for w in ("1boy", "hetero", "penis", "cum in", "another", "pov")
+              if w in _toks]
         if _h:
             _abad.append((sd, _h))
         if not rr["state"].get("shot_size"):

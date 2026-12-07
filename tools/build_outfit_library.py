@@ -745,6 +745,7 @@ OUTFITS = [
                "garter straps", "black high heels", "sleeveless"],
          fields={"outfit": "dress", "socks": "garter straps",
                  "shoes": "high heels", "cloth_color": "red"}),
+
 ]
 
 

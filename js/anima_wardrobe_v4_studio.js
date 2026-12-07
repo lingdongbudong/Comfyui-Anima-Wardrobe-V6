@@ -347,36 +347,50 @@ function openDisclaimer() {
 
 /* ── 一次性注入样式 ───────────────────────────────────────────────── */
 const CSS = `
-.av3-mask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;display:flex;align-items:center;justify-content:center;}
+/* ── 面板主题变量（v6.34.0）─────────────────────────────────────────
+   默认值 = 改造前的硬编码值，所以「夜色」与旧观感逐像素一致；
+   其余主题只覆盖这一组变量，不动任何布局与逻辑。
+   ⚠️ 本段在 const CSS 的模板字符串里，注释里**不能写反引号**。 */
+.av3-mask{
+  --av3-bg:var(--comfy-menu-bg,#1e1e1e); --av3-fg:var(--fg-color,#ddd);
+  --av3-fg2:#9a9a9a; --av3-fg3:#7d7d7d;
+  --av3-bd:var(--border-color,#444); --av3-bd2:#3a3a3a; --av3-bd3:#555;
+  --av3-inbg:var(--comfy-input-bg,#2a2a2a);
+  --av3-gold:#d9b36c; --av3-gold2:#e8c98a; --av3-gold3:#f0d9a8;
+  --av3-on-gold:#241a05; --av3-tuned:#ffd479;
+  --av3-soft:rgba(255,255,255,.04); --av3-hover:rgba(255,255,255,.06);
+  --av3-sunken:rgba(0,0,0,.32); --av3-maskbg:rgba(0,0,0,.55);
+  --av3-ok:#7ec98b; --av3-no:#e07070; --av3-wa:#e0a458; --av3-warn:#f5c451;}
+.av3-mask{position:fixed;inset:0;background:var(--av3-maskbg);z-index:10000;display:flex;align-items:center;justify-content:center;}
 /* v5.5.0（用户 2026-11-05 21:27「面板打开后再放大一点（文字不放大）」）
    → 只放大容器，字号一个都没动。角色网格是 auto-fill minmax(96px)，
   所以宽出来的部分会自动变成更多列，不需要改任何布局规则。
    1180×840 → 1520×980，1080p 屏放得下。
    ⚠️ 这条注释在 CSS 模板字符串里，**不能写反引号** —— 会把字符串截断。 */
 .av3-panel{width:min(1520px,96vw);height:min(980px,94vh);display:flex;flex-direction:column;
-  background:var(--comfy-menu-bg,#1e1e1e);color:var(--fg-color,#ddd);
-  border:1px solid var(--border-color,#444);border-radius:10px;overflow:hidden;font-size:13px;}
-.av3-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border-color,#444);flex-wrap:wrap;}
-.av3-head h3{margin:0;font-size:14px;font-weight:600;color:#e8c98a;}
-.av3-lv{display:flex;gap:0;border:1px solid var(--border-color,#444);border-radius:7px;overflow:hidden;}
-.av3-lv button{border:0;background:transparent;color:var(--fg-color,#bbb);padding:6px 12px;cursor:pointer;font-size:12px;}
-.av3-lv button.on{background:#d9b36c;color:#241a05;font-weight:600;}
-.av3-btn{border:1px solid var(--border-color,#555);background:transparent;color:var(--fg-color,#ccc);
+  background:var(--av3-bg);color:var(--av3-fg);
+  border:1px solid var(--av3-bd);border-radius:10px;overflow:hidden;font-size:13px;}
+.av3-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--av3-bd,var(--border-color,#444));flex-wrap:wrap;}
+.av3-head h3{margin:0;font-size:14px;font-weight:600;color:var(--av3-gold2);}
+.av3-lv{display:flex;gap:0;border:1px solid var(--av3-bd,var(--border-color,#444));border-radius:7px;overflow:hidden;}
+.av3-lv button{border:0;background:transparent;color:var(--av3-fg2,var(--fg-color,#bbb));padding:6px 12px;cursor:pointer;font-size:12px;}
+.av3-lv button.on{background:var(--av3-gold);color:var(--av3-on-gold);font-weight:600;}
+.av3-btn{border:1px solid var(--av3-bd3,var(--border-color,#555));background:transparent;color:var(--av3-fg2,var(--fg-color,#ccc));
   border-radius:7px;padding:6px 12px;cursor:pointer;font-size:12px;}
-.av3-btn:hover{border-color:#d9b36c;color:#e8c98a;}
-.av3-btn.pri{background:#d9b36c;border-color:#d9b36c;color:#241a05;font-weight:600;}
+.av3-btn:hover{border-color:var(--av3-gold);color:var(--av3-gold2);}
+.av3-btn.pri{background:var(--av3-gold);border-color:var(--av3-gold);color:var(--av3-on-gold);font-weight:600;}
 .av3-btn:disabled{opacity:.4;cursor:not-allowed;}
 .av3-body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);overflow:hidden;}
-.av3-left{overflow:auto;padding:10px 12px;border-right:1px solid var(--border-color,#444);}
+.av3-left{overflow:auto;padding:10px 12px;border-right:1px solid var(--av3-bd,var(--border-color,#444));}
 .av3-right{overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:10px;}
-.av3-sec{border:1px solid var(--border-color,#3a3a3a);border-radius:8px;margin-bottom:8px;overflow:hidden;}
-.av3-sec>.hd{display:flex;align-items:center;gap:8px;padding:7px 10px;background:rgba(255,255,255,.035);cursor:pointer;}
-.av3-sec>.hd .t{flex:1;font-weight:600;color:#e8c98a;font-size:12.5px;}
+.av3-sec{border:1px solid var(--av3-bd2,var(--border-color,#3a3a3a));border-radius:8px;margin-bottom:8px;overflow:hidden;}
+.av3-sec>.hd{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--av3-soft);cursor:pointer;}
+.av3-sec>.hd .t{flex:1;font-weight:600;color:var(--av3-gold2);font-size:12.5px;}
 .av3-sec>.bd{padding:8px 10px;display:none;}
 .av3-sec.open>.bd{display:block;}
 .av3-sec.off{opacity:.45;}
-.av3-sec>.hd .th{font-size:11.5px;color:#9a9a9a;}
-.av3-sec>.hd .arw{font-size:10px;color:#9a9a9a;width:9px;}
+.av3-sec>.hd .th{font-size:11.5px;color:var(--av3-fg2);}
+.av3-sec>.hd .arw{font-size:10px;color:var(--av3-fg2);width:9px;}
 /* 场景卡的动作行与预览框是 .av3-sec 的**直接子元素**（不在 .bd 里）——
    否则折叠时会把「一键套用」一起藏掉，必须展开才能套用。 */
 .av3-sceneact{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 9px;}
@@ -384,10 +398,10 @@ const CSS = `
 /* ── v3.43.0：场景卡收藏星标 / 紧凑模式 / 可折叠档位标题 ──
    星标用独立类名 .av3-sfav（不叫 .fav）—— .av3-card .fav 是**绝对定位**的
    角标，场景卡在 flex 标题行里，除非 relative 否则会飘到面板左上角。 */
-.av3-sec>.hd .av3-sfav{font-size:14px;line-height:1;color:#7d7d7d;cursor:pointer;
+.av3-sec>.hd .av3-sfav{font-size:14px;line-height:1;color:var(--av3-fg3);cursor:pointer;
   padding:0 2px;user-select:none;flex:0 0 auto;}
-.av3-sec>.hd .av3-sfav:hover{color:#e8c98a;}
-.av3-sec>.hd .av3-sfav.on{color:#f5c451;text-shadow:0 0 6px rgba(245,196,81,.45);}
+.av3-sec>.hd .av3-sfav:hover{color:var(--av3-gold2);}
+.av3-sec>.hd .av3-sfav.on{color:var(--av3-warn);text-shadow:0 0 6px rgba(245,196,81,.45);}
 /* v5.3.1（用户 2026-11-05 19:23「服装库浏览改为一行两列，方便浏览」）：
    110 套单列要滚很久，改成两列网格；**展开的卡跨整行**（不然 250px 宽的卡里
    十几个 chip 会堆成一条长柱，右边还空一大块）。
@@ -409,15 +423,15 @@ const CSS = `
    button 默认用系统字体，不继承会让"竖/横/通"跟旁边标签不同字形。 */
 .av3-aspect{flex:0 0 auto;font:inherit;font-size:10px;line-height:1;
   margin:0;padding:2px 5px;cursor:pointer;
-  border-radius:4px;border:1px solid #444;color:#a9a9a9;
-  background:rgba(255,255,255,.04);user-select:none;
+  border-radius:4px;border:1px solid var(--av3-bd);color:var(--av3-fg2);
+  background:var(--av3-soft);user-select:none;
   transition:filter .12s,transform .12s;}
 .av3-aspect:hover{filter:brightness(1.4);}
 .av3-aspect:active{transform:translateY(1px);}
 .av3-aspect:focus-visible{outline:1px solid #6aa9e0;outline-offset:1px;}
 .av3-aspect-portrait{color:#86b7ea;border-color:#31506e;background:rgba(86,150,214,.14);}
 .av3-aspect-landscape{color:#8ed49b;border-color:#2f5238;background:rgba(90,186,120,.14);}
-.av3-aspect-both{color:#b0b0b0;border-color:#4a4a4a;background:rgba(255,255,255,.05);}
+.av3-aspect-both{color:var(--av3-fg2);border-color:var(--av3-bd3);background:var(--av3-soft);}
 /* v6.19.1：推荐工作流备注（目前只有艺术构图页 → 29B）。
    一开始做成卡片徽标，结果是 **art 卡的 6 个徽标把名称压成 0 宽**
    （用户 2026-11-13 20:47 截图：标题整个消失，只剩一排徽标）。
@@ -429,9 +443,9 @@ const CSS = `
   color:#c9a6ee;font-size:11.5px;}
 .av3-tplhint b{color:#e0c4ff;font-weight:600;}
 .av3-lvhead{cursor:pointer;user-select:none;}
-.av3-lvhead:hover{color:#f0d9a8;}
+.av3-lvhead:hover{color:var(--av3-gold3);}
 .av3-lvhead.closed{opacity:.72;}
-.av3-favhead{margin:4px 0 6px;color:#f5c451;}
+.av3-favhead{margin:4px 0 6px;color:var(--av3-warn);}
 /* 紧凑模式：压间距与字号，**不藏动作行** —— 「一键套用」是这一页的主操作，
    藏起来等于为了密度牺牲可用性。密度靠压行高与字号拿。 */
 .av3-sec.compact{margin-bottom:4px;border-radius:6px;}
@@ -463,22 +477,32 @@ const CSS = `
         竖图显示为 168×300 居中、横图 300×169 —— 宁可两侧留空，不裁画面。
      ② 缺图给一块虚线提示条（不是空白）—— 781 条里必然有还没出图的新场景。
      ③ 关「▣ 预览图」或切「▦ 紧凑」时整条收起（紧凑模式本来就是多扫标题）。 */
-.av3-simg{display:flex;justify-content:center;align-items:center;
+.av3-simg{position:relative;display:flex;justify-content:center;align-items:center;
   padding:0 8px 6px;}
 .av3-simg img{max-width:100%;max-height:300px;width:auto;height:auto;
-  border-radius:6px;display:block;cursor:zoom-in;
+  border-radius:6px;display:block;cursor:pointer;
   border:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.25);}
 .av3-simg.miss{margin:0 8px 6px;padding:9px 8px;border-radius:6px;
   border:1px dashed rgba(255,255,255,.13);background:rgba(255,255,255,.02);
-  color:#7d7d7d;font-size:11px;text-align:center;}
+  color:var(--av3-fg3);font-size:11px;text-align:center;}
 .av3-sec.notmb .av3-simg{display:none;}
 .av3-sec.compact .av3-simg{display:none;}
 
-.av3-limg{display:flex;justify-content:center;align-items:center;
+.av3-limg{position:relative;display:flex;justify-content:center;align-items:center;
   padding:0 8px 6px;}
 .av3-limg img{max-width:100%;max-height:300px;width:auto;height:auto;
-  border-radius:6px;display:block;cursor:zoom-in;
+  border-radius:6px;display:block;cursor:pointer;
   border:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.25);}
+
+/* v6.37.0：图右上角「看原图」角标（用户 2026-12-06「点图 = 套用」之后的
+   大图入口）。常显半透明，hover 全亮 —— 纯 hover 才显的写法在触摸屏上等于没有。 */
+.av3-imgzoom{position:absolute;top:4px;right:10px;width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;border-radius:6px;
+  background:rgba(0,0,0,.5);color:#fff;font-size:12px;line-height:1;cursor:pointer;
+  opacity:.55;transition:opacity .12s,background .12s;z-index:2;
+  border:1px solid rgba(255,255,255,.14);}
+.av3-simg:hover .av3-imgzoom,.av3-limg:hover .av3-imgzoom{opacity:1;background:rgba(0,0,0,.72);}
+.av3-imgzoom:hover{background:var(--av3-gold2,rgba(232,201,138,.9));color:#1b1b1b;opacity:1;}
 
 .av3-scenegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
   gap:8px;margin-bottom:8px;align-items:start;}
@@ -499,70 +523,75 @@ const CSS = `
 /* 「套用并预演」是次级动作：3 列里塞不下，只在展开时出现（v4.5.41） */
 .av3-scenegrid>.av3-sec:not(.open) .av3-act2{display:none;}
 
-.av3-row{display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.06);}
+.av3-row{display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px dashed var(--av3-hover);}
 .av3-row:last-child{border-bottom:0;}
 .av3-row .lab{flex:1;font-size:12.5px;}
-.av3-row .lv{font-size:11px;color:#8a8a8a;min-width:52px;text-align:right;}
-.av3-w{width:58px;background:var(--comfy-input-bg,#2a2a2a);color:var(--fg-color,#ddd);
-  border:1px solid var(--border-color,#555);border-radius:5px;padding:3px 5px;font-size:12px;text-align:center;}
-.av3-t{border:1px solid var(--border-color,#555);background:transparent;color:#9a9a9a;border-radius:5px;
+.av3-row .lv{font-size:11px;color:var(--av3-fg2);min-width:52px;text-align:right;}
+.av3-w{width:58px;background:var(--av3-inbg,var(--comfy-input-bg,#2a2a2a));color:var(--av3-fg,var(--fg-color,#ddd));
+  border:1px solid var(--av3-bd3,var(--border-color,#555));border-radius:5px;padding:3px 5px;font-size:12px;text-align:center;}
+.av3-t{border:1px solid var(--av3-bd3,var(--border-color,#555));background:transparent;color:var(--av3-fg2);border-radius:5px;
   padding:2px 7px;font-size:11.5px;cursor:pointer;}
-.av3-t.s1{color:#e0a458;border-color:#e0a458;}
-.av3-t.s2{color:#7ec98b;border-color:#7ec98b;}
+.av3-t.s1{color:var(--av3-wa);border-color:var(--av3-wa);}
+.av3-t.s2{color:var(--av3-ok);border-color:var(--av3-ok);}
 .av3-t:disabled{opacity:.35;cursor:not-allowed;}
-.av3-box{background:rgba(255,255,255,.04);border:1px solid var(--border-color,#3a3a3a);border-radius:8px;padding:9px 11px;}
-.av3-box h4{margin:0 0 7px;font-size:12.5px;color:#e8c98a;font-weight:600;}
+.av3-box{background:var(--av3-soft);border:1px solid var(--av3-bd2,var(--border-color,#3a3a3a));border-radius:8px;padding:9px 11px;}
+.av3-box h4{margin:0 0 7px;font-size:12.5px;color:var(--av3-gold2);font-weight:600;}
 /* v6.26.0：标题栏右侧的画幅按钮 —— 五个比例**全平铺**，点一下立刻改工作流。
    位置就在「⚠ 免责声明」左边那片空白，任何页签下都看得见（不用翻设置框）。 */
 .av3-frames{display:flex;align-items:center;gap:4px;}
-.av3-frames-cap{font-size:11.5px;color:#8f8f8f;margin-right:1px;}
-.av3-frame-btn{border:1px solid var(--border-color,#4a4a4a);background:transparent;
-  color:var(--fg-color,#c8c8c8);border-radius:5px;padding:3px 7px;cursor:pointer;
+.av3-frames-cap{font-size:11.5px;color:var(--av3-fg3);margin-right:1px;}
+.av3-frame-btn{border:1px solid var(--av3-bd3,var(--border-color,#4a4a4a));background:transparent;
+  color:var(--av3-fg,var(--fg-color,#c8c8c8));border-radius:5px;padding:3px 7px;cursor:pointer;
   font-size:11.5px;line-height:1.45;font-variant-numeric:tabular-nums;}
-.av3-frame-btn:hover{border-color:#d9b36c;color:#e8c98a;}
-.av3-frame-btn.on{background:#d9b36c;border-color:#d9b36c;color:#241a05;font-weight:600;}
-.av3-out{background:rgba(0,0,0,.32);border:1px solid var(--border-color,#3a3a3a);border-radius:6px;
+.av3-frame-btn:hover{border-color:var(--av3-gold);color:var(--av3-gold2);}
+.av3-frame-btn.on{background:var(--av3-gold);border-color:var(--av3-gold);color:var(--av3-on-gold);font-weight:600;}
+/* v6.31.0：标题栏外链（教学视频 / GitHub 仓库）—— 夹在画幅组与「⚠ 免责声明」
+   之间，和免责声明同款 av3-btn（透明底 + 细边框 + hover 泛金），不引新配色。
+   ⚠️ 本段在模板字符串里，注释**不能出现反引号**。 */
+.av3-links{display:flex;align-items:center;gap:6px;}
+.av3-links .av3-btn{white-space:nowrap;}
+.av3-out{background:var(--av3-sunken);border:1px solid var(--av3-bd2,var(--border-color,#3a3a3a));border-radius:6px;
   padding:9px;min-height:96px;max-height:230px;overflow:auto;line-height:1.66;white-space:pre-wrap;
   word-break:break-word;font-size:12.5px;}
-.av3-meta{font-size:11.5px;color:#9a9a9a;line-height:1.7;}
+.av3-meta{font-size:11.5px;color:var(--av3-fg2);line-height:1.7;}
 .av3-sc{font-size:11.5px;line-height:1.65;}
-.av3-ok{color:#7ec98b;} .av3-no{color:#e07070;} .av3-wa{color:#e0a458;}
+.av3-ok{color:var(--av3-ok);} .av3-no{color:var(--av3-no);} .av3-wa{color:var(--av3-wa);}
 .av3-fld{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px;}
-.av3-fld label{flex:1;color:#aaa;}
-.av3-fld input[type=text],.av3-fld select{flex:1.6;background:var(--comfy-input-bg,#2a2a2a);
-  color:var(--fg-color,#ddd);border:1px solid var(--border-color,#555);border-radius:5px;padding:4px 6px;font-size:12px;}
-.av3-sum{font-size:11.5px;color:#9a9a9a;line-height:1.7;max-height:112px;overflow:auto;}
+.av3-fld label{flex:1;color:var(--av3-fg2);}
+.av3-fld input[type=text],.av3-fld select{flex:1.6;background:var(--av3-inbg,var(--comfy-input-bg,#2a2a2a));
+  color:var(--av3-fg,var(--fg-color,#ddd));border:1px solid var(--av3-bd3,var(--border-color,#555));border-radius:5px;padding:4px 6px;font-size:12px;}
+.av3-sum{font-size:11.5px;color:var(--av3-fg2);line-height:1.7;max-height:112px;overflow:auto;}
 .av3-mini{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;}
 .av3-mini .card{width:min(620px,92vw);max-height:80vh;display:flex;flex-direction:column;
-  background:var(--comfy-menu-bg,#1e1e1e);border:1px solid var(--border-color,#555);border-radius:10px;overflow:hidden;}
-.av3-mini .card .hd{padding:9px 12px;border-bottom:1px solid var(--border-color,#444);display:flex;
-  align-items:center;gap:8px;font-size:13px;font-weight:600;color:#e8c98a;}
+  background:var(--av3-bg,var(--comfy-menu-bg,#1e1e1e));border:1px solid var(--av3-bd3,var(--border-color,#555));border-radius:10px;overflow:hidden;}
+.av3-mini .card .hd{padding:9px 12px;border-bottom:1px solid var(--av3-bd,var(--border-color,#444));display:flex;
+  align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--av3-gold2);}
 .av3-mini .card .bd{overflow:auto;padding:8px 12px;}
-.av3-mini .card .ft{padding:8px 12px;border-top:1px solid var(--border-color,#444);display:flex;gap:8px;justify-content:flex-end;}
+.av3-mini .card .ft{padding:8px 12px;border-top:1px solid var(--av3-bd,var(--border-color,#444));display:flex;gap:8px;justify-content:flex-end;}
 /* 免责声明：比普通小弹窗更大（用户要求"可以交互展开全屏内容"） */
 .av3-mini .card.av3-disc{width:min(760px,94vw);max-height:88vh;}
-.av3-disc .bd p{margin:0 0 10px;font-size:12.5px;line-height:1.78;color:var(--fg-color,#ccc);}
-.av3-disc .bd p.it{color:#dcdcdc;}
-.av3-disc .bd p.by{color:#e8c98a;font-size:12px;margin-bottom:5px;}
-.av3-disc .bd p.lead{color:#e8c98a;}
+.av3-disc .bd p{margin:0 0 10px;font-size:12.5px;line-height:1.78;color:var(--av3-fg2,var(--fg-color,#ccc));}
+.av3-disc .bd p.it{color:var(--av3-fg);}
+.av3-disc .bd p.by{color:var(--av3-gold2);font-size:12px;margin-bottom:5px;}
+.av3-disc .bd p.lead{color:var(--av3-gold2);}
 .av3-oRow{display:flex;align-items:center;gap:8px;padding:3px 0;}
 .av3-oRow .n{flex:1;font-size:12.5px;}
-.av3-oRow .e{font-size:11px;color:#7d7d7d;max-width:270px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.av3-oRow .e{font-size:11px;color:var(--av3-fg3);max-width:270px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 /* v4.2.3：细则里调过权重的选项 —— 文字变色，一眼看出"这套权重动过谁" */
-.av3-oRow .n.av3-tuned{color:#ffd479;font-weight:600;}
-.av3-oRow .e.av3-tuned{color:#d9b36c;}
-.av3-oRow input.av3-tuned{color:#ffd479;font-weight:600;}
-.av3-note{font-size:11.5px;color:#e0a458;line-height:1.6;margin-top:6px;}
-.av3-tabs{display:flex;flex-wrap:wrap;border:1px solid var(--border-color,#444);border-radius:7px;overflow:hidden;}
-.av3-tabs button{border:0;background:transparent;color:var(--fg-color,#bbb);padding:5px 13px;cursor:pointer;font-size:12.5px;}
-.av3-tabs button.on{background:#d9b36c;color:#241a05;font-weight:600;}
+.av3-oRow .n.av3-tuned{color:var(--av3-tuned);font-weight:600;}
+.av3-oRow .e.av3-tuned{color:var(--av3-gold);}
+.av3-oRow input.av3-tuned{color:var(--av3-tuned);font-weight:600;}
+.av3-note{font-size:11.5px;color:var(--av3-wa);line-height:1.6;margin-top:6px;}
+.av3-tabs{display:flex;flex-wrap:wrap;border:1px solid var(--av3-bd,var(--border-color,#444));border-radius:7px;overflow:hidden;}
+.av3-tabs button{border:0;background:transparent;color:var(--av3-fg2,var(--fg-color,#bbb));padding:5px 13px;cursor:pointer;font-size:12.5px;}
+.av3-tabs button.on{background:var(--av3-gold);color:var(--av3-on-gold);font-weight:600;}
 .av3-charbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:8px;}
-.av3-charbar input[type=text]{flex:1;min-width:150px;background:var(--comfy-input-bg,#2a2a2a);color:var(--fg-color,#ddd);
-  border:1px solid var(--border-color,#555);border-radius:6px;padding:5px 8px;font-size:12.5px;}
+.av3-charbar input[type=text]{flex:1;min-width:150px;background:var(--av3-inbg,var(--comfy-input-bg,#2a2a2a));color:var(--av3-fg,var(--fg-color,#ddd));
+  border:1px solid var(--av3-bd3,var(--border-color,#555));border-radius:6px;padding:5px 8px;font-size:12.5px;}
 .av3-chips{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 9px;}
 .av3-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(217,179,108,.13);
-  border:1px solid rgba(217,179,108,.45);border-radius:14px;padding:2px 6px 2px 10px;font-size:12px;color:#f0d9a8;}
-.av3-chip b{font-weight:500;cursor:pointer;color:#e8c98a;padding:0 3px;}
+  border:1px solid rgba(217,179,108,.45);border-radius:14px;padding:2px 6px 2px 10px;font-size:12px;color:var(--av3-gold3);}
+.av3-chip b{font-weight:500;cursor:pointer;color:var(--av3-gold2);padding:0 3px;}
 .av3-chip b:hover{color:#fff;}
 /* ── 角色特征筛选面板（2026-10-29）──
    横跨整宽，位于操作条与两栏主体之间；收起时整个节点不创建。 */
@@ -571,7 +600,7 @@ const CSS = `
 .av3-trait-hd{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px;
   padding-bottom:5px;border-bottom:1px dashed rgba(217,179,108,.2);}
 .av3-trait-hd .av3-meta{margin-right:auto;}
-.av3-trait-hd b{color:#e8c98a;font-weight:600;}
+.av3-trait-hd b{color:var(--av3-gold2);font-weight:600;}
 .av3-trait-hd .av3-btn{padding:1px 8px;font-size:11px;}
 .av3-traitgrp{display:flex;align-items:flex-start;gap:7px;margin:3px 0;}
 .av3-traitgrp>.gl{flex:0 0 auto;width:50px;font-size:11px;color:#9a8f7c;
@@ -581,40 +610,40 @@ const CSS = `
   color:#cfc6b6;background:rgba(255,255,255,.045);
   border:1px solid rgba(255,255,255,.13);border-radius:11px;transition:none;}
 .av3-tbtn:hover{color:#fff;border-color:rgba(217,179,108,.55);}
-.av3-tbtn.on{color:#241a05;background:#d9b36c;border-color:#d9b36c;font-weight:600;}
+.av3-tbtn.on{color:var(--av3-on-gold);background:var(--av3-gold);border-color:var(--av3-gold);font-weight:600;}
 .av3-tbtn:disabled{opacity:.3;cursor:not-allowed;}
 .av3-tbtn:disabled:hover{color:#cfc6b6;border-color:rgba(255,255,255,.13);}
 .av3-cbody{display:grid;grid-template-columns:190px minmax(0,1fr);gap:10px;align-items:start;}
-.av3-works{max-height:520px;overflow:auto;border:1px solid var(--border-color,#3a3a3a);border-radius:8px;padding:5px;}
+.av3-works{max-height:520px;overflow:auto;border:1px solid var(--av3-bd2,var(--border-color,#3a3a3a));border-radius:8px;padding:5px;}
 .av3-work{display:flex;align-items:center;gap:6px;padding:4px 7px;border-radius:6px;cursor:pointer;font-size:12.5px;}
-.av3-work:hover{background:rgba(255,255,255,.05);}
-.av3-work.on{background:rgba(217,179,108,.18);color:#f0d9a8;}
-.av3-work .c{margin-left:auto;font-size:11px;color:#8a8a8a;}
+.av3-work:hover{background:var(--av3-soft);}
+.av3-work.on{background:rgba(217,179,108,.18);color:var(--av3-gold3);}
+.av3-work .c{margin-left:auto;font-size:11px;color:var(--av3-fg2);}
 /* v5.0.4：作品 IP 收藏。收藏中的行常驻 ★（金色），未收藏的只在 hover 时
    浮出 ☆ —— 不占常驻视觉，也不会让 284 行每一行都挂一个图标。*/
 .av3-work .wstar{flex:0 0 12px;width:12px;text-align:center;font-size:12px;
-  color:#8a8a8a;opacity:0;transition:opacity .12s;}
+  color:var(--av3-fg2);opacity:0;transition:opacity .12s;}
 .av3-work:hover .wstar{opacity:.75;}
 .av3-work .wstar.on{opacity:1;color:#e8c27a;}
 .av3-work.fav .c{color:#c9a86a;}
 /* ⚠️ v5.0.4：target（保底收录的目标作品）不再显示 ★ —— 用户口径是
    「星形只归收藏」，两个星同屏会分不清哪个是"我收藏的"。数据字段保留，
    这里只留样式不删（以后要恢复，前端加一行 class 即可）。*/
-.av3-work.tgt .n::before{content:"★";color:#d9b36c;margin-right:3px;}
+.av3-work.tgt .n::before{content:"★";color:var(--av3-gold);margin-right:3px;}
 /* 收藏为 0 时置灰，但仍可点（点进去看空状态提示） */
 .av3-work.empty{opacity:.45;}
 .av3-preset{display:flex;gap:7px;align-items:center;margin:5px 0;}
-.av3-preset select,.av3-preset input[type=text]{flex:1;min-width:0;background:var(--comfy-input-bg,#2a2a2a);
-  color:var(--fg-color,#ddd);border:1px solid var(--border-color,#555);border-radius:5px;
+.av3-preset select,.av3-preset input[type=text]{flex:1;min-width:0;background:var(--av3-inbg,var(--comfy-input-bg,#2a2a2a));
+  color:var(--av3-fg,var(--fg-color,#ddd));border:1px solid var(--av3-bd3,var(--border-color,#555));border-radius:5px;
   padding:4px 6px;font-size:12px;}
 .av3-preset .av3-btn{padding:4px 9px;}
 /* 面板底部条：目前只放「巨乳」开关。固定在最下方，不随两列滚动。 */
 .av3-foot{display:flex;align-items:center;gap:10px;padding:7px 14px;flex-wrap:wrap;
-  border-top:1px solid var(--border-color,#444);background:rgba(255,255,255,.02);}
+  border-top:1px solid var(--av3-bd,var(--border-color,#444));background:rgba(255,255,255,.02);}
 .av3-foot label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;
   font-size:12.5px;user-select:none;}
-.av3-foot input[type=checkbox]{width:15px;height:15px;cursor:pointer;accent-color:#d9b36c;}
-.av3-foot .hint{font-size:11.5px;color:#8a8a8a;}
+.av3-foot input[type=checkbox]{width:15px;height:15px;cursor:pointer;accent-color:var(--av3-gold);}
+.av3-foot .hint{font-size:11.5px;color:var(--av3-fg2);}
 .av3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px;
   max-height:520px;overflow:auto;padding-right:2px;}
 /* v6.1.0（用户 2026-11-07）：角色库页「网格下面一大块空白」——
@@ -637,58 +666,58 @@ const CSS = `
 /* 场景卡勾选框（v6.1.0 · 姿势库 / 武器场景的「勾选后随机抽取」）。
    放在标题行最左、箭头之前 —— 那个位置原本是空的。 */
 .av3-pick{flex:0 0 auto;width:15px;height:15px;margin:0 1px 0 0;cursor:pointer;
-  accent-color:#d9b36c;}
+  accent-color:var(--av3-gold);}
 /* 勾选随机工具条 */
 .av3-pickbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 7px;
-  padding:5px 9px;border:1px solid #3a3a3a;border-radius:7px;
+  padding:5px 9px;border:1px solid var(--av3-bd2);border-radius:7px;
   background:rgba(217,179,108,.07);font-size:12px;}
-.av3-pickbar .cnt{font-size:11.5px;color:#d9b36c;font-weight:600;}
+.av3-pickbar .cnt{font-size:11.5px;color:var(--av3-gold);font-weight:600;}
 /* 「已套用」卡片（v6.1.0）：一行一项，右侧 ✕ 一键取消 */
 .av3-applied-row{display:flex;align-items:flex-start;gap:7px;padding:3px 0;
   font-size:12px;line-height:1.45;border-top:1px dashed rgba(255,255,255,.07);}
 .av3-applied-row:first-of-type{border-top:none;}
 .av3-applied-row .tx{flex:1;min-width:0;word-break:break-all;}
-.av3-applied-row .tx b{color:#e8c98a;font-weight:600;}
+.av3-applied-row .tx b{color:var(--av3-gold2);font-weight:600;}
 .av3-applied-x{flex:0 0 auto;padding:1px 7px;font-size:11px;line-height:1.5;}
-.av3-card{border:1px solid var(--border-color,#3a3a3a);border-radius:8px;overflow:hidden;cursor:pointer;
+.av3-card{border:1px solid var(--av3-bd2,var(--border-color,#3a3a3a));border-radius:8px;overflow:hidden;cursor:pointer;
   background:rgba(255,255,255,.03);position:relative;}
-.av3-card:hover{border-color:#d9b36c;}
-.av3-card.on{border:2px solid #d9b36c;background:rgba(217,179,108,.14);}
+.av3-card:hover{border-color:var(--av3-gold);}
+.av3-card.on{border:2px solid var(--av3-gold);background:rgba(217,179,108,.14);}
 .av3-card .ph{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#26262e;}
 .av3-card .ph.letter{display:flex;align-items:center;justify-content:center;font-size:26px;color:#5f5e5a;}
 .av3-card .nmRow{display:flex;align-items:center;gap:4px;padding:4px 5px 1px;}
 .av3-card .nmRow .nm{flex:1;min-width:0;padding:0;font-size:11.5px;line-height:1.3;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap;}
-.av3-card .en{padding:0 5px 5px;font-size:10.5px;color:#8a8a8a;overflow:hidden;
+.av3-card .en{padding:0 5px 5px;font-size:10.5px;color:var(--av3-fg2);overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap;}
 /* 人气徽标跟着名字走（原来是绝对定位在右上角，那个角要让给收藏星） */
-.av3-card .pp{flex:0 0 auto;font-size:10px;color:#8a8a8a;}
+.av3-card .pp{flex:0 0 auto;font-size:10px;color:var(--av3-fg2);}
 /* 收藏星：卡片右上角。切到别的角都会跟「选中打勾」或人气撞车。 */
 .av3-card .fav{position:absolute;top:3px;right:3px;width:19px;height:19px;display:flex;
-  align-items:center;justify-content:center;font-size:13px;line-height:1;color:#9a9a9a;
-  cursor:pointer;border-radius:50%;background:rgba(0,0,0,.55);user-select:none;}
-.av3-card .fav:hover{color:#e8c98a;background:rgba(0,0,0,.75);}
-.av3-card .fav.on{color:#f5c451;}
-.av3-card .tick{position:absolute;top:3px;left:3px;background:#d9b36c;color:#241a05;
+  align-items:center;justify-content:center;font-size:13px;line-height:1;color:var(--av3-fg2);
+  cursor:pointer;border-radius:50%;background:var(--av3-maskbg);user-select:none;}
+.av3-card .fav:hover{color:var(--av3-gold2);background:rgba(0,0,0,.75);}
+.av3-card .fav.on{color:var(--av3-warn);}
+.av3-card .tick{position:absolute;top:3px;left:3px;background:var(--av3-gold);color:var(--av3-on-gold);
   font-size:11px;border-radius:9px;width:16px;height:16px;display:flex;align-items:center;
   justify-content:center;font-weight:700;}
 .av3-card .pick{position:absolute;top:3px;left:3px;background:#3b82f6;color:#fff;
   font-size:11px;border-radius:9px;width:16px;height:16px;display:flex;align-items:center;
   justify-content:center;font-weight:700;z-index:3;}
 .av3-more{grid-column:1/-1;text-align:center;padding:8px;}
-.av3-empty{font-size:12px;color:#8a8a8a;padding:14px;text-align:center;grid-column:1/-1;}
+.av3-empty{font-size:12px;color:var(--av3-fg2);padding:14px;text-align:center;grid-column:1/-1;}
 /* v3.4.0 角色编辑 / 自定义角色 */
 .av3-card .edit{position:absolute;right:3px;bottom:3px;width:19px;height:19px;display:flex;
-  align-items:center;justify-content:center;font-size:12px;line-height:1;color:#9a9a9a;
-  cursor:pointer;border-radius:50%;background:rgba(0,0,0,.55);user-select:none;}
-.av3-card .edit:hover{color:#e8c98a;background:rgba(0,0,0,.75);}
+  align-items:center;justify-content:center;font-size:12px;line-height:1;color:var(--av3-fg2);
+  cursor:pointer;border-radius:50%;background:var(--av3-maskbg);user-select:none;}
+.av3-card .edit:hover{color:var(--av3-gold2);background:rgba(0,0,0,.75);}
 /* v6.29.0：卡片上的「官方服装套数」（用户 2026-11-23 指定位置 —— 排在 👗 按钮左边）。
    只显示数字，不写「套」：卡片宽度就 100 多 px，多一个汉字就把 en 行挤歪。
    >1 套时才点亮成金色，1 套的绝大多数角色保持灰，扫视时一眼看出谁有多套。 */
 .av3-card .av3-ocount{position:absolute;right:47px;bottom:4px;font-size:9.5px;line-height:1;
-  padding:1px 3px;border-radius:3px;background:rgba(0,0,0,.55);color:#8f8a80;
+  padding:1px 3px;border-radius:3px;background:var(--av3-maskbg);color:#8f8a80;
   user-select:none;pointer-events:none;z-index:3;}
-.av3-card .av3-ocount.multi{color:#f5c451;background:rgba(0,0,0,.72);font-weight:700;}
+.av3-card .av3-ocount.multi{color:var(--av3-warn);background:rgba(0,0,0,.72);font-weight:700;}
 /* 官方预设行尾的锁（替代 ✕ 删除按钮），占位宽度与 .av3-btn 一致 */
 .av3-outfit-lock{width:19px;height:19px;display:flex;align-items:center;justify-content:center;
   font-size:10px;line-height:1;opacity:.55;flex:0 0 auto;cursor:help;}
@@ -697,11 +726,11 @@ const CSS = `
   padding:2px 4px;border-radius:4px;background:rgba(126,201,139,.92);color:#12301c;
   user-select:none;}
 .av3-mini .card.av3-editor{width:min(560px,94vw);}
-.av3-editor .hd .tag{margin-left:auto;font-size:11px;color:#8a8a8a;font-weight:400;}
+.av3-editor .hd .tag{margin-left:auto;font-size:11px;color:var(--av3-fg2);font-weight:400;}
 .av3-efld{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12.5px;}
-.av3-efld label{flex:0 0 72px;color:#aaa;}
-.av3-efld input[type=text]{flex:1;min-width:0;background:var(--comfy-input-bg,#2a2a2a);
-  color:var(--fg-color,#ddd);border:1px solid var(--border-color,#555);border-radius:5px;
+.av3-efld label{flex:0 0 72px;color:var(--av3-fg2);}
+.av3-efld input[type=text]{flex:1;min-width:0;background:var(--av3-inbg,var(--comfy-input-bg,#2a2a2a));
+  color:var(--av3-fg,var(--fg-color,#ddd));border:1px solid var(--av3-bd3,var(--border-color,#555));border-radius:5px;
   padding:4px 6px;font-size:12.5px;}
 .av3-ethumb{display:flex;gap:10px;align-items:flex-start;margin:6px 0 4px;}
 .av3-ethumb .pv{width:84px;height:84px;flex:0 0 84px;border-radius:8px;overflow:hidden;
@@ -710,20 +739,107 @@ const CSS = `
 .av3-ethumb .pv img{width:100%;height:100%;object-fit:cover;display:block;}
 .av3-ethumb .ops{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;}
 .av3-ethumb .ops .row{display:flex;gap:6px;flex-wrap:wrap;}
-.av3-eerr{color:#e07070;font-size:11.5px;line-height:1.5;min-height:16px;margin:2px 0 0;}
+.av3-eerr{color:var(--av3-no);font-size:11.5px;line-height:1.5;min-height:16px;margin:2px 0 0;}
 /* v3.5.0 特征标签编辑区 */
-.av3-tagsec{border-top:1px dashed var(--border-color,#3a3a3a);margin-top:10px;padding-top:9px;}
+.av3-tagsec{border-top:1px dashed var(--av3-bd2,var(--border-color,#3a3a3a));margin-top:10px;padding-top:9px;}
 .av3-taghead{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
-.av3-taghead .ttl{font-size:12.5px;font-weight:600;color:#e8c98a;}
+.av3-taghead .ttl{font-size:12.5px;font-weight:600;color:var(--av3-gold2);}
 .av3-taghead .av3-btn{margin-left:auto;padding:3px 8px;font-size:11.5px;}
 .av3-tagrows{max-height:186px;overflow:auto;display:flex;flex-direction:column;gap:4px;}
 .av3-tagrow{display:flex;gap:5px;align-items:center;}
-.av3-tagrow input{flex:1;min-width:0;background:var(--comfy-input-bg,#2a2a2a);
-  color:var(--fg-color,#ddd);border:1px solid var(--border-color,#555);border-radius:5px;
+.av3-tagrow input{flex:1;min-width:0;background:var(--av3-inbg,var(--comfy-input-bg,#2a2a2a));
+  color:var(--av3-fg,var(--fg-color,#ddd));border:1px solid var(--av3-bd3,var(--border-color,#555));border-radius:5px;
   padding:3px 6px;font-size:12px;}
 .av3-tagrow .av3-btn{padding:2px 8px;font-size:12px;line-height:1.35;flex:0 0 auto;}
 .av3-tagfoot{display:flex;align-items:center;gap:8px;margin-top:6px;}
-.av3-tagsec .av3-meta{font-size:11.5px;color:#9a9a9a;line-height:1.6;}
+.av3-tagsec .av3-meta{font-size:11.5px;color:var(--av3-fg2);line-height:1.6;}
+
+/* ══ 面板主题（v6.34.0）：与 Comfyui-K2-Editorial 同一套四选 ═══════════════
+   只有「夜色」用宿主变量（ComfyUI 换主题它也跟），其余三套是固定配色。
+   变量全部挂在 .av3-mask 上，.av3-panel 与所有子元素继承。
+   ⚠️ 本段在模板字符串里，注释里**不许出现反引号**。 */
+.av3-mask[data-av3theme="paper"]{
+  --av3-bg:#f4f2ec; --av3-fg:#2c2c2e; --av3-fg2:#6b6b70; --av3-fg3:#8d8d92;
+  --av3-bd:#d6d1c4; --av3-bd2:#e3dfd4; --av3-bd3:#cbc5b6;
+  --av3-inbg:#fffdf8;
+  --av3-gold:#9a7428; --av3-gold2:#7d5b1c; --av3-gold3:#b8913f; --av3-on-gold:#fffdf8;
+  --av3-tuned:#8a5a00; --av3-warn:#a06c00; --av3-wa:#a86a12;
+  --av3-ok:#2f7d46; --av3-no:#a83232;
+  --av3-soft:rgba(0,0,0,.035); --av3-hover:rgba(0,0,0,.07);
+  --av3-sunken:rgba(0,0,0,.05); --av3-maskbg:rgba(58,52,42,.42);}
+.av3-mask[data-av3theme="paper"] .av3-out{background:#fffdf8;}
+.av3-mask[data-av3theme="paper"] .av3-panel{box-shadow:0 18px 50px rgba(0,0,0,.22);}
+
+.av3-mask[data-av3theme="glass"]{
+  --av3-bg:rgba(52,64,78,.66); --av3-fg:#e9f2fb; --av3-fg2:#a9bccd; --av3-fg3:#8496a7;
+  --av3-bd:rgba(168,205,238,.26); --av3-bd2:rgba(168,205,238,.16); --av3-bd3:rgba(168,205,238,.36);
+  --av3-inbg:rgba(18,26,36,.42);
+  --av3-gold:#9fd4f5; --av3-gold2:#cfe9ff; --av3-gold3:#e6f5ff; --av3-on-gold:#10202e;
+  --av3-tuned:#ffe2a3; --av3-warn:#ffd27a; --av3-wa:#ffc987;
+  --av3-ok:#8fe0a8; --av3-no:#ff9b9b;
+  --av3-soft:rgba(255,255,255,.07); --av3-hover:rgba(255,255,255,.13);
+  --av3-sunken:rgba(0,0,0,.22); --av3-maskbg:rgba(10,16,24,.42);}
+.av3-mask[data-av3theme="glass"] .av3-panel{
+  backdrop-filter:blur(18px) saturate(1.2); -webkit-backdrop-filter:blur(18px) saturate(1.2);
+  box-shadow:0 18px 60px rgba(0,0,0,.35);}
+
+.av3-mask[data-av3theme="amber"]{
+  --av3-bg:#1a1512; --av3-fg:#eadfce; --av3-fg2:#a89a86; --av3-fg3:#85796a;
+  --av3-bd:#3a3129; --av3-bd2:#2e2721; --av3-bd3:#4a4034;
+  --av3-inbg:#241d17;
+  --av3-gold:#c99155; --av3-gold2:#e0b077; --av3-gold3:#f0d0a0; --av3-on-gold:#1a1512;
+  --av3-tuned:#f2cf8a; --av3-warn:#e0b060; --av3-wa:#d9a55f;
+  --av3-ok:#8fbf86; --av3-no:#d98a7a;
+  --av3-soft:rgba(255,240,220,.05); --av3-hover:rgba(255,240,220,.1);
+  --av3-sunken:rgba(0,0,0,.3); --av3-maskbg:rgba(12,9,6,.6);}
+
+/* ── 顶部两层：第一层身份与全局操作，第二层导航（v6.34.0）───────────────
+   改造前 9 个页签和 8 个操作按钮挤在同一行，1520px 也放不下，
+   换行后第二行只剩「免责声明 / 关闭」两个按钮，左边一大片空 —— 这是用户
+   2026-12-06 00:31 圈出来的那处。现在按职责分层，两行都排满。 */
+.av3-head{flex-wrap:nowrap;padding:10px 14px 9px;gap:7px;}
+.av3-head h3{white-space:nowrap;flex:0 0 auto;}
+.av3-headsub{font-size:10.5px;color:var(--av3-fg3);border:1px solid var(--av3-bd2);
+  border-radius:5px;padding:1px 5px;margin-left:-2px;flex:0 0 auto;letter-spacing:.3px;}
+.av3-head .av3-spacer{flex:1 1 auto;min-width:8px;}
+.av3-nav{display:flex;align-items:center;gap:6px;padding:7px 14px 8px;
+  border-bottom:1px solid var(--av3-bd);overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:thin;flex:0 0 auto;}
+.av3-nav::-webkit-scrollbar{height:5px;}
+.av3-nav::-webkit-scrollbar-thumb{background:var(--av3-bd3);border-radius:3px;}
+/* 导航行里的页签组：去掉原来的外框，改成 pill；窄屏横向滚动而不是换行
+   （换行会让第二行又变高，等于把刚拆开的两层挤回去）。 */
+.av3-nav .av3-tabs{flex:1 1 auto;min-width:0;flex-wrap:nowrap;
+  border:0;border-radius:0;background:transparent;gap:2px;}
+.av3-nav .av3-tabs button{border-radius:6px;padding:5px 11px;white-space:nowrap;}
+.av3-nav .av3-tabs button:hover{background:var(--av3-hover);color:var(--av3-gold2);}
+.av3-nav .av3-tabs button.on{border-radius:6px;}
+
+/* ── 主题切换（照 K2 那套：按钮 + 下拉，四项各带三格色块）────────────── */
+.av3-theme{position:relative;flex:0 0 auto;}
+.av3-theme-btn{display:inline-flex;align-items:center;gap:5px;}
+.av3-theme-btn .sw{display:inline-flex;border-radius:3px;overflow:hidden;
+  border:1px solid var(--av3-bd3);}
+.av3-theme-btn .sw i{width:5px;height:11px;display:block;}
+.av3-theme-pop{position:absolute;right:0;top:calc(100% + 7px);width:252px;padding:6px;
+  display:none;flex-direction:column;gap:2px;z-index:40;
+  background:var(--av3-bg);border:1px solid var(--av3-bd3);border-radius:9px;
+  box-shadow:0 12px 34px rgba(0,0,0,.38);}
+.av3-theme-pop.open{display:flex;}
+.av3-theme-item{display:flex;align-items:center;gap:9px;width:100%;padding:7px 8px;
+  border:1px solid transparent;border-radius:7px;background:transparent;
+  color:var(--av3-fg);cursor:pointer;text-align:left;font:inherit;}
+.av3-theme-item:hover{background:var(--av3-hover);}
+.av3-theme-item.on{border-color:var(--av3-gold);background:var(--av3-soft);}
+.av3-theme-item .sw{display:flex;flex:none;border-radius:5px;overflow:hidden;
+  border:1px solid var(--av3-bd3);}
+.av3-theme-item .sw i{width:11px;height:20px;display:block;}
+.av3-theme-item .tx{flex:1;min-width:0;}
+.av3-theme-item .tx b{display:block;font-size:12.5px;font-weight:500;}
+.av3-theme-item .tx span{display:block;font-size:10.5px;color:var(--av3-fg2);margin-top:1px;}
+.av3-theme-item .tick{flex:0 0 auto;font-size:12px;color:var(--av3-gold);opacity:0;}
+.av3-theme-item.on .tick{opacity:1;}
+
 `;
 
 let cssDone = false;
@@ -769,7 +885,9 @@ function buildPanel(node) {
   let charComposing = false;
   let charPendingRender = false;
 
-  const _TABS = ["weights", "chars", "outfits", "scenes", "pose", "art",
+  /* v6.34.0：补上漏掉的 "place" —— 这行是界面记忆还原的白名单（见下），
+     之前只到 near 为止，停在地点页关掉再打开会回落成词库页。 */
+  const _TABS = ["weights", "chars", "outfits", "scenes", "pose", "place", "art",
                  "weapon", "near"];
   /* v6.5.1：历史分类 id 归一（与 anima_v4_store.CAT_ALIASES 同源）。
      老工作流里 weights_json._ui.outfitCat 可能仍是 "nsfw"，
@@ -834,6 +952,11 @@ function buildPanel(node) {
     // v3.18.6：角色库多选删除 —— 打开后点卡片是"勾选"而不是"加入已选角色"
     charMulti: false,
     charPicked: new Set(),
+    /* v6.34.2：单人模式（用户 2026-12-06 01:33「开启后勾选新角色不需要再去
+       取消掉之前勾选的角色」）—— 点新角色直接**替换**上一位，「已选角色」
+       里永远只留一个人。与「多选」互斥（多选点卡片根本不写 selected_roles）。
+       随界面记忆保存：这是个使用习惯，每次重开都要再点一次会很烦。 */
+    charSingle: !!_memo.charSingle,
     scenes: null,           // 场景搭配库（懒加载，v3.9.0）
     // v3.11.0：场景卡默认**折叠**（87 条全展开要滚很久），
     // 记每张卡的展开态；「全部展开/收起」一次改全部。
@@ -967,8 +1090,49 @@ function buildPanel(node) {
           （否则一开面板就把用户手调的 21:9 冲掉）；
        ② 找不到比例节点只提示、不乱猜（宁可不动，也别改错节点）；
        ③ 状态写进 weights_json._ui，按节点、随工作流走 —— 刷新后仍是刚才那条。 */
+  /** 当前工作流的**像素总量**（= width × height），读不到返回 0。
+   *  v6.39.0（用户 2026-12-06）：「插件在套用预设场景时不会强制把分辨率改为
+   *  指定分辨率，只改变比例，像素总数不变。目的是方便我改变像素总量。」
+   *
+   *  所以像素总量**不再由 FRAME_PIX 写死**，而是读工作流节点当下的值 ——
+   *  用户把节点改成 1536×1536（2.25 MP）之后，切任何比例都围绕 2.25 MP 重算，
+   *  不会被打回 1024×1024。读不到节点才退回表里的标准像素（那种情况下总量
+   *  会变，但没有任何可读真源，只能给个合理值）。 */
+  function currentFrameTotal() {
+    const read = (n) => {
+      const gw = (n.widgets || []).find((x) => x.name === "width");
+      const gh = (n.widgets || []).find((x) => x.name === "height");
+      const w = Number(gw && gw.value), h = Number(gh && gh.value);
+      return (w > 0 && h > 0) ? w * h : 0;
+    };
+    for (const n of graphNodes()) {          // ① 首选 XB 参数主控（宽高由它出）
+      const cls = String((n && (n.comfyClass || n.type)) || "");
+      if (/ImageParamsMaster(Mini)?$/i.test(cls) && !/Video/i.test(cls)) {
+        const t = read(n); if (t) return t;
+      }
+    }
+    for (const n of graphNodes()) {          // ② 退到 EmptyLatentImage
+      const cls = String((n && (n.comfyClass || n.type)) || "");
+      if (/^Empty\w*LatentImage$/.test(cls)) {
+        const t = read(n); if (t) return t;
+      }
+    }
+    return 0;
+  }
+
+  /** 目标比例的宽高：**以当前像素总量为基准**反算，只让比例变。
+   *  16 对齐（latent 要 8 的倍数，Anima 全套按 16 走）；先取整宽、再按比例算高
+   *  并取整，所以宽高比精确、总量误差 < 1.5%（整数像素做不到零误差）。 */
   function framePixNow() {
-    return FRAME_PIX[ui.frameRatio] || [720, 1280];
+    const ratio = String(ui.frameRatio || "9:16");
+    const m = /^(\d+):(\d+)$/.exec(ratio);
+    const total = currentFrameTotal();
+    if (!m || !total) return FRAME_PIX[ratio] || [720, 1280];
+    const rw = Number(m[1]), rh = Number(m[2]);
+    const round16 = (v) => Math.max(16, Math.round(v / 16) * 16);
+    const w = round16(Math.sqrt(total * rw / rh));
+    const h = round16(w * rh / rw);
+    return [w, h];
   }
 
   /** 取图里的节点数组。litegraph 用 `graph._nodes`，旧写法是 `graph.nodes`；
@@ -1070,6 +1234,122 @@ function buildPanel(node) {
   }
 
   /** 平铺的一排比例按钮（标题栏用，挂进 head）。 */
+  /* ── v6.33.0：强制纯白背景（用户 2026-11-28）──────────────────────────
+     用户：「UI 面板增加一个交互功能，勾选开启后强制画面为白色背景。
+     勾选开启后权重最高。并且高亮显示提醒已开启。」
+
+     · 状态存**节点控件** `force_white_bg`（HIDDEN 表把它藏起来 → 入口只有这一枚按钮，
+       遵守"同一个设置只留一个入口"），随工作流保存，批量脚本也能直接给值；
+     · 开启后按钮变金色底（`.pri`）+ 文案带「已开启」，右栏「已套用」里另有一行可 ✕；
+     · 真正生效在引擎 `R.apply_white_bg()`：清空 place / prop / weather / light_fx /
+       comp / texture_fx + 场景补充标签 + 场景自然语言，只留人物与服装。
+     ⚠️ 灯箱式的"半吊子白底"（留 light_fx 打霓虹）与目标相反，所以光线一并清。 */
+  let whiteBgBtn = null;
+
+  function paintWhiteBg() {
+    if (!whiteBgBtn) return;
+    const on = !!wget(node, "force_white_bg", false);
+    whiteBgBtn.classList.toggle("pri", on);
+    whiteBgBtn.textContent = on ? "⬜ 纯白背景 · 已开启" : "⬜ 纯白背景";
+    whiteBgBtn.title = on
+      ? "已开启（最高优先级）：地点 / 道具 / 天气 / 光影 / 场景描述全部清空，"
+        + "画面只剩人物与服装。点一下关闭。"
+      : "开启后强制画面为纯白背景：清空地点 / 道具 / 天气 / 光影与场景描述，"
+        + "优先级最高（压过选项权重与场景预设）。";
+  }
+
+  function setWhiteBg(on, opts) {
+    wset(node, "force_white_bg", !!on);
+    app.graph.setDirtyCanvas(true, true);
+    paintWhiteBg();
+    if (!(opts && opts.silent)) {
+      setStatus(on
+        ? "⬜ 已开启「强制纯白背景」：地点 / 道具 / 天气 / 光影与场景描述全部清空，"
+          + "只留人物与服装（优先级最高，压过权重与场景）"
+        : "已关闭「强制纯白背景」：环境恢复随机 / 场景照常生效",
+        on ? "ok" : "warn");
+      refreshApplied();
+    }
+  }
+
+  function buildWhiteBgBar() {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "av3-btn";
+    b.id = "av3-whitebg";
+    b.onclick = () => setWhiteBg(!wget(node, "force_white_bg", false));
+    whiteBgBtn = b;
+    paintWhiteBg();
+    return b;
+  }
+
+  /* ── v6.35.0：LoRA 服装触发词模式（用户 2026-12-06）───────────────────
+     用户：「为插件 UI 面板增加 LORA 服装触发词模式，勾选开启后服装提示词
+     自动由 lora 管理器触发词控制。避免服装提示词冲突。」
+
+     · 状态存**节点控件** `lora_outfit_mode`（HIDDEN 表把它藏起来 → 入口只有
+       「👗 服装库」页签顶部这一枚按钮，遵守"同一个设置只留一个入口"）；
+     · 开启后按钮变金色（`.pri`）+ 文案带「已开启」，右栏「已套用」另有一行可 ✕；
+     · 引擎侧见 `R.effective_outfit(lora_mode=True)`（三层服装直接让路）与
+       `draw()` 出口的 `mentions_clothing()` 过滤（场景自带衣物 / 随机池 /
+       双人整句都拦得住）；
+     · **人物外貌不受影响** —— 发型 / 瞳色 / 体型 / 固定特征照常写。
+     ⚠️ 关闭态零漂移：整段不执行，正文与 v6.34.2 逐字节一致。 */
+  let loraOutfitBtn = null;
+
+  function loraOutfitOn() {
+    return !!wget(node, "lora_outfit_mode", false);
+  }
+
+  function paintLoraOutfit() {
+    if (!loraOutfitBtn) return;
+    const on = loraOutfitOn();
+    loraOutfitBtn.classList.toggle("pri", on);
+    loraOutfitBtn.textContent = on
+      ? "🎯 LoRA 服装模式 · 已开启"
+      : "🎯 LoRA 服装模式";
+    loraOutfitBtn.title = on
+      ? "已开启：本插件不写任何服装词（衣服 / 袜 / 鞋 / 颜色 / 材质 / 状态 / "
+        + "场景自带衣物），服装完全由工作流里 LoraManager 的触发词决定。"
+        + "人物外貌照常。点一下关闭。"
+      : "开启后插件一个字都不写服装：适合工作流里挂了角色 / 服装 LoRA 的场景，"
+        + "避免「LoRA 训练时已写死穿什么 + 插件又写一遍」两套描述互相打架。";
+  }
+
+  function setLoraOutfit(on, opts) {
+    wset(node, "lora_outfit_mode", !!on);
+    app.graph.setDirtyCanvas(true, true);
+    paintLoraOutfit();
+    if (!(opts && opts.silent)) {
+      setStatus(on
+        ? "🎯 已开启「LoRA 服装模式」：服装交由 LoraManager 触发词，"
+          + "插件不再写衣服 / 袜 / 鞋 / 颜色 / 材质（人物外貌照常）"
+        : "已关闭「LoRA 服装模式」：服装回到角色预设 / 服装库 / 随机",
+        on ? "ok" : "warn");
+      refreshApplied();
+    }
+  }
+
+  function buildLoraOutfitBar() {
+    const wrap = document.createElement("div");
+    wrap.className = "av3-charbar";
+    wrap.id = "av3-loraoutfit-bar";
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "av3-btn";
+    b.id = "av3-loraoutfit";
+    b.onclick = () => setLoraOutfit(!loraOutfitOn());
+    loraOutfitBtn = b;
+    paintLoraOutfit();
+    wrap.appendChild(b);
+    const tip = document.createElement("span");
+    tip.className = "av3-meta";
+    tip.style.cssText = "font-size:11px;opacity:.7;margin-left:6px";
+    tip.textContent = "服装交给 LoRA 触发词；发型 / 瞳色等外貌照常";
+    wrap.appendChild(tip);
+    return wrap;
+  }
+
   function buildFrameBar() {
     const wrap = document.createElement("div");
     wrap.className = "av3-frames";
@@ -1096,6 +1376,41 @@ function buildPanel(node) {
     }
     frameBarEl = { btns };
     paintFrameBar();
+    return wrap;
+  }
+
+  /* ── v6.31.0（用户 2026-11-24）：标题栏外链 ────────────────────────────
+     两个入口：B 站使用教学合集 / GitHub 仓库。位置定在「⚠ 免责声明」左边、
+     画幅按钮右边 —— 同属"关于这一类"，一条水平线上常驻，任何页签下都点得到。
+     ⚠️ 用 button + window.open 而不是裸 a：ComfyUI 全局给 a 套链接色/下划线，
+        会和 av3-btn 的透明底细边框打架；点完新标签打开，不改当前工作流。
+     ⚠️ 不传 "noopener" 第三参 —— 传了 window.open 一律返回 null，就没法判断
+        是否被拦截；改为拿到句柄后手动把 opener 清掉（反向隔离，等效）。 */
+  const LINK_TUTORIAL = "https://space.bilibili.com/516891894";
+  const LINK_REPO = "https://github.com/lingdongbudong/Comfyui-Anima-Wardrobe-V6";
+
+  function buildLinkBar() {
+    const wrap = document.createElement("div");
+    wrap.className = "av3-links";
+    wrap.id = "av3-links";
+    const items = [
+      ["▶ 教学视频", LINK_TUTORIAL, "B 站：Anima-Wardrobe 使用教学（点开新标签）"],
+      ["⌂ GitHub", LINK_REPO, "GitHub 仓库：源码 / 更新日志 / 问题反馈（点开新标签）"],
+    ];
+    for (const [label, href, tip] of items) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "av3-btn";
+      b.dataset.href = href;                 // 冒烟断言用：认 href，不认文案
+      b.textContent = label;
+      b.title = `${tip}\n${href}`;
+      b.onclick = () => {
+        const w = window.open(href, "_blank");
+        if (!w) { setStatus("浏览器拦了新标签页，请手动打开：" + href, "no"); return; }
+        try { w.opener = null; } catch (e) { /* 跨源时可能抛，忽略即可 */ }
+      };
+      wrap.appendChild(b);
+    }
     return wrap;
   }
 
@@ -1192,11 +1507,20 @@ function buildPanel(node) {
   }
 
   /* ── 头部 ── */
+  /* ── 头部（v6.34.0：拆成两层）───────────────────────────────────────
+     改造前 9 个页签与 8 个操作按钮全挤在同一行，1520px 也放不下；
+     flex-wrap 换行后第二行只剩「免责声明 / 关闭」，左边一大片空白
+     （用户 2026-12-06 00:31 圈出来的就是这块）。
+     现在第一层 = 身份 + 全局操作，第二层 = 页签导航，两行各司其职。 */
   const head = document.createElement("div");
   head.className = "av3-head";
   const title = document.createElement("h3");
   title.textContent = "Anima 提示词随机生成（V6）";
   head.appendChild(title);
+
+  /* 页签导航独占一行：9 个页签平铺，窄屏横向滚动（不再和操作按钮抢宽度）。 */
+  const nav = document.createElement("div");
+  nav.className = "av3-nav";
 
   /* 左列分两页：词库权重 / 角色库。角色库 2000+ 条，进面板时**不预加载**，
      点到那一页才拉 —— 否则每次开面板都要等 400KB JSON。 */
@@ -1206,6 +1530,10 @@ function buildPanel(node) {
   for (const [key, label] of [["weights", "词库与权重"], ["chars", "角色库"],
                               ["outfits", "👗 服装库"],
                               ["scenes", "🎬 场景搭配"], ["pose", "🧘 姿势库"],
+                              /* v6.33.0：地点选择页 —— 紧贴姿势库右边（用户 2026-11-28
+                                 「UI 面板做在姿势库右边，是搭配姿势库使用的」）。
+                                 这一页只改 `place` 的选项权重，不新增控件。 */
+                              ["place", "📍 地点"],
                               ["art", "🎨 艺术构图"],
                               ["weapon", "⚔️ 武器场景"],
                               ["near", "🔍 特写搭配"]]) {
@@ -1226,7 +1554,7 @@ function buildPanel(node) {
     tabs.appendChild(b);
     tabBtns[key] = b;
   }
-  head.appendChild(tabs);
+  nav.appendChild(tabs);   // v6.34.0：页签改挂在导航行，不再进标题栏
 
   /* v5.0.21：档位条**从界面隐藏**（用户 2026-11-04 20:13「面板内 NSFW 等级隐藏」）。
      与 v3.44.0 立的规矩一致 ——「同一个设置只留一个入口」：档位本来就有节点控件，
@@ -1254,9 +1582,133 @@ function buildPanel(node) {
   spacer.style.flex = "1";
   head.appendChild(spacer);
 
+  /* v6.33.0：强制纯白背景按钮 —— 任何页签下都看得见（这是"全局画面开关"，
+     不是某一页的属性），放在画幅按钮左边。 */
+  head.appendChild(buildWhiteBgBar());
+
   /* v6.26.0：画幅按钮平铺在标题栏右侧（免责声明左边的空白处）——
      任何页签下都看得见、点一下直接改工作流比例。 */
   head.appendChild(buildFrameBar());
+
+  /* ── v6.34.0：面板主题（与 Comfyui-K2-Editorial 同一套四选）───────────
+     只换 CSS 变量，不碰任何抽签 / 装配 / 数据逻辑；选择存 localStorage，
+     下次打开沿用。「夜色」用宿主变量，所以 ComfyUI 自己换主题它也跟。
+     sw 是按钮与下拉里的三格色块（底 / 面 / 强调），纯装饰。 */
+  const THEMES = [
+    { key: "dark",  name: "夜色（默认）", sub: "跟随 ComfyUI 深色",   sw: ["#1e1e1e", "#2a2a2a", "#d9b36c"] },
+    { key: "glass", name: "磨砂透光",    sub: "半透明 · 能看见画布", sw: ["#34404e", "#8ea6b8", "#9fd4f5"] },
+    { key: "paper", name: "纸感浅色",    sub: "米白底 · 亮环境",     sw: ["#f4f2ec", "#fffdf8", "#9a7428"] },
+    { key: "amber", name: "暖褐暮色",    sub: "暖调 · 低蓝光",       sw: ["#1a1512", "#241d17", "#c99155"] },
+  ];
+  const THEME_STORE = "av3:theme";
+  let themeBtn = null;
+  let themePop = null;
+
+  function savedTheme() {
+    try {
+      const k = localStorage.getItem(THEME_STORE);
+      if (THEMES.some((t) => t.key === k)) return k;
+    } catch (e) { /* 隐私模式下 localStorage 会抛，按默认走 */ }
+    return "dark";
+  }
+
+  function applyTheme(key, quiet) {
+    const t = THEMES.find((x) => x.key === key) || THEMES[0];
+    // 变量挂在 mask 上（.av3-panel 与所有子元素继承）—— 遮罩自己的背景色也吃它
+    mask.dataset.av3theme = t.key;
+    try { localStorage.setItem(THEME_STORE, t.key); } catch (e) { /* 忽略 */ }
+    if (themeBtn) {
+      themeBtn.title = "面板主题：" + t.name + " · 点一下切换";
+      themeBtn.dataset.theme = t.key;
+      const sw = themeBtn.querySelector(".sw");
+      if (sw) {
+        sw.innerHTML = "";
+        for (const c of t.sw) {
+          const i = document.createElement("i");
+          i.style.background = c;
+          sw.appendChild(i);
+        }
+      }
+      const tx = themeBtn.querySelector(".tx");
+      if (tx) tx.textContent = t.name.replace(/（默认）/, "");
+    }
+    if (themePop) {
+      [...themePop.querySelectorAll(".av3-theme-item")].forEach((n) => {
+        n.classList.toggle("on", n.dataset.k === t.key);
+      });
+    }
+    if (!quiet) setStatus("面板主题 → " + t.name, "ok");
+  }
+
+  function buildThemeBar() {
+    const wrap = document.createElement("div");
+    wrap.className = "av3-theme";
+    wrap.id = "av3-theme";
+
+    themeBtn = document.createElement("button");
+    themeBtn.type = "button";
+    themeBtn.className = "av3-btn av3-theme-btn";
+    const sw0 = document.createElement("span");
+    sw0.className = "sw";
+    themeBtn.appendChild(sw0);
+    const tx0 = document.createElement("span");
+    tx0.className = "tx";
+    tx0.textContent = "主题";
+    themeBtn.appendChild(tx0);
+    themeBtn.onclick = (e) => {
+      e.stopPropagation();
+      const open = themePop.classList.toggle("open");
+      if (open) setStatus("选一个面板主题；再点按钮收起", "");
+    };
+    wrap.appendChild(themeBtn);
+
+    themePop = document.createElement("div");
+    themePop.className = "av3-theme-pop";
+    for (const t of THEMES) {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "av3-theme-item";
+      item.dataset.k = t.key;
+      const sw = document.createElement("span");
+      sw.className = "sw";
+      for (const c of t.sw) {
+        const i = document.createElement("i");
+        i.style.background = c;
+        sw.appendChild(i);
+      }
+      const tx = document.createElement("span");
+      tx.className = "tx";
+      const b = document.createElement("b");
+      b.textContent = t.name;
+      const sp = document.createElement("span");
+      sp.textContent = t.sub;
+      tx.appendChild(b);
+      tx.appendChild(sp);
+      const tick = document.createElement("span");
+      tick.className = "tick";
+      tick.textContent = "✓";
+      item.appendChild(sw);
+      item.appendChild(tx);
+      item.appendChild(tick);
+      item.onclick = (e) => {
+        e.stopPropagation();
+        applyTheme(t.key);
+        themePop.classList.remove("open");
+      };
+      themePop.appendChild(item);
+    }
+    wrap.appendChild(themePop);
+
+    // 点面板别处 / 点空白都收起下拉（这项只收下拉，不关面板）
+    wrap.addEventListener("click", (e) => e.stopPropagation());
+    return wrap;
+  }
+
+  head.appendChild(buildThemeBar());
+  applyTheme(savedTheme(), true);
+
+  /* v6.31.0：两个外链按钮（教学视频 / GitHub 仓库）紧贴在免责声明左边。 */
+  head.appendChild(buildLinkBar());
 
   // 免责声明入口放头部而不是底部：它得在任何页签下都看得见，
   // 而底部两列都在滚动容器里，会被滚走。
@@ -1270,14 +1722,36 @@ function buildPanel(node) {
   const closeBtn = document.createElement("button");
   closeBtn.className = "av3-btn";
   closeBtn.textContent = "关闭";
-  closeBtn.onclick = () => {
-    rememberUi();               // v3.25.0：先把"停在哪"记下来，再存权重
+  /* v3.25.0：先把"停在哪"记下来，再存权重 —— 点「关闭」和点空白走同一条路。 */
+  function closePanel() {
+    rememberUi();
     saveWeights(node, ui.weights);
     mask.remove();
     app.graph.setDirtyCanvas(true, true);
-  };
+  }
+  closeBtn.onclick = () => closePanel();
   head.appendChild(closeBtn);
+
+  /* v6.34.0：点面板外围空白处也能关闭（用户 2026-12-06 提的第 3 条）。
+     只认 mask 自身 —— 面板内任何点击都会命中 .av3-panel 或其子元素，
+     不会误关；主题下拉开着时先收下拉，免得"想关下拉却关了整块面板"。 */
+  mask.addEventListener("click", (e) => {
+    if (themePop && themePop.classList.contains("open")) {
+      themePop.classList.remove("open");
+      return;
+    }
+    if (e.target === mask) closePanel();
+  });
+
   panel.appendChild(head);
+  panel.appendChild(nav);   // v6.34.0：导航行紧跟在标题栏下面
+
+  /* 点面板内别处也收起主题下拉（主题按钮自身已 stopPropagation，不会误收）。 */
+  panel.addEventListener("click", () => {
+    if (themePop && themePop.classList.contains("open")) {
+      themePop.classList.remove("open");
+    }
+  });
 
   /* ── 主体两列 ── */
   const body = document.createElement("div");
@@ -1347,6 +1821,8 @@ function buildPanel(node) {
       charQuery: ui.charQuery,
       charTraits: [...ui.charTraits],
       charTraitOpen: ui.charTraitOpen,
+      // v6.34.2：单人模式随界面一起记（使用习惯，重开还在）
+      charSingle: ui.charSingle,
       // v6.9.4：懒加载条数 —— 与 scroll 比例配套，缺了它比例就换算错（见 ui.sceneLimit 注释）
       sceneLimit: ui.sceneLimit,
       scroll: { left: _scrollRatio(left), right: _scrollRatio(right) },
@@ -1397,6 +1873,7 @@ function buildPanel(node) {
   function repaintScenesKeepTop() {
     const r = keepLeftTop(() => {
       if (ui.tab === "near") renderNear();
+      else if (ui.tab === "place") renderPlaces();   // v6.33.0
       else if (ui.tab === "scenes" || ui.tab === "art"
                || ui.tab === "pose" || ui.tab === "weapon") renderScenes();
     });
@@ -3144,10 +3621,41 @@ function buildPanel(node) {
     multiBtn.title = "打开后点卡片是勾选（不加入已选角色），用于批量删除";
     multiBtn.onclick = () => {
       ui.charMulti = !ui.charMulti;
+      // 与「单人模式」互斥：多选点卡片只勾选、不写 selected_roles，两者同时开着语义打架
+      if (ui.charMulti) ui.charSingle = false;
       ui.charPicked.clear();
       renderChars();
     };
     bar.appendChild(multiBtn);
+
+    /* v6.34.2：单人模式 —— 位置按用户截图（「多选」右边、「随机抽」左边）。
+       开启后点卡片 = 用这一位**替换**「已选角色」全部内容，
+       不用先点「清除已选角色」再点新人。
+       ⚠️ 只影响「加入已选角色」这条写路径；「多选」自己那条（只勾选）不受影响，
+          两者同时开时以「多选」为准（上面的 onclick 已经把单人模式关掉）。 */
+    const singleBtn = document.createElement("button");
+    singleBtn.className = "av3-btn" + (ui.charSingle ? " pri" : "");
+    singleBtn.id = "av3-char-single";
+    singleBtn.textContent = ui.charSingle ? "🧍 单人模式 · 开" : "🧍 单人模式";
+    singleBtn.title = "开启后点新角色会替换上一位（已选角色只保留 1 人），"
+      + "不用先点「清除已选角色」；与「多选」互斥";
+    singleBtn.onclick = () => {
+      ui.charSingle = !ui.charSingle;
+      if (ui.charSingle && ui.charMulti) {
+        ui.charMulti = false;
+        ui.charPicked.clear();
+      }
+      const n = selectedList().length;
+      renderChars();
+      if (ui.charSingle) {
+        setStatus(n > 1
+          ? `单人模式已开：当前还留着 ${n} 位，下次点角色只保留那一位`
+          : "单人模式已开：点新角色会替换上一位", "ok");
+      } else {
+        setStatus("单人模式已关：点角色恢复为累加多选", "");
+      }
+    };
+    bar.appendChild(singleBtn);
 
     if (ui.charMulti) {
       const picked = ui.charPicked;
@@ -3228,7 +3736,10 @@ function buildPanel(node) {
         setStatus(`当前筛选的 ${pool.length} 位已经全选上了`, "");
         return;
       }
-      const want = Math.max(1, Math.min(6, Math.round(Number(rndN.value) || 1)));
+      // v6.34.2：单人模式下一次只抽 1 位，并且**替换**已选（不是追加）
+      const want = ui.charSingle
+        ? 1
+        : Math.max(1, Math.min(6, Math.round(Number(rndN.value) || 1)));
       const take = Math.min(want, rest.length);
       // Fisher–Yates：不重复地抽 take 位（同一位角色不能出现两次，
       // 否则模型会把它当成两个人 —— 与后端 pick_random_roles 同一条理由）
@@ -3240,12 +3751,13 @@ function buildPanel(node) {
         arr[j] = t;
       }
       const got = arr.slice(0, take);
-      writeSelected(cur.concat(got.map((c) => c.tag)));
+      const baseList = ui.charSingle ? [] : cur;   // v6.34.2：单人替换 / 多人追加
+      writeSelected(baseList.concat(got.map((c) => c.tag)));
       paintChips();
       paintCards();
       setStatus(`🎲 从「${ui.charWork || "全部作品"}」抽到 `
         + got.map((c) => c.zh || c.name).join("、")
-        + `（共 ${cur.length + got.length} 位）`, "ok");
+        + `（共 ${baseList.length + got.length} 位）`, "ok");
     };
     bar.appendChild(rndBtn);
     left.appendChild(bar);
@@ -3821,6 +4333,21 @@ function buildPanel(node) {
           card.appendChild(bd);
         }
 
+        /* ── v6.36.0：本地角色 LoRA 角标（用户 2026-12-06）──────────────
+           用户：「根据 models/loras/Anima/角色 里的角色 lora 去更新插件角色库」。
+           有 lora 的角色画一个 🎨，悬停给出**文件路径 + 完整触发词**（触发词
+           多是作者自造词，如 columbinagenshin / chisawuwa，面板上看不到就只能
+           凭记忆填，最容易写错）。没有 lora 的条目字段是空串，不画。 */
+        if (c.lora) {
+          const lb = document.createElement("span");
+          lb.className = "av3-badge";
+          lb.id = "av3-lorabadge-" + String(c.tag || "").toLowerCase();
+          lb.textContent = "🎨";
+          lb.title = "本地有该角色的 Anima LoRA\n文件：" + c.lora +
+            "\n触发词：" + ([].concat(c.lora_trigger || []).join(" / ") || "（未记录）");
+          card.appendChild(lb);
+        }
+
         const nmRow = document.createElement("div");
         nmRow.className = "nmRow";
         const nm = document.createElement("div");
@@ -3862,9 +4389,11 @@ function buildPanel(node) {
           }
           // 单/多选：点一次选中，再点取消。人数标签由后端按个数自动定，
           // 这里只负责把 tag 写进控件。
+          // v6.34.2：单人模式下**替换**而不是累加（点新的自动撤旧的）。
           const cur = selectedList();
           const i = cur.indexOf(c.tag);
           if (i >= 0) cur.splice(i, 1);
+          else if (ui.charSingle) { cur.length = 0; cur.push(c.tag); }
           else cur.push(c.tag);
           writeSelected(cur);
           paintChips();
@@ -3940,7 +4469,13 @@ function buildPanel(node) {
 
   function syncTabs() {
     for (const [k, b] of Object.entries(tabBtns)) b.classList.toggle("on", k === ui.tab);
-    if (ui.tab === "chars") {
+    if (ui.tab === "place") {
+      /* v6.33.0：地点页 —— 候选是「场景库 place ∪ 词库 place 词条」，
+         两半都靠已有的两份数据（/scenes 与 /pools），不新增路由。 */
+      loadScenes();
+      if (ui.scenes) renderPlaces();
+      else left.innerHTML = `<div class="av3-empty">正在加载地点…</div>`;
+    } else if (ui.tab === "chars") {
       loadChars();
       loadFavorites();
       if (ui.chars) renderChars();
@@ -4573,6 +5108,22 @@ function buildPanel(node) {
     const lvNote = syncLevelFor(sc);
     // v6.26.0：画幅联动（推荐 portrait/landscape 才动，both 保持不动）
     const aspNote = syncAspectFor(sc);
+    /* v6.33.0：地点锁 × 场景自带地点。
+       · 场景自带**别的地点** → 解除地点锁（场景是用户当面点的那一条）。
+         为什么不改写场景句：`scene_nl` 里写死的地点没有可靠边界可切，
+         正则手术会造出"教室里的窗台城市灯海"这种自相矛盾的正文 —— 
+         宁可让用户重新选地点，也不交付一个前后打架的提示词。
+       · 场景自带 `white_bg`（3 条参考图姿势）→ 只是提示，引擎按场景强制白底。 */
+    let placeNote = "";
+    const _pinNow = placePinEn();
+    if (_pinNow && sc.place && sc.place !== _pinNow) {
+      setPlacePin("", { silent: true });
+      placeNote = `；地点锁已解除（这条场景自带「${placeZhOf(sc.place)}」）`;
+    } else if (sc.white_bg) {
+      placeNote = "；本场景自带纯白背景 → 环境字段会被清空";
+    } else if (_pinNow && !sc.place) {
+      placeNote = `；纯体式场景 → 地点沿用「${placeZhOf(_pinNow)}」`;
+    }
     persist();
     if (ui.tab === "weights") renderTree();
     else if (ui.tab === "chars") renderChars();
@@ -4598,6 +5149,7 @@ function buildPanel(node) {
         + `（${parts.join(" · ")}）`
         + (lvNote ? `；${lvNote}` : "")
         + (aspNote ? `；${aspNote}` : "")
+        + placeNote
         + "，取消套用时全部恢复", "ok");
     } else if (noRole) {
       setStatus(`已套用「${sc.zh}」：这些字段被固定，不再参与随机`
@@ -4605,11 +5157,13 @@ function buildPanel(node) {
         + (roleUnlocked ? "；已解除残留的 role 锁" : "")
         + (lvNote ? `；${lvNote}` : "")
         + (aspNote ? `；${aspNote}` : "")
+        + placeNote
         + "，取消套用时全部恢复", "ok");
     } else {
       setStatus(`已套用「${sc.zh}」：这些字段被固定，不再参与随机`
         + (lvNote ? `；${lvNote}` : "")
-        + (aspNote ? `；${aspNote}` : ""), "ok");
+        + (aspNote ? `；${aspNote}` : "")
+        + placeNote, "ok");
     }
     refreshApplied();          // v6.1.0：套用后右栏「已套用」立刻显示这一条
   }
@@ -5265,6 +5819,10 @@ function buildPanel(node) {
     }
     left.appendChild(st);
 
+    /* v6.35.0：LoRA 服装触发词模式 —— 摆在服装库页顶部，
+       因为它直接决定"这一页选的东西还算不算数"。 */
+    left.appendChild(buildLoraOutfitBar());
+
     /* v6.25.0：等级自动同步开关（服装库也吃这条）——
        与场景页 / 特写页**共用同一个值** `weights_json._autoLevel`，
        所以这里不再新开一套状态，只是把入口摆到看得见的地方。 */
@@ -5598,7 +6156,14 @@ function buildPanel(node) {
       ok.style.color = "#e8c98a";
       hd.appendChild(ok);
     }
-    hd.onclick = async () => {
+    /* ── v6.37.0：点图 = 选择/套用（用户 2026-12-06）────────────────────
+       用户：「在选择服装库服装与预设场景时点击到了预览图不是单独打开预览图
+       而是选择套用该选项。目的是更方便选择与套用。」
+       原来 `im.onclick = () => window.open(im.src, "_blank")` —— 图是整个卡片
+       面积最大、最想按的地方，按下去却跳新标签页，选一套要回头再点标题。
+       现在图直接执行「启用 / 停用」，**看原图挪到右上角 ↗ 角标**
+       （`stopPropagation`，不会连带切换）。 */
+    const toggleLib = async () => {
       const want = on ? "" : o.id;
       const r = await outfitLibEnable(want);
       if (r && r.error) { setStatus("切换失败：" + r.error, "no"); return; }
@@ -5607,6 +6172,7 @@ function buildPanel(node) {
       //    这里以前顺手把卡片展开了 —— 选择与展开是两件事，别替用户做主。
       renderOutfitLibrary();
     };
+    hd.onclick = toggleLib;
     box.appendChild(hd);
 
     /* v6.21.0：套装预览图，标题行下方等比显示、不裁剪。
@@ -5621,10 +6187,17 @@ function buildPanel(node) {
       im.loading = "lazy";
       im.alt = o.zh || o.id;
       im.src = outfitThumbURL(o.id);
-      im.title = "点一下在新标签页看原图";
-      im.onclick = () => window.open(im.src, "_blank");
+      im.title = on ? "点一下停用这套（服装回到随机）" : "点一下启用这套服装";
+      im.onclick = toggleLib;
       im.onerror = () => fig.remove();
       fig.appendChild(im);
+      /* v6.37.0：看原图的入口挪到右上角 ↗（原来整张图都是这个动作） */
+      const zoom = document.createElement("span");
+      zoom.className = "av3-imgzoom";
+      zoom.textContent = "↗";
+      zoom.title = "在新标签页看这套服装的原图";
+      zoom.onclick = (ev) => { ev.stopPropagation(); window.open(im.src, "_blank"); };
+      fig.appendChild(zoom);
       box.appendChild(fig);
     }
 
@@ -5719,7 +6292,10 @@ function buildPanel(node) {
         const th = String(s.theme || "");
         if (ui.poseCat === "yoga") return th.indexOf("瑜伽") >= 0;
         if (ui.poseCat === "stretch") return th.indexOf("伸展") >= 0;
-        return th.indexOf("瑜伽") < 0 && th.indexOf("伸展") < 0;
+        // v6.33.0：参考图单独一类，且**不再混进「基础姿势」**
+        if (ui.poseCat === "refpic") return th.indexOf("参考图") >= 0;
+        return th.indexOf("瑜伽") < 0 && th.indexOf("伸展") < 0
+          && th.indexOf("参考图") < 0;
       });
     }
     const toks = sceneTokens(ui.sceneQuery);
@@ -5864,7 +6440,11 @@ function buildPanel(node) {
       for (const [gid, label] of [["all", "全部"],
                                   ["yoga", "🧘 瑜伽"],
                                   ["stretch", "🤸 伸展"],
-                                  ["basic", "🧎 基础姿势"]]) {
+                                  ["basic", "🧎 基础姿势"],
+                                  /* v6.33.0：参考图姿势（正面 / 侧面 / 背面全身）。
+                                     套用即强制纯白背景 + 屏蔽道具 + 联动 3:4 竖幅，
+                                     不进随机池（manual_only）。 */
+                                  ["refpic", "🧍 参考图"]]) {
         const gb = document.createElement("button");
         gb.className = "av3-btn" + (ui.poseCat === gid ? " pri" : "");
         gb.dataset.cat = gid;
@@ -5878,8 +6458,9 @@ function buildPanel(node) {
       }
       const pnote = document.createElement("span");
       pnote.className = "av3-meta";
-      pnote.textContent = "姿势库＝以人物体式为核心；纯姿势型不锁环境，可套用在任何地点。"
-        + "瑜伽 / 伸展为新增条目，默认不进随机池（只手动套用）";
+      pnote.textContent = "姿势库＝以人物体式为核心；纯姿势型不锁环境，可套用在任何地点"
+        + "（地点在「📍 地点」页选）。瑜伽 / 伸展 / 参考图为新增条目，默认不进随机池（只手动套用）"
+        + "；🧍 参考图三条自带纯白背景 + 屏蔽道具 + 联动 3:4 竖幅";
       pbar.appendChild(pnote);
       left.appendChild(pbar);
     }
@@ -6193,6 +6774,190 @@ function buildPanel(node) {
        · 套用仍走同一个 `n_canon` 权重机制：引擎侧只对「选项权重 ≥ 3.0」放行，
          所以随机抽取永远抽不到它们（见 tests/check_v3_near.py）。
   */
+  /* ── v6.33.0：📍 地点选择（与姿势库搭配使用）───────────────────────────
+     用户 2026-11-28：「增加地点选择，UI 面板做在姿势库右边，是搭配姿势库使用的。
+     面板地点选择与词库地点权重联动，避免地点冲突。同时选择后右边状态栏要有
+     选择地点的显示支持快捷关闭。」
+
+     **承载位＝`weights.options.place`**，不新增任何节点控件：
+       · 选中 = 该地点 3.0（必现）+ 其余地点 0（永不出现）；
+       · 「词库与权重」页读的是同一份数据 → 两页永远一致，这就是"联动"的字面含义；
+       · 引擎早就认 options 的 3.0（`forced_option_pool`），且 `apply_preset`
+         对 forced 字段让路 —— 「锁了地点却被场景改掉」这条老坑天然不成立；
+       · 随工作流保存，批量脚本直接把权重写进 weights_json 也能用，零迁移。
+
+     **避免冲突靠两件事**：
+       ① 引擎：随机场景池按地点收窄（`_canon_pool_for_draw`）—— 锁了教室
+          就不会随机抽到街景，正文里不会同时出现两个地点；
+       ② 面板：套用**自带其它地点**的场景时自动解除地点锁并提示 ——
+          场景句里写死的地点没有可靠的边界可切，宁可让用户重选，
+          也不做"文字手术"造出"教室里的窗台城市灯海"这种自相矛盾的正文。
+  */
+  function placeField() {
+    return findField("place") || { opts: [] };
+  }
+
+  /** 当前地点锁的英文 tag（没有就返回 ""）。与引擎 `pinned_place()` 同一判据。 */
+  function placePinEn() {
+    const bag = (ui.weights.options && ui.weights.options.place) || {};
+    const hits = Object.keys(bag).filter((k) => Number(bag[k]) >= 3);
+    return hits.length === 1 ? String(hits[0]).trim().toLowerCase() : "";
+  }
+
+  function placeZhOf(en) {
+    const e = String(en || "").trim().toLowerCase();
+    for (const o of (placeField().opts || [])) {
+      if (String(o.en).trim().toLowerCase() === e) return o.zh || o.en;
+    }
+    return e.replace(/_/g, " ");
+  }
+
+  function placeLevelOf(en) {
+    const e = String(en || "").trim().toLowerCase();
+    for (const o of (placeField().opts || [])) {
+      if (String(o.en).trim().toLowerCase() === e) return Number(o.level || 0);
+    }
+    return 0;
+  }
+
+  /** 当前档位序号（与引擎 `level_num` 同序：sfw=0 … extreme=4 / any=99）。 */
+  function levelNumNow() {
+    const arr = (contract.levels || []);
+    const i = arr.findIndex((l) => (l.key || l) === ui.level);
+    return i < 0 ? 99 : i;
+  }
+
+  /** 候选地点＝「场景库里出现过的 place」∪「词库 place 词条」，按 en 去重。 */
+  function placeCandidates() {
+    const map = new Map();
+    for (const o of (placeField().opts || [])) {
+      const en = String(o.en || "").trim().toLowerCase();
+      if (!en) continue;
+      map.set(en, { en, zh: o.zh || en, n: 0, level: Number(o.level || 0),
+                    inPool: true });
+    }
+    for (const s of ((ui.scenes && ui.scenes.scenes) || [])) {
+      const en = String(s.place || "").trim().toLowerCase();
+      if (!en) continue;
+      if (!map.has(en)) {
+        map.set(en, { en, zh: en.replace(/_/g, " "), n: 0,
+                      level: 0, inPool: false });
+      }
+      map.get(en).n += 1;
+    }
+    return Array.from(map.values())
+      .sort((a, b) => (b.n - a.n) || a.en.localeCompare(b.en));
+  }
+
+  /** 设置 / 解除地点锁。`silent` 供 applyScene 内部调用（自己会更新状态条）。 */
+  function setPlacePin(en, opts) {
+    const o = opts || {};
+    const target = String(en || "").trim().toLowerCase();
+    if (!target) {
+      delete ui.weights.options.place;
+    } else {
+      const bag = {};
+      for (const it of (placeField().opts || [])) {
+        const k = String(it.en || "").trim().toLowerCase();
+        if (k) bag[k] = 0;                 // 其余地点 = 永不出现
+      }
+      bag[target] = 3;                     // 该地点 = 必现
+      ui.weights.options.place = bag;
+    }
+    persist();
+    if (!o.silent) {
+      if (target) {
+        const zh = placeZhOf(target);
+        const n = (placeCandidates().find((x) => x.en === target) || {}).n || 0;
+        setStatus(`📍 地点已锁定「${zh}」：其余地点权重归 0（永不出现）；`
+          + `随机场景只从该地点的${n ? ` ${n} ` : " "}条里抽`
+          + "；右栏状态条可一键解除", "ok");
+      } else {
+        setStatus("📍 已解除地点锁：地点回到随机（按词库权重）", "warn");
+      }
+    }
+    if (ui.tab === "place") renderPlaces();
+    else if (ui.tab === "weights") renderTree();
+    else if (ui.tab === "scenes" || ui.tab === "pose" || ui.tab === "art"
+             || ui.tab === "weapon") repaintScenesKeepTop();
+    if (!o.silent) refreshApplied();
+  }
+
+  function renderPlaces() {
+    left.innerHTML = "";
+    const cands = placeCandidates();
+    const pin = placePinEn();
+    const lvNum = levelNumNow();
+
+    const head = document.createElement("div");
+    head.className = "av3-charbar";
+    head.id = "av3-place-head";
+    const note = document.createElement("span");
+    note.className = "av3-meta";
+    note.innerHTML = "📍 <b>地点＝环境来源</b>，配姿势库用：先挑一条姿势（体式），"
+      + "再在这里定地点。选中后地点权重＝<b>必现 3.0</b>、其余地点＝<b>0</b>，"
+      + "与「词库与权重」页同一份数据；随机场景也会只从该地点里抽，不会地点打架。";
+    head.appendChild(note);
+    left.appendChild(head);
+
+    const bar = document.createElement("div");
+    bar.className = "av3-charbar";
+    bar.id = "av3-place-bar";
+    const cur = document.createElement("span");
+    cur.className = "av3-meta";
+    cur.innerHTML = pin
+      ? `当前：<b style="color:#8ed49b">📍 ${placeZhOf(pin)}</b>`
+        + ` <span style="opacity:.7">（${pin}）</span>`
+      : "当前：<b style=\"opacity:.8\">未锁定</b> —— 地点参与随机";
+    bar.appendChild(cur);
+    if (pin) {
+      const clr = document.createElement("button");
+      clr.className = "av3-btn";
+      clr.textContent = "✕ 解除地点锁";
+      clr.title = "清掉 place 的选项权重，地点回到随机";
+      clr.onclick = () => setPlacePin("");
+      bar.appendChild(clr);
+    }
+    const cnt = document.createElement("span");
+    cnt.className = "av3-meta";
+    cnt.textContent = `共 ${cands.filter((c) => c.n > 0).length} 个有场景的地点`
+      + ` / 词库 ${cands.filter((c) => c.inPool).length} 条词条`;
+    bar.appendChild(cnt);
+    left.appendChild(bar);
+
+    const grid = document.createElement("div");
+    grid.className = "av3-charbar";
+    grid.id = "av3-place-grid";
+    grid.style.cssText = "flex-wrap:wrap;row-gap:6px;align-items:flex-start;"
+      + "max-height:none;overflow:visible;display:flex";
+    for (const c of cands) {
+      const b = document.createElement("button");
+      b.className = "av3-btn" + (c.en === pin ? " pri" : "");
+      b.dataset.place = c.en;
+      b.textContent = (c.en === pin ? "📍 " : "") + c.zh
+        + (c.n ? ` · ${c.n}` : "");
+      const over = c.level > lvNum;
+      b.title = `${c.zh}（${c.en}）`
+        + `\n该地点下场景 ${c.n} 条`
+        + (c.inPool ? "\n词库里有点这个词条" : "\n（只在场景里出现，词库无此词条）")
+        + (over ? `\n⚠ 该地点是 L${c.level}，当前档位用不到（点了也不会出现）` : "")
+        + (c.en === pin ? "\n再点一次 = 解除地点锁" : "\n点击 = 锁定该地点");
+      if (over) b.style.opacity = "0.45";
+      b.onclick = () => setPlacePin(c.en === pin ? "" : c.en);
+      grid.appendChild(b);
+    }
+    left.appendChild(grid);
+
+    const foot = document.createElement("div");
+    foot.className = "av3-meta";
+    foot.style.cssText = "margin:10px 4px 24px;line-height:1.7";
+    foot.innerHTML = "· 带数字的＝场景库里该地点的场景条数（0 ＝ 只在词库里有词条，"
+      + "要出图请配姿势库的纯体式场景）<br>"
+      + "· 锁定地点后再回姿势库选姿势，套用即生效；右栏「已套用」里也有这一行，✕ 可一键解除<br>"
+      + "· 套用自带<b>别的地点</b>的场景时会自动解除地点锁并提示（不做文字改写，避免正文自相矛盾）";
+    left.appendChild(foot);
+  }
+
   function renderNear() {
     left.classList.remove("charmode");
     const d = ui.scenes;
@@ -6495,13 +7260,28 @@ function buildPanel(node) {
 
     const hd = document.createElement("div");
     hd.className = "hd";
-    hd.title = "点一下展开 / 收起这条搭配固定了哪些字段";
+    /* ── v6.40.0：标题行 = **直接套用**（用户 2026-12-07）──────────────
+       用户：「点击卡片顶端名字栏目时应该为直接套用而不是展开预览，取消掉
+       一键套用，增加展开预览功能。目的是更方便直接套用，并且几个选择页面
+       逻辑一致，方便操作。」
+       原来标题行是「展开 / 收起」，套用要靠下面那颗「✅ 一键套用」—— 想套一条
+       要点按卡片最下方那颗小按钮，视线来回跑。现在整条标题行就是套用按钮
+       （面积最大、最自然的落点），展开挪到左边的 ▶ 箭头（`stopPropagation`）。
+       六个页面（场景/姿势/地点/艺术/武器/特写）共用本函数，改一处全一致。
+
+       ── v6.41.0：已套用的再点一次 = **取消套用**（用户 2026-12-07 12:45）──
+       用户：「在再次选择已经套用的卡片场景时能够取消套用。」
+       与服装库卡片（点已启用的那套 = 停用）同一套开关语义，也一致于右侧栏
+       「取消套用」按钮 —— 直接复用 `clearScene()`，不另写一条反向逻辑。 */
+    hd.title = on
+      ? "再点一下取消套用（展开字段用左侧 ▶）"
+      : "点一下直接套用这条搭配（展开字段改用左侧 ▶）";
 
     /* v6.1.0：姿势库 / 武器场景的勾选框（标题行最左、箭头之前）。
        v6.6.0：特写搭配（near）也接同一套 —— 三页都是 manual_only，
        都需要"先圈定范围再随机"。
-       ⚠️ 必须 stopPropagation —— hd 的 onclick 是「展开 / 收起」，
-          不拦的话勾一下会顺手把卡片展开。 */
+       ⚠️ 必须 stopPropagation —— hd 的 onclick 是「套用 / 取消套用」，
+          不拦的话勾一下会顺手把这条套用掉（或把已套用的取消掉）。 */
     if (ui.tab === "pose" || ui.tab === "weapon" || ui.tab === "near"
         || ui.tab === "art") {
       const pkey = ui.tab === "near" ? "near" : ui.tab;
@@ -6525,6 +7305,14 @@ function buildPanel(node) {
     const arw = document.createElement("span");
     arw.className = "arw";
     arw.textContent = open ? "▼" : "▶";
+    /* v6.40.0：展开预览 = 箭头（原先是整条标题行）。加了 padding 与负 margin
+       把点击区撑到 ~20px 见方，否则一个 ▶ 字符根本点不中。 */
+    arw.title = "展开预览：看这条搭配固定了哪些字段（点标题行是直接套用）";
+    arw.style.cssText = "cursor:pointer;padding:2px 5px;margin:-2px -2px -2px 0;";
+    arw.onclick = (ev) => {
+      ev.stopPropagation();
+      setOpen(!box.classList.contains("open"));
+    };
     hd.appendChild(arw);
 
     const t = document.createElement("span");
@@ -6652,6 +7440,16 @@ function buildPanel(node) {
         hd.title += "\n── 套用说明（原角标已收进这里，给名称腾位置）──\n" + tips.join("\n");
       }
     }
+    /* v6.40.0：原来「✅ 一键套用」按钮承载的「已套用」状态挪到标题行末尾 ——
+       按钮取消后，这条状态不能跟着消失（用户要靠它确认哪条在生效）。 */
+    if (on) {
+      const okb = document.createElement("span");
+      okb.className = "av3-meta av3-scene-on";
+      okb.textContent = "✅ 已套用";
+      okb.style.color = "#e8c98a";
+      okb.title = "当前生效的就是这条（再点标题行会重新套用它）";
+      hd.appendChild(okb);
+    }
     box.appendChild(hd);
 
     /* v6.19.1：场景预览图 —— **整条放在标题行下面、动作行上面**。
@@ -6669,11 +7467,21 @@ function buildPanel(node) {
       im.loading = "lazy";
       im.alt = sc.zh || sc.id;
       im.src = sceneThumbURL(sc.id);
-      im.title = "点一下在新标签页看原图";
-      im.onclick = () => window.open(im.src, "_blank");
+      /* v6.37.0：点图 = 套用这条场景（用户 2026-12-06）。
+         原来这里是 `window.open(im.src, "_blank")` —— 整个卡片最大的一块
+         按下去只是看张图，还要回头再找「✅ 套用」按钮，多一步。
+         看原图挪到右上角 ↗ 角标（stopPropagation，不连带套用）。 */
+      im.title = "点一下套用这条场景";
+      im.onclick = () => applyScene(sc);
       // 图在盘上但坏了 / 被删了：整条摘掉，不留破图标
       im.onerror = () => fig.remove();
       fig.appendChild(im);
+      const zoom = document.createElement("span");
+      zoom.className = "av3-imgzoom";
+      zoom.textContent = "↗";
+      zoom.title = "在新标签页看这条场景的原图";
+      zoom.onclick = (ev) => { ev.stopPropagation(); window.open(im.src, "_blank"); };
+      fig.appendChild(zoom);
       box.appendChild(fig);
     } else if (!sc.thumb && ui.sceneThumb !== false && !(Number(sc.level) >= 1)) {
       /* 缺图给一条虚线提示，而不是什么都不放 —— 781 条里必然有还没出图的
@@ -6727,66 +7535,33 @@ function buildPanel(node) {
       box.classList.toggle("open", o);
       arw.textContent = o ? "▼" : "▶";
     };
-    hd.onclick = () => setOpen(!box.classList.contains("open"));
+    /* v6.40.0：标题行 = 直接套用；展开改成箭头（上面已绑）。
+       v6.41.0：**已套用的再点一次 = 取消套用** —— `on` 是本次渲染时捕获的
+       状态，`applyScene()` / `clearScene()` 末尾都会重绘列表，所以点完立刻
+       拿到新的 `on`（不会出现"点两下状态没变"）。取消走 `clearScene()`，
+       与右侧栏「取消套用」按钮同一条路径（段权重 / 字段权重 / 人数袋 /
+       角色选择 / 锁定字段全部还回来）。 */
+    hd.onclick = () => (on ? clearScene() : applyScene(sc));
 
     /* ── 动作行（常驻，折叠时也能点）── */
     const act = document.createElement("div");
     act.className = "av3-sceneact";
-    const b = document.createElement("button");
-    b.className = "av3-btn" + (on ? "" : " pri");
-    b.textContent = on ? "✅ 已套用" : "✅ 一键套用";
-    b.disabled = on;
-    b.onclick = () => applyScene(sc);
-    act.appendChild(b);
+    /* v6.40.0：**「✅ 一键套用」已取消**（用户 2026-12-07）—— 标题行就是套用，
+       同一件事不再给两个入口。原本挂在按钮上的「已套用」状态挪到标题行末尾
+       的 ✅ 徽标（上面那段），卡片仍有 `.on` 高亮边框。 */
 
-    /* 👁 预览：**只看不套用** —— 不改写权重表，临时构造权重跑一次抽取。
-       这是与「套用并预演」的关键区别：后者会真的把这条搭配写进权重。 */
-    const out = document.createElement("div");
-    out.className = "av3-out av3-sceneout";
-    out.style.display = "none";
-    const pv = document.createElement("button");
-    pv.className = "av3-btn" + (on ? "" : " pri");
-    pv.textContent = "👁 预览";
-    pv.dataset.on = "0";
-    pv.title = "只看不套用：不改动你的权重表，临时按这条搭配抽一次并显示结果";
-    pv.onclick = async () => {
-      if (pv.dataset.on === "1") {          // 再点一次 = 收起
-        out.style.display = "none";
-        pv.dataset.on = "0";
-        pv.textContent = "👁 预览";
-        return;
-      }
-      pv.disabled = true;
-      pv.textContent = "抽取中…";
-      try {
-        const d = await panelPreview(sc);
-        if (!d || d.error) {
-          out.textContent = "预览失败：" + ((d && d.error) || "无响应");
-        } else {
-          out.innerHTML = "";
-          const body = document.createElement("div");
-          body.textContent = d.text || "（空）";
-          const m2 = document.createElement("div");
-          m2.className = "av3-meta";
-          m2.style.marginTop = "6px";
-          const rep = d.report || {};
-          m2.textContent = `档位 ${d.level_label}｜落档 ${rep.real_level}`
-            + `｜标签 ${rep.n}｜自检 ${rep.ok_f}/${rep.total_f}`;
-          out.appendChild(body);
-          out.appendChild(m2);
-        }
-        out.style.display = "block";
-        pv.dataset.on = "1";
-        pv.textContent = "👁 收起预览";
-      } catch (e) {
-        out.textContent = "预览失败：" + e.message;
-        out.style.display = "block";
-        pv.textContent = "👁 预览";
-      } finally {
-        pv.disabled = false;
-      }
-    };
-    act.appendChild(pv);
+    /* ── v6.42.0：「👁 预览」按钮**已删除**（用户 2026-12-07 12:56）──────
+       用户：「隐藏掉卡片的预览功能。」选的是 `👁 预览`（不改权重、临时抽一次
+       正文给你看结果那颗），并且要求**直接删掉**而不是加开关。
+
+       删掉的连带项：`out`（`.av3-out.av3-sceneout`，预览结果的显示框）。
+       ⚠️ 与 `.av3-out`（节点自身的「生成结果」区）**同名不同物** —— 那个还在，
+          冒烟里「隐藏的是区块、节点还在 DOM（抽签用例要读 .av3-out）」
+          那条用例读的是节点侧那一份，不受影响。
+
+       现在卡片上想"先看看效果"只有一条路：展开（▶）看它固定了哪些字段，
+       或者直接点标题套用后跑一张。三个"预览"的去重到这里完成 ——
+       剩下的只有 ▶ 展开预览（看字段）与图右上角 ↗（看原图）。 */
 
     const pv2 = document.createElement("button");
     pv2.className = "av3-btn av3-act2";   // v4.5.41：次级动作，3 列网格里只在展开时显示
@@ -6798,7 +7573,6 @@ function buildPanel(node) {
     };
     act.appendChild(pv2);
     box.appendChild(act);
-    box.appendChild(out);
     return box;
   }
 
@@ -7576,6 +8350,46 @@ function buildPanel(node) {
         },
       });
     }
+    /* ④ v6.33.0：**地点锁**（用户 2026-11-28「右边状态栏要有选择地点的显示
+       支持快捷关闭」）。不是"随机通道"，但同样属于"开着的状态、要能一眼看到
+       并一键关掉" —— 合并进「已套用」卡片，不新开卡片。
+       点行内文字 → 跳到 📍 地点页；✕ → 清掉 place 的选项权重。 */
+    const _pin = placePinEn();
+    if (_pin) {
+      const _n = (placeCandidates().find((x) => x.en === _pin) || {}).n || 0;
+      out.push({
+        ch: "place", icon: "📍", label: "地点",
+        text: `${placeZhOf(_pin)} · 其余地点权重 0`
+          + (_n ? ` · 该地点 ${_n} 条场景` : " · 词库词条"),
+        tab: "place",
+        tip: "点这一行去「📍 地点」页换地点 / 看该地点下有哪些场景\n"
+          + "✕ = 解除地点锁（地点回到随机）",
+        clearTip: "解除地点锁：place 的选项权重全部清掉，地点回到按权重随机",
+        clear: () => setPlacePin("", { silent: true }),
+      });
+    }
+    /* ⑤ v6.33.0：强制纯白背景（开着的全局画面状态，同样要看得见 + 能一键关） */
+    if (wget(node, "force_white_bg", false)) {
+      out.push({
+        ch: "whitebg", icon: "⬜", label: "纯白背景",
+        text: "强制 · 地点/道具/天气/光影已清空 · 优先级最高",
+        tip: "这是全局画面开关，任何页签下都在标题栏里（金色按钮 = 已开启）",
+        clearTip: "关掉「强制纯白背景」：环境恢复随机 / 场景照常生效",
+        clear: () => setWhiteBg(false, { silent: true }),
+      });
+    }
+    /* ⑥ v6.35.0：LoRA 服装触发词模式（开着的全局服装状态，同样要看得到 + 能一键关） */
+    if (loraOutfitOn()) {
+      out.push({
+        ch: "loraoutfit", icon: "🎯", label: "LoRA 服装模式",
+        text: "服装交由 LoRA 触发词 · 插件不写衣服 / 袜 / 鞋 / 颜色 / 材质",
+        tab: "outfits",
+        tip: "这是全局服装开关，任何页签下都在右栏状态里\n"
+          + "（金色按钮 = 已开启，位置：👗 服装库页顶部）",
+        clearTip: "关掉「LoRA 服装模式」：服装回到角色预设 / 服装库 / 随机",
+        clear: () => setLoraOutfit(false, { silent: true }),
+      });
+    }
     return out;
   }
 
@@ -7714,6 +8528,12 @@ function buildPanel(node) {
     scEl.className = "av3-sc";
     scEl.style.marginTop = "7px";
     outBox.appendChild(scEl);
+    /* v6.34.1：整块隐藏（用户 2026-12-06 01:16「将右上角生成结果窗口隐藏，
+       这个功能属于无用功能」）。
+       ⚠️ 只做 display:none、**不从 DOM 删**：前端冒烟的抽签用例读的就是
+       `.av3-out` 的 textContent（可见性不影响读取），节点删掉那批断言会全红；
+       而且 `runRoll()` 仍要往 outEl / metaEl / sumEl / scEl 里写值。 */
+    outBox.style.display = "none";
     right.appendChild(outBox);
 
     /* 动作 */
@@ -8393,7 +9213,11 @@ function buildPanel(node) {
     /* 档位切换要重渲左列（低档内容要标出来） */
     syncLevel();
     panelRoll = runRoll;          // 场景搭配页的「套用并预演」用
-    panelPreview = previewScene;  // 场景搭配页的「👁 预览」（只看不套用）用
+    /* v6.42.0：「👁 预览」按钮已删除（用户 2026-12-07「隐藏掉卡片的预览功能」），
+       `previewScene()` 因此**没有消费者**了。函数体保留在这里 —— 它调的是
+       `POST /roll` 的"只看不套用"分支，将来若要"预览面板"之类的入口可以直接复用；
+       真要恢复卡片按钮，把 `pv` 那一段从 git 历史里捡回来即可（v6.41.0 还在）。 */
+    panelPreview = previewScene;
   }
 
   function levelNum(key) {
@@ -8475,6 +9299,11 @@ app.registerExtension({
         // 「每次运行自动随机」复选框（三组互斥）
         pick_pool_mode: true,
         pick_pool_ids: true,
+        // v6.33.0：入口只有标题栏那枚「⬜ 纯白背景」按钮
+        //（点一下 = 开/关，金色底表示已开启；右栏状态行也可关）
+        force_white_bg: true,
+        // v6.35.0：入口只有「👗 服装库」页签顶部那枚「🎯 LoRA 服装模式」按钮
+        lora_outfit_mode: true,
       };
       for (const wz of (this.widgets || [])) {
         if (HIDDEN[wz.name]) {

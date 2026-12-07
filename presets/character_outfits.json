@@ -1,10 +1,10 @@
 {
  "_meta": {
   "schema": "anima-v5/character-outfits@1",
-  "updated_at": "2026-11-23 13:22:39",
-  "roles": 2434,
+  "updated_at": "2026-12-05 23:42:32",
+  "roles": 2540,
   "note": "角色服装预设（用户数据，不是构建产物 —— build_characters 重跑不会覆盖本文件）。\n每套 = tags（自由标签，走 extra 尾部通道，可写词库外的专属服装词）+ fields（写进对应字段）+ drop（闭麦哪些服装字段）。\n启用后该角色的服装字段全部闭麦、只出这套标签，随机抽不到别的衣服。\nlevel = 这套衣服的档位（0 = 全年龄）；引擎按它过档位闸门。\nverified = 是否经过真机实测（29B / 24 步 / 3 个种子）。\n默认 enabled 为空 = 未启用（服装仍随机）；在角色卡 👗 弹窗里手动选一套才锁定。",
-  "outfits": 2800
+  "outfits": 2962
  },
  "outfits": {
   "tifa_lockhart": {
@@ -2279,16 +2279,19 @@
    ]
   },
   "ganyu_(genshin_impact)": {
-   "enabled": "",
+   "enabled": "default",
    "list": [
     {
      "id": "default",
-     "zh": "原作 · 黑手套",
+     "zh": "原作 · 白旗袍叠黑连体衣",
      "level": 0,
      "tags": [
-      "goat horns",
-      "black gloves",
-      "bow"
+      "white short qipao with gold trim",
+      "black backless bodysuit underneath",
+      "white detached sleeves with blue lining",
+      "black elbow gloves",
+      "black pantyhose",
+      "black high heels"
      ],
      "fields": {},
      "drop": [
@@ -2307,7 +2310,7 @@
       "n_shoes_keep"
      ],
      "verified": true,
-     "note": "Top100 批：safebooru 66 张 solo 统计（horns 94%, goat_horns 56%, gloves 42%, black_gloves 35%, bow 21%）。待真机 1 张验收。2026-11-02 02:49 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "note": "2026-11-24 重写：原 tags 是 safebooru 66 张词频统计（goat horns / black gloves / bow），全是身份与配饰、没有一件服装，导致 K2 装配按部位取不到东西 → 静默回落随机版型，母题自带白吊带裙胜出（Krea2-文生图_00088）。现按官方设定逐项落地：带金色纹饰的白色短旗袍（外层）+ 连体紧身露背衣（内层）、白色双层袖套（渐变蓝内衬）、黑色长手套、黑色裤袜、黑色高跟。角/呆毛/发色属身份，走 character tags，不进服装。2026-11-24 真机验收：k2s_botanical_archive / 16:9 / seed 246810 / 白垩光档，出图 k2verify_ganyu_00001_ —— 白旗袍+黑连体衣+金纹+黑手套全部到位（output/k2verify_ganyu_00001_.png）。",
      "official": true
     },
     {
@@ -7091,7 +7094,7 @@
    ]
   },
   "firefly_(honkai:_star_rail)": {
-   "enabled": "",
+   "enabled": "spring_souvenir",
    "list": [
     {
      "id": "default",
@@ -11677,13 +11680,16 @@
    "list": [
     {
      "id": "default",
-     "zh": "原作 · 裙·衬衫",
+     "zh": "原作 · 高领无袖旗袍上衣、黑色连体紧身衣、腰部镂空、鹤尾装饰、红绳、墨纹羽袖、金色肩饰",
      "level": 0,
      "tags": [
-      "jewelry",
-      "tassel earrings",
-      "shirt",
-      "dress"
+      "white high-collared sleeveless qipao top",
+      "black bodysuit",
+      "waist cutout",
+      "crane tail ornament",
+      "red rope",
+      "wide feathered sleeves with ink patterns",
+      "gold shoulder ornament"
      ],
      "fields": {},
      "drop": [
@@ -11702,7 +11708,7 @@
       "n_shoes_keep"
      ],
      "verified": true,
-     "note": "Top100 批：safebooru 54 张 solo 统计（jewelry 61%, earrings 56%, tassel_earrings 46%, shirt 22%, dress 20%）。待真机 1 张验收。2026-11-02 03:24 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。",
      "official": true
     },
     {
@@ -15319,7 +15325,7 @@
    ]
   },
   "march_7th_(honkai:_star_rail)": {
-   "enabled": "",
+   "enabled": "winter_greetings",
    "list": [
     {
      "id": "default",
@@ -19913,7 +19919,7 @@
    ]
   },
   "barbara_(genshin_impact)": {
-   "enabled": "",
+   "enabled": "summertime_sparkle",
    "list": [
     {
      "id": "default",
@@ -23267,15 +23273,12 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 白衬衫红裙",
      "level": 0,
      "tags": [
-      "black horns",
-      "jewelry",
-      "earrings",
-      "hat",
-      "star halo",
-      "gloves"
+      "white shirt",
+      "red skirt",
+      "black thighhighs"
      ],
      "fields": {},
      "drop": [
@@ -23293,8 +23296,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 59 张 solo 统计（horns 92%, halo 51%, black_horns 44%, jewelry 42%, earrings 36%, hat 32%）。待真机 1 张验收。2026-11-02 03:53 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（black horns, jewelry, earrings, hat, star halo, gloves），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 white shirt 25%; black thighhighs 20%; red skirt 15% —— 样本 100 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -23761,11 +23764,10 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "泳装 · 黑色连体",
      "level": 0,
      "tags": [
-      "cross hair ornament",
-      "blue halo"
+      "black one-piece swimsuit"
      ],
      "fields": {},
      "drop": [
@@ -23784,7 +23786,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "⚠️ tag 仅 2 条（cross hair ornament, blue halo），实测衣服认不出，需人工补 tag 后重跑。",
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（cross hair ornament, blue halo），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 black one-piece swimsuit 46% —— 样本 24 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -24107,6 +24109,67 @@
      "verified": true,
      "note": "Top100 批：safebooru 15 张 solo 统计（shirt 40%, school_uniform 40%, white_shirt 33%, haneoka_school_uniform 33%, jacket 33%, necktie 33%）。待真机 1 张验收。2026-11-02 03:53 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。千早爱音 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_mygo",
+     "zh": "MyGO!!!!! 演出服",
+     "level": 0,
+     "tags": [
+      "white shirt",
+      "black necktie",
+      "grey skirt",
+      "black jacket"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "MyGO 演出服：灰蓝制服系。按乐队官方造型的元素组合，未真机。"
     }
    ]
   },
@@ -27129,15 +27192,11 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 白裙礼帽",
      "level": 0,
      "tags": [
-      "jewelry",
-      "sunglasses",
-      "top hat",
-      "necklace",
-      "earrings",
-      "hat bow"
+      "white dress",
+      "top hat"
      ],
      "fields": {},
      "drop": [
@@ -27155,8 +27214,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 47 张 solo 统计（jewelry 94%, hat 81%, sunglasses 72%, bow 68%, dress 68%, top_hat 62%）。待真机 1 张验收。2026-11-02 03:53 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写：原 tags 只有配饰/身份（jewelry, sunglasses, top hat, necklace, earrings, hat bow），K2 装配按部位筛不出任何衣物 → 静默回落。这套服装直接取自本角色在 anima_v4_characters.json 里的真实 tag（white dress, top hat），不是新编的。待真机验收。",
      "official": true
     }
    ]
@@ -27199,7 +27258,7 @@
    ]
   },
   "robin_(honkai:_star_rail)": {
-   "enabled": "summeretto",
+   "enabled": "default",
    "list": [
     {
      "id": "default",
@@ -27801,6 +27860,67 @@
      "verified": false,
      "note": "⚠️ tag 仅 2 条（shirt, tsukinomori school uniform），实测衣服认不出，需人工补 tag 后重跑。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "月之森女子学园制服",
+     "level": 0,
+     "tags": [
+      "tsukinomori school uniform",
+      "white shirt",
+      "sailor collar",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。soyo桑 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_mygo",
+     "zh": "MyGO!!!!! 演出服",
+     "level": 0,
+     "tags": [
+      "white shirt",
+      "black necktie",
+      "grey skirt",
+      "black jacket"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "MyGO 演出服：灰蓝制服系。按乐队官方造型的元素组合，未真机。"
     }
    ]
   },
@@ -31996,15 +32116,13 @@
    "list": [
     {
      "id": "default",
-     "zh": "原作 · 裙·白衬衫",
+     "zh": "原作 · white short-sleeved collared shirt、red necktie、black fluffy mini skirt with a colorful digital bow",
      "level": 0,
      "tags": [
-      "white shirt",
+      "white short-sleeved collared shirt",
       "red necktie",
-      "jewelry",
-      "fur-trimmed skirt",
-      "bandaid hair ornament",
-      "musical note earrings"
+      "black fluffy mini skirt with a colorful digital bow",
+      "pink arm warmers"
      ],
      "fields": {},
      "drop": [
@@ -32022,9 +32140,9 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 56 张 solo 统计（shirt 68%, white_shirt 64%, necktie 61%, red_necktie 59%, skirt 41%, jewelry 30%）。待真机 1 张验收。2026-11-02 04:20 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
-     "official": true
+     "verified": false,
+     "official": true,
+     "note": "2026-12-03 从不认识角色 LoRA 的 .txt/官方图补录，未真机验收。"
     },
     {
      "id": "afternoon_tea",
@@ -32529,11 +32647,11 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 月光馆校服",
      "level": 0,
      "tags": [
-      "red bow",
-      "red bowtie"
+      "gekkoukan high school uniform",
+      "black skirt"
      ],
      "fields": {},
      "drop": [
@@ -32552,7 +32670,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "⚠️ tag 仅 2 条（red bow, red bowtie），实测衣服认不出，需人工补 tag 后重跑。",
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（red bow, red bowtie），K2 按部位筛查为空。按该角色同人图高频服装取 15%（样本 见 outfit_candidates.json 张）；单条命中率不高，属保守拼装，保持 verified=false。",
      "official": true
     }
    ]
@@ -34313,11 +34431,11 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "泳装 · 条纹比基尼",
      "level": 0,
      "tags": [
-      "jewelry",
-      "earrings"
+      "striped bikini",
+      "side-tie bikini bottom"
      ],
      "fields": {},
      "drop": [
@@ -34336,7 +34454,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "⚠️ tag 仅 2 条（jewelry, earrings），实测衣服认不出，需人工补 tag 后重跑。",
+     "note": "2026-11-24 补写：原 tags 只有配饰/身份（jewelry, earrings），K2 装配按部位筛不出任何衣物 → 静默回落。这套服装直接取自本角色在 anima_v4_characters.json 里的真实 tag（striped bikini, side-tie bikini bottom），不是新编的。待真机验收。",
      "official": true
     }
    ]
@@ -37294,15 +37412,15 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · white blouse、black bow tie、high-waisted black skirt with gold buckles",
      "level": 0,
      "tags": [
-      "glasses",
-      "white shirt",
+      "white blouse",
+      "black bow tie",
+      "high-waisted black skirt with gold buckles",
+      "dark armored vest",
       "black gloves",
-      "black skirt",
-      "earrings",
-      "jewelry"
+      "teal scarf"
      ],
      "fields": {},
      "drop": [
@@ -37320,9 +37438,9 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 30 张 solo 统计（glasses 77%, shirt 73%, white_shirt 70%, black_gloves 43%, gloves 43%, skirt 43%）。待真机 1 张验收。2026-11-02 04:20 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
-     "official": true
+     "verified": false,
+     "official": true,
+     "note": "2026-12-03 从不认识角色 LoRA 的 .txt/官方图补录，未真机验收。"
     }
    ]
   },
@@ -38083,6 +38201,68 @@
      "verified": true,
      "note": "Top100 批：safebooru 100 张 solo 统计（yahata_umiri 48%, shirt 44%, white_shirt 26%, jewelry 23%, jacket 22%, skirt 20%）；⚠️ 图量不足已降级。待真机 1 张验收。2026-11-02 04:20 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。椎名立希 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_mygo",
+     "zh": "MyGO!!!!! 演出服",
+     "level": 0,
+     "tags": [
+      "white shirt",
+      "black necktie",
+      "grey skirt",
+      "black jacket"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "MyGO 演出服：灰蓝制服系。按乐队官方造型的元素组合，未真机。"
     }
    ]
   },
@@ -38155,6 +38335,69 @@
      "verified": true,
      "note": "Top100 批：safebooru 76 张 solo 统计（dress 60%, frills 45%, ribbon 40%, frilled_hairband 29%, frilled_dress 24%, red_dress 22%）。待真机 1 张验收。2026-11-02 04:20 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "来禅高中制服",
+     "level": 0,
+     "tags": [
+      "raizen high school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。时崎狂三 的校服按 safebooru 统计命中 `raizen high school uniform`。"
+    },
+    {
+     "id": "spirit_form",
+     "zh": "神威灵装·三番",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "red dress",
+      "armored dress",
+      "frills",
+      "thigh boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "狂三灵装：黑红装甲裙（库里原本只有一套「官方服装」常服）。"
     }
    ]
   },
@@ -41728,7 +41971,7 @@
    ]
   },
   "chisa_(wuthering_waves)": {
-   "enabled": "peach_parfait",
+   "enabled": "default",
    "list": [
     {
      "id": "default",
@@ -41772,7 +42015,8 @@
       "white swimsuit",
       "ribbon",
       "flower hair ornament",
-      "sandals"
+      "sandals",
+      "chisawuwa, parfaitout"
      ],
      "fields": {},
      "drop": [
@@ -41792,7 +42036,34 @@
      ],
      "verified": false,
      "official": true,
-     "note": "鸣潮 3.5「蜜桃冰」（Peach Parfait）。按**官方服饰文案**写：格纹布料贴合腰侧、白色贝雷帽、长发用缎带束起、花瓣缀于鬓发。未看图、未真机。"
+     "note": "鸣潮 3.5「蜜桃冰」（Peach Parfait）。按**官方服饰文案**写：格纹布料贴合腰侧、白色贝雷帽、长发用缎带束起、花瓣缀于鬓发。未看图、未真机。 ｜ v6.36.0：并入 LoRA 触发词「chisawuwa, parfaitout」（挂 lora 时更准）"
+    },
+    {
+     "id": "concertout",
+     "zh": "演出装",
+     "level": 0,
+     "tags": [
+      "chisawuwa, concertout"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "LoRA 换装套 · 触发词「chisawuwa, concertout」。**必须挂 lora chisa_anima_v1.safetensors** 才生效（不挂 lora 时这条是自造词，模型不认识）；权重建议 0.8–1.0。"
     }
    ]
   },
@@ -42227,7 +42498,7 @@
    ]
   },
   "aemeath_(wuthering_waves)": {
-   "enabled": "",
+   "enabled": "default",
    "list": [
     {
      "id": "default",
@@ -42402,11 +42673,11 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 和装白袜",
      "level": 0,
      "tags": [
-      "choker",
-      "yellow ribbon"
+      "japanese clothes",
+      "white thighhighs"
      ],
      "fields": {},
      "drop": [
@@ -42425,7 +42696,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "⚠️ tag 仅 2 条（choker, yellow ribbon），实测衣服认不出，需人工补 tag 后重跑。",
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（choker, yellow ribbon），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 japanese clothes 42% —— 样本 100 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -43469,6 +43740,69 @@
      "verified": true,
      "note": "Top100 批：safebooru 10 张 solo 统计（hanasakigawa_school_uniform 60%, school_uniform 60%, shirt 30%, brown_dress 30%, dress 30%, pleated_dress 30%）。待真机 1 张验收。2026-11-02 04:48 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。冰川纱夜 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_roselia",
+     "zh": "Roselia 演出服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "frills",
+      "lace",
+      "black gloves",
+      "blue rose"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Roselia 演出服：黑色哥特裙 + 蕾丝 + 蓝玫瑰。按乐队官方造型的元素组合，未真机。"
     }
    ]
   },
@@ -43878,12 +44212,15 @@
    "list": [
     {
      "id": "default",
-     "zh": "原作 · 白裙·手套",
+     "zh": "原作 · 白衬衫、黑蓬蓬短裙、粉白条纹长筒袜、粉厚底鞋、白色小翅、扩音喇叭",
      "level": 0,
      "tags": [
-      "white dress",
-      "fingerless gloves",
-      "pink gloves"
+      "white collared shirt",
+      "black puffy mini skirt",
+      "pink and white striped thighhighs",
+      "pink platform shoes",
+      "small white angel wings",
+      "megaphone"
      ],
      "fields": {},
      "drop": [
@@ -43901,9 +44238,9 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 42 张 solo 统计（dress 62%, white_dress 55%, gloves 50%, fingerless_gloves 45%, pink_gloves 29%）。待真机 1 张验收。2026-11-02 04:48 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
-     "official": true
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。"
     },
     {
      "id": "dissonance",
@@ -46738,6 +47075,68 @@
      "verified": true,
      "note": "Top100 批：safebooru 25 张 solo 统计（ribbon 56%, shirt 44%, gloves 36%, skirt 36%, black_ribbon 36%, boots 28%）。待真机 1 张验收。2026-11-02 04:48 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。豊川祥子 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_avemujica",
+     "zh": "Ave Mujica 演出服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "corset",
+      "capelet",
+      "black gloves",
+      "frills"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Ave Mujica 演出服：黑裙 + 束腰 + 短披肩 + 黑手套（剧场哥特）。按乐队官方造型的元素组合，未真机。"
     }
    ]
   },
@@ -47061,6 +47460,68 @@
      "verified": true,
      "note": "Top100 批：safebooru 15 张 solo 统计（jacket 33%, school_uniform 27%, shirt 20%, haneoka_school_uniform 20%, skirt 20%）。待真机 1 张验收。2026-11-02 04:48 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。冰川日菜 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_pasupare",
+     "zh": "Pastel*Palettes 演出服",
+     "level": 0,
+     "tags": [
+      "frilled dress",
+      "pink dress",
+      "white gloves",
+      "idol clothes",
+      "hair ornament"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "PasPare 演出服：粉彩荷叶边偶像装 + 白手套。按乐队官方造型的元素组合，未真机。"
     }
    ]
   },
@@ -47317,11 +47778,10 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "泳装 · 校园泳装",
      "level": 0,
      "tags": [
-      "demon horns",
-      "black halo"
+      "school swimsuit"
      ],
      "fields": {},
      "drop": [
@@ -47340,7 +47800,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "⚠️ tag 仅 2 条（demon horns, black halo），实测衣服认不出，需人工补 tag 后重跑。",
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（demon horns, black halo），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 school swimsuit 86% —— 样本 100 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -49001,11 +49461,11 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 月光馆校服",
      "level": 0,
      "tags": [
-      "red bow",
-      "red bowtie"
+      "gekkoukan high school uniform",
+      "black skirt"
      ],
      "fields": {},
      "drop": [
@@ -49024,7 +49484,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "⚠️ tag 仅 2 条（red bow, red bowtie），实测衣服认不出，需人工补 tag 后重跑。",
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（red bow, red bowtie），K2 按部位筛查为空。按该角色同人图高频服装取 18%（样本 见 outfit_candidates.json 张）；单条命中率不高，属保守拼装，保持 verified=false。",
      "official": true
     }
    ]
@@ -49205,6 +49665,67 @@
      "verified": true,
      "note": "Top100 批：safebooru 17 张 solo 统计（jacket 35%, shirt 29%, hood 29%, shoes 24%, school_uniform 24%, skirt 24%）。待真机 1 张验收。2026-11-02 04:48 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。高松灯 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_mygo",
+     "zh": "MyGO!!!!! 演出服",
+     "level": 0,
+     "tags": [
+      "white shirt",
+      "black necktie",
+      "grey skirt",
+      "black jacket"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "MyGO 演出服：灰蓝制服系。按乐队官方造型的元素组合，未真机。"
     }
    ]
   },
@@ -49573,11 +50094,10 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "泳装 · 星条旗比基尼",
      "level": 0,
      "tags": [
-      "gloves",
-      "earrings"
+      "american flag bikini"
      ],
      "fields": {},
      "drop": [
@@ -49596,7 +50116,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "⚠️ tag 仅 2 条（gloves, earrings），实测衣服认不出，需人工补 tag 后重跑。",
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（gloves, earrings），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 american flag bikini 66% —— 样本 100 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -50871,15 +51391,11 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 校服",
      "level": 0,
      "tags": [
-      "glasses",
-      "jewelry",
-      "elbow gloves",
-      "black choker",
-      "frills",
-      "ribbon"
+      "school uniform",
+      "white shirt"
      ],
      "fields": {},
      "drop": [
@@ -50897,8 +51413,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 56 张 solo 统计（dress 48%, glasses 45%, gloves 45%, choker 41%, jewelry 41%, elbow_gloves 38%）。待真机 1 张验收。2026-11-02 04:48 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（glasses, jewelry, elbow gloves, black choker, frills, ribbon），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 white shirt 26%; school uniform 23% —— 样本 100 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -51126,12 +51642,11 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 和装黑裤",
      "level": 0,
      "tags": [
-      "jewelry",
-      "cephalopod eyes",
-      "multiple earrings"
+      "japanese clothes",
+      "black pants"
      ],
      "fields": {},
      "drop": [
@@ -51149,8 +51664,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 48 张 solo 统计（earrings 54%, jewelry 54%, cephalopod_eyes 29%, multiple_earrings 23%）。待真机 1 张验收。2026-11-02 04:48 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（jewelry, cephalopod eyes, multiple earrings），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 japanese clothes 17%; black pants 12% —— 样本 100 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -56020,12 +56535,10 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "泳装 · 蓝色荷叶边连体",
      "level": 0,
      "tags": [
-      "frills",
-      "blue halo",
-      "bow"
+      "blue frilled one-piece swimsuit"
      ],
      "fields": {},
      "drop": [
@@ -56043,8 +56556,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 39 张 solo 统计（halo 69%, frills 67%, blue_halo 44%, bow 31%）。待真机 1 张验收。2026-11-02 05:15 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（frills, blue halo, bow），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 - —— 样本 31 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -57585,7 +58098,7 @@
    ]
   },
   "ye_shunguang": {
-   "enabled": "",
+   "enabled": "enlightened_dawnlight",
    "list": [
     {
      "id": "default",
@@ -57623,7 +58136,8 @@
      "tags": [
       "white dress",
       "jewelry",
-      "qipao"
+      "qipao",
+      "ye shunguang (enlightened state) (zenless zone zero)"
      ],
      "fields": {},
      "drop": [
@@ -57643,7 +58157,61 @@
      ],
      "verified": false,
      "official": true,
-     "note": "官方换装 · 继承自库内换装条目 `ye_shunguang_(enlightened_state)`（tags 过服装词白名单，未真机验收）"
+     "note": "官方换装 · 继承自库内换装条目 `ye_shunguang_(enlightened_state)`（tags 过服装词白名单，未真机验收） ｜ v6.36.0：并入 LoRA 触发词「ye shunguang (enlightened state) (zenless zone zero)」（挂 lora 时更准）"
+    },
+    {
+     "id": "dawnlight",
+     "zh": "破晓之触",
+     "level": 0,
+     "tags": [
+      "ye shunguang (touch of dawnlight) (zenless zone zero)"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "LoRA 换装套 · 触发词「ye shunguang (touch of dawnlight) (zenless zone zero)」。**必须挂 lora ye_shunguang_anima_v4.safetensors** 才生效（不挂 lora 时这条是自造词，模型不认识）；权重建议 0.8–1.0。"
+    },
+    {
+     "id": "enlightened_dawnlight",
+     "zh": "明照·破晓",
+     "level": 0,
+     "tags": [
+      "ye shunguang (enlightened state) (touch of dawnlight) (zenless zone zero)"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "LoRA 换装套 · 触发词「ye shunguang (enlightened state) (touch of dawnlight) (zenless zone zero)」。**必须挂 lora ye_shunguang_anima_v4.safetensors** 才生效（不挂 lora 时这条是自造词，模型不认识）；权重建议 0.8–1.0。"
     }
    ]
   },
@@ -59870,11 +60438,10 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 高叉紧身衣",
      "level": 0,
      "tags": [
-      "chest jewel",
-      "gloves"
+      "highleg leotard"
      ],
      "fields": {},
      "drop": [
@@ -59893,7 +60460,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "⚠️ tag 仅 2 条（chest jewel, gloves），实测衣服认不出，需人工补 tag 后重跑。",
+     "note": "2026-11-24 补写：原 tags 只有配饰/身份（chest jewel, gloves），K2 装配按部位筛不出任何衣物 → 静默回落。这套服装直接取自本角色在 anima_v4_characters.json 里的真实 tag（highleg leotard），不是新编的。待真机验收。",
      "official": true
     }
    ]
@@ -60270,15 +60837,12 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 绿制服长裙",
      "level": 0,
      "tags": [
-      "black gloves",
-      "elbow gloves",
-      "single elbow glove",
-      "single glove",
-      "red bow",
-      "red bowtie"
+      "green shirt",
+      "long skirt",
+      "black elbow gloves"
      ],
      "fields": {},
      "drop": [
@@ -60296,8 +60860,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 34 张 solo 统计（gloves 56%, bow 53%, bowtie 50%, black_gloves 50%, elbow_gloves 50%, single_elbow_glove 47%）。待真机 1 张验收。2026-11-02 05:15 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（black gloves, elbow gloves, single elbow glove, single glove, red bow, red bowtie），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 green shirt 27%; long skirt 20% —— 样本 30 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -61550,6 +62114,68 @@
      "verified": true,
      "note": "Top100 批：safebooru 24 张 solo 统计（shirt 62%, black_choker 38%, choker 38%, black_shirt 29%, gloves 21%, shorts 21%）。待真机 1 张验收。2026-11-02 05:15 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。美竹兰 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_afterglow",
+     "zh": "Afterglow 演出服",
+     "level": 0,
+     "tags": [
+      "black jacket",
+      "red shirt",
+      "black skirt",
+      "belt",
+      "boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Afterglow 演出服：黑外套 + 红衣 + 黑裙 + 靴（摇滚）。按乐队官方造型的元素组合，未真机。"
     }
    ]
   },
@@ -62343,11 +62969,10 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "泳装 · 白色印花比基尼",
      "level": 0,
      "tags": [
-      "straw hat",
-      "grey halo"
+      "white print bikini"
      ],
      "fields": {},
      "drop": [
@@ -62366,7 +62991,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "⚠️ tag 仅 2 条（straw hat, grey halo），实测衣服认不出，需人工补 tag 后重跑。",
+     "note": "2026-11-24 补写：原 tags 只有配饰/身份（straw hat, grey halo），K2 装配按部位筛不出任何衣物 → 静默回落。这套服装直接取自本角色在 anima_v4_characters.json 里的真实 tag（white print bikini），不是新编的。待真机验收。",
      "official": true
     }
    ]
@@ -65909,6 +66534,68 @@
      "verified": true,
      "note": "Top100 批：safebooru 41 张 solo 统计（dress 49%, shoes 27%, ribbon 27%, black_dress 27%, shirt 22%）。待真机 1 张验收。2026-11-02 05:42 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "月之森女子学园制服",
+     "level": 0,
+     "tags": [
+      "tsukinomori school uniform",
+      "white shirt",
+      "sailor collar",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。若叶睦 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_avemujica",
+     "zh": "Ave Mujica 演出服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "corset",
+      "capelet",
+      "black gloves",
+      "frills"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Ave Mujica 演出服：黑裙 + 束腰 + 短披肩 + 黑手套（剧场哥特）。按乐队官方造型的元素组合，未真机。"
     }
    ]
   },
@@ -68147,15 +68834,11 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 粉裙女巫帽",
      "level": 0,
      "tags": [
-      "mini hat",
-      "jewelry",
-      "pink bow",
-      "earrings",
-      "white gloves",
-      "frills"
+      "pink dress",
+      "witch hat"
      ],
      "fields": {},
      "drop": [
@@ -68173,8 +68856,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 35 张 solo 统计（bow 91%, hat 74%, mini_hat 71%, witch_hat 71%, jewelry 69%, pink_hat 66%）。待真机 1 张验收。2026-11-02 05:42 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（mini hat, jewelry, pink bow, earrings, white gloves, frills），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 witch hat 71%; pink dress 26% —— 样本 100 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -68612,6 +69295,68 @@
      "verified": true,
      "note": "Top100 批：safebooru 20 张 solo 统计（dress 40%, shoes 20%, shirt 20%）。待真机 1 张验收。2026-11-02 05:42 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。要楽奈 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_mygo",
+     "zh": "MyGO!!!!! 演出服",
+     "level": 0,
+     "tags": [
+      "white shirt",
+      "black necktie",
+      "grey skirt",
+      "black jacket"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "MyGO 演出服：灰蓝制服系。按乐队官方造型的元素组合，未真机。"
     }
    ]
   },
@@ -69762,6 +70507,68 @@
      "verified": true,
      "note": "Top100 批：safebooru 15 张 solo 统计（shirt 40%, jacket 27%, jewelry 27%, necktie 20%, white_shirt 20%, black_shirt 20%）。待真机 1 张验收。2026-11-02 05:42 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "月之森女子学园制服",
+     "level": 0,
+     "tags": [
+      "tsukinomori school uniform",
+      "white shirt",
+      "sailor collar",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。海铃立希 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_avemujica",
+     "zh": "Ave Mujica 演出服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "corset",
+      "capelet",
+      "black gloves",
+      "frills"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Ave Mujica 演出服：黑裙 + 束腰 + 短披肩 + 黑手套（剧场哥特）。按乐队官方造型的元素组合，未真机。"
     }
    ]
   },
@@ -70997,11 +71804,12 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 白衬衫裙",
      "level": 0,
      "tags": [
-      "white hairband",
-      "white gloves"
+      "white shirt",
+      "skirt",
+      "pantyhose"
      ],
      "fields": {},
      "drop": [
@@ -71020,7 +71828,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "⚠️ tag 仅 2 条（white hairband, white gloves），实测衣服认不出，需人工补 tag 后重跑。",
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（white hairband, white gloves），K2 按部位筛查为空。按该角色同人图高频服装取 21%（样本 见 outfit_candidates.json 张）；单条命中率不高，属保守拼装，保持 verified=false。",
      "official": true
     }
    ]
@@ -71702,6 +72510,68 @@
      "verified": false,
      "note": "⚠️ tag 仅 2 条（dress, white shirt），实测衣服认不出，需人工补 tag 后重跑。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。弦卷心 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_hhw",
+     "zh": "Hello, Happy World! 演出服",
+     "level": 0,
+     "tags": [
+      "multicolored dress",
+      "frilled dress",
+      "colorful hair ornament",
+      "white gloves"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "HHW 演出服：五彩荷叶边马戏团风。按乐队官方造型的元素组合，未真机。"
     }
    ]
   },
@@ -73238,15 +74108,13 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 小丑装",
      "level": 0,
      "tags": [
-      "hat",
-      "jester cap",
-      "blue bow",
-      "x hair ornament",
-      "tilted headwear",
-      "single glove"
+      "skirt",
+      "blue thighhighs",
+      "red gloves",
+      "jester cap"
      ],
      "fields": {},
      "drop": [
@@ -73264,8 +74132,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 49 张 solo 统计（hat 84%, jester_cap 80%, gloves 67%, bow 67%, blue_bow 55%, skirt 51%）。待真机 1 张验收。2026-11-02 06:07 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（hat, jester cap, blue bow, x hair ornament, tilted headwear, single glove），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 jester cap 81%; skirt 44%; red gloves 38%; blue thighhighs 33% —— 样本 48 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -74452,6 +75320,69 @@
      "verified": true,
      "note": "Top100 批：safebooru 34 张 solo 统计（shirt 41%, dress 38%, bow 35%, jewelry 21%, pink_dress 21%, frills 21%）。待真机 1 张验收。2026-11-02 06:07 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。丸山彩 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_pasupare",
+     "zh": "Pastel*Palettes 演出服",
+     "level": 0,
+     "tags": [
+      "frilled dress",
+      "pink dress",
+      "white gloves",
+      "idol clothes",
+      "hair ornament"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "PasPare 演出服：粉彩荷叶边偶像装 + 白手套。按乐队官方造型的元素组合，未真机。"
     }
    ]
   },
@@ -74828,12 +75759,11 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 警察制服",
      "level": 0,
      "tags": [
-      "sphere hair ornament",
-      "black gloves",
-      "fingerless gloves"
+      "police uniform",
+      "black shorts"
      ],
      "fields": {},
      "drop": [
@@ -74851,14 +75781,14 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 34 张 solo 统计（sphere_hair_ornament 29%, black_gloves 26%, gloves 26%, fingerless_gloves 21%）。待真机 1 张验收。2026-11-02 06:07 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（sphere hair ornament, black gloves, fingerless gloves），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 police uniform 25%; black shorts 10% —— 样本 92 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
   },
   "jinhsi_(wuthering_waves)": {
-   "enabled": "",
+   "enabled": "peach_blossom",
    "list": [
     {
      "id": "default",
@@ -76672,6 +77602,68 @@
      "verified": true,
      "note": "Top100 批：safebooru 17 张 solo 统计（shirt 41%, jacket 41%, skirt 35%, school_uniform 29%, white_shirt 29%, jewelry 24%）。待真机 1 张验收。2026-11-02 06:07 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
      "official": true
+    },
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。青叶摩卡 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_afterglow",
+     "zh": "Afterglow 演出服",
+     "level": 0,
+     "tags": [
+      "black jacket",
+      "red shirt",
+      "black skirt",
+      "belt",
+      "boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Afterglow 演出服：黑外套 + 红衣 + 黑裙 + 靴（摇滚）。按乐队官方造型的元素组合，未真机。"
     }
    ]
   },
@@ -80015,15 +81007,11 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 紫裙女巫帽",
      "level": 0,
      "tags": [
-      "red bow",
-      "mini hat",
-      "jewelry",
-      "frills",
-      "black gloves",
-      "elbow gloves"
+      "purple dress",
+      "witch hat"
      ],
      "fields": {},
      "drop": [
@@ -80041,8 +81029,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 31 张 solo 统计（bow 81%, hat 71%, witch_hat 71%, red_bow 68%, mini_hat 48%, dress 45%）。待真机 1 张验收。2026-11-02 06:07 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（red bow, mini hat, jewelry, frills, black gloves, elbow gloves），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 witch hat 53%; purple dress 21% —— 样本 100 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -80682,13 +81670,12 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 黑夹克长裤",
      "level": 0,
      "tags": [
-      "blindfold mask",
-      "fingerless gloves",
-      "triangle hair ornament",
-      "black gloves"
+      "black jacket",
+      "black pants",
+      "fingerless gloves"
      ],
      "fields": {},
      "drop": [
@@ -80706,8 +81693,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 42 张 solo 统计（mask 52%, blindfold_mask 50%, fingerless_gloves 38%, gloves 38%, triangle_hair_ornament 33%, black_gloves 31%）。待真机 1 张验收。2026-11-02 06:07 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（blindfold mask, fingerless gloves, triangle hair ornament, black gloves），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 fingerless gloves 64%; black pants 42% —— 样本 100 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -81185,7 +82172,7 @@
    ]
   },
   "dorothy_(nikke)": {
-   "enabled": "pink_lingerie",
+   "enabled": "serendipity",
    "list": [
     {
      "id": "default",
@@ -81313,13 +82300,12 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · black white and red battle outfit、corset with crisscross straps、short skirt with armor plating",
      "level": 0,
      "tags": [
-      "red ribbon",
-      "sphere hair ornament",
-      "black skirt",
-      "shirt"
+      "black white and red battle outfit",
+      "corset with crisscross straps",
+      "short skirt with armor plating"
      ],
      "fields": {},
      "drop": [
@@ -81337,9 +82323,9 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 43 张 solo 统计（red_ribbon 30%, ribbon 30%, sphere_hair_ornament 28%, black_skirt 26%, skirt 26%, shirt 21%）。待真机 1 张验收。2026-11-02 06:07 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
-     "official": true
+     "verified": false,
+     "official": true,
+     "note": "2026-12-03 从不认识角色 LoRA 的 .txt/官方图补录，未真机验收。"
     }
    ]
   },
@@ -82609,7 +83595,8 @@
       "blue swimsuit",
       "high heel sandals",
       "bare shoulders",
-      "gold armlet"
+      "gold armlet",
+      "sigridzzz, waveout"
      ],
      "fields": {},
      "drop": [
@@ -82629,7 +83616,7 @@
      ],
      "verified": false,
      "official": true,
-     "note": "绝区零官方立绘（biligame wiki 时装页）已看图，tags 按画面写；未真机验收。"
+     "note": "绝区零官方立绘（biligame wiki 时装页）已看图，tags 按画面写；未真机验收。 ｜ v6.36.0：并入 LoRA 触发词「sigridzzz, waveout」（挂 lora 时更准）"
     }
    ]
   },
@@ -83184,15 +84171,12 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 露脐上衣短裤",
      "level": 0,
      "tags": [
-      "black choker",
-      "rabbit choker",
-      "two-sided gloves",
-      "belt",
-      "earrings",
-      "green hairband"
+      "crop top",
+      "grey shorts",
+      "suspenders"
      ],
      "fields": {},
      "drop": [
@@ -83210,8 +84194,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 3 张 solo 统计（black_choker 33%, choker 33%, rabbit_choker 33%, two-sided_gloves 33%, belt 33%, earrings 33%）；⚠️ 图量不足已降级。待真机 1 张验收。2026-11-02 06:27 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（black choker, rabbit choker, two-sided gloves, belt, earrings, green hairband），K2 按部位筛查为空。按该角色同人图高频服装取 31%（样本 见 outfit_candidates.json 张）；单条命中率不高，属保守拼装，保持 verified=false。",
      "official": true
     }
    ]
@@ -83594,15 +84578,10 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "泳装 · 白比基尼",
      "level": 0,
      "tags": [
-      "halo",
-      "jewelry",
-      "necklace",
-      "jewel under eye",
-      "starfish hair ornament",
-      "choker"
+      "white bikini"
      ],
      "fields": {},
      "drop": [
@@ -83620,8 +84599,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 12 张 solo 统计（halo 75%, jewelry 42%, necklace 42%, jewel_under_eye 42%, starfish_hair_ornament 33%, choker 33%）。待真机 1 张验收。2026-11-02 06:27 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（halo, jewelry, necklace, jewel under eye, starfish hair ornament, choker），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 white bikini 50% —— 样本 8 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -83664,11 +84643,16 @@
    "list": [
     {
      "id": "default",
-     "zh": "原作 · 衬衫·白过膝袜",
+     "zh": "原作 · 白灰制服、红色爱心饰、高叉紧身衣、泡泡袖、白色吊带袜、短靴、白翅",
      "level": 0,
      "tags": [
+      "white and grey uniform",
+      "red heart ornaments",
+      "high-cut leotard",
+      "puff sleeves",
       "white thighhighs",
-      "shirt"
+      "short boots",
+      "white wings"
      ],
      "fields": {},
      "drop": [
@@ -83687,7 +84671,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "⚠️ tag 仅 2 条（white thighhighs, shirt），实测衣服认不出，需人工补 tag 后重跑。",
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。",
      "official": true
     },
     {
@@ -83701,7 +84685,8 @@
       "red necktie",
       "white thighhighs",
       "medical eyepatch",
-      "armband"
+      "armband",
+      "phoenix reffaella (daydream complex) (zenless zone zero)"
      ],
      "fields": {},
      "drop": [
@@ -83721,7 +84706,7 @@
      ],
      "verified": false,
      "official": true,
-     "note": "绝区零官方立绘（biligame wiki 时装页）已看图，tags 按画面写；未真机验收。"
+     "note": "绝区零官方立绘（biligame wiki 时装页）已看图，tags 按画面写；未真机验收。 ｜ v6.36.0：并入 LoRA 触发词「phoenix reffaella (daydream complex) (zenless zone zero)」（挂 lora 时更准）"
     },
     {
      "id": "illness_named_life",
@@ -83733,7 +84718,8 @@
       "red necktie",
       "shorts",
       "white thighhighs",
-      "eyepatch"
+      "eyepatch",
+      "phoenix reffaella (the illness called life) (zenless zone zero)"
      ],
      "fields": {},
      "drop": [
@@ -83753,7 +84739,7 @@
      ],
      "verified": false,
      "official": true,
-     "note": "按官方公告文案写，**未看图**（biligame 时装页无该套立绘条目）；未真机验收。"
+     "note": "按官方公告文案写，**未看图**（biligame 时装页无该套立绘条目）；未真机验收。 ｜ v6.36.0：并入 LoRA 触发词「phoenix reffaella (the illness called life) (zenless zone zero)」（挂 lora 时更准）"
     }
    ]
   },
@@ -84661,7 +85647,6 @@
       "white hairband",
       "white dress",
       "clover hair ornament",
-      "horns",
       "jewelry",
       "qipao"
      ],
@@ -85006,11 +85991,15 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 哥特萝莉裙、胸前大蝴蝶结、分离袖子、四分之三袜、玛丽珍鞋、粉黑斜挎包",
      "level": 0,
      "tags": [
-      "pink bow",
-      "white dress"
+      "gothic lolita dress",
+      "large pink bow at the chest",
+      "detached sleeves",
+      "three-quarter socks",
+      "mary janes",
+      "pink and black shoulder bag"
      ],
      "fields": {},
      "drop": [
@@ -85029,8 +86018,8 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "⚠️ tag 仅 2 条（pink bow, white dress），实测衣服认不出，需人工补 tag 后重跑。",
-     "official": true
+     "official": true,
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。"
     }
    ]
   },
@@ -85700,7 +86689,7 @@
    ]
   },
   "sanhua_(wuthering_waves)": {
-   "enabled": "",
+   "enabled": "exorcistic_adjuration",
    "list": [
     {
      "id": "default",
@@ -85938,12 +86927,13 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 绿夹克黑百褶裙",
      "level": 0,
      "tags": [
-      "fingerless gloves",
-      "black hairband",
-      "white gloves"
+      "green jacket",
+      "black pleated skirt",
+      "black thighhighs",
+      "black fingerless gloves"
      ],
      "fields": {},
      "drop": [
@@ -85961,8 +86951,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 62 张 solo 统计（gloves 31%, fingerless_gloves 29%, black_hairband 26%, white_gloves 23%）。待真机 1 张验收。2026-11-02 06:27 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写：原 tags 只有配饰/身份（fingerless gloves, black hairband, white gloves），K2 装配按部位筛不出任何衣物 → 静默回落。这套服装直接取自本角色在 anima_v4_characters.json 里的真实 tag（green jacket, black pleated skirt, black thighhighs, black fingerless gloves），不是新编的。待真机验收。",
      "official": true
     }
    ]
@@ -87107,15 +88097,10 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "泳装 · 白比基尼",
      "level": 0,
      "tags": [
-      "belt",
-      "earrings",
-      "gloves",
-      "green hairband",
-      "jewelry",
-      "single glove"
+      "white bikini"
      ],
      "fields": {},
      "drop": [
@@ -87133,8 +88118,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 2 张 solo 统计（belt 50%, earrings 50%, gloves 50%, green_hairband 50%, hat 50%, jewelry 50%）；⚠️ 图量不足已降级。待真机 1 张验收。2026-11-02 06:27 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（belt, earrings, gloves, green hairband, jewelry, single glove），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 white bikini 100% —— 样本 1 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -87452,15 +88437,11 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "泳装 · 粉比基尼",
      "level": 0,
      "tags": [
-      "white hairband",
-      "white hat",
-      "pink ribbon",
-      "fruit earrings",
-      "jewelry",
-      "brown hairband"
+      "pink bikini",
+      "white hat"
      ],
      "fields": {},
      "drop": [
@@ -87478,8 +88459,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 9 张 solo 统计（hat 78%, white_hairband 78%, white_hat 78%, pink_ribbon 56%, ribbon 56%, earrings 33%）；⚠️ 图量不足已降级。待真机 1 张验收。2026-11-02 06:27 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（white hairband, white hat, pink ribbon, fruit earrings, jewelry, brown hairband），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 white hat 75%; pink bikini 50% —— 样本 4 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -87897,13 +88878,10 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "泳装 · 粉色连体",
      "level": 0,
      "tags": [
-      "pink bow",
-      "frills",
-      "gold choker",
-      "striped bow"
+      "pink one-piece swimsuit"
      ],
      "fields": {},
      "drop": [
@@ -87921,8 +88899,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 5 张 solo 统计（bow 80%, pink_bow 80%, frills 20%, gold_choker 20%, striped_bow 20%）；⚠️ 图量不足已降级。待真机 1 张验收。2026-11-02 06:27 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（pink bow, frills, gold choker, striped bow），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 pink one-piece swimsuit 60% —— 样本 5 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -88576,15 +89554,12 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · blue and white layered outfit with a dark navy collar、gold trim、blue gem accents",
      "level": 0,
      "tags": [
-      "black gloves",
-      "black shorts",
-      "half gloves",
-      "boots",
-      "hood",
-      "shirt"
+      "blue and white layered outfit with a dark navy collar",
+      "gold trim",
+      "blue gem accents"
      ],
      "fields": {},
      "drop": [
@@ -88602,9 +89577,9 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 32 张 solo 统计（gloves 84%, black_gloves 72%, shorts 50%, black_shorts 41%, half_gloves 31%, hat 31%）。待真机 1 张验收。2026-11-02 06:27 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
-     "official": true
+     "verified": false,
+     "official": true,
+     "note": "2026-12-03 从不认识角色 LoRA 的 .txt/官方图补录，未真机验收。"
     }
    ]
   },
@@ -88881,15 +89856,13 @@
    "list": [
     {
      "id": "default",
-     "zh": "原作 · 白手套",
+     "zh": "原作 · 黑夹克礼帽",
      "level": 0,
      "tags": [
-      "white gloves",
-      "bowtie",
-      "eye mask",
-      "top hat",
-      "belt",
-      "black bow"
+      "black jacket",
+      "shorts",
+      "pantyhose",
+      "white gloves"
      ],
      "fields": {},
      "drop": [
@@ -88907,8 +89880,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 11 张 solo 统计（hat 82%, gloves 73%, white_gloves 64%, pantyhose 55%, bow 46%, bowtie 46%）。待真机 1 张验收。2026-11-02 06:27 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（white gloves, bowtie, eye mask, top hat, belt, black bow），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 white gloves 64%; pantyhose 55%; black jacket 27%; shorts 27% —— 样本 11 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     },
     {
@@ -92885,15 +93858,13 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 大衣白衬衫",
      "level": 0,
      "tags": [
-      "fingerless gloves",
-      "glasses",
-      "black choker",
-      "black gloves",
-      "peaked cap",
-      "black hat"
+      "coat",
+      "white shirt",
+      "black skirt",
+      "peaked cap"
      ],
      "fields": {},
      "drop": [
@@ -92911,8 +93882,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 11 张 solo 统计（hat 91%, fingerless_gloves 82%, gloves 82%, glasses 73%, black_choker 64%, choker 64%）。待真机 1 张验收。2026-11-02 06:33 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（fingerless gloves, glasses, black choker, black gloves, peaked cap, black hat），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 peaked cap 60%; coat 50%; white shirt 40%; black skirt 30% —— 样本 10 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -94352,12 +95323,10 @@
    "list": [
     {
      "id": "default",
-     "zh": "官方服装",
+     "zh": "原作 · 黑裙",
      "level": 0,
      "tags": [
-      "earrings",
-      "fiery horns",
-      "jewelry"
+      "black dress"
      ],
      "fields": {},
      "drop": [
@@ -94375,8 +95344,8 @@
       "n_fabric",
       "n_shoes_keep"
      ],
-     "verified": true,
-     "note": "Top100 批：safebooru 5 张 solo 统计（earrings 20%, fiery_horns 20%, horns 20%, jewelry 20%）；⚠️ 图量不足已降级。待真机 1 张验收。2026-11-02 06:34 真机验收：12B/10 步/800×1424/保留三 LoRA，出图 1 张已归档。",
+     "verified": false,
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（earrings, fiery horns, jewelry），K2 按部位筛查为空。按该角色同人图高频服装取 16%（样本 见 outfit_candidates.json 张）；单条命中率不高，属保守拼装，保持 verified=false。",
      "official": true
     }
    ]
@@ -96764,7 +97733,7 @@
    ]
   },
   "hsin_(wuthering_waves)": {
-   "enabled": "",
+   "enabled": "default",
    "list": [
     {
      "id": "default",
@@ -97286,11 +98255,12 @@
    "list": [
     {
      "id": "default",
-     "zh": "占位 · 黑猫",
+     "zh": "原作 · 白衬衫蓝裙",
      "level": 0,
      "tags": [
-      "animal",
-      "black cat"
+      "white shirt",
+      "blue skirt",
+      "cardigan"
      ],
      "fields": {},
      "drop": [
@@ -97309,7 +98279,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "2026-11-07 补齐缺预设：角色资料不足，服装为**通用占位**，待核对",
+     "note": "2026-11-24 补写（safebooru 统计口径）：原 tags 只有配饰/身份（animal, black cat），K2 按部位筛查为空。现按 safebooru.org 取该角色同人/官方图里的高频服装 cardigan 37%; white shirt 33%; blue skirt 17% —— 样本 100 张，取的是出现率最高且能拼成一套的那几条，不是逐字核对设定，故 confirmed 之前保持 verified=false。",
      "official": true
     }
    ]
@@ -97939,11 +98909,16 @@
    "list": [
     {
      "id": "default",
-     "zh": "占位 · 白裙",
+     "zh": "原作 · 白色挂脖裙、露肩、束身胸衣、分离荷叶袖、白色羽翼、白过膝袜、白色高跟鞋",
      "level": 0,
      "tags": [
-      "white dress",
-      "hair ornament"
+      "white halterneck dress",
+      "off shoulder outfit",
+      "corset bodice",
+      "detached frilled sleeves",
+      "plain short pleated skirt",
+      "white thighhighs",
+      "white high heels"
      ],
      "fields": {},
      "drop": [
@@ -97962,7 +98937,7 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "2026-11-07 补齐缺预设：角色资料不足，服装为**通用占位**，待核对",
+     "note": "2026-12-04 服装段去掉 wings（翅膀只由 identity 控制），避免模型在腰部再画一组。",
      "official": true
     },
     {
@@ -98005,7 +98980,8 @@
       "lace",
       "veil",
       "black thigh boots",
-      "ribbon"
+      "ribbon",
+      "remielle dan, Moonlight Whispers"
      ],
      "fields": {},
      "drop": [
@@ -98025,7 +99001,34 @@
      ],
      "verified": false,
      "official": true,
-     "note": "绝区零官方立绘（biligame wiki 时装页）已看图，tags 按画面写；未真机验收。"
+     "note": "绝区零官方立绘（biligame wiki 时装页）已看图，tags 按画面写；未真机验收。 ｜ v6.36.0：并入 LoRA 触发词「remielle dan, Moonlight Whispers」（挂 lora 时更准）"
+    },
+    {
+     "id": "seashade_pas_seul",
+     "zh": "海影独舞",
+     "level": 0,
+     "tags": [
+      "remielle dan, Seashade Pas Seul"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "LoRA 换装套 · 套名即触发词。**必须挂 lora** 才生效；外观（发色/瞳色/体型）由角色库提供，这里只写套名避免重复。权重建议 0.8–1.0。"
     }
    ]
   },
@@ -98669,12 +99672,16 @@
    "list": [
     {
      "id": "default",
-     "zh": "占位 · 机能装",
+     "zh": "原作 · 黄色开襟外套、黑高腰紧身短裤、单腿过膝袜",
      "level": 0,
      "tags": [
-      "jacket",
-      "skirt",
-      "boots"
+      "bright yellow open jacket with white lining",
+      "white top",
+      "black high-waisted shorts with gold buckles",
+      "black fingerless gloves",
+      "white boots with red accents",
+      "one long dark-grey patterned thighhigh on her right leg",
+      "bare left leg"
      ],
      "fields": {},
      "drop": [
@@ -98693,8 +99700,35 @@
       "n_shoes_keep"
      ],
      "verified": false,
-     "note": "2026-11-07 补齐缺预设：角色资料不足，服装为**通用占位**，待核对",
+     "note": "2026-12-04 按官方「summit of clouds」重写，未真机验收。",
      "official": true
+    },
+    {
+     "id": "inkout",
+     "zh": "墨装",
+     "level": 0,
+     "tags": [
+      "yixuanzzz, inkout"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "LoRA 换装套 · 触发词「yixuanzzz, inkout」。**必须挂 lora yixuan_anima_v1.safetensors** 才生效（不挂 lora 时这条是自造词，模型不认识）；权重建议 0.8–1.0。"
     }
    ]
   },
@@ -98856,6 +99890,5124 @@
      ],
      "verified": true,
      "note": "2026-11-07 补齐缺预设（按原作造型写，未真机验收）",
+     "official": true
+    }
+   ]
+  },
+  "columbina": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白蓝月神服、白纱镂空眼罩、六翼头饰、赤脚、蓝色高跟底座",
+     "level": 0,
+     "tags": [
+      "white and blue moon goddess dress",
+      "white lace eyemask",
+      "six-winged head ornament",
+      "barefoot",
+      "blue high heel soles"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。"
+    }
+   ]
+  },
+  "sandrone": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 黑红克里诺林裙、波奈特帽、背后金属发条、白丝袜、黑高跟、齿轮瞳",
+     "level": 0,
+     "tags": [
+      "black and red crinoline dress",
+      "bonnet",
+      "metal winding key on back",
+      "white pantyhose",
+      "black high heels",
+      "gear-shaped pupils"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。"
+    }
+   ]
+  },
+  "rhinedottir": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 黑连衣裙、右肩白长披肩、白头巾、黑长手套、裸腿、黑高跟",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "white long stole over right shoulder",
+      "white headscarf",
+      "black long gloves",
+      "bare legs",
+      "black high heels"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。"
+    }
+   ]
+  },
+  "lindverne": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 深蓝高开叉紧身衣、黑机械甲片、黑手套、深蓝过膝袜、黑高跟靴",
+     "level": 0,
+     "tags": [
+      "dark blue high-cut bodysuit",
+      "black mechanical armour pieces",
+      "black gloves",
+      "dark blue thighhighs",
+      "black high heel boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    }
+   ]
+  },
+  "isolde_(zenless_zone_zero)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 炭黑军装衬衫高领、白玫瑰胸花、金链圆坠、黑长裤、黑靴",
+     "level": 0,
+     "tags": [
+      "charcoal black military blouse",
+      "high collar",
+      "white rose corsage",
+      "thin gold chain pendant",
+      "black trousers",
+      "black boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    }
+   ]
+  },
+  "hoshimi_miyabi_(dignified_blossom)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "银庭花信 · 白色礼裙金刺绣、米色花纹、黑斗篷、金饰腰带、折扇",
+     "level": 0,
+     "tags": [
+      "white ceremonial dress",
+      "gold embroidery",
+      "beige floral patterns",
+      "black cape",
+      "gold trimmed belt",
+      "folding fan"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    }
+   ]
+  },
+  "eldreda_sunbringer": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 深蓝高开叉连体衣金拉链、黑外套红内衬领、左肩红星、黑机械裙甲、单腿长靴、星形腿环",
+     "level": 0,
+     "tags": [
+      "dark navy high-cut leotard",
+      "gold trimmed front zipper",
+      "black coat with red lined collar",
+      "red star shoulder emblem",
+      "black armour hip plate",
+      "single armoured thighhigh boot",
+      "black star garter"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    }
+   ]
+  },
+  "dracaene_sunbringer": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 深蓝黑交替连衣裙蓝花图案、机械肩臂甲、花饰高靴",
+     "level": 0,
+     "tags": [
+      "dark blue and black dress",
+      "blue floral pattern",
+      "mechanical shoulder armour",
+      "mechanical arm guards",
+      "floral high boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    },
+    {
+     "id": "moonlit",
+     "zh": "月夜",
+     "level": 0,
+     "tags": [
+      "dracaene sunbringer (moonlit) (zenless zone zero)"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "LoRA 换装套 · 触发词「dracaene sunbringer (moonlit) (zenless zone zero)」。**必须挂 lora Dracaene_Sunbringer_anima_v2.safetensors** 才生效（不挂 lora 时这条是自造词，模型不认识）；权重建议 0.8–1.0。"
+    }
+   ]
+  },
+  "remielle_dan_(moonlight_whispers)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "月夜密语 · 黑色哥特连衣裙银星装饰、长袖手套、胸前金属拉链、深蓝羽翼",
+     "level": 0,
+     "tags": [
+      "black gothic dress",
+      "silver star ornaments",
+      "long gloves",
+      "metal zip chest panel",
+      "dark navy feathered wings"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    }
+   ]
+  },
+  "remielle_dan_(seashade_pas_seul)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "影池独舞 · 淡蓝粉相间轻盈连衣裙、胸前蝴蝶结、珍珠腰链、水波裙摆、白羽翼",
+     "level": 0,
+     "tags": [
+      "pale blue and pink light dress",
+      "chest bow",
+      "pearl waist chain",
+      "flowing rippled hem",
+      "white feathered wings"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    }
+   ]
+  },
+  "deepseek_whale_girl": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "DeepSeek 小鲸鱼 · 深蓝女仆裙、白荷叶围裙、鲸鱼徽章、蓝宝石胸针、灯笼袖、frilled 过膝袜、黑玛丽珍鞋",
+     "level": 0,
+     "tags": [
+      "navy blue maid dress",
+      "white frilled apron",
+      "blue whale emblem",
+      "dark blue neck bow",
+      "blue gemstone brooch",
+      "puff sleeves",
+      "large white back bow",
+      "frilled white thighhighs",
+      "black mary janes"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按六人包 LoRA 触发词补，未真机验收。"
+    }
+   ]
+  },
+  "claude_girl": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "克劳德小姐 · 白色长裙、荷叶边、灯笼袖、披肩、束身胸衣、胸针、白系带靴",
+     "level": 0,
+     "tags": [
+      "white long dress",
+      "frills",
+      "puffy sleeves",
+      "white capelet",
+      "corset",
+      "brooch",
+      "chain",
+      "tassel",
+      "white lace-up boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按六人包 LoRA 触发词补，未真机验收。"
+    }
+   ]
+  },
+  "chatgpt_girl": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "ChatGPT 白龙娘 · 白色无袖高领裙、分离袖、荷叶边、珠宝、露肩、高跟鞋",
+     "level": 0,
+     "tags": [
+      "white sleeveless dress",
+      "high collar",
+      "detached sleeves",
+      "frills",
+      "jewelry",
+      "bare shoulders",
+      "high heels"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按六人包 LoRA 触发词补，未真机验收。"
+    }
+   ]
+  },
+  "grok_girl": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "Grok 娘 · 黑色哥特露肩裙、金刺绣、白荷叶领、酒红内衬立领、黑领结、金轨道胸针、喇叭袖、层叠高低裙",
+     "level": 0,
+     "tags": [
+      "black gothic off-shoulder dress",
+      "gold embroidery",
+      "white ruffled neckline",
+      "burgundy-lined collar",
+      "black neck bow",
+      "gold orbital brooch",
+      "long flared bell sleeves",
+      "layered high-low skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按六人包 LoRA 触发词补，未真机验收。"
+    }
+   ]
+  },
+  "gemini_cat_girl": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "Gemini 猫娘 · 深蓝紫配色、高领、宽分离袖、金边、露腰、金链、层叠裙、腿套",
+     "level": 0,
+     "tags": [
+      "navy blue and purple outfit",
+      "high collar",
+      "detached wide sleeves",
+      "frills",
+      "gold trim",
+      "bare shoulders",
+      "gold chain",
+      "layered skirt",
+      "midriff",
+      "leg warmers"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按六人包 LoRA 触发词补，未真机验收。"
+    }
+   ]
+  },
+  "qwen_girl": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "千问大小姐 · 白色无袖中式长裙、高领、宽袖、蓝腰带、金边、流苏、白手套、玛丽珍鞋",
+     "level": 0,
+     "tags": [
+      "white sleeveless chinese dress",
+      "high collar",
+      "wide sleeves",
+      "frills",
+      "blue sash",
+      "gold trim",
+      "tassel",
+      "white gloves",
+      "long dress",
+      "layered skirt",
+      "blue mary janes"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按六人包 LoRA 触发词补，未真机验收。"
+    }
+   ]
+  },
+  "odette": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白色抹胸短裙、蓝色抹胸胸衣、胸口菱形宝石、白色分离羽袖、蓝紫渐变层叠裙摆、长手套、白过膝袜",
+     "level": 0,
+     "tags": [
+      "white strapless short dress",
+      "blue corset bodice",
+      "diamond gem at the chest",
+      "detached white feather sleeves",
+      "blue and purple gradient layered skirt",
+      "long feather trail",
+      "white long gloves",
+      "white thighhighs"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    }
+   ]
+  },
+  "vesna": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 青绿白军装风短裙、高领、金边、肩章、白百褶短裙、白过膝袜、银白长靴、腰侧水晶翼",
+     "level": 0,
+     "tags": [
+      "teal and white military-style coat dress",
+      "high collar",
+      "gold trim",
+      "shoulder epaulettes",
+      "white pleated mini skirt",
+      "white thighhighs",
+      "silver white tall boots",
+      "crystal wing ornament at the waist"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    }
+   ]
+  },
+  "vodyanitsa": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白紫中式长裙高开叉、露肩、分离宽袖、蓝紫宝石胸饰、金链、黑底星空拖尾",
+     "level": 0,
+     "tags": [
+      "white and pale purple chinese dress",
+      "off shoulder",
+      "detached wide sleeves",
+      "blue gemstone chest ornament",
+      "gold chain",
+      "dark starry trailing skirt",
+      "high slit"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    }
+   ]
+  },
+  "ronova": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 黑色紧身长裙红描边、黑色分离袖、青绿羽状拖尾、黑丝袜、黑靴",
+     "level": 0,
+     "tags": [
+      "black form-fitting long dress",
+      "red trim",
+      "black detached sleeves",
+      "teal feathered train",
+      "black tights",
+      "black boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    }
+   ]
+  },
+  "aha": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白蓝层叠短裙、尖刺王冠、黑蓝拼接、白荷叶袖、白过膝袜、白鞋",
+     "level": 0,
+     "tags": [
+      "white and blue layered short dress",
+      "spiky crown",
+      "black and blue panels",
+      "white ruffled sleeves",
+      "blue layered skirt",
+      "white thighhighs",
+      "white shoes"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    }
+   ]
+  },
+  "lindverne_sunbringer_(moonlit_promenade)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "月华漫步 · 灰黑红条纹连体衣、黑白红角状发饰、红心宝石、高领、黑手套、红黑机械靴",
+     "level": 0,
+     "tags": [
+      "grey-black and red striped bodysuit",
+      "black and red horn-like hair ornaments",
+      "red heart gem",
+      "high collar",
+      "black gloves",
+      "red and black armoured boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按试跑图补，纯文本无 LoRA 可稳定还原。"
+    }
+   ]
+  },
+  "toyama_kasumi": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。户山香澄 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_poppin_party",
+     "zh": "Poppin'Party 演出服",
+     "level": 0,
+     "tags": [
+      "white shirt",
+      "red necktie",
+      "plaid skirt",
+      "star hair ornament",
+      "sleeveless"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "PoPiPa 演出服：白衬衫 + 红领结 + 格纹裙 + 星星发饰。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "ichigaya_arisa": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。市谷有咲 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_poppin_party",
+     "zh": "Poppin'Party 演出服",
+     "level": 0,
+     "tags": [
+      "white shirt",
+      "red necktie",
+      "plaid skirt",
+      "star hair ornament",
+      "sleeveless"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "PoPiPa 演出服：白衬衫 + 红领结 + 格纹裙 + 星星发饰。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "ushigome_rimi": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。牛込里美 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_poppin_party",
+     "zh": "Poppin'Party 演出服",
+     "level": 0,
+     "tags": [
+      "white shirt",
+      "red necktie",
+      "plaid skirt",
+      "star hair ornament",
+      "sleeveless"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "PoPiPa 演出服：白衬衫 + 红领结 + 格纹裙 + 星星发饰。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "yamabuki_saya": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。山吹沙绫 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_poppin_party",
+     "zh": "Poppin'Party 演出服",
+     "level": 0,
+     "tags": [
+      "white shirt",
+      "red necktie",
+      "plaid skirt",
+      "star hair ornament",
+      "sleeveless"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "PoPiPa 演出服：白衬衫 + 红领结 + 格纹裙 + 星星发饰。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "hanazono_tae": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。花园多惠 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_poppin_party",
+     "zh": "Poppin'Party 演出服",
+     "level": 0,
+     "tags": [
+      "white shirt",
+      "red necktie",
+      "plaid skirt",
+      "star hair ornament",
+      "sleeveless"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "PoPiPa 演出服：白衬衫 + 红领结 + 格纹裙 + 星星发饰。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "udagawa_tomoe": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。宇田川巴 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_afterglow",
+     "zh": "Afterglow 演出服",
+     "level": 0,
+     "tags": [
+      "black jacket",
+      "red shirt",
+      "black skirt",
+      "belt",
+      "boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Afterglow 演出服：黑外套 + 红衣 + 黑裙 + 靴（摇滚）。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "uehara_himari": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。上原绯玛丽 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_afterglow",
+     "zh": "Afterglow 演出服",
+     "level": 0,
+     "tags": [
+      "black jacket",
+      "red shirt",
+      "black skirt",
+      "belt",
+      "boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Afterglow 演出服：黑外套 + 红衣 + 黑裙 + 靴（摇滚）。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "hazawa_tsugumi": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。羽泽鸫 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_afterglow",
+     "zh": "Afterglow 演出服",
+     "level": 0,
+     "tags": [
+      "black jacket",
+      "red shirt",
+      "black skirt",
+      "belt",
+      "boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Afterglow 演出服：黑外套 + 红衣 + 黑裙 + 靴（摇滚）。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "shirasagi_chisato": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。白鹭千圣 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_pasupare",
+     "zh": "Pastel*Palettes 演出服",
+     "level": 0,
+     "tags": [
+      "frilled dress",
+      "pink dress",
+      "white gloves",
+      "idol clothes",
+      "hair ornament"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "PasPare 演出服：粉彩荷叶边偶像装 + 白手套。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "wakamiya_eve": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。若宫伊芙 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_pasupare",
+     "zh": "Pastel*Palettes 演出服",
+     "level": 0,
+     "tags": [
+      "frilled dress",
+      "pink dress",
+      "white gloves",
+      "idol clothes",
+      "hair ornament"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "PasPare 演出服：粉彩荷叶边偶像装 + 白手套。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "yamato_maya": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。大和麻弥 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_pasupare",
+     "zh": "Pastel*Palettes 演出服",
+     "level": 0,
+     "tags": [
+      "frilled dress",
+      "pink dress",
+      "white gloves",
+      "idol clothes",
+      "hair ornament"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "PasPare 演出服：粉彩荷叶边偶像装 + 白手套。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "minato_yukina": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。凑友希那 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_roselia",
+     "zh": "Roselia 演出服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "frills",
+      "lace",
+      "black gloves",
+      "blue rose"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Roselia 演出服：黑色哥特裙 + 蕾丝 + 蓝玫瑰。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "imai_lisa": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。今井莉莎 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_roselia",
+     "zh": "Roselia 演出服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "frills",
+      "lace",
+      "black gloves",
+      "blue rose"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Roselia 演出服：黑色哥特裙 + 蕾丝 + 蓝玫瑰。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "shirokane_rinko": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。白金燐子 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_roselia",
+     "zh": "Roselia 演出服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "frills",
+      "lace",
+      "black gloves",
+      "blue rose"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Roselia 演出服：黑色哥特裙 + 蕾丝 + 蓝玫瑰。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "udagawa_ako": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。宇田川亚子 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_roselia",
+     "zh": "Roselia 演出服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "frills",
+      "lace",
+      "black gloves",
+      "blue rose"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Roselia 演出服：黑色哥特裙 + 蕾丝 + 蓝玫瑰。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "okusawa_misaki": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。奥泽美咲 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_hhw",
+     "zh": "Hello, Happy World! 演出服",
+     "level": 0,
+     "tags": [
+      "multicolored dress",
+      "frilled dress",
+      "colorful hair ornament",
+      "white gloves"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "HHW 演出服：五彩荷叶边马戏团风。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "matsubara_kanon": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。松原花音 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_hhw",
+     "zh": "Hello, Happy World! 演出服",
+     "level": 0,
+     "tags": [
+      "multicolored dress",
+      "frilled dress",
+      "colorful hair ornament",
+      "white gloves"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "HHW 演出服：五彩荷叶边马戏团风。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "seta_kaoru": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。濑田薰 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_hhw",
+     "zh": "Hello, Happy World! 演出服",
+     "level": 0,
+     "tags": [
+      "multicolored dress",
+      "frilled dress",
+      "colorful hair ornament",
+      "white gloves"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "HHW 演出服：五彩荷叶边马戏团风。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "kitazawa_hagumi": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。北泽育美 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_hhw",
+     "zh": "Hello, Happy World! 演出服",
+     "level": 0,
+     "tags": [
+      "multicolored dress",
+      "frilled dress",
+      "colorful hair ornament",
+      "white gloves"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "HHW 演出服：五彩荷叶边马戏团风。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "michelle_(bang_dream!)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "stage_hhw",
+     "zh": "Hello, Happy World! 演出服",
+     "level": 0,
+     "tags": [
+      "multicolored dress",
+      "frilled dress",
+      "colorful hair ornament",
+      "white gloves"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "HHW 演出服：五彩荷叶边马戏团风。按乐队官方造型的元素组合，未真机。"
+    },
+    {
+     "id": "mascot_costume",
+     "zh": "米歇尔玩偶装",
+     "level": 0,
+     "tags": [
+      "kigurumi",
+      "bear",
+      "pink fur"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "美咲的玩偶服（HHW 演出时的米歇尔熊）：全身熊玩偶装（kigurumi）。"
+    }
+   ]
+  },
+  "kurata_mashiro": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "月之森女子学园制服",
+     "level": 0,
+     "tags": [
+      "tsukinomori school uniform",
+      "white shirt",
+      "sailor collar",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。仓田真白 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_morfonica",
+     "zh": "Morfonica 演出服",
+     "level": 0,
+     "tags": [
+      "blue dress",
+      "white dress",
+      "frilled dress",
+      "hair ribbon"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Morfonica 演出服：蓝白古典荷叶边 + 发带。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "kirigaya_touko": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "月之森女子学园制服",
+     "level": 0,
+     "tags": [
+      "tsukinomori school uniform",
+      "white shirt",
+      "sailor collar",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。桐谷透子 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_morfonica",
+     "zh": "Morfonica 演出服",
+     "level": 0,
+     "tags": [
+      "blue dress",
+      "white dress",
+      "frilled dress",
+      "hair ribbon"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Morfonica 演出服：蓝白古典荷叶边 + 发带。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "hiromachi_nanami": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "月之森女子学园制服",
+     "level": 0,
+     "tags": [
+      "tsukinomori school uniform",
+      "white shirt",
+      "sailor collar",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。广町七深 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_morfonica",
+     "zh": "Morfonica 演出服",
+     "level": 0,
+     "tags": [
+      "blue dress",
+      "white dress",
+      "frilled dress",
+      "hair ribbon"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Morfonica 演出服：蓝白古典荷叶边 + 发带。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "futaba_tsukushi": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "月之森女子学园制服",
+     "level": 0,
+     "tags": [
+      "tsukinomori school uniform",
+      "white shirt",
+      "sailor collar",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。二叶筑紫 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_morfonica",
+     "zh": "Morfonica 演出服",
+     "level": 0,
+     "tags": [
+      "blue dress",
+      "white dress",
+      "frilled dress",
+      "hair ribbon"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Morfonica 演出服：蓝白古典荷叶边 + 发带。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "yashio_rui": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "月之森女子学园制服",
+     "level": 0,
+     "tags": [
+      "tsukinomori school uniform",
+      "white shirt",
+      "sailor collar",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "月之森制服：白衬衫 + 水手领 + 蓝百褶裙。八潮瑠唯 的校服归属按 safebooru 200 帖里 `tsukinomori school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_morfonica",
+     "zh": "Morfonica 演出服",
+     "level": 0,
+     "tags": [
+      "blue dress",
+      "white dress",
+      "frilled dress",
+      "hair ribbon"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Morfonica 演出服：蓝白古典荷叶边 + 发带。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "asahi_rokka": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。朝日六花 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_ras",
+     "zh": "RAISE A SUILEN 演出服",
+     "level": 0,
+     "tags": [
+      "black jacket",
+      "black pants",
+      "red shirt",
+      "choker",
+      "boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "RAS 演出服：黑外套 + 黑裤 + 红衣 + 颈环（赛博摇滚）。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "nyubara_reona": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "stage_ras",
+     "zh": "RAISE A SUILEN 演出服",
+     "level": 0,
+     "tags": [
+      "black jacket",
+      "black pants",
+      "red shirt",
+      "choker",
+      "boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "RAS 演出服：黑外套 + 黑裤 + 红衣 + 颈环（赛博摇滚）。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "wakana_rei": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "stage_ras",
+     "zh": "RAISE A SUILEN 演出服",
+     "level": 0,
+     "tags": [
+      "black jacket",
+      "black pants",
+      "red shirt",
+      "choker",
+      "boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "RAS 演出服：黑外套 + 黑裤 + 红衣 + 颈环（赛博摇滚）。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "misumi_uika": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "羽丘女子学园制服",
+     "level": 0,
+     "tags": [
+      "haneoka school uniform",
+      "white shirt",
+      "grey jacket",
+      "black necktie",
+      "plaid skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "羽丘制服：白衬衫 + 灰西装外套 + 深色领带 + 格纹裙。三角初华 的校服归属按 safebooru 200 帖里 `haneoka school uniform` 命中最高确定。"
+    },
+    {
+     "id": "stage_avemujica",
+     "zh": "Ave Mujica 演出服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "corset",
+      "capelet",
+      "black gloves",
+      "frills"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Ave Mujica 演出服：黑裙 + 束腰 + 短披肩 + 黑手套（剧场哥特）。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "yuutenji_nyamu": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "stage_avemujica",
+     "zh": "Ave Mujica 演出服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "corset",
+      "capelet",
+      "black gloves",
+      "frills"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Ave Mujica 演出服：黑裙 + 束腰 + 短披肩 + 黑手套（剧场哥特）。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "mortis_(bang_dream!)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "stage_avemujica",
+     "zh": "Ave Mujica 演出服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "corset",
+      "capelet",
+      "black gloves",
+      "frills"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Ave Mujica 演出服：黑裙 + 束腰 + 短披肩 + 黑手套（剧场哥特）。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "doloris_(bang_dream!)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "stage_avemujica",
+     "zh": "Ave Mujica 演出服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "corset",
+      "capelet",
+      "black gloves",
+      "frills"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "Ave Mujica 演出服：黑裙 + 束腰 + 短披肩 + 黑手套（剧场哥特）。按乐队官方造型的元素组合，未真机。"
+    }
+   ]
+  },
+  "viola_(bang_dream!)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "秋叶学园制服",
+     "level": 0,
+     "tags": [
+      "akiha school uniform",
+      "white shirt",
+      "blazer",
+      "black skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "秋叶学园制服：白衬衫 + 西装外套 + 黑裙。薇奥拉 的校服归属按 safebooru 200 帖里 `akiha school uniform` 命中最高确定。"
+    }
+   ]
+  },
+  "fuji_miyako": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "秋叶学园制服",
+     "level": 0,
+     "tags": [
+      "akiha school uniform",
+      "white shirt",
+      "blazer",
+      "black skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "秋叶学园制服：白衬衫 + 西装外套 + 黑裙。fuji_miyako 的校服归属按 safebooru 200 帖里 `akiha school uniform` 命中最高确定。"
+    }
+   ]
+  },
+  "minetsuki_ritsu": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "秋叶学园制服",
+     "level": 0,
+     "tags": [
+      "akiha school uniform",
+      "white shirt",
+      "blazer",
+      "black skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "秋叶学园制服：白衬衫 + 西装外套 + 黑裙。minetsuki_ritsu 的校服归属按 safebooru 200 帖里 `akiha school uniform` 命中最高确定。"
+    }
+   ]
+  },
+  "nakamachi_arale": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "秋叶学园制服",
+     "level": 0,
+     "tags": [
+      "akiha school uniform",
+      "white shirt",
+      "blazer",
+      "black skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "秋叶学园制服：白衬衫 + 西装外套 + 黑裙。nakamachi_arale 的校服归属按 safebooru 200 帖里 `akiha school uniform` 命中最高确定。"
+    }
+   ]
+  },
+  "kotohira_nagi": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "水无濑学园制服",
+     "level": 0,
+     "tags": [
+      "minase school uniform",
+      "white shirt",
+      "grey cardigan",
+      "skirt",
+      "necktie"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "水无濑学园制服：白衬衫 + 灰开衫 + 领带。kotohira_nagi 的校服归属按 safebooru 200 帖里 `minase school uniform` 命中最高确定。"
+    }
+   ]
+  },
+  "ushigome_yuri": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "花咲川女子学园制服",
+     "level": 0,
+     "tags": [
+      "hanasakigawa school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "花咲川制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。牛込百合 的校服归属按 safebooru 200 帖里 `hanasakigawa school uniform` 命中最高确定。"
+    }
+   ]
+  },
+  "shiomi_hotaru": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "casual",
+     "zh": "白裙常服",
+     "level": 0,
+     "tags": [
+      "white dress",
+      "scarf",
+      "grey scarf",
+      "necktie"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "常服：白裙 + 围巾（统计 white_dress 高）。"
+    }
+   ]
+  },
+  "suga_raika": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "casual",
+     "zh": "常服",
+     "level": 0,
+     "tags": [
+      "white shirt",
+      "purple jacket",
+      "black choker",
+      "skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "常服：白衬衫 + 紫外套 + 黑颈环（jacket/choker 统计高）。"
+    }
+   ]
+  },
+  "mahashi_miku": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "casual",
+     "zh": "常服",
+     "level": 0,
+     "tags": [
+      "white shirt",
+      "purple jacket",
+      "black choker",
+      "skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "常服：白衬衫 + 紫外套 + 黑颈环（与同组同款）。"
+    }
+   ]
+  },
+  "miyanaga_nonoka": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "casual",
+     "zh": "常服",
+     "level": 0,
+     "tags": [
+      "pink cardigan",
+      "grey hoodie",
+      "shirt",
+      "skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "常服：粉开衫 + 灰连帽衫（pink_cardigan 33% / hoodie 24%）。"
+    }
+   ]
+  },
+  "sengoku_yuno": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "casual",
+     "zh": "常服",
+     "level": 0,
+     "tags": [
+      "pink cardigan",
+      "grey hoodie",
+      "shirt",
+      "skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "常服：粉开衫 + 灰连帽衫（与同组同款）。"
+    }
+   ]
+  },
+  "yakura_yomogi": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "casual",
+     "zh": "常服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "black choker",
+      "o-ring choker",
+      "off-shoulder dress"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "常服：黑裙 + O 环颈环（black_dress 26% / o-ring_choker 20%）。"
+    }
+   ]
+  },
+  "shinomiya_shizuku": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "casual",
+     "zh": "常服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "brown dress",
+      "black choker",
+      "off-shoulder dress"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "常服：黑/棕连衣裙 + 颈环（black_dress 28% / brown_dress 31%）。"
+    }
+   ]
+  },
+  "yatogami_tohka": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "来禅高中制服",
+     "level": 0,
+     "tags": [
+      "raizen high school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。夜刀神十香 的校服按 safebooru 统计命中 `raizen high school uniform`。"
+    },
+    {
+     "id": "spirit_form",
+     "zh": "神威灵装·十番",
+     "level": 0,
+     "tags": [
+      "purple dress",
+      "armored dress",
+      "gold trim",
+      "frills",
+      "thigh boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "十香灵装：紫金装甲裙（armor 13% / armored_dress 统计）。紫金配色按设定。"
+    }
+   ]
+  },
+  "itsuka_kotori": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "来禅高中制服",
+     "level": 0,
+     "tags": [
+      "raizen high school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。五河琴里 的校服按 safebooru 统计命中 `raizen high school uniform`。"
+    },
+    {
+     "id": "spirit_form",
+     "zh": "神威灵装·五番",
+     "level": 0,
+     "tags": [
+      "red dress",
+      "armored dress",
+      "gold trim",
+      "black thighhighs",
+      "boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "琴里灵装（炎魔）：红金装甲裙 + 黑过膝袜。红发红瞳为精灵形态，与 hair 字段一致。"
+    }
+   ]
+  },
+  "tobiichi_origami": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "来禅高中制服",
+     "level": 0,
+     "tags": [
+      "raizen high school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。鸢一折纸 的校服按 safebooru 统计命中 `raizen high school uniform`。"
+    },
+    {
+     "id": "spirit_form",
+     "zh": "神威灵装·一番",
+     "level": 0,
+     "tags": [
+      "white dress",
+      "armored dress",
+      "white gloves",
+      "thigh boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "折纸灵装：白色装甲裙 + 白手套（white_dress 18% / gloves 28%）。"
+    }
+   ]
+  },
+  "yoshino_(date_a_live)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "spirit_form",
+     "zh": "神威灵装·四番",
+     "level": 0,
+     "tags": [
+      "white dress",
+      "blue dress",
+      "animal hood",
+      "rabbit hood",
+      "white legwear",
+      "boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "四糸乃灵装：蓝白裙 + 兔耳兜帽（animal_hood 25% / bunny_hood 12%）。"
+    }
+   ]
+  },
+  "yamai_kaguya": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "来禅高中制服",
+     "level": 0,
+     "tags": [
+      "raizen high school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。八舞耶俱矢 的校服按 safebooru 统计命中 `raizen high school uniform`。"
+    },
+    {
+     "id": "spirit_form",
+     "zh": "神威灵装·八番",
+     "level": 0,
+     "tags": [
+      "purple dress",
+      "armored dress",
+      "detached sleeves",
+      "thigh boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "八舞灵装（耶俱矢）：紫金装甲裙 + 分离袖。"
+    }
+   ]
+  },
+  "yamai_yuzuru": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "来禅高中制服",
+     "level": 0,
+     "tags": [
+      "raizen high school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。八舞夕弦 的校服按 safebooru 统计命中 `raizen high school uniform`。"
+    },
+    {
+     "id": "spirit_form",
+     "zh": "神威灵装·八番",
+     "level": 0,
+     "tags": [
+      "purple dress",
+      "armored dress",
+      "detached sleeves",
+      "thigh boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "八舞灵装（夕弦）：与耶俱矢同款，靠发型（辫子 vs 双马尾）区分。"
+    }
+   ]
+  },
+  "izayoi_miku": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "来禅高中制服",
+     "level": 0,
+     "tags": [
+      "raizen high school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。诱宵美九 的校服按 safebooru 统计命中 `raizen high school uniform`。"
+    },
+    {
+     "id": "spirit_form",
+     "zh": "神威灵装·九番",
+     "level": 0,
+     "tags": [
+      "white dress",
+      "frilled dress",
+      "white gloves",
+      "idol clothes",
+      "hair flower"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "美九灵装：白色歌姬裙 + 白手套（dress 47% / white_gloves 13%）。"
+    }
+   ]
+  },
+  "natsumi_(date_a_live)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "witch_form",
+     "zh": "神威灵装·七番（魔女装）",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "witch hat",
+      "cape",
+      "frilled dress",
+      "bodysuit"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "七罪灵装：魔女帽 + 斗篷 + 黑裙（witch_hat 43% / cape 20%）。"
+    }
+   ]
+  },
+  "hoshimiya_mukuro": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "spirit_form",
+     "zh": "神威灵装·六番",
+     "level": 0,
+     "tags": [
+      "china dress",
+      "gold trim",
+      "hair ornament",
+      "white gloves"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "六喰灵装：中国风旗袍 + 金饰（setting；统计里 dress 32% 中国风同人占多）。"
+    }
+   ]
+  },
+  "takamiya_mio": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "white_dress",
+     "zh": "白色长裙",
+     "level": 0,
+     "tags": [
+      "white dress",
+      "sundress",
+      "sun hat",
+      "braid",
+      "bare shoulders"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "澪的标志造型：白裙 + 草帽（white_dress 51% / sun_hat 16%）。"
+    }
+   ]
+  },
+  "honjou_nia": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "nun",
+     "zh": "神威灵装·二番（修女服）",
+     "level": 0,
+     "tags": [
+      "nun",
+      "habit",
+      "nun headdress",
+      "cross necklace",
+      "black dress"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "二亚灵装：修女服（nun 16% / habit；设定为修女造型）。"
+    }
+   ]
+  },
+  "itsuka_shiori": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "来禅高中制服",
+     "level": 0,
+     "tags": [
+      "raizen high school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。五河士织 的校服按 safebooru 统计命中 `raizen high school uniform`。"
+    },
+    {
+     "id": "casual",
+     "zh": "私服",
+     "level": 0,
+     "tags": [
+      "white shirt",
+      "cardigan",
+      "pleated skirt",
+      "hair ornament"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "士织日常私服：白衬衫 + 开衫 + 百褶裙（cardigan 23%）。"
+    }
+   ]
+  },
+  "mayuri_(date_a_live)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "来禅高中制服",
+     "level": 0,
+     "tags": [
+      "raizen high school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。万由里 的校服按 safebooru 统计命中 `raizen high school uniform`。"
+    },
+    {
+     "id": "white_dress",
+     "zh": "白色连衣裙",
+     "level": 0,
+     "tags": [
+      "white dress",
+      "black thighhighs",
+      "elbow gloves",
+      "hair ribbon"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "万由里：白裙 + 黑过膝袜（school_uniform 38% 说明校服也是主造型，两套都留）。"
+    }
+   ]
+  },
+  "sonogami_rinne": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "来禅高中制服",
+     "level": 0,
+     "tags": [
+      "raizen high school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。园神凛祢 的校服按 safebooru 统计命中 `raizen high school uniform`。"
+    },
+    {
+     "id": "casual",
+     "zh": "私服",
+     "level": 0,
+     "tags": [
+      "white shirt",
+      "sweater vest",
+      "blue skirt",
+      "crown braid"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "凛祢私服：白衬衫 + 毛背心 + 蓝裙（sweater_vest 16%）。"
+    }
+   ]
+  },
+  "murasame_reine": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "lab",
+     "zh": "白大褂",
+     "level": 0,
+     "tags": [
+      "labcoat",
+      "black skirt",
+      "black pantyhose",
+      "white shirt",
+      "necktie"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "令音：白大褂 + 黑裙 + 黑丝（pantyhose 24% / necktie 16%）。"
+    }
+   ]
+  },
+  "takamiya_mana": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "dem_suit",
+     "zh": "DEM 战斗服",
+     "level": 0,
+     "tags": [
+      "black bodysuit",
+      "armor",
+      "thigh boots",
+      "gloves"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "真那：DEM 对精灵部队战斗服（黑紧身 + 装甲）。"
+    }
+   ]
+  },
+  "white_queen_(date_a_live)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "royal",
+     "zh": "白之女王礼服",
+     "level": 0,
+     "tags": [
+      "white dress",
+      "military hat",
+      "white gloves",
+      "epaulettes",
+      "boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "白之女王：白礼服 + 军帽 + 肩章（white_dress 71% / military_hat 26%）。"
+    }
+   ]
+  },
+  "arusu_maria": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "white_dress",
+     "zh": "白色礼服",
+     "level": 0,
+     "tags": [
+      "white dress",
+      "frilled dress",
+      "hairband",
+      "white thighhighs"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "或守鞠亚：白礼服 + 发带（white_dress 44% / hairband）。"
+    }
+   ]
+  },
+  "ellen_mira_mathers": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "suit",
+     "zh": "DEM 制服",
+     "level": 0,
+     "tags": [
+      "business suit",
+      "black jacket",
+      "skirt",
+      "necktie",
+      "high heels"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "艾伦：DEM 西装制服（business_suit 23%）。"
+    }
+   ]
+  },
+  "yatogami_tenka": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "来禅高中制服",
+     "level": 0,
+     "tags": [
+      "raizen high school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。天香 的校服按 safebooru 统计命中 `raizen high school uniform`。"
+    },
+    {
+     "id": "spirit_form",
+     "zh": "神威灵装·十番（暗色）",
+     "level": 0,
+     "tags": [
+      "purple dress",
+      "armored dress",
+      "gold trim",
+      "frills"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "天香（十香另一人格）：灵装与十香同款但配色更暗（armored_dress 33%）。"
+    }
+   ]
+  },
+  "arusu_marina": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "black_dress",
+     "zh": "黑色礼服",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "frilled dress",
+      "hairband",
+      "black thighhighs"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "或守鞠奈：黑礼服 + 发带（black_dress 38%）。"
+    }
+   ]
+  },
+  "sonogami_rio": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "pink_dress",
+     "zh": "粉色连衣裙",
+     "level": 0,
+     "tags": [
+      "pink dress",
+      "hair bow",
+      "braid",
+      "white thighhighs"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "园神凛绪：粉裙 + 蝴蝶结 + 编发（dress 50% / braid 60%）。"
+    }
+   ]
+  },
+  "nibelcol": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "black_dress",
+     "zh": "黑色短裙",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "headband",
+      "black thighhighs",
+      "boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "尼贝尔科尔：黑裙 + 发箍（black_dress 44% / headband 44%）。"
+    }
+   ]
+  },
+  "artemisia_bell_ashcroft": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "white_dress",
+     "zh": "白色礼服",
+     "level": 0,
+     "tags": [
+      "white dress",
+      "white gloves",
+      "elbow gloves",
+      "braid",
+      "boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "阿尔缇米希亚：白礼服 + 白手套（white_gloves 38% / gloves 50%）。"
+    }
+   ]
+  },
+  "yamauchi_sawa_(date_a_live)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "来禅高中制服",
+     "level": 0,
+     "tags": [
+      "raizen high school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。山内小夜 的校服按 safebooru 统计命中 `raizen high school uniform`。"
+    }
+   ]
+  },
+  "fujibakama_mii": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "来禅高中制服",
+     "level": 0,
+     "tags": [
+      "raizen high school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。藤袴美衣 的校服按 safebooru 统计命中 `raizen high school uniform`。"
+    }
+   ]
+  },
+  "yamabuki_ai": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "school_uniform",
+     "zh": "来禅高中制服",
+     "level": 0,
+     "tags": [
+      "raizen high school uniform",
+      "white shirt",
+      "blue sailor collar",
+      "red ribbon",
+      "blue skirt",
+      "pleated skirt"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "来禅高中制服：白衬衫 + 深蓝水手领 + 红领结 + 深蓝百褶裙。山吹亚衣 的校服按 safebooru 统计命中 `raizen high school uniform`。"
+    }
+   ]
+  },
+  "ren_(date_a_live)": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "kimono",
+     "zh": "紫色和服",
+     "level": 0,
+     "tags": [
+      "purple kimono",
+      "top hat",
+      "bandage over one eye"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "莲：紫和服 + 礼帽（kimono / top_hat 各 1 帖，样本极少，仅 3 帖）。"
+    }
+   ]
+  },
+  "columbina_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白蓝月神服、白纱镂空眼罩、六翼头饰、赤脚、蓝色高跟底座",
+     "level": 0,
+     "tags": [
+      "white and blue moon goddess dress",
+      "white lace eyemask",
+      "six-winged head ornament",
+      "barefoot",
+      "blue high heel soles"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。"
+    }
+   ]
+  },
+  "sandrone_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 黑红克里诺林裙、波奈特帽、背后金属发条、白丝袜、黑高跟、齿轮瞳",
+     "level": 0,
+     "tags": [
+      "black and red crinoline dress",
+      "bonnet",
+      "metal winding key on back",
+      "white pantyhose",
+      "black high heels",
+      "gear-shaped pupils"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。"
+    }
+   ]
+  },
+  "vodyanitsa_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白紫中式长裙高开叉、露肩、分离宽袖、蓝紫宝石胸饰、金链、黑底星空拖尾",
+     "level": 0,
+     "tags": [
+      "white and pale purple chinese dress",
+      "off shoulder",
+      "detached wide sleeves",
+      "blue gemstone chest ornament",
+      "gold chain",
+      "dark starry trailing skirt",
+      "high slit"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    },
+    {
+     "id": "water_imp",
+     "zh": "水精灵",
+     "level": 0,
+     "tags": [
+      "vodyanitsa (water imp) (genshin impact)"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "LoRA 换装套 · 触发词「vodyanitsa (water imp) (genshin impact)」。**必须挂 lora Vodyanitsa_anima_v2.safetensors** 才生效（不挂 lora 时这条是自造词，模型不认识）；权重建议 0.8–1.0。"
+    }
+   ]
+  },
+  "ronova_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 黑色紧身长裙红描边、黑色分离袖、青绿羽状拖尾、黑丝袜、黑靴",
+     "level": 0,
+     "tags": [
+      "black form-fitting long dress",
+      "red trim",
+      "black detached sleeves",
+      "teal feathered train",
+      "black tights",
+      "black boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    }
+   ]
+  },
+  "odette_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白色抹胸短裙、蓝色抹胸胸衣、胸口菱形宝石、白色分离羽袖、蓝紫渐变层叠裙摆、长手套、白过膝袜",
+     "level": 0,
+     "tags": [
+      "white strapless short dress",
+      "blue corset bodice",
+      "diamond gem at the chest",
+      "detached white feather sleeves",
+      "blue and purple gradient layered skirt",
+      "long feather trail",
+      "white long gloves",
+      "white thighhighs"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    }
+   ]
+  },
+  "vesna_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 青绿白军装风短裙、高领、金边、肩章、白百褶短裙、白过膝袜、银白长靴、腰侧水晶翼",
+     "level": 0,
+     "tags": [
+      "teal and white military-style coat dress",
+      "high collar",
+      "gold trim",
+      "shoulder epaulettes",
+      "white pleated mini skirt",
+      "white thighhighs",
+      "silver white tall boots",
+      "crystal wing ornament at the waist"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    }
+   ]
+  },
+  "rhinedottir_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 黑连衣裙、右肩白长披肩、白头巾、黑长手套、裸腿、黑高跟",
+     "level": 0,
+     "tags": [
+      "black dress",
+      "white long stole over right shoulder",
+      "white headscarf",
+      "black long gloves",
+      "bare legs",
+      "black high heels"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按官方立绘联网核实后重写服装 tag，未真机验收。"
+    }
+   ]
+  },
+  "nefer_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 黑金铠甲、绿色三角纹、尖耳",
+     "level": 0,
+     "tags": [
+      "black and gold armor",
+      "green accents",
+      "pointy ears",
+      "gloves"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "无同名 .txt，服装取自 safebooru `nefer_(genshin_impact) solo` 词频 + 样张目视（黑绿短发、绿眼、黑金甲、绿色三角纹）。",
+     "official": true
+    }
+   ]
+  },
+  "aha_(honkai:_star_rail)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白蓝层叠短裙、尖刺王冠、黑蓝拼接、白荷叶袖、白过膝袜、白鞋",
+     "level": 0,
+     "tags": [
+      "white and blue layered short dress",
+      "spiky crown",
+      "black and blue panels",
+      "white ruffled sleeves",
+      "blue layered skirt",
+      "white thighhighs",
+      "white shoes"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 依现有四视图官服图描述，未真机验收。"
+    },
+    {
+     "id": "aanil",
+     "zh": "aanil",
+     "level": 0,
+     "tags": [
+      "aanil"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "LoRA 换装套 · 套名即触发词。**必须挂 lora** 才生效；外观（发色/瞳色/体型）由角色库提供，这里只写套名避免重复。权重建议 0.8–1.0。"
+    }
+   ]
+  },
+  "lindverne_sunbringer": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 深蓝高开叉紧身衣、黑机械甲片、黑手套、深蓝过膝袜、黑高跟靴",
+     "level": 0,
+     "tags": [
+      "dark blue high-cut bodysuit",
+      "black mechanical armour pieces",
+      "black gloves",
+      "dark blue thighhighs",
+      "black high heel boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "2026-12-04 按 LoRA 触发词描述补齐，未真机验收。"
+    },
+    {
+     "id": "moonlit_promenade",
+     "zh": "月下漫步",
+     "level": 0,
+     "tags": [
+      "lindverne sunbringer (moonlit promenade)"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "official": true,
+     "note": "LoRA 换装套 · 触发词「lindverne sunbringer (moonlit promenade)」。**必须挂 lora Lindverne_Sunbringer_anima_v3.safetensors** 才生效（不挂 lora 时这条是自造词，模型不认识）；权重建议 0.8–1.0。"
+    }
+   ]
+  },
+  "sunbringer_(zenless_zone_zero)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 军大衣毛领、异色瞳、黑角",
+     "level": 0,
+     "tags": [
+      "black coat",
+      "fur-trimmed coat",
+      "military uniform",
+      "black horns",
+      "heterochromia"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "来源：safebooru 词频（coat / fur_trim / black_coat / military 均 ≥0.5）。这是「挽昼女士」在剧情里最常见的军大衣形态，与三位分身的战斗装不同。",
      "official": true
     }
    ]

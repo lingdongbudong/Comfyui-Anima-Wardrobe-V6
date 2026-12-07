@@ -2263,16 +2263,6 @@
       ],
       "drop_reason": "闭麦 hair_acc：随机头饰会与本体兽耳叠成两对"
     },
-    "dodoco_(genshin_impact)": {
-      "note": "耳朵是本体特征（角色库 tags 里有 pointy ears），但 appearance_for() 只取 5 个槽位会把耳朵丢掉 —— v6.15.0 起统一锁进人物特征。",
-      "extras": [
-        "pointy ears"
-      ],
-      "drop": [
-        "hair_acc"
-      ],
-      "drop_reason": "闭麦 hair_acc：随机头饰会与本体兽耳叠成两对"
-    },
     "mihono_bourbon_(umamusume)": {
       "note": "耳朵是本体特征（角色库 tags 里有 horse ears），但 appearance_for() 只取 5 个槽位会把耳朵丢掉 —— v6.15.0 起统一锁进人物特征。",
       "extras": [
@@ -3898,16 +3888,6 @@
       ],
       "drop_reason": "闭麦 hair_acc：随机头饰会与本体兽耳叠成两对"
     },
-    "crystalfly_(genshin_impact)": {
-      "note": "耳朵是本体特征（角色库 tags 里有 pointy ears），但 appearance_for() 只取 5 个槽位会把耳朵丢掉 —— v6.15.0 起统一锁进人物特征。",
-      "extras": [
-        "pointy ears"
-      ],
-      "drop": [
-        "hair_acc"
-      ],
-      "drop_reason": "闭麦 hair_acc：随机头饰会与本体兽耳叠成两对"
-    },
     "merlin_(fate/prototype)": {
       "note": "耳朵是本体特征（角色库 tags 里有 pointy ears），但 appearance_for() 只取 5 个槽位会把耳朵丢掉 —— v6.15.0 起统一锁进人物特征。",
       "extras": [
@@ -4001,16 +3981,6 @@
       "drop_reason": "闭麦 hair_acc：随机头饰会与本体兽耳叠成两对"
     },
     "baobhan_sith_(first_ascension)_(fate)": {
-      "note": "耳朵是本体特征（角色库 tags 里有 pointy ears），但 appearance_for() 只取 5 个槽位会把耳朵丢掉 —— v6.15.0 起统一锁进人物特征。",
-      "extras": [
-        "pointy ears"
-      ],
-      "drop": [
-        "hair_acc"
-      ],
-      "drop_reason": "闭麦 hair_acc：随机头饰会与本体兽耳叠成两对"
-    },
-    "aranara_(genshin_impact)": {
       "note": "耳朵是本体特征（角色库 tags 里有 pointy ears），但 appearance_for() 只取 5 个槽位会把耳朵丢掉 —— v6.15.0 起统一锁进人物特征。",
       "extras": [
         "pointy ears"

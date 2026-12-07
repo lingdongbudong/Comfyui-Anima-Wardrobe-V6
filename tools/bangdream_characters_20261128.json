@@ -1,0 +1,1259 @@
+{
+ "_meta": {
+  "schema": "anima-wardrobe-v4/new-characters@1",
+  "built_at": "2026-11-28",
+  "why": "BanG Dream! 全企划角色扩充（用户 2026-11-28：「必须联网核」）",
+  "sources": {
+   "official": "Comfyui-Anima-Tools-main/js/character_official_data.json（键尾 `||bang dream!`，tags 与 danbooru 逐字一致）",
+   "safebooru": "safebooru.org（danbooru 与 safebooru.donmai.us 均被 Cloudflare 拦，此站可达且 tag 拼写与 danbooru 一致）"
+  },
+  "method": [
+   "① 枚举：版权 tag `bang_dream!` 抓 14 页帖子 → tag 频次 → 逐个查 `s=tag` 元数据，type=4（character）才算角色",
+   "② 作品归属：`<tag> bang_dream!` 帖子数 / 该 tag 全站帖子数 ≥ 0.5。串场的别作品角色（Bocchi / Pokemon）占比只有千分之几，据此剔除",
+   "③ 定点补录：枚举靠频次，Morfonica / RAS 成员投稿只有几十张会被漏，按名字逐个核验后补入",
+   "④ 外观：有官方词条就用官方 tags；否则按该角色 200 帖共现统计取主色，并去掉自动补的 heterochromia / animal ears（猫耳耳机不是兽耳）"
+  ],
+  "excluded": [
+   "fuji_miyako_(real)",
+   "minetsuki_ritsu_(real)",
+   "miyanaga_nonoka_(real)",
+   "mortis_(costume)_(bang_dream!)",
+   "mortis_(persona)_(bang_dream!)",
+   "nakamachi_arale_(real)",
+   "raana_the_cat",
+   "sengoku_yuno_(real)"
+  ],
+  "unverified": [
+   "satou_masuki（佐藤益木）/ chu2（珠手知由）/ toyama_asuka（户山明日香）—— safebooru.org 上这些名字的 tag 不是角色类（type≠4），官方词条也未收录，无法核验，本次不入库"
+  ],
+  "count": 59
+ },
+ "works": [
+  {
+   "id": "bang_dream",
+   "en": "bang dream!",
+   "zh": "BanG Dream!"
+  }
+ ],
+ "characters": [
+  {
+   "tag": "togawa_sakiko",
+   "name": "togawa sakiko",
+   "zh": "丰川祥子",
+   "work": "bang dream!",
+   "trigger": "togawa sakiko, bang dream!",
+   "pop": 3223,
+   "hair": "blue",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "yellow eyes",
+    "long hair",
+    "blue hair",
+    "two side up",
+    "sidelocks",
+    "hair ribbon",
+    "collared shirt",
+    "white shirt",
+    "black ribbon",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "togawa_sakiko"
+  },
+  {
+   "tag": "chihaya_anon",
+   "name": "chihaya anon",
+   "zh": "千早爱音",
+   "work": "bang dream!",
+   "trigger": "chihaya anon, bang dream!",
+   "pop": 2992,
+   "hair": "pink",
+   "eyes": "grey",
+   "tags": [
+    "1girl",
+    "fang",
+    "grey eyes",
+    "pink hair",
+    "long hair",
+    "haneoka school uniform",
+    "white shirt",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "chihaya_anon"
+  },
+  {
+   "tag": "nagasaki_soyo",
+   "name": "nagasaki soyo",
+   "zh": "长崎爽世",
+   "work": "bang dream!",
+   "trigger": "nagasaki soyo, bang dream!",
+   "pop": 2412,
+   "hair": "brown",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "long hair",
+    "brown hair",
+    "sidelocks",
+    "parted bangs",
+    "tsukinomori school uniform",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "nagasaki_soyo"
+  },
+  {
+   "tag": "wakaba_mutsumi",
+   "name": "wakaba mutsumi",
+   "zh": "若叶睦",
+   "work": "bang dream!",
+   "trigger": "wakaba mutsumi, bang dream!",
+   "pop": 2274,
+   "hair": "green",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "yellow eyes",
+    "long hair",
+    "green hair",
+    "hairclip",
+    "tsukinomori school uniform",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "wakaba_mutsumi"
+  },
+  {
+   "tag": "misumi_uika",
+   "name": "misumi uika",
+   "zh": "三角初华",
+   "work": "bang dream!",
+   "trigger": "misumi uika, bang dream!",
+   "pop": 2215,
+   "hair": "blonde",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "hair between eyes",
+    "blonde hair",
+    "medium hair"
+   ],
+   "src": "official",
+   "thumb": "misumi_uika"
+  },
+  {
+   "tag": "shiina_taki",
+   "name": "shiina taki",
+   "zh": "椎名立希",
+   "work": "bang dream!",
+   "trigger": "shiina taki, bang dream!",
+   "pop": 2142,
+   "hair": "black",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "mole under eye",
+    "long hair",
+    "black hair",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "shiina_taki"
+  },
+  {
+   "tag": "yahata_umiri",
+   "name": "yahata umiri",
+   "zh": "八幡海铃",
+   "work": "bang dream!",
+   "trigger": "yahata umiri, bang dream!",
+   "pop": 1981,
+   "hair": "black",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "black hair",
+    "long hair",
+    "medium hair",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "yahata_umiri"
+  },
+  {
+   "tag": "takamatsu_tomori",
+   "name": "takamatsu tomori",
+   "zh": "高松灯",
+   "work": "bang dream!",
+   "trigger": "takamatsu tomori, bang dream!",
+   "pop": 1667,
+   "hair": "grey",
+   "eyes": "brown",
+   "tags": [
+    "1girl",
+    "brown eyes",
+    "short hair",
+    "grey hair",
+    "white shirt",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "takamatsu_tomori"
+  },
+  {
+   "tag": "kaname_raana",
+   "name": "kaname raana",
+   "zh": "要乐奈",
+   "work": "bang dream!",
+   "trigger": "kaname raana, bang dream!",
+   "pop": 1076,
+   "hair": "white",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "heterochromia",
+    "blue eyes",
+    "yellow eyes",
+    "white hair",
+    "medium hair",
+    "short hair",
+    "black shirt",
+    "white shirt"
+   ],
+   "src": "official",
+   "thumb": "kaname_raana"
+  },
+  {
+   "tag": "yuutenji_nyamu",
+   "name": "yuutenji nyamu",
+   "zh": "祐天寺若麦",
+   "work": "bang dream!",
+   "trigger": "yuutenji nyamu, bang dream!",
+   "pop": 805,
+   "hair": "purple",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "purple hair",
+    "short hair",
+    "grey shirt",
+    "off-shoulder shirt"
+   ],
+   "src": "official",
+   "thumb": "yuutenji_nyamu"
+  },
+  {
+   "tag": "mortis_(bang_dream!)",
+   "name": "mortis (bang dream!)",
+   "zh": "莫缇丝",
+   "work": "bang dream!",
+   "trigger": "mortis (bang dream!), bang dream!",
+   "pop": 798,
+   "hair": "green",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "green hair",
+    "yellow eyes",
+    "long hair"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "mortis_(bang_dream!)"
+  },
+  {
+   "tag": "hikawa_sayo",
+   "name": "hikawa sayo",
+   "zh": "冰川纱夜",
+   "work": "bang dream!",
+   "trigger": "hikawa sayo, bang dream!",
+   "pop": 769,
+   "hair": "aqua",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green eyes",
+    "hair between eyes",
+    "long hair",
+    "aqua hair",
+    "sidelocks",
+    "medium breasts",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "hikawa_sayo"
+  },
+  {
+   "tag": "hikawa_hina",
+   "name": "hikawa hina",
+   "zh": "冰川日菜",
+   "work": "bang dream!",
+   "trigger": "hikawa hina, bang dream!",
+   "pop": 634,
+   "hair": "aqua",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green eyes",
+    "aqua hair",
+    "short hair",
+    "twin braids",
+    "side braids",
+    "hair bow",
+    "medium breasts"
+   ],
+   "src": "official",
+   "thumb": "hikawa_hina"
+  },
+  {
+   "tag": "mitake_ran",
+   "name": "mitake ran",
+   "zh": "美竹兰",
+   "work": "bang dream!",
+   "trigger": "mitake ran, bang dream!",
+   "pop": 530,
+   "hair": "black",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "red eyes",
+    "black hair",
+    "short hair",
+    "bob cut",
+    "medium breasts",
+    "collarbone"
+   ],
+   "src": "official",
+   "thumb": "mitake_ran"
+  },
+  {
+   "tag": "doloris_(bang_dream!)",
+   "name": "doloris (bang dream!)",
+   "zh": "多洛莉丝",
+   "work": "bang dream!",
+   "trigger": "doloris (bang dream!), bang dream!",
+   "pop": 528,
+   "hair": "blonde",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "blonde hair",
+    "violet eyes",
+    "medium hair"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "doloris_(bang_dream!)"
+  },
+  {
+   "tag": "minato_yukina",
+   "name": "minato yukina",
+   "zh": "凑友希那",
+   "work": "bang dream!",
+   "trigger": "minato yukina, bang dream!",
+   "pop": 469,
+   "hair": "grey",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "yellow eyes",
+    "long hair",
+    "grey hair",
+    "sidelocks",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "minato_yukina"
+  },
+  {
+   "tag": "imai_lisa",
+   "name": "imai lisa",
+   "zh": "今井莉莎",
+   "work": "bang dream!",
+   "trigger": "imai lisa, bang dream!",
+   "pop": 431,
+   "hair": "brown",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green eyes",
+    "hair between eyes",
+    "brown hair",
+    "long hair",
+    "wavy hair",
+    "ponytail",
+    "sidelocks",
+    "medium breasts",
+    "large breasts",
+    "cleavage",
+    "collarbone",
+    "long sleeves",
+    "bare shoulders",
+    "half updo"
+   ],
+   "src": "official",
+   "thumb": "imai_lisa"
+  },
+  {
+   "tag": "maruyama_aya",
+   "name": "maruyama aya",
+   "zh": "丸山彩",
+   "work": "bang dream!",
+   "trigger": "maruyama aya, bang dream!",
+   "pop": 426,
+   "hair": "pink",
+   "eyes": "pink",
+   "tags": [
+    "1girl",
+    "pink eyes",
+    "pink hair",
+    "long hair",
+    "twintails",
+    "sidelocks",
+    "medium breasts"
+   ],
+   "src": "official",
+   "thumb": "maruyama_aya"
+  },
+  {
+   "tag": "tsurumaki_kokoro",
+   "name": "tsurumaki kokoro",
+   "zh": "弦卷心",
+   "work": "bang dream!",
+   "trigger": "tsurumaki kokoro, bang dream!",
+   "pop": 424,
+   "hair": "blonde",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "yellow eyes",
+    "blonde hair",
+    "long hair",
+    "sidelocks",
+    "medium breasts"
+   ],
+   "src": "official",
+   "thumb": "tsurumaki_kokoro"
+  },
+  {
+   "tag": "aoba_moca",
+   "name": "aoba moca",
+   "zh": "青叶摩卡",
+   "work": "bang dream!",
+   "trigger": "aoba moca, bang dream!",
+   "pop": 413,
+   "hair": "grey",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "hair between eyes",
+    "short hair",
+    "grey hair",
+    "collarbone",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "aoba_moca"
+  },
+  {
+   "tag": "okusawa_misaki",
+   "name": "okusawa misaki",
+   "zh": "奥泽美咲",
+   "work": "bang dream!",
+   "trigger": "okusawa misaki, bang dream!",
+   "pop": 400,
+   "hair": "black",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "black hair",
+    "medium hair",
+    "long hair",
+    "hairclip",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "okusawa_misaki"
+  },
+  {
+   "tag": "shirokane_rinko",
+   "name": "shirokane rinko",
+   "zh": "白金燐子",
+   "work": "bang dream!",
+   "trigger": "shirokane rinko, bang dream!",
+   "pop": 351,
+   "hair": "black",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "black hair",
+    "long hair",
+    "sidelocks",
+    "blunt bangs",
+    "large breasts",
+    "collarbone",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "shirokane_rinko"
+  },
+  {
+   "tag": "toyama_kasumi",
+   "name": "toyama kasumi",
+   "zh": "户山香澄",
+   "work": "bang dream!",
+   "trigger": "toyama kasumi, bang dream!",
+   "pop": 343,
+   "hair": "brown",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "brown hair",
+    "cone hair bun",
+    "medium hair",
+    "short hair",
+    "star hair ornament",
+    "medium breasts"
+   ],
+   "src": "official",
+   "thumb": "toyama_kasumi"
+  },
+  {
+   "tag": "matsubara_kanon",
+   "name": "matsubara kanon",
+   "zh": "松原花音",
+   "work": "bang dream!",
+   "trigger": "matsubara kanon, bang dream!",
+   "pop": 340,
+   "hair": "blue",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "long hair",
+    "blue hair",
+    "light blue hair",
+    "sidelocks",
+    "hair ribbon",
+    "medium breasts",
+    "one side up"
+   ],
+   "src": "official",
+   "thumb": "matsubara_kanon"
+  },
+  {
+   "tag": "shirasagi_chisato",
+   "name": "shirasagi chisato",
+   "zh": "白鹭千圣",
+   "work": "bang dream!",
+   "trigger": "shirasagi chisato, bang dream!",
+   "pop": 326,
+   "hair": "blonde",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "hair between eyes",
+    "blonde hair",
+    "long hair",
+    "medium breasts",
+    "collarbone",
+    "half updo"
+   ],
+   "src": "official",
+   "thumb": "shirasagi_chisato"
+  },
+  {
+   "tag": "ichigaya_arisa",
+   "name": "ichigaya arisa",
+   "zh": "市谷有咲",
+   "work": "bang dream!",
+   "trigger": "ichigaya arisa, bang dream!",
+   "pop": 309,
+   "hair": "blonde",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "yellow eyes",
+    "hair between eyes",
+    "blonde hair",
+    "long hair",
+    "x hair ornament",
+    "twintails",
+    "sidelocks",
+    "large breasts",
+    "medium breasts",
+    "collarbone",
+    "hanasakigawa school uniform"
+   ],
+   "src": "official",
+   "thumb": "ichigaya_arisa"
+  },
+  {
+   "tag": "michelle_(bang_dream!)",
+   "name": "michelle (bang dream!)",
+   "zh": "米歇尔",
+   "work": "bang dream!",
+   "trigger": "michelle (bang dream!), bang dream!",
+   "pop": 300,
+   "hair": "blonde",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "yellow eyes",
+    "long hair",
+    "blonde hair",
+    "sidelocks",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "michelle_(bang_dream!)"
+  },
+  {
+   "tag": "wakamiya_eve",
+   "name": "wakamiya eve",
+   "zh": "若宫伊芙",
+   "work": "bang dream!",
+   "trigger": "wakamiya eve, bang dream!",
+   "pop": 300,
+   "hair": "white",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "long hair",
+    "white hair",
+    "twin braids"
+   ],
+   "src": "official",
+   "thumb": "wakamiya_eve"
+  },
+  {
+   "tag": "yamabuki_saya",
+   "name": "yamabuki saya",
+   "zh": "山吹沙绫",
+   "work": "bang dream!",
+   "trigger": "yamabuki saya, bang dream!",
+   "pop": 300,
+   "hair": "brown",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "blue eyes",
+    "brown hair",
+    "long hair",
+    "ponytail",
+    "sidelocks",
+    "hair ribbon",
+    "medium breasts",
+    "cleavage"
+   ],
+   "src": "official",
+   "thumb": "yamabuki_saya"
+  },
+  {
+   "tag": "udagawa_tomoe",
+   "name": "udagawa tomoe",
+   "zh": "宇田川巴",
+   "work": "bang dream!",
+   "trigger": "udagawa tomoe, bang dream!",
+   "pop": 292,
+   "hair": "red",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green eyes",
+    "v-shaped eyebrows",
+    "red hair",
+    "long hair",
+    "sidelocks"
+   ],
+   "src": "official",
+   "thumb": "udagawa_tomoe"
+  },
+  {
+   "tag": "uehara_himari",
+   "name": "uehara himari",
+   "zh": "上原绯玛丽",
+   "work": "bang dream!",
+   "trigger": "uehara himari, bang dream!",
+   "pop": 285,
+   "hair": "pink",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green eyes",
+    "pink hair",
+    "long hair",
+    "medium hair",
+    "low twintails",
+    "blunt bangs",
+    "large breasts",
+    "cleavage",
+    "collarbone"
+   ],
+   "src": "official",
+   "thumb": "uehara_himari"
+  },
+  {
+   "tag": "hazawa_tsugumi",
+   "name": "hazawa tsugumi",
+   "zh": "羽泽鸫",
+   "work": "bang dream!",
+   "trigger": "hazawa tsugumi, bang dream!",
+   "pop": 258,
+   "hair": "brown",
+   "eyes": "brown",
+   "tags": [
+    "1girl",
+    "brown eyes",
+    "brown hair",
+    "short hair",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "hazawa_tsugumi"
+  },
+  {
+   "tag": "shiomi_hotaru",
+   "name": "shiomi hotaru",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "shiomi hotaru, bang dream!",
+   "pop": 247,
+   "hair": "white",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "white hair",
+    "violet eyes",
+    "long hair",
+    "hair ornament"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "shiomi_hotaru"
+  },
+  {
+   "tag": "hanazono_tae",
+   "name": "hanazono tae",
+   "zh": "花园多惠",
+   "work": "bang dream!",
+   "trigger": "hanazono tae, bang dream!",
+   "pop": 240,
+   "hair": "black",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green eyes",
+    "hair between eyes",
+    "long hair",
+    "black hair",
+    "sidelocks",
+    "medium breasts"
+   ],
+   "src": "official",
+   "thumb": "hanazono_tae"
+  },
+  {
+   "tag": "seta_kaoru",
+   "name": "seta kaoru",
+   "zh": "濑田薰",
+   "work": "bang dream!",
+   "trigger": "seta kaoru, bang dream!",
+   "pop": 236,
+   "hair": "purple",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "hair between eyes",
+    "red eyes",
+    "purple hair",
+    "long hair",
+    "ponytail",
+    "sidelocks",
+    "white shirt",
+    "collared shirt",
+    "long sleeves"
+   ],
+   "src": "official",
+   "thumb": "seta_kaoru"
+  },
+  {
+   "tag": "udagawa_ako",
+   "name": "udagawa ako",
+   "zh": "宇田川亚子",
+   "work": "bang dream!",
+   "trigger": "udagawa ako, bang dream!",
+   "pop": 234,
+   "hair": "purple",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "fang",
+    "red eyes",
+    "purple hair",
+    "long hair",
+    "twintails",
+    "sidelocks"
+   ],
+   "src": "official",
+   "thumb": "udagawa_ako"
+  },
+  {
+   "tag": "viola_(bang_dream!)",
+   "name": "viola (bang dream!)",
+   "zh": "薇奥拉",
+   "work": "bang dream!",
+   "trigger": "viola (bang dream!), bang dream!",
+   "pop": 185,
+   "hair": "green",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green hair",
+    "green eyes",
+    "long hair",
+    "single side bun",
+    "hair bun",
+    "bob cut",
+    "mole under mouth",
+    "hair ornament",
+    "hairclip"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "viola_(bang_dream!)"
+  },
+  {
+   "tag": "kotohira_nagi",
+   "name": "kotohira nagi",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "kotohira nagi, bang dream!",
+   "pop": 175,
+   "hair": "brown",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "brown hair",
+    "green eyes",
+    "long hair"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "kotohira_nagi"
+  },
+  {
+   "tag": "suga_raika",
+   "name": "suga raika",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "suga raika, bang dream!",
+   "pop": 175,
+   "hair": "black",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "black hair",
+    "yellow eyes",
+    "long hair",
+    "fang"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "suga_raika"
+  },
+  {
+   "tag": "ushigome_rimi",
+   "name": "ushigome rimi",
+   "zh": "牛込里美",
+   "work": "bang dream!",
+   "trigger": "ushigome rimi, bang dream!",
+   "pop": 171,
+   "hair": "black",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "red eyes",
+    "black hair",
+    "short hair",
+    "hair flaps",
+    "blunt bangs"
+   ],
+   "src": "official",
+   "thumb": "ushigome_rimi"
+  },
+  {
+   "tag": "fuji_miyako",
+   "name": "fuji miyako",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "fuji miyako, bang dream!",
+   "pop": 167,
+   "hair": "purple",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "purple hair",
+    "violet eyes",
+    "long hair",
+    "single side bun",
+    "hair bun",
+    "bob cut",
+    "mole under mouth",
+    "hair ornament",
+    "hairclip"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "fuji_miyako"
+  },
+  {
+   "tag": "mahashi_miku",
+   "name": "mahashi miku",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "mahashi miku, bang dream!",
+   "pop": 164,
+   "hair": "black",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "black hair",
+    "yellow eyes",
+    "long hair"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "mahashi_miku"
+  },
+  {
+   "tag": "kitazawa_hagumi",
+   "name": "kitazawa hagumi",
+   "zh": "北泽育美",
+   "work": "bang dream!",
+   "trigger": "kitazawa hagumi, bang dream!",
+   "pop": 146,
+   "hair": "orange",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "orange hair",
+    "red eyes",
+    "short hair"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "kitazawa_hagumi"
+  },
+  {
+   "tag": "kurata_mashiro",
+   "name": "kurata mashiro",
+   "zh": "仓田真白",
+   "work": "bang dream!",
+   "trigger": "kurata mashiro, bang dream!",
+   "pop": 140,
+   "hair": "white",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "white hair",
+    "blue eyes",
+    "short hair",
+    "hair between eyes"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "kurata_mashiro"
+  },
+  {
+   "tag": "yamato_maya",
+   "name": "yamato maya",
+   "zh": "大和麻弥",
+   "work": "bang dream!",
+   "trigger": "yamato maya, bang dream!",
+   "pop": 137,
+   "hair": "brown",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "brown hair",
+    "green eyes",
+    "short hair",
+    "glasses"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "yamato_maya"
+  },
+  {
+   "tag": "nakamachi_arale",
+   "name": "nakamachi arale",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "nakamachi arale, bang dream!",
+   "pop": 122,
+   "hair": "blonde",
+   "eyes": "pink",
+   "tags": [
+    "1girl",
+    "blonde hair",
+    "pink eyes",
+    "long hair",
+    "twintails",
+    "hair ornament",
+    "hairclip"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "nakamachi_arale"
+  },
+  {
+   "tag": "asahi_rokka",
+   "name": "asahi rokka",
+   "zh": "朝日六花",
+   "work": "bang dream!",
+   "trigger": "asahi rokka, bang dream!",
+   "pop": 116,
+   "hair": "blue",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "blue hair",
+    "green eyes",
+    "long hair",
+    "glasses"
+   ],
+   "src": "safebooru-probe",
+   "thumb": "asahi_rokka"
+  },
+  {
+   "tag": "miyanaga_nonoka",
+   "name": "miyanaga nonoka",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "miyanaga nonoka, bang dream!",
+   "pop": 114,
+   "hair": "grey",
+   "eyes": "pink",
+   "tags": [
+    "1girl",
+    "grey hair",
+    "pink eyes",
+    "long hair",
+    "braid",
+    "ahoge",
+    "hair ornament"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "miyanaga_nonoka"
+  },
+  {
+   "tag": "sengoku_yuno",
+   "name": "sengoku yuno",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "sengoku yuno, bang dream!",
+   "pop": 108,
+   "hair": "pink",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "pink hair",
+    "red eyes",
+    "long hair",
+    "braid",
+    "ahoge",
+    "hair ornament",
+    "hairclip",
+    "glasses"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "sengoku_yuno"
+  },
+  {
+   "tag": "yakura_yomogi",
+   "name": "yakura yomogi",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "yakura yomogi, bang dream!",
+   "pop": 106,
+   "hair": "grey",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "grey hair",
+    "green eyes",
+    "medium hair",
+    "choker"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "yakura_yomogi"
+  },
+  {
+   "tag": "nyubara_reona",
+   "name": "nyubara reona",
+   "zh": "鳰原令王那",
+   "work": "bang dream!",
+   "trigger": "nyubara reona, bang dream!",
+   "pop": 95,
+   "hair": "multicolored",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "multicolored hair",
+    "red eyes",
+    "long hair",
+    "twintails",
+    "sidelocks",
+    "blunt bangs"
+   ],
+   "src": "safebooru-probe",
+   "thumb": "nyubara_reona"
+  },
+  {
+   "tag": "yashio_rui",
+   "name": "yashio rui",
+   "zh": "八潮瑠唯",
+   "work": "bang dream!",
+   "trigger": "yashio rui, bang dream!",
+   "pop": 95,
+   "hair": "black",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "black hair",
+    "violet eyes",
+    "short hair",
+    "hair between eyes"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "yashio_rui"
+  },
+  {
+   "tag": "minetsuki_ritsu",
+   "name": "minetsuki ritsu",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "minetsuki ritsu, bang dream!",
+   "pop": 93,
+   "hair": "blue",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "blue hair",
+    "violet eyes",
+    "short hair",
+    "twintails",
+    "hair ornament",
+    "hairclip"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "minetsuki_ritsu"
+  },
+  {
+   "tag": "hiromachi_nanami",
+   "name": "hiromachi nanami",
+   "zh": "广町七深",
+   "work": "bang dream!",
+   "trigger": "hiromachi nanami, bang dream!",
+   "pop": 91,
+   "hair": "blonde",
+   "eyes": "pink",
+   "tags": [
+    "1girl",
+    "blonde hair",
+    "pink eyes",
+    "long hair",
+    "two side up",
+    "hair ornament"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "hiromachi_nanami"
+  },
+  {
+   "tag": "wakana_rei",
+   "name": "wakana rei",
+   "zh": "和奏瑞依",
+   "work": "bang dream!",
+   "trigger": "wakana rei, bang dream!",
+   "pop": 91,
+   "hair": "black",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "black hair",
+    "blue eyes",
+    "long hair"
+   ],
+   "src": "safebooru-probe",
+   "thumb": "wakana_rei"
+  },
+  {
+   "tag": "futaba_tsukushi",
+   "name": "futaba tsukushi",
+   "zh": "二叶筑紫",
+   "work": "bang dream!",
+   "trigger": "futaba tsukushi, bang dream!",
+   "pop": 78,
+   "hair": "black",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "black hair",
+    "red eyes",
+    "long hair",
+    "twintails"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "futaba_tsukushi"
+  },
+  {
+   "tag": "shinomiya_shizuku",
+   "name": "shinomiya shizuku",
+   "zh": "",
+   "work": "bang dream!",
+   "trigger": "shinomiya shizuku, bang dream!",
+   "pop": 71,
+   "hair": "blonde",
+   "eyes": "violet",
+   "tags": [
+    "1girl",
+    "blonde hair",
+    "violet eyes",
+    "long hair",
+    "two side up"
+   ],
+   "src": "safebooru-enum",
+   "thumb": "shinomiya_shizuku"
+  },
+  {
+   "tag": "kirigaya_touko",
+   "name": "kirigaya touko",
+   "zh": "桐谷透子",
+   "work": "bang dream!",
+   "trigger": "kirigaya touko, bang dream!",
+   "pop": 30,
+   "hair": "blonde",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "blonde hair",
+    "yellow eyes",
+    "long hair"
+   ],
+   "src": "safebooru-probe",
+   "thumb": "kirigaya_touko"
+  },
+  {
+   "tag": "ushigome_yuri",
+   "name": "ushigome yuri",
+   "zh": "牛込百合",
+   "work": "bang dream!",
+   "trigger": "ushigome yuri, bang dream!",
+   "pop": 6,
+   "hair": "black",
+   "eyes": "red",
+   "tags": [
+    "1girl",
+    "black hair",
+    "red eyes",
+    "long hair",
+    "hair ornament"
+   ],
+   "src": "safebooru-probe",
+   "thumb": "ushigome_yuri"
+  }
+ ]
+}

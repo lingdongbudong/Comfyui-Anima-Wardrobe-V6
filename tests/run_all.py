@@ -82,6 +82,11 @@ def main():
          [PY, "tests/check_v3_pickpool.py"]),
         ("非泳装场景硬禁整套泳装（锚点 / 零漂移）",
          [PY, "tests/check_v3_swimban.py"]),
+        ("地点锁 + 强制纯白背景 + 参考图姿势",
+         [PY, "tests/check_v3_whitebg_place.py"]),
+        # v6.35.0：LoRA 服装触发词模式（控件顺序 / 关闭零漂移 / 全让位）
+        ("LoRA 服装触发词模式（控件 / 零漂移 / 全让位 / 外貌保留）",
+         [PY, "tests/check_v3_loraoutfit.py"]),
     ]:
         rc, _ = run(title, cmd)
         results.append((title, rc))

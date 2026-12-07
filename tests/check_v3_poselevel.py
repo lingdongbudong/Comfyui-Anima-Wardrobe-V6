@@ -123,8 +123,19 @@ def main():
             if st.get("n_state") == "completely nude":
                 if NL_NUDE not in txt:
                     bad_txt.append((sid, seed, "nude 但没写褪衣句"))
-                if "white bikini" in txt or "swimsuit" in txt:
-                    bad_txt.append((sid, seed, "全裸与泳装同现"))
+                # v6.35.1：判据从「全文扫 swimsuit」改成「只看整套服装的字段」。
+                # 旧写法是子串匹配，会抓到**角色 tag 里自带**的 swimsuit ——
+                # 例：随机抽到 `tamamo no mae (swimsuit lancer)`（玉藻前泳装
+                # Lancer 版），正文里那个词根本不属于服装，却判出「全裸与泳装
+                # 同现」的假阳性（L4 × 3 条 yoga × seed=11 上稳定复现）。
+                # 袜 / 鞋 / 配饰 / 材质按 sanitize 的设计口径是「全裸可保留」，
+                # 不参与本项判断（见 anima_v4_rules.py 的 nude 分支注释）。
+                _swim = [k for k in ("outfit", "top", "bottom", "n_fabric")
+                         if any(w in str(st.get(k) or "").lower()
+                                for w in ("bikini", "swimsuit",
+                                          "one-piece", "swim briefs"))]
+                if _swim:
+                    bad_txt.append((sid, seed, "全裸与泳装同现:" + ",".join(_swim)))
             elif st.get("n_theme") == "collar and leash":
                 if NL_LACE not in txt:
                     bad_txt.append((sid, seed, "情趣走向但没写 lace 句"))
@@ -171,9 +182,27 @@ def main():
         st = r["state"]
         if not any("姿势档位适配" in str(n) for n in r["notes"]):
             continue
-        if st.get("n_fabric") != "lingerie" or st.get("n_state") != "see-through":
-            l2_bad.append((sid, st.get("n_fabric"), st.get("n_state")))
-    ck("L2 写入了 lingerie + see-through", not l2_bad, str(l2_bad[:4]))
+        # v6.39.1：判据补「让位」这一个出口。
+        # 原写法要求 n_fabric 必须是 lingerie —— 但只要这条场景同时抽到了
+        # **整套服装**（如 `black evening gown`），sanitize 就会把 n_fabric 清空
+        # （「晚礼服 + 情趣内衣」是矛盾组合，服装库整套闸门优先）。
+        # 于是同一条场景会因为 `n_canon` 选项池变大、固定 seed 的随机消耗顺序
+        # 偏移而时红时绿（v6.38.0 加 16 条场景后复现）。
+        # 现在：see-through 必须有；fabric 要么 lingerie，要么「空 + 有整套服装」。
+        fab = st.get("n_fabric") or ""
+        if st.get("n_state") != "see-through":
+            l2_bad.append((sid, fab, st.get("n_state"), "缺 see-through"))
+        elif fab != "lingerie":
+            # ⚠️ 查 `st["outfit"]` 不行 —— 整套服装在应用时就被消费进正文并从
+            #    state 里清掉了（实测 outfit/top/bottom 全空，正文却有
+            #    `black evening gown`）。让位证据只存在于**正文**里。
+            _txt = (r.get("text") or "").lower()
+            _whole = ("dress", "gown", "skirt", "uniform", "outfit", "bodysuit",
+                      "leotard", "bikini", "swimsuit", "yoroi", "armor")
+            if not any(w in _txt for w in _whole):
+                l2_bad.append((sid, fab, st.get("n_state"), "fabric 空且正文无整套服装"))
+    ck("L2 写入了 lingerie + see-through（整套服装让位时 fabric 可空）",
+       not l2_bad, str(l2_bad[:4]))
 
     print("\n── ④d 整套服装必须让位（L2–L4）──")
     # 实测 176 张里 137 张出现「日常整套 + 情趣内衣/全裸」，甚至

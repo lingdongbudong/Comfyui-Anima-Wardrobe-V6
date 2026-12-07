@@ -1,6 +1,6 @@
 {
  "schema": "anima-v5/outfit-library@1",
- "updated_at": "2026-11-21 20:40:42",
+ "updated_at": "2026-12-07 12:54:51",
  "active": "",
  "pool": {
   "on": false,
@@ -8,7 +8,7 @@
   "max_level": 4,
   "ids": [],
   "_last": "tr_qipao_moonwhite",
-  "count": 167
+  "count": 195
  },
  "overrides": {
   "socks": "",
@@ -72,13 +72,13 @@
    "desc": "胸贴 / 无胸罩 / 情趣内衣 / 开裆 / 透明衣 / 束具 / 缚绳（L1–L4）"
   }
  ],
- "count": 167,
+ "count": 195,
  "counts": {
   "casual": 16,
   "school": 13,
   "office": 13,
   "traditional": 13,
-  "formal": 15,
+  "formal": 43,
   "home": 15,
   "swim": 12,
   "combat": 10,
@@ -6106,6 +6106,1047 @@
    "verified": true,
    "note": "全包乳胶连体、前拉链拉开；判定表不认识 catsuit，必须人工标 L4",
    "cat": "nsfw_outfit"
+  },
+  {
+   "id": "fm_starcloth_black",
+   "zh": "星点礼服 · 黑",
+   "level": 0,
+   "tags": [
+    "black evening gown",
+    "star-shaped sequins",
+    "shimmering fabric",
+    "black stiletto heels",
+    "bare legs"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "shoes": "stiletto heels",
+    "cloth_color": "black"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": true,
+   "note": "长礼服面料缀星点 + 黑细高跟，裸腿",
+   "official": false,
+   "cat": "formal"
+  },
+  {
+   "id": "fm_starcloth_wine",
+   "zh": "星点礼服 · 酒红",
+   "level": 0,
+   "tags": [
+    "wine red evening gown",
+    "star-shaped sequins",
+    "shimmering fabric",
+    "black stiletto heels",
+    "bare legs"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "shoes": "stiletto heels",
+    "cloth_color": "red"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": true,
+   "note": "长礼服面料缀星点 + 黑细高跟，裸腿",
+   "official": false,
+   "cat": "formal"
+  },
+  {
+   "id": "fm_starcloth_navy",
+   "zh": "星点礼服 · 藏蓝",
+   "level": 0,
+   "tags": [
+    "navy blue evening gown",
+    "star-shaped sequins",
+    "shimmering fabric",
+    "black stiletto heels",
+    "bare legs"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "shoes": "stiletto heels",
+    "cloth_color": "blue"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": true,
+   "note": "长礼服面料缀星点 + 黑细高跟，裸腿",
+   "official": false,
+   "cat": "formal"
+  },
+  {
+   "id": "fm_starcloth_green",
+   "zh": "星点礼服 · 墨绿",
+   "level": 0,
+   "tags": [
+    "dark green evening gown",
+    "star-shaped sequins",
+    "shimmering fabric",
+    "black stiletto heels",
+    "bare legs"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "shoes": "stiletto heels",
+    "cloth_color": "green"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": true,
+   "note": "长礼服面料缀星点 + 黑细高跟，裸腿",
+   "official": false,
+   "cat": "formal"
+  },
+  {
+   "id": "fm_starcloth_ivory",
+   "zh": "星点礼服 · 象牙白",
+   "level": 0,
+   "tags": [
+    "ivory evening gown",
+    "star-shaped sequins",
+    "shimmering fabric",
+    "black stiletto heels",
+    "bare legs"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "shoes": "stiletto heels",
+    "cloth_color": "white"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": true,
+   "note": "长礼服面料缀星点 + 黑细高跟，裸腿",
+   "official": false,
+   "cat": "formal"
+  },
+  {
+   "id": "fm_starslit_black",
+   "zh": "星点开叉 · 黑",
+   "level": 1,
+   "tags": [
+    "black evening gown",
+    "star-shaped sequins",
+    "shimmering fabric",
+    "high slit",
+    "lavender glittery pantyhose",
+    "black stiletto heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "shoes": "stiletto heels",
+    "cloth_color": "black",
+    "socks": "lavender glittery pantyhose"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": true,
+   "note": "长礼服高开叉、面料缀星点 + 薰衣草紫星点连裤 + 黑细高跟",
+   "official": false,
+   "cat": "formal"
+  },
+  {
+   "id": "fm_starslit_wine",
+   "zh": "星点开叉 · 酒红",
+   "level": 1,
+   "tags": [
+    "wine red evening gown",
+    "star-shaped sequins",
+    "shimmering fabric",
+    "high slit",
+    "lavender glittery pantyhose",
+    "black stiletto heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "shoes": "stiletto heels",
+    "cloth_color": "red",
+    "socks": "lavender glittery pantyhose"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": true,
+   "note": "长礼服高开叉、面料缀星点 + 薰衣草紫星点连裤 + 黑细高跟",
+   "official": false,
+   "cat": "formal"
+  },
+  {
+   "id": "fm_starslit_navy",
+   "zh": "星点开叉 · 藏蓝",
+   "level": 1,
+   "tags": [
+    "navy blue evening gown",
+    "star-shaped sequins",
+    "shimmering fabric",
+    "high slit",
+    "lavender glittery pantyhose",
+    "black stiletto heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "shoes": "stiletto heels",
+    "cloth_color": "blue",
+    "socks": "lavender glittery pantyhose"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": true,
+   "note": "长礼服高开叉、面料缀星点 + 薰衣草紫星点连裤 + 黑细高跟",
+   "official": false,
+   "cat": "formal"
+  },
+  {
+   "id": "fm_starslit_green",
+   "zh": "星点开叉 · 墨绿",
+   "level": 1,
+   "tags": [
+    "dark green evening gown",
+    "star-shaped sequins",
+    "shimmering fabric",
+    "high slit",
+    "lavender glittery pantyhose",
+    "black stiletto heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "shoes": "stiletto heels",
+    "cloth_color": "green",
+    "socks": "lavender glittery pantyhose"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": true,
+   "note": "长礼服高开叉、面料缀星点 + 薰衣草紫星点连裤 + 黑细高跟",
+   "official": false,
+   "cat": "formal"
+  },
+  {
+   "id": "fm_starslit_ivory",
+   "zh": "星点开叉 · 象牙白",
+   "level": 1,
+   "tags": [
+    "ivory evening gown",
+    "star-shaped sequins",
+    "shimmering fabric",
+    "high slit",
+    "lavender glittery pantyhose",
+    "black stiletto heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "shoes": "stiletto heels",
+    "cloth_color": "white",
+    "socks": "lavender glittery pantyhose"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": true,
+   "note": "长礼服高开叉、面料缀星点 + 薰衣草紫星点连裤 + 黑细高跟",
+   "official": false,
+   "cat": "formal"
+  },
+  {
+   "id": "fm_ly_official_white_fish",
+   "zh": "官服礼服 · 白缎鱼尾",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "white satin mermaid evening gown",
+    "off-shoulder neckline",
+    "mint edging",
+    "four-leaf star brooch",
+    "aqua gradient hem",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "top": "off-shoulder shirt",
+    "bottom": "long skirt",
+    "cloth_color": "white",
+    "cloth_mat": "silk"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "一字肩白缎鱼尾裙，青绿滚边 + 四叶星胸饰（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_official_white_gauze",
+   "zh": "官服礼服 · 白纱水波",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "halter neck white gauze gown",
+    "water ripple folds",
+    "aqua lining",
+    "four-leaf star brooch",
+    "soft floating skirt",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "top": "halterneck",
+    "bottom": "long skirt",
+    "cloth_color": "white",
+    "cloth_mat": "chiffon"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "挂脖白薄纱长裙，水波褶 + 四叶星胸饰（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_official_black_diag",
+   "zh": "官服礼服 · 黑缎斜裁",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "one-shoulder black satin gown",
+    "diagonal neckline",
+    "gold orange piping",
+    "four-leaf star brooch",
+    "long side slit",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "top": "off-shoulder shirt",
+    "bottom": "long skirt",
+    "cloth_color": "black",
+    "cloth_mat": "silk"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "单肩斜裁黑缎裙，金橙滚边 + 四叶星胸饰（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_official_sakura",
+   "zh": "官服礼服 · 樱纱垂肩",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "one-side draped white gown",
+    "cherry blossom print",
+    "mint edging",
+    "four-leaf star brooch",
+    "ankle-length skirt",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "top": "off-shoulder shirt",
+    "bottom": "long skirt",
+    "cloth_color": "white",
+    "cloth_mat": "silk"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "单侧垂纱白礼服，樱花印花 + 四叶星胸饰（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_official_feather",
+   "zh": "官服礼服 · 黑羽礼服",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "off-shoulder black feather gown",
+    "straight neckline",
+    "gold orange piping",
+    "four-leaf star brooch",
+    "feather hem",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "top": "off-shoulder shirt",
+    "bottom": "long skirt",
+    "cloth_color": "black",
+    "cloth_mat": "silk"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "一字领黑羽毛裙，金橙细边 + 四叶星胸饰（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_star_black_fish",
+   "zh": "星空夜礼服 · 黑缎鱼尾",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "off-shoulder black satin mermaid gown",
+    "scattered starlight specks",
+    "silver blue glints",
+    "night sky fabric",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "top": "off-shoulder shirt",
+    "bottom": "long skirt",
+    "cloth_color": "black",
+    "cloth_mat": "silk"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "露肩黑缎鱼尾裙，裙面缀细密星点（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_star_black_tulle",
+   "zh": "星空夜礼服 · 黑纱星点",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "off-shoulder black tulle gown",
+    "starlight specks",
+    "layered ankle-length skirt",
+    "cold blue glow",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "top": "off-shoulder shirt",
+    "bottom": "long skirt",
+    "cloth_color": "black",
+    "cloth_mat": "chiffon"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "一字肩黑薄纱裙，纱面散星点（N03/N03R 同一套）（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_star_diag_chiffon",
+   "zh": "星空夜礼服 · 斜裁雪纺",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "one-shoulder black chiffon dress",
+    "diagonal neckline",
+    "hem-concentrated stars",
+    "windblown skirt",
+    "closed flats"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "top": "off-shoulder shirt",
+    "bottom": "long skirt",
+    "cloth_color": "black",
+    "cloth_mat": "chiffon"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "单肩斜裁黑雪纺裙，星点沉在裙摆下缘（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_star_lace_high",
+   "zh": "星空夜礼服 · 立领蕾丝",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "black lace high-neck gown",
+    "stand collar",
+    "long sleeves",
+    "star points in lace openwork",
+    "closed boots"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "top": "turtleneck",
+    "bottom": "long skirt",
+    "cloth_color": "black",
+    "cloth_mat": "lace"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "立领长袖黑蕾丝礼服，星点嵌在镂空花纹里（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_star_strapless",
+   "zh": "星空夜礼服 · 抹胸伞裙",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "strapless black satin gown",
+    "fitted waist",
+    "full bell skirt",
+    "dense star pattern at hem",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "top": "tube top",
+    "bottom": "long skirt",
+    "cloth_color": "black",
+    "cloth_mat": "silk"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "抹胸黑缎礼服，星点自腰向下渐密（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_a_silver_fish",
+   "zh": "礼服 A · 银缎鱼尾",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "off-shoulder silver grey satin mermaid gown",
+    "thin silver chain",
+    "aqua blue gradient hem",
+    "ruched waist",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "top": "off-shoulder shirt",
+    "bottom": "long skirt",
+    "cloth_color": "grey",
+    "cloth_mat": "silk"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "一字肩银灰缎鱼尾裙，右肩银链 + 青蓝渐变下摆（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_a_silver_gauze",
+   "zh": "礼服 A · 银纱水波",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "halter neck silver gauze gown",
+    "water ripple folds",
+    "silver lining",
+    "updo hairstyle",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "top": "halterneck",
+    "bottom": "long skirt",
+    "cloth_color": "grey",
+    "cloth_mat": "chiffon"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "挂脖流水褶薄纱裙，浅银灰衬裙（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_a_silver_diag",
+   "zh": "礼服 A · 银缎斜裁",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "one-shoulder silver satin dress",
+    "diagonal neckline",
+    "high side slit",
+    "structured satin sheen",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "top": "off-shoulder shirt",
+    "bottom": "long skirt",
+    "cloth_color": "grey",
+    "cloth_mat": "silk"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "单肩斜裁银灰缎裙，高开衩 + 硬挺高光（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_a_ivory_cross",
+   "zh": "礼服 A · 米白交叉吊带",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "criss-cross spaghetti strap ivory dress",
+    "off-shoulder",
+    "black lace trim",
+    "straight cut",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "camisole dress",
+    "top": "camisole",
+    "bottom": "skirt",
+    "cloth_color": "white",
+    "cloth_mat": "silk"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "胸前交叉吊带露肩米白裙，黑白蕾丝滚边（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_b_pink_petals",
+   "zh": "礼服 B · 樱粉花瓣纱",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "layered cherry blossom pink petal tulle dress",
+    "ribbon bows at shoulders",
+    "petal shaped tulle pieces",
+    "ankle-length skirt",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "dress",
+    "top": "blouse",
+    "bottom": "long skirt",
+    "cloth_color": "pink",
+    "cloth_mat": "chiffon"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "层叠花瓣纱裙，浅樱粉 + 肩头缎带蝴蝶结（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_b_pink_cross",
+   "zh": "礼服 B · 象牙粉交领",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "cross-collar ivory pink dress",
+    "petal-shaped tulle overlay",
+    "side slit",
+    "hairpin accessory",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "china dress",
+    "top": "blouse",
+    "bottom": "skirt",
+    "cloth_color": "pink",
+    "cloth_mat": "silk"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "交领式改良礼裙，象牙粉 + 花瓣形薄纱（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_b_pink_drape",
+   "zh": "礼服 B · 樱纱垂肩",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "one-side draped white gown",
+    "cherry blossom print",
+    "pale pink drape",
+    "braided hairstyle",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "evening gown",
+    "top": "off-shoulder shirt",
+    "bottom": "long skirt",
+    "cloth_color": "white",
+    "cloth_mat": "silk"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "单侧垂纱礼服，白底樱花印花（流萤 9:16 场景图）"
+  },
+  {
+   "id": "fm_ly_b_pink_corset",
+   "zh": "礼服 B · 浅粉束腰",
+   "cat": "formal",
+   "level": 1,
+   "tags": [
+    "pink corset bodice dress",
+    "back lace-up straps",
+    "soft pleated skirt",
+    "updo hairstyle",
+    "closed heels"
+   ],
+   "fields": {
+    "outfit": "dress",
+    "top": "camisole",
+    "bottom": "pleated skirt",
+    "cloth_color": "pink",
+    "cloth_mat": "silk"
+   },
+   "drop": [
+    "outfit",
+    "top",
+    "bottom",
+    "socks",
+    "sock_color",
+    "shoes",
+    "accessory",
+    "cloth_color",
+    "cloth_mat",
+    "cloth_state_sfw",
+    "cloth_nsfw",
+    "n_fabric",
+    "n_shoes_keep"
+   ],
+   "verified": false,
+   "note": "束腰马甲式礼裙，背后交叉细带（流萤 9:16 场景图）"
   }
  ]
 }

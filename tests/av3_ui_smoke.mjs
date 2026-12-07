@@ -122,6 +122,9 @@ vc.on("error", (...a) => console.error("[jsdom console.error]", ...a));
 const dom = new JSDOM("<!doctype html><html><head></head><body></body></html>", {
   pretendToBeVisual: true,
   virtualConsole: vc,
+  /* v6.34.0：面板主题要写 localStorage 才记得住。jsdom 只在有真实 origin 时
+     才提供 localStorage（opaque origin 下访问会抛），所以给个假地址。 */
+  url: "http://localhost/",
 });
 global.window = dom.window;
 global.document = dom.window.document;
@@ -139,6 +142,9 @@ global.alert = () => {};
 //    用到的 —— 不挂就是 "FileReader is not defined"，而且它抛在事件回调里，
 //    不挂 virtualConsole 的话只会看到"元素没出现"。
 global.FileReader = dom.window.FileReader;
+/* v6.34.0：主题选择存这里；插件脚本跑在 Node 上下文，不挂就是 ReferenceError
+   （代码里有 try/catch 兜底，但那样"重开沿用"就没法断言了）。 */
+global.localStorage = dom.window.localStorage;
 global.requestAnimationFrame = (fn) => setTimeout(fn, 0);
 
 /* ── 2. 搭临时目录 + 桩 ─────────────────────────────────────────── */
@@ -604,6 +610,10 @@ function makeNode() {
     // v6.7.0：勾选池每次自动随机（追加末尾；默认关闭）
     { type: "text", name: "pick_pool_mode", value: "", callback: null },
     { type: "text", name: "pick_pool_ids", value: "", callback: null },
+    // v6.33.0：强制纯白背景（追加末尾；默认关 = 零漂移）
+    { type: "toggle", name: "force_white_bg", value: false, callback: null },
+    // v6.35.0：LoRA 服装触发词模式（追加末尾；默认关 = 零漂移）
+    { type: "toggle", name: "lora_outfit_mode", value: false, callback: null },
   );
   return node;
 }
@@ -662,6 +672,10 @@ const BACKEND_WIDGETS = [
   // v6.7.0：勾选池自动随机
   "pick_pool_mode",
   "pick_pool_ids",
+  // v6.33.0：强制纯白背景
+  "force_white_bg",
+  // v6.35.0：LoRA 服装触发词模式
+  "lora_outfit_mode",
 ];
 const jsSrc = fs.readFileSync(SRC_JS, "utf8");
 const used = [...jsSrc.matchAll(/w(?:get|set)\(node,\s*"([^"]+)"/g)].map((m) => m[1]);
@@ -982,8 +996,8 @@ ck("采用后 disabled_sections 写回",
 
 /* ── 10.5 角色库页签 ────────────────────────────────────────────── */
 const tabBtns = [...panel.querySelectorAll(".av3-tabs button")];
-ck("有八个页签（词库权重 / 角色库 / 👗 服装库 / 🎬 场景搭配 / 🧘 姿势库 / 🎨 艺术构图 / ⚔️ 武器场景 / 🔍 特写搭配）",
-  tabBtns.length === 8, tabBtns.map((b) => b.textContent).join("/"));
+ck("有九个页签（词库权重 / 角色库 / 👗 服装库 / 🎬 场景搭配 / 🧘 姿势库 / 📍 地点 / 🎨 艺术构图 / ⚔️ 武器场景 / 🔍 特写搭配）",
+  tabBtns.length === 9, tabBtns.map((b) => b.textContent).join("/"));
 /* v5.1.0（用户 2026-11-05）：
    ① 服装库升为一级页签（与角色库同级）；
    ② 姿势从「场景搭配里的一个筛选按钮」升为一级页签（与场景搭配同级）。 */
@@ -996,11 +1010,16 @@ ck("姿势库是独立页签（v5.1.0，与场景搭配同级）",
 /* v5.0.21（用户 2026-11-04 20:13）：艺术构图从「场景搭配里的一个筛选按钮」
    升为一级页签，与场景搭配、特写搭配同级。 */
 ck("艺术构图是独立页签（v5.0.21，与场景搭配同级）",
-  tabBtns[5].textContent.includes("艺术构图"), tabBtns[5].textContent);
+  tabBtns[5].textContent.includes("地点"), tabBtns[5].textContent);
+ck("地点页紧贴姿势库右边（v6.33.0，搭配姿势库使用）",
+  tabBtns[4].textContent.includes("姿势库") && tabBtns[5].textContent.includes("地点"),
+  `${tabBtns[4].textContent} / ${tabBtns[5].textContent}`);
+ck("艺术构图是独立页签", tabBtns[6].textContent.includes("艺术构图"),
+  tabBtns[6].textContent);
 ck("武器场景是独立页签（v5.10.0，与艺术构图同级）",
-  tabBtns[6].textContent.includes("武器场景"), tabBtns[6].textContent);
+  tabBtns[7].textContent.includes("武器场景"), tabBtns[7].textContent);
 ck("特写搭配是独立页签（v3.18.0，与场景搭配分开）",
-  tabBtns[7].textContent.includes("特写搭配"), tabBtns[7].textContent);
+  tabBtns[8].textContent.includes("特写搭配"), tabBtns[8].textContent);
 ck("默认在词库页", tabBtns[0].classList.contains("on")
   && panel.querySelectorAll(".av3-sec").length > 0);
 
@@ -1438,6 +1457,39 @@ ck("官方条目渲染 🔒 而不是 ✕ 删除按钮",
   /o\.official/.test(jsSrc) && /av3-outfit-lock/.test(jsSrc)
   && /else \{\s*const db = document\.createElement\("button"\)/.test(jsSrc),
   "官方 / 自定义两条分支必须分开");
+
+/* ── v6.36.0：本地角色 LoRA 角标（用户 2026-12-06）──────────────────
+   用户：「根据 models/loras/Anima/角色 里的角色 lora 去更新插件角色库」。
+   角标只在 `c.lora` 非空时画，tooltip 必须带文件名与完整触发词
+   （触发词多是作者自造词 columbinagenshin / chisawuwa，看不到就得凭记忆填）。 */
+ck("有 lora 的角色画 🎨 角标（条件为 c.lora 非空）",
+  /if \(c\.lora\)/.test(jsSrc) && /av3-lorabadge-/.test(jsSrc), "角标分支丢了");
+ck("角标 tooltip 里带文件名与触发词",
+  /本地有该角色的 Anima LoRA/.test(jsSrc) && /c\.lora_trigger/.test(jsSrc),
+  "tooltip 必须能直接抄触发词");
+ck("后端 /characters 载荷带 lora 与 lora_trigger",
+  /"lora": c\.get\("lora", ""\)/.test(
+    fs.readFileSync(path.join(PLUGIN, "nodes.py"), "utf8"))
+  && /"lora_trigger": c\.get\("lora_trigger"\)/.test(
+    fs.readFileSync(path.join(PLUGIN, "nodes.py"), "utf8")),
+  "载荷不加这两字段，前端永远拿不到");
+
+/* ── v6.37.0：点图 = 选择/套用（用户 2026-12-06）────────────────────
+   用户：「选择服装库服装与预设场景时点击到了预览图不是单独打开预览图
+   而是选择套用该选项。目的是更方便选择与套用。」
+   守四件事：① 服装库图点击走 toggleLib；② 场景图点击走 applyScene；
+   ③ 看原图挪到 ↗ 角标且 stopPropagation（不能连带套用）；
+   ④ 图片光标从 zoom-in 改成 pointer（不然看着还是"点开看图"）。 */
+ck("服装库预览图点击 = 启用/停用（不再是 window.open）",
+  /im\.onclick = toggleLib/.test(jsSrc), "图点击还挂在打开新标签页上");
+ck("场景预览图点击 = applyScene（不再是 window.open）",
+  /im\.onclick = \(\) => applyScene\(sc\)/.test(jsSrc), "场景图没接到套用上");
+ck("看原图入口在 ↗ 角标里且 stopPropagation",
+  /av3-imgzoom/.test(jsSrc)
+  && /zoom\.onclick = \(ev\) => \{ ev\.stopPropagation\(\); window\.open/.test(jsSrc),
+  "角标缺失或没拦冒泡（会连带套用）");
+ck("图片光标改成 pointer（不再是 zoom-in）",
+  !/cursor:zoom-in/.test(jsSrc) && /cursor:pointer/.test(jsSrc), "光标还写着点开大图");
 
 /* ── v5.0.5：服装预设「取消启用」（用户 2026-11-02 截图反馈）────────
    反馈原文：「角色服装预设界面只有启用服装没有取消启用，请增加取消启用
@@ -2295,7 +2347,7 @@ ck("场景页一张特写卡都没有",
    用户 2026-11-04 20:13：「艺术构图与场景搭配、特写搭配同级，方便选择」。
    连带两条：① 分组条在这一页整条不渲染（页签就是分组，再摆一排是重复入口）；
             ② 背景分类筛选条要出现，且能真的筛出对应批次。 */
-tabBtns[5].click();
+tabBtns[6].click();
 await new Promise((r) => setTimeout(r, 60));
 ck("艺术构图页签下不再渲染分组条（页签本身即分组）",
   !panel.querySelector("#av3-scene-groups"));
@@ -2395,7 +2447,7 @@ await loadAllScenes();
             ④ 不显示「随机抽取场景搭配」开关（全 manual_only）；
             ⑤ 点 IP 作品 → 只剩 4 条，第二级换成具体武器名、卡片带《作品名》；
             ⑥ 点具体武器 → 只剩 1 条。 */
-tabBtns[6].click();
+tabBtns[7].click();
 await sleep(80);
 const weaponTotal = SCENE_FIX.scenes.filter((s) => s.group === "weapon").length;
 await loadAllScenes();
@@ -2473,8 +2525,8 @@ ck("姿势库页签只列 group=pose（含 manual_only 的瑜伽 / 伸展）",
 ck("姿势库网格挂上两列 class（.av3-scenegrid.two）",
   panel.querySelector(".av3-scenegrid")?.classList.contains("two") === true,
   panel.querySelector(".av3-scenegrid")?.className || "无网格");
-ck("姿势库页有分类条（全部 / 瑜伽 / 伸展 / 基础姿势）",
-  [...panel.querySelectorAll("#av3-pose-cats button")].length === 4,
+ck("姿势库页有分类条（全部 / 瑜伽 / 伸展 / 基础姿势 / 参考图）",
+  [...panel.querySelectorAll("#av3-pose-cats button")].length === 5,
   [...panel.querySelectorAll("#av3-pose-cats button")]
     .map((b) => b.textContent).join("|"));
 ck("姿势库页不显示「随机抽取场景搭配」开关（姿势不进随机池）",
@@ -2502,10 +2554,19 @@ await pickPoseCat("stretch");
 ck("点「🤸 伸展」只剩伸展卡",
   posePageCards().length === stretchTotal && stretchTotal >= 8,
   `${posePageCards().length} vs ${stretchTotal}`);
+const refTotal = SCENE_FIX.scenes.filter((s) => s.group === "pose"
+  && String(s.theme || "").includes("参考图")).length;
 await pickPoseCat("basic");
-ck("点「🧎 基础姿势」只剩非瑜伽/伸展的旧姿势",
-  posePageCards().length === poseTotal - yogaTotal - stretchTotal,
-  `${posePageCards().length} vs ${poseTotal - yogaTotal - stretchTotal}`);
+ck("点「🧎 基础姿势」只剩非瑜伽/伸展/参考图的旧姿势",
+  posePageCards().length === poseTotal - yogaTotal - stretchTotal - refTotal,
+  `${posePageCards().length} vs ${poseTotal - yogaTotal - stretchTotal - refTotal}`);
+/* v6.33.0：参考图单独一类，3 条全部 L0 manual_only */
+await pickPoseCat("refpic");
+ck("点「🧍 参考图」只剩 3 条参考图姿势",
+  posePageCards().length === refTotal && refTotal === 3,
+  `${posePageCards().length} vs ${refTotal}`);
+ck("参考图卡带【姿势·参考图】角标",
+  posePageCards().every((c) => /姿势·参考图/.test(c.textContent)));
 await pickPoseCat("all");
 
 /* ── 10.12a1·v6.1.0 三处 UI 增强（用户 2026-11-07）────────────────────
@@ -2613,6 +2674,41 @@ await loadAllScenes();
    守四件事：① 整库渲染；② 分类筛选；③ 点卡片 = 启用（单选）；④ 能关闭。 */
 tabBtns[2].click();
 await sleep(100);
+
+/* ── v6.35.0：🎯 LoRA 服装触发词模式（用户 2026-12-06）───────────────
+   用户：「为插件 UI 面板增加 LORA 服装触发词模式，勾选开启后服装提示词
+   自动由 lora 管理器触发词控制。避免服装提示词冲突。」
+   守六件事：① 按钮在服装库页顶部（#av3-loraoutfit-bar）；② 默认关闭态；
+   ③ 点一下 = 节点控件 `lora_outfit_mode` 变 true（入口只有这一枚按钮，
+   节点上的原生控件被 HIDDEN 藏起来）；④ 开启后文案带「已开启」+ 金色 .pri；
+   ⑤ 右栏「已套用」多一行可 ✕ 的 LoRA 服装模式；⑥ 再点一下回 false。 */
+const loraBtn = () => panel.querySelector("#av3-loraoutfit");
+const loraVal = () => {
+  const w = node.widgets.find((x) => x.name === "lora_outfit_mode");
+  return w ? w.value : undefined;
+};
+ck("服装库页顶部有「LoRA 服装模式」按钮",
+  !!loraBtn() && /LoRA 服装模式/.test(loraBtn().textContent),
+  loraBtn() ? loraBtn().textContent : "no btn");
+ck("默认关闭（节点控件 false，文案不带「已开启」）",
+  loraVal() === false && !/已开启/.test(loraBtn().textContent),
+  `val=${loraVal()} txt=${loraBtn() && loraBtn().textContent}`);
+loraBtn().click();
+await sleep(60);
+ck("点一下 → 节点控件 lora_outfit_mode=true", loraVal() === true, `val=${loraVal()}`);
+ck("开启后文案带「已开启」且金色高亮",
+  /已开启/.test(loraBtn().textContent) && loraBtn().classList.contains("pri"),
+  loraBtn().textContent);
+ck("开启后右栏「已套用」出现 LoRA 服装模式行（可一键关）",
+  [...panel.querySelectorAll(".av3-applied-row")]
+    .some((r) => /LoRA 服装模式/.test(r.textContent || "")),
+  `${panel.querySelectorAll(".av3-applied-row").length} 行`);
+loraBtn().click();
+await sleep(60);
+ck("再点一下 → false 且去掉金色",
+  loraVal() === false && !loraBtn().classList.contains("pri"),
+  `val=${loraVal()} pri=${loraBtn().classList.contains("pri")}`);
+
 /* v6.1.0：右栏新增「已套用」卡片，打开面板时就会拉一次服装库（要显示 active 套）。
    本用例原意是「服装库数据来自服务端、不是内置假数据」—— 提前拉也算满足，
    只是那次请求可能已被前面的 CALLS.length = 0 清掉，所以补一条「已渲染出卡片」的或条件。 */
@@ -2666,6 +2762,51 @@ ck("启用后右栏「已套用」出现服装库那一行",
    点卡片 = 选中/取消，**不该**顺手展开；只有点 ▶ 才展开。 */
 ck("点卡片启用后不会自动展开",
   !/\bopen\b/.test(libCards()[0].className), libCards()[0].className);
+
+/* ── v6.37.0：点预览图 = 启用/停用（用户 2026-12-06）──────────────────
+   上一条刚把第一张卡启用，这里点它的预览图，应该**停掉**并再发一次
+   /outfit-library/enable（want 为空串）。图是卡片上最大的点击目标，
+   以前按下去是开新标签页，现在直接接管"选择"这个动作。 */
+CALLS.length = 0;
+const withImg = libCards().find((c) => c.querySelector(".av3-limg img"));
+ck("服装卡渲染了预览图（否则下一条测的是空）", !!withImg,
+  `${libCards().length} 张卡里没有 .av3-limg img`);
+if (withImg) {
+  const imgEl = withImg.querySelector(".av3-limg img");
+  ck("预览图 title 提示的是「点一下启用/停用」而不是看原图",
+    /点一下(启用|停用)/.test(imgEl.title || ""), imgEl.title || "");
+  imgEl.click();
+  await sleep(90);
+  ck("点预览图发出 /outfit-library/enable",
+    CALLS.some((c) => c.url.endsWith("/outfit-library/enable")),
+    JSON.stringify(CALLS.map((c) => c.url).slice(-3)));
+  // ⚠️ toggleLib 内部走 renderOutfitLibrary()，卡片是重建的 —— 拿旧引用读文案
+  //    永远是点之前的状态。断言必须重新查一遍当前 DOM。
+  const enabledCount = () => libCards().filter((c) => /已启用/.test(c.textContent)).length;
+  ck("点预览图 → 库内没有任何一套「已启用」（= 真的切掉）",
+    enabledCount() === 0, `仍有 ${enabledCount()} 套启用`);
+  ck("图右上角有 ↗ 看原图角标",
+    !!withImg.querySelector(".av3-limg .av3-imgzoom"), "角标没渲染");
+  /* 点 ↗ 不能连带切换（stopPropagation）—— 用"请求数不再增加"判 */
+  CALLS.length = 0;
+  withImg.querySelector(".av3-limg .av3-imgzoom")?.click();
+  await sleep(80);
+  ck("点 ↗ 不会触发 /outfit-library/enable（stopPropagation 生效）",
+    !CALLS.some((c) => c.url.endsWith("/outfit-library/enable")),
+    JSON.stringify(CALLS.map((c) => c.url).slice(-3)));
+  /* ⚠️ 收尾必须把状态恢复成「有一张已启用」—— 下面几条用例（
+     `#av3-outfitlib-off` 关闭按钮 / 右栏「已套用」行）都依赖它。
+     注意 renderOutfitLibrary() 会重建 DOM，旧引用已失效，要重新取。 */
+  const again = libCards().find((c) => c.querySelector(".av3-limg img"));
+  if (again) {
+    again.querySelector(".av3-limg img").click();
+    await sleep(90);
+    ck("再点一次预览图 → 又有一张「已启用」（状态可来回切）",
+      libCards().filter((c) => /已启用/.test(c.textContent)).length === 1,
+      `当前 ${libCards().filter((c) => /已启用/.test(c.textContent)).length} 套启用`);
+  }
+}
+
 libCards()[0].querySelector(".arw").click();
 await sleep(40);
 ck("点 ▶ 才展开这套的明细",
@@ -3304,21 +3445,33 @@ ck("卡片标题显示题材标签（【…】）",
 ck("场景卡默认折叠", sceneCards().every((c) => !c.classList.contains("open")));
 const sceneBtnOf = (card, kw) => [...card.querySelectorAll(".av3-btn")]
   .find((b) => b.textContent.includes(kw));
-ck("折叠时动作行仍可见（一键套用 / 套用并预演都在）",
-  !!sceneBtnOf(sceneCards()[0], "一键套用") && !!sceneBtnOf(sceneCards()[0], "预演"),
+/* v6.40.0（用户 2026-12-07）：「✅ 一键套用」取消 —— 标题行本身就是套用。
+   动作行只剩「👁 预览」（只看不套用）与「🎲 套用并预演」。 */
+/* v6.42.0：「👁 预览」已删，动作行只剩「🎲 套用并预演」（次级动作，展开时显示）。 */
+ck("折叠时动作行只剩「🎲 套用并预演」（👁 预览已删）",
+  !!sceneBtnOf(sceneCards()[0], "预演") && !sceneBtnOf(sceneCards()[0], "预览"),
+  [...sceneCards()[0].querySelectorAll(".av3-btn")].map((b) => b.textContent).join("/"));
+ck("「✅ 一键套用」按钮已取消（标题行接管套用）",
+  !sceneBtnOf(sceneCards()[0], "一键套用")
+  && /hd\.onclick = \(\) => \(on \? clearScene\(\) : applyScene\(sc\)\)/.test(jsSrc),
   [...sceneCards()[0].querySelectorAll(".av3-btn")].map((b) => b.textContent).join("/"));
 ck("卡片标出档位",
   /L\d|全档/.test(sceneCards()[0].querySelector(".hd").textContent),
   sceneCards()[0].querySelector(".hd").textContent);
 
-// 点标题行 → 展开出字段列表
-sceneCards()[0].querySelector(".hd").click();
-ck("点标题行后卡片展开", sceneCards()[0].classList.contains("open"));
+// v6.40.0：展开改成**点左侧箭头**（点标题行是套用，不再是展开）
+const arwOf = (card) => card.querySelector(".hd .arw");
+arwOf(sceneCards()[0]).click();
+ck("点 ▶ 箭头后卡片展开（展开预览）", sceneCards()[0].classList.contains("open"),
+  sceneCards()[0].className);
+ck("箭头带「展开预览」提示、且 stopPropagation",
+  /展开预览/.test(arwOf(sceneCards()[0]).title || "")
+  && /arw\.onclick = \(ev\) => \{/.test(jsSrc), arwOf(sceneCards()[0]).title || "");
 ck("展开后列出被固定的字段（lab：值）",
   sceneCards()[0].querySelectorAll(".av3-chip").length
     >= (SCENE_FIX.scenes[0].fields || []).length,
   String(sceneCards()[0].querySelectorAll(".av3-chip").length));
-sceneCards()[0].querySelector(".hd").click();
+arwOf(sceneCards()[0]).click();
 ck("再点一次收起", !sceneCards()[0].classList.contains("open"));
 
 // 全部展开 / 全部收起
@@ -3336,9 +3489,25 @@ const wjson = () => JSON.parse(
   node.widgets.find((w) => w.name === "weights_json").value || "{}");
 const sceneIdOf = (card) => card.dataset.scene;
 
-// 一键套用
-const applyBtnOf = (card) => [...card.querySelectorAll(".av3-btn")]
-  .find((b) => b.textContent.includes("套用") && !b.textContent.includes("预演"));
+/* v6.40.0：套用入口 = **标题行**（`hd`）。沿用 applyBtnOf 这个名字，
+   下面十几条断言（套用后权重 / 状态条 / 徽标）全不用改。 */
+const applyBtnOf = (card) => card.querySelector(".hd");
+
+/* ── v6.40.0：箭头只展开、绝不连带套用（用户 2026-12-07）──────────────
+   标题行成了套用按钮，箭头是它**内部**的元素 —— 不 stopPropagation 的话
+   点一下箭头会先触发 arw.onclick（展开）再冒泡到 hd.onclick（套用），
+   等于「想看字段，结果把这条套上了」。这条用例盯的就是那个冒泡。 */
+{
+  const before = JSON.stringify(wjson().options?.n_canon || {});
+  const live = sceneCards()[0];
+  arwOf(live).click();
+  await sleep(20);
+  const after = JSON.stringify(wjson().options?.n_canon || {});
+  ck("点 ▶ 箭头只展开、不套用（stopPropagation 生效）", before === after,
+    `权重变了：${before.slice(0, 60)} → ${after.slice(0, 60)}`);
+  // 收尾：如果被展开就合上，别把展开态留给后面的用例
+  if (live.classList.contains("open")) arwOf(live).click();
+}
 const target = sceneCards().find((c) => sceneIdOf(c) === "sc_rooftop_stretch")
   || sceneCards()[0];
 const targetId = sceneIdOf(target);
@@ -3359,8 +3528,37 @@ ck("套用后段权重不是 0（否则段会被 disabled_sections 关掉）",
 ck("套用后状态条显示当前套用",
   /当前套用/.test(panel.querySelector("#av3-scene-cur")?.textContent || ""),
   panel.querySelector("#av3-scene-cur")?.textContent || "");
-ck("该卡按钮变成已套用且禁用",
-  applyBtnOf(panel.querySelector(`.av3-sec[data-scene="${targetId}"]`)).disabled === true);
+ck("该卡标题行标出「✅ 已套用」（按钮取消后状态挪到标题行）",
+  /✅ 已套用/.test(
+    applyBtnOf(panel.querySelector(`.av3-sec[data-scene="${targetId}"]`)).textContent || ""),
+  applyBtnOf(panel.querySelector(`.av3-sec[data-scene="${targetId}"]`)).textContent || "");
+
+/* ── v6.41.0：已套用的再点一次 = **取消套用**（用户 2026-12-07 12:45）──
+   「在再次选择已经套用的卡片场景时能够取消套用。」
+   与服装库卡片（点已启用的那套 = 停用）同一套开关语义，底部「取消套用」
+   按钮走的是同一条 `clearScene()`。测完必须复原 —— 下面「套用并预演」
+   用例依赖这张卡处于已套用状态。 */
+{
+  const cardOf = () => panel.querySelector(`.av3-sec[data-scene="${targetId}"]`);
+  applyBtnOf(cardOf()).click();                 // 再点一次 = 取消
+  await sleep(40);
+  const w2 = wjson();
+  ck("再点已套用的标题行 → 取消套用（n_canon 不再钉 3.0）",
+    Number(w2.fields?.n_canon) !== 3
+    || Number(w2.options?.n_canon?.[targetId]) !== 3,
+    JSON.stringify({ f: w2.fields?.n_canon, o: w2.options?.n_canon?.[targetId] }));
+  ck("取消后该卡不再带「✅ 已套用」",
+    !/✅ 已套用/.test(applyBtnOf(cardOf()).textContent || ""),
+    applyBtnOf(cardOf()).textContent || "");
+  ck("取消后标题行提示改回「点一下直接套用」",
+    /直接套用/.test(applyBtnOf(cardOf()).title || ""),
+    applyBtnOf(cardOf()).title || "");
+  // 复原：再点一次重新套上
+  applyBtnOf(cardOf()).click();
+  await sleep(40);
+  ck("再点一次 → 又套上了（状态可来回切）",
+    /✅ 已套用/.test(applyBtnOf(cardOf()).textContent || ""));
+}
 
 // 套用并预演 → 应发出 /roll
 const nRoll2 = CALLS.filter((c) => c.url.endsWith("/roll")).length;
@@ -3374,35 +3572,17 @@ for (let i = 0; i < 80
 ck("「套用并预演」真的发出了 /roll",
   CALLS.filter((c) => c.url.endsWith("/roll")).length > nRoll2);
 
-// v3.11.0：👁 预览 = **只看不套用**（临时权重，不改权重表）
+/* ── v6.42.0：「👁 预览」按钮**已删除**（用户 2026-12-07 12:56）──────
+   原段测的是「只看不套用、临时抽一次正文」那颗按钮，以及它的内联结果框
+   `.av3-sceneout`。用户选了「直接删掉」而不是加开关，所以这段改成
+   **反向断言** —— 谁哪天把它加回来，这里会立刻红。 */
 const sceneCardOf = (id) => panel.querySelector(`.av3-sec[data-scene="${id}"]`);
-const pvWBefore = JSON.stringify(wjson());
-const nRollPv = CALLS.filter((c) => c.url.endsWith("/roll")).length;
-const pvEyeBtn = sceneBtnOf(sceneCardOf(targetId), "预览");
-ck("场景卡有「👁 预览」按钮", !!pvEyeBtn,
+ck("场景卡不再有「👁 预览」按钮（v6.42.0 删除）",
+  !sceneBtnOf(sceneCardOf(targetId), "预览"),
   [...sceneCardOf(targetId).querySelectorAll(".av3-btn")].map((b) => b.textContent).join("/"));
-pvEyeBtn.click();
-// ⚠️ 等**内联框真的渲染出来**，不能只等 /roll 被调用 —— 请求与响应是异步的
-for (let i = 0; i < 100
-     && !(sceneCardOf(targetId).querySelector(".av3-sceneout")?.textContent || "")
-       .includes("school uniform"); i++) {
-  await new Promise((r) => setTimeout(r, 10));
-}
-ck("「👁 预览」发出了 /roll",
-  CALLS.filter((c) => c.url.endsWith("/roll")).length > nRollPv);
-ck("「👁 预览」**不改动**权重表（与「套用并预演」的关键区别）",
-  JSON.stringify(wjson()) === pvWBefore, JSON.stringify(wjson()).slice(0, 80));
-const pvInlineOut = sceneCardOf(targetId).querySelector(".av3-sceneout");
-ck("预览结果显示在卡片**内联**框里",
-  !!pvInlineOut && pvInlineOut.style.display !== "none"
-  && (pvInlineOut.textContent || "").includes("school uniform"),
-  (pvInlineOut && pvInlineOut.textContent || "").slice(0, 60));
-ck("内联预览带档位/自检行",
-  !!pvInlineOut && /自检/.test(pvInlineOut.textContent));
-pvEyeBtn.click();
-ck("再点「👁 预览」收起内联框",
-  sceneCardOf(targetId).querySelector(".av3-sceneout").style.display === "none",
-  sceneCardOf(targetId).querySelector(".av3-sceneout").style.display);
+ck("卡片里也不再渲染预览结果框 .av3-sceneout",
+  !sceneCardOf(targetId).querySelector(".av3-sceneout"),
+  "还渲染着");
 
 // 取消套用
 [...panel.querySelectorAll(".av3-btn")]
@@ -3735,8 +3915,9 @@ ck("套用腿组：状态条明说收紧取景（不静默）",
 ck("特写页状态条显示当前套用",
   /当前套用/.test(panel.querySelector("#av3-near-cur")?.textContent || ""),
   panel.querySelector("#av3-near-cur")?.textContent || "");
-ck("已套用卡按钮禁用",
-  applyBtnOf(panel.querySelector(`.av3-sec[data-scene="${legId}"]`)).disabled === true);
+ck("已套用卡标题行标出「✅ 已套用」",
+  /✅ 已套用/.test(
+    applyBtnOf(panel.querySelector(`.av3-sec[data-scene="${legId}"]`)).textContent || ""));
 
 [...panel.querySelectorAll(".av3-btn")]
   .find((b) => b.textContent.includes("取消套用")).click();
@@ -4080,6 +4261,17 @@ const XB_W = [
   { name: "height", value: 864 },
 ];
 const xbNode = { comfyClass: "XB_ImageParamsMaster", widgets: XB_W };
+/* ── v6.39.0：像素总量守恒（用户 2026-12-06）────────────────────────
+   需求：「套用预设场景时不会强制把分辨率改为指定分辨率，只改变比例，
+   像素总数不变。目的是方便我改变像素总量。」
+   所以下面几条断言**不能再写死 1024×1024 / 1280×720** —— 那些数字来自
+   旧的固定像素表。现在按「比例对 + 总量守恒（±2%）」判。 */
+const PIX0 = 1152 * 864;                                   // 桩初始 4:3 的总量
+const totalOf = () => Number(XB_W[1].value) * Number(XB_W[2].value);
+const totalKept = () => Math.abs(totalOf() - PIX0) / PIX0 < 0.02;
+// 16 对齐必然让精确比例差一点点（1328×752 = 1.766 而非 1.778）—— 用容差，
+// 不用严格相等，否则断言测的是"像素表"而不是"比例对不对"。
+const ratioOf = (w, h) => Math.abs((Number(XB_W[1].value) / Number(XB_W[2].value)) - (w / h)) < 0.02;
 /* 模拟 XB 参数主控的**真实回调联动**（`XB_ToolBox/js/xb_video.js` 的 nodeCreated）：
    比例/宽/高任一变化就按"当前宽度"反算另一个，且第一行就查 `_xb_syncing` 守卫。
    装上它，下面那些"点完值对不对"的断言才真的在测写入顺序 ——
@@ -4132,6 +4324,33 @@ ck("画幅按钮排在「免责声明」左边（就是标题栏那块空白）"
 ck("画幅按钮**不在**右栏设置框里（同一个设置只留一个入口）",
   !panel7.querySelector(".av3-box #av3-frames"));
 
+/* ── 10.9 v6.31.0：标题栏外链（教学视频 / GitHub 仓库）─────────────── */
+const linkBox = head7.querySelector("#av3-links");
+ck("标题栏里有外链按钮组（#av3-links）", !!linkBox);
+const linkBtns7 = [...(linkBox ? linkBox.querySelectorAll(".av3-btn") : [])];
+ck("两个外链按钮都在（▶ 教学视频 / ⌂ GitHub）",
+  linkBtns7.length === 2
+  && linkBtns7[0].textContent.includes("教学视频")
+  && linkBtns7[1].textContent.includes("GitHub"),
+  linkBtns7.map((b) => b.textContent).join("|"));
+ck("外链地址写对（B 站空间 / V6 仓库）",
+  linkBtns7[0]?.dataset.href === "https://space.bilibili.com/516891894"
+  && linkBtns7[1]?.dataset.href === "https://github.com/lingdongbudong/Comfyui-Anima-Wardrobe-V6",
+  `${linkBtns7[0]?.dataset.href} | ${linkBtns7[1]?.dataset.href}`);
+ck("外链排在画幅右边、免责声明左边（标题栏那条水平线）",
+  !!linkBox && !!frameBox && !!disc7
+  && [...head7.children].indexOf(linkBox) > [...head7.children].indexOf(frameBox)
+  && [...head7.children].indexOf(linkBox) < [...head7.children].indexOf(disc7));
+{
+  let opened = null;
+  const _wo = window.open;
+  window.open = (u) => { opened = u; return { set opener(_v) {} }; };
+  linkBtns7[0]?.click();
+  window.open = _wo;
+  ck("点「▶ 教学视频」→ 新标签打开 B 站空间",
+    opened === "https://space.bilibili.com/516891894", String(opened));
+}
+
 const btnR = (r) => frameBtns7.find((b) => b.dataset.ratio === r);
 ck("高亮的按钮 == 记忆里的比例",
   !!btnR(wjson()._ui?.frameRatio || "")
@@ -4139,15 +4358,16 @@ ck("高亮的按钮 == 记忆里的比例",
   String(wjson()._ui?.frameRatio));
 
 btnR("1:1").click();
-ck("点 1:1 → 工作流写成 1:1 / 1024×1024",
-  XB_W[0].value === "1:1" && XB_W[1].value === 1024 && XB_W[2].value === 1024,
-  `${XB_W[0].value} ${XB_W[1].value}×${XB_W[2].value}`);
+ck("点 1:1 → 宽高相等，且像素总量守住初始值（±2%）",
+  XB_W[0].value === "1:1" && XB_W[1].value === XB_W[2].value && totalKept(),
+  `${XB_W[0].value} ${XB_W[1].value}×${XB_W[2].value}（总量 ${totalOf()} vs ${PIX0}）`);
 ck("点完高亮跟着走、并写进 _ui.frameRatio",
   btnR("1:1").classList.contains("on") && wjson()._ui?.frameRatio === "1:1",
   String(wjson()._ui?.frameRatio));
 ck("同步了 XB 的轮询缓存（不同步它会把高度按旧宽度算回去）",
-  xbNode._xb_last_ratio === "1:1" && xbNode._xb_last_width === 1024
-  && xbNode._xb_last_height === 1024,
+  xbNode._xb_last_ratio === "1:1"
+  && xbNode._xb_last_width === XB_W[1].value
+  && xbNode._xb_last_height === XB_W[2].value,
   `${xbNode._xb_last_ratio} ${xbNode._xb_last_width}×${xbNode._xb_last_height}`);
 ck("写完把 XB 的回调守卫复原（不能一直关着人家）",
   xbNode._xb_syncing === false);
@@ -4156,6 +4376,38 @@ ck("点 3:4 → 864×1152，并记进竖屏记忆 _ui.frameMemo.p",
   XB_W[1].value === 864 && XB_W[2].value === 1152
   && wjson()._ui?.frameMemo?.p === "3:4",
   `${XB_W[1].value}×${XB_W[2].value} / ${JSON.stringify(wjson()._ui?.frameMemo)}`);
+
+/* ── v6.39.0：像素总量由用户掌控（用户 2026-12-06）──────────────────
+   用户原话：「插件在套用预设场景时不会强制把分辨率改为指定分辨率，
+   只改变比例，像素总数不变。目的是方便我改变像素总量。」
+   所以真正要钉的是这一条：**用户自己把节点改成 2.25 MP 之后**，
+   切到任何比例都应该围绕 2.25 MP 重算，不能被打回 1024 / 1280 那套固定表。 */
+{
+  XB_W[1].value = 1536; XB_W[2].value = 1536;      // 手动改成 2.25 MP
+  const P25 = 1536 * 1536;
+  const near25 = () => {
+    const t = Number(XB_W[1].value) * Number(XB_W[2].value);
+    return Math.abs(t - P25) / P25 < 0.02;
+  };
+  btnR("9:16").click();
+  ck("手动改成 2.25MP 后切 9:16 → 仍围绕 2.25MP（不回到 720×1280 那套）",
+    near25() && Number(XB_W[2].value) > Number(XB_W[1].value),
+    `${XB_W[1].value}×${XB_W[2].value} = ${Number(XB_W[1].value) * Number(XB_W[2].value)} vs ${P25}`);
+  btnR("16:9").click();
+  ck("再切 16:9 → 比例变、总量还是 2.25MP",
+    near25() && Number(XB_W[1].value) > Number(XB_W[2].value),
+    `${XB_W[1].value}×${XB_W[2].value}`);
+  ck("宽高都按 16 对齐（latent 要求）",
+    Number(XB_W[1].value) % 16 === 0 && Number(XB_W[2].value) % 16 === 0,
+    `${XB_W[1].value}×${XB_W[2].value}`);
+  /* ⚠️ 必须复原：后面「场景联动」那几条用例依赖桩的初始总量（1152×864）
+     和「上一次点的是 3:4」。先写回像素、再点 3:4 让它按原总量重算。 */
+  XB_W[1].value = 1152; XB_W[2].value = 864;
+  btnR("3:4").click();
+  ck("用例收尾复原成 3:4 / 864×1152（供后面的场景联动用例用）",
+    XB_W[1].value === 864 && XB_W[2].value === 1152,
+    `${XB_W[1].value}×${XB_W[2].value}`);
+}
 
 /* 场景联动：横 → 回横记忆（默认 16:9）；竖 → 回竖记忆（刚点过的 3:4）；both → 不动 */
 if (!panel7.querySelector(".av3-sec[data-scene]")) {
@@ -4168,17 +4420,19 @@ for (let i = 0; i < 150
 
 const sceneAspect7 = (id) =>
   (SCENE_FIX.scenes.find((s) => s.id === id) || {}).aspect || "";
-const applyOf7 = (card) => [...card.querySelectorAll(".av3-btn")]
-  .find((b) => b.textContent.includes("套用") && !b.textContent.includes("预演"));
+/* v6.40.0：套用入口从按钮改成标题行；「未套用」的判据也从
+   `button.disabled` 改成卡片的 `.on` 类（套用后卡片带 on）。 */
+const applyOf7 = (card) => card.querySelector(".hd");
 const cards7 = () => [...panel7.querySelectorAll(".av3-sec[data-scene]")]
-  .filter((c) => applyOf7(c) && !applyOf7(c).disabled);
+  .filter((c) => applyOf7(c) && !c.classList.contains("on"));
 
 const land7 = cards7().find((c) => sceneAspect7(c.dataset.scene) === "landscape");
 ck("场景页里有推荐横屏的卡片可测", !!land7);
 if (land7) applyOf7(land7).click();
-ck("套用推荐横屏的场景 → 工作流自动切到 16:9 · 1280×720",
-  XB_W[0].value === "16:9" && XB_W[1].value === 1280 && XB_W[2].value === 720,
-  `${XB_W[0].value} ${XB_W[1].value}×${XB_W[2].value}`);
+ck("套用推荐横屏的场景 → 切到 16:9，宽>高且总量守住",
+  XB_W[0].value === "16:9" && Number(XB_W[1].value) > Number(XB_W[2].value)
+  && ratioOf(16, 9) && totalKept(),
+  `${XB_W[0].value} ${XB_W[1].value}×${XB_W[2].value}（总量 ${totalOf()} vs ${PIX0}）`);
 ck("状态条写明了画幅联动",
   /画幅已切到 16:9/.test(panel7.querySelector("#av3-status")?.textContent || ""),
   panel7.querySelector("#av3-status")?.textContent || "");
@@ -4220,9 +4474,9 @@ if (portCard7) {
     `${badge7.dataset.aspect} / ${SCENE_ASPECT_OV[sid7]}`);
   ck("请求打到了 /scenes/aspect",
     CALLS.some((x) => String(x.url).endsWith("/scenes/aspect")));
-  ck("同时把工作流画幅切到横记忆（16:9 · 1280×720）",
-    XB_W[0].value === "16:9" && XB_W[1].value === 1280 && XB_W[2].value === 720,
-    `${XB_W[0].value} ${XB_W[1].value}×${XB_W[2].value}`);
+  ck("同时把工作流画幅切到横记忆（16:9，总量守恒）",
+    XB_W[0].value === "16:9" && ratioOf(16, 9) && totalKept(),
+    `${XB_W[0].value} ${XB_W[1].value}×${XB_W[2].value}（总量 ${totalOf()} vs ${PIX0}）`);
   ck("点徽标不会顺手把卡片展开（stopPropagation）",
     portCard7.classList.contains("open") === wasOpen7);
   ck("状态条说明了默认画幅已改",
@@ -4260,6 +4514,174 @@ ck("图里没有比例节点 → 只改面板状态并在状态条说明",
 globalThis.__AV3_GRAPH_NODES = [xbNode];
 [...document.body.querySelectorAll(".av3-mask .av3-btn")]
   .filter((b) => b.textContent === "关闭").forEach((b) => b.click());
+
+/* ── v6.33.0：⬜ 纯白背景按钮 + 📍 地点页 ─────────────────────────── */
+{
+  const nb = node.widgets.find((w) => w.name.includes("打开随机面板"));
+  nb.callback();
+  for (let i = 0; i < 80 && !document.body.querySelector(".av3-panel"); i++) {
+    await new Promise((r) => setTimeout(r, 10));
+  }
+  const p8 = document.body.querySelector(".av3-panel");
+  ck("面板重开（白背景 / 地点用例）", !!p8);
+
+  /* 白背景：默认不高亮 → 点一下控件 true + .pri + 右栏状态行 → ✕ 关掉 */
+  const wb = p8.querySelector("#av3-whitebg");
+  ck("标题栏有「⬜ 纯白背景」按钮", !!wb);
+  ck("默认未开启（不高亮）", !!wb && !wb.classList.contains("pri"));
+  if (wb) {
+    wb.click();
+    await sleep(30);
+    const wv = (node.widgets.find((w) => w.name === "force_white_bg") || {}).value;
+    ck("点一下 → 节点控件 force_white_bg = true", wv === true, String(wv));
+    ck("开启后高亮（.pri）且文案带「已开启」",
+      wb.classList.contains("pri") && wb.textContent.includes("已开启"),
+      wb.textContent);
+    const wbRow = p8.querySelector('[data-ch="whitebg"]');
+    ck("右栏出现「纯白背景」状态行", !!wbRow);
+    if (wbRow) {
+      wbRow.querySelector(".av3-applied-x").click();
+      await sleep(40);
+      ck("✕ → 控件回 false 且按钮不再高亮",
+        node.widgets.find((w) => w.name === "force_white_bg").value === false
+        && !wb.classList.contains("pri"));
+    }
+  }
+
+  /* 📍 地点页：候选渲染 → 点一条 → 权重 3/0 → 右栏行 → ✕ 清掉 */
+  const tb = [...p8.querySelectorAll(".av3-tabs button")];
+  tb[5].click();
+  let grid = null;
+  for (let i = 0; i < 80 && !grid; i++) {
+    await new Promise((r) => setTimeout(r, 10));
+    grid = p8.querySelector("#av3-place-grid");
+  }
+  ck("📍 地点页渲染出地点按钮",
+    !!grid && grid.querySelectorAll("button").length > 10,
+    grid ? grid.querySelectorAll("button").length : "no grid");
+  if (grid && grid.querySelector("button")) {
+    const first = grid.querySelector("button");
+    const en = first.dataset.place;
+    first.click();
+    await sleep(50);
+    const bag = (wjson().options || {}).place || {};
+    const others = Object.keys(bag).filter((k) => k !== en);
+    ck("点地点 → 该地点权重 3",
+      Number(bag[en]) === 3, String(bag[en]));
+    ck("其余地点全部被压成 0（避免地点冲突）",
+      others.length > 5 && others.every((k) => Number(bag[k]) === 0),
+      `${others.length} 个 / ${JSON.stringify(bag).slice(0, 70)}`);
+    const pinRow = p8.querySelector('[data-ch="place"]');
+    ck("右栏出现「📍 地点」状态行（快捷关闭）", !!pinRow);
+    if (pinRow) {
+      pinRow.querySelector(".av3-applied-x").click();
+      await sleep(50);
+      ck("✕ → 地点锁被清掉", !((wjson().options || {}).place),
+        JSON.stringify((wjson().options || {}).place || {}).slice(0, 60));
+    }
+  }
+/* ── 10.12 v6.34.0：顶部两层 / 主题切换 / 点空白关闭 ────────────────── */
+{
+  const pv = document.body.querySelector(".av3-panel");
+  const hd = pv.querySelector(".av3-head");
+  const nv = pv.querySelector(".av3-nav");
+  ck("标题栏与页签分成两层（.av3-nav 存在）", !!nv);
+  ck("页签全在导航行里，标题栏里不再有页签",
+    !!nv && nv.querySelectorAll(".av3-tabs button").length >= 9
+    && hd.querySelectorAll(".av3-tabs").length === 0,
+    nv ? nv.querySelectorAll(".av3-tabs button").length : "no nav");
+  ck("导航行紧跟在标题栏下面（DOM 顺序）",
+    !!nv && [...pv.children].indexOf(nv) === [...pv.children].indexOf(hd) + 1);
+
+  /* ── v6.34.2：单人模式（点新角色自动撤掉旧的） ──────────────────── */
+  {
+    const tabChar = [...pv.querySelectorAll(".av3-tabs button")]
+      .find((b) => b.textContent.includes("角色库"));
+    if (tabChar) { tabChar.click(); await sleep(80); }
+    for (let i = 0; i < 160 && !pv.querySelector(".av3-card"); i++) await sleep(10);
+    const pCards = () => [...pv.querySelectorAll(".av3-card")];
+    const wSel = () => node.widgets.find((w) => w.name === "selected_roles").value;
+    const sBtn = pv.querySelector("#av3-char-single");
+    ck("角色库工具栏有「单人模式」按钮（#av3-char-single）", !!sBtn);
+
+    const clearB = [...pv.querySelectorAll(".av3-btn")]
+      .find((b) => b.textContent === "清除已选角色");
+    if (clearB) { clearB.click(); await sleep(40); }
+
+    if (sBtn && pCards().length >= 2) {
+      const ta = pCards()[0].dataset.tag;
+      const tb = pCards()[1].dataset.tag;
+      sBtn.click();
+      await sleep(60);
+      // ⚠️ 点一下会走 renderChars() 重建整列，旧元素已被换掉 —— 必须重新查，
+      //    否则断言读到的是已经从 DOM 上摘下来的那个按钮（文案永远不变）。
+      const sBtn2 = pv.querySelector("#av3-char-single");
+      ck("点开单人模式 → 按钮高亮 + 文案带「开」",
+        !!sBtn2 && sBtn2.classList.contains("pri")
+        && sBtn2.textContent.includes("开"),
+        sBtn2 ? sBtn2.textContent : "no btn");
+      pCards().find((c) => c.dataset.tag === ta).click();
+      await sleep(30);
+      ck("单人模式：点第一位 → 只写 1 人", wSel() === ta, wSel());
+      pCards().find((c) => c.dataset.tag === tb).click();
+      await sleep(30);
+      ck("单人模式：点第二位 → **自动替换**，仍只 1 人", wSel() === tb, wSel());
+      pCards().find((c) => c.dataset.tag === tb).click();
+      await sleep(30);
+      ck("单人模式：再点同一位 → 取消（清空）", wSel() === "", wSel());
+      sBtn2.click();
+      await sleep(60);
+      ck("关掉单人模式 → 高亮消失",
+        !(pv.querySelector("#av3-char-single") || {}).classList?.contains("pri"));
+    }
+  }
+
+  const thWrap = hd.querySelector("#av3-theme");
+  ck("标题栏有主题按钮（#av3-theme）", !!thWrap);
+  const pop = thWrap && thWrap.querySelector(".av3-theme-pop");
+  const items = pop ? [...pop.querySelectorAll(".av3-theme-item")] : [];
+  ck("主题下拉四项齐全（夜色 / 磨砂 / 纸感 / 暖褐）",
+    items.map((n) => n.dataset.k).join("|") === "dark|glass|paper|amber",
+    items.map((n) => n.dataset.k).join("|"));
+  ck("默认选中「夜色」",
+    !!pop && (pop.querySelector(".av3-theme-item.on") || {}).dataset?.k === "dark",
+    pop ? (pop.querySelector(".av3-theme-item.on") || {}).dataset?.k : "no pop");
+
+  const paper = items.find((n) => n.dataset.k === "paper");
+  if (paper) {
+    paper.click();
+    await sleep(30);
+    ck("点「纸感浅色」→ 遮罩挂上 data-av3theme=paper",
+      pv.parentElement.dataset.av3theme === "paper",
+      pv.parentElement.dataset.av3theme);
+    let lsVal = null;
+    try { lsVal = globalThis.localStorage.getItem("av3:theme"); } catch (e) { lsVal = "no-ls"; }
+    ck("主题选择写进 localStorage（重开沿用）", lsVal === "paper", String(lsVal));
+    ck("选完自动收起下拉", !pop.classList.contains("open"));
+  }
+  const dark = items.find((n) => n.dataset.k === "dark");
+  if (dark) { dark.click(); await sleep(30); }
+  ck("切回「夜色」→ dataset 归位", pv.parentElement.dataset.av3theme === "dark",
+    pv.parentElement.dataset.av3theme);
+
+  /* ── 10.13 v6.34.1：「生成结果」整块隐藏（节点保留，抽签仍往里写） ── */
+  const outEl2 = pv.querySelector(".av3-out");
+  const outBox2 = outEl2 && outEl2.closest(".av3-box");
+  ck("「生成结果」区块已隐藏（display:none）",
+    !!outBox2 && outBox2.style.display === "none",
+    outBox2 ? outBox2.style.display : "no box");
+  ck("隐藏的是区块、节点还在 DOM（抽签用例要读 .av3-out）", !!outEl2);
+
+  const maskEl = pv.parentElement;
+  maskEl.click();                     // 直接点遮罩自身 = 点在面板外围空白
+  await sleep(40);
+  ck("点面板外围空白 → 面板关闭",
+    !document.body.querySelector(".av3-mask .av3-panel"));
+}
+
+  [...document.body.querySelectorAll(".av3-mask .av3-btn")]
+    .filter((b) => b.textContent === "关闭").forEach((b) => b.click());
+}
 
 /* ── 收尾 ────────────────────────────────────────────────────────── */
 fs.rmSync(TMP, { recursive: true, force: true });

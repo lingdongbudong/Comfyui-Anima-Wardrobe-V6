@@ -259,6 +259,16 @@ def main():
                      f"（{have / max(1, len(chars)) * 100:.0f}%）")
         print(f"  [--] 缩略图覆盖 {have}/{len(chars)}"
               f"（{have / max(1, len(chars)) * 100:.0f}%）—— 不设阈值，抓不到图的角色用色块兜底")
+
+        # v6.34.1：thumb 还得**能被 /thumb/{name} 路由命中**。路由对 name 有
+        # `[a-z0-9_]{1,120}` 的路径穿越防护，带括号/感叹号的
+        # `mortis_(bang_dream!)` 会直接 400 —— 文件明明在盘上，面板却退成色块
+        # （用户 2026-12-06 01:16 报的「四个角色没有预览图」就是这个）。
+        bad_slug = [c["tag"] for c in chars
+                    if c.get("thumb")
+                    and not re.fullmatch(r"[a-z0-9_]{1,120}", c["thumb"])]
+        ck("缩略图 slug 全部能被 /thumb 路由命中（无括号 / 大写 / 感叹号）",
+           not bad_slug, str(bad_slug[:5]))
     else:
         NOTES.append("缩略图目录不存在（尚未抓图）")
         print("  [--] 还没有缩略图目录（跑 tools/fetch_character_thumbs.py）")

@@ -120,6 +120,33 @@ def appear() -> dict:
     return pools().get("appear", {})
 
 
+# ── v6.33.0：APPEAR 覆写表 ─────────────────────────────────────────────
+#
+# 用户 2026-11-28 真机验证时抓到：`toyama kasumi, bang dream!` 出图是
+# **黑发红瞳**（香澄是棕发紫瞳）、`ichigaya arisa` 是**棕发绿瞳**（有咲是金发黄瞳）。
+#
+# 根因：`appearance_for()` 的第①优先是 pools.json 的 APPEAR 表（源 HTML 人工整理，
+# 只覆盖 221 条），而这两条在源 HTML 里就是错的 —— 盖住了角色库里的正确值。
+#
+# 为什么不在 pools.json 上改：它是「ANIMA提示词生成器.html」的零漂移导出物，
+# 手改会在下次 `export_v3_pools.mjs` 被整片覆盖（房规）。
+# 所以另挂一张小覆写表，`appearance_for()` 以它为第⓪优先。
+_APPEAR_OVR_PATH = os.path.join(_HERE, "presets", "appear_overrides.json")
+
+
+def appear_overrides() -> dict:
+    """人工覆写：`{trigger: {"hair": "...", "eyes": "...", ...}}`（可缺文件）。"""
+    if "appear_ovr" not in _CACHE:
+        data = {}
+        if os.path.exists(_APPEAR_OVR_PATH):
+            try:
+                data = _load_json(_APPEAR_OVR_PATH) or {}
+            except Exception:
+                data = {}
+        _CACHE["appear_ovr"] = (data.get("overrides") or {}) if isinstance(data, dict) else {}
+    return _CACHE["appear_ovr"]
+
+
 def _field_section() -> dict:
     """字段 key → 所属段 id（缓存）。给段下限查表用。"""
     if "field_section" not in _CACHE:
@@ -1469,8 +1496,25 @@ def _canon_pool_for_draw(pool: list, lv: int, weights: dict) -> list:
 
     准入条件只有一条：该选项的**权重顶到 3.0**（面板「一键套用」就是这么写的）。
     默认权重 1.0 → 一条都不补 → 随机路径与 v3.17.2 逐字节一致。
+
+    v6.33.0：地点锁生效时**只看同地点 / 无地点**的场景 —— 锁了教室却随机
+    抽到街景，正文里两个地点会同时成立（用户点名要避免的那种冲突）。
+    显式套用的 manual_only 条目照旧补进来（见上一条准入条件），因为那是
+    用户当面点的那一条；冲突由面板在点击时处理，引擎不否决显式指令。
     """
     have = {en for _zh, en, _n in pool}
+    pin = pinned_place(weights)
+    if pin:
+        # ⚠️ 显式套用（该条选项权重顶到 3.0）必须留下来 —— 收窄池子会把它一起
+        #    筛掉，`forced_option_pool` 就永远找不到它，用户点的那条会静默失效
+        #    （表现：锁了 street 又套了 beach 场景 → 出的是随机 street 场景）。
+        kept = []
+        for it in pool:
+            if scene_place_ok(it[1], pin) \
+                    or option_weight(weights, "n_canon", it[1]) >= WEIGHT_MAX:
+                kept.append(it)
+        pool = kept
+        have = {en for _zh, en, _n in pool}
     extra = []
     for zh, sid, n in manual_scene_options(lv):
         if sid in have:
@@ -2041,6 +2085,44 @@ def scene_place(preset_id) -> str:
     """场景写死的 `place`（没有就返回 ""）。"""
     rec = scene_index().get(str(preset_id or "")) or {}
     return str((rec.get("tags") or {}).get("place") or "").strip()
+
+
+# ── v6.33.0：地点锁（面板「📍 地点」页签）──────────────────────────────
+#
+# 用户 2026-11-28：「增加地点选择…面板地点选择与词库地点权重联动，避免地点冲突」。
+#
+# 承载位**不新增节点控件**：面板选中地点时把 `options.place` 写成
+# 「该地点 = 3.0（必现）、其余地点 = 0」，与「词库与权重」页是同一份数据 ——
+# 这就是"联动"的字面含义，改哪边另一页立刻一致。
+# 引擎侧只需要两件事：
+#   ① `place` 字段本身按既有 forced 语义锁定（`forced_option_pool` 已覆盖）；
+#   ② **随机场景池按地点收窄** —— 否则会出现"锁了教室，随机抽到街景"，正文里
+#      教室 tag 与街景描述同时存在，这就是用户说的"地点冲突"。
+# 显式套用的场景（选项权重 3.0）不受收窄影响：那是用户当面点的那一条，
+# 冲突与否由面板提示（点套用时会自动解除地点锁），引擎不替用户否决显式指令。
+def pinned_place(weights: dict) -> str:
+    """地点锁：`place` 字段里**唯一**一个权重顶到 3.0 的选项（没有就返回 ""）。
+
+    多个 3.0（手改 JSON 绕过互斥降级）视为无效 —— 宁可不干预，也不猜。
+    """
+    bag = ((weights or {}).get("options") or {}).get("place") or {}
+    hits = [str(k).strip().lower() for k, v in bag.items()
+            if isinstance(v, (int, float)) and float(v) >= WEIGHT_MAX]
+    return hits[0] if len(hits) == 1 else ""
+
+
+def scene_place_ok(preset_id, pin: str) -> bool:
+    """该场景与地点锁是否相容（空地点 = 纯体式场景，相容）。"""
+    if not pin:
+        return True
+    return (scene_place(preset_id) or "") in ("", pin)
+
+
+def place_options() -> list:
+    """词库 ⑨ 场景与环境 → `place` 字段的全部选项 [(中文, en), ...]。"""
+    sec, fld = field_by_key("place")
+    return [tuple(o) for o in ((fld or {}).get("opts") or [])]
+
 
 
 def weight_stats(w: dict) -> dict:
@@ -3776,6 +3858,29 @@ OUTFIT_FIELDS = ("outfit", "top", "bottom", "socks", "sock_color", "shoes",
 # 颜色材质字段照旧强设 —— 否则 `black skirt` 会把 `cloth_color = black` 判成重复。
 GARMENT_FIELDS = ("outfit", "top", "bottom", "socks", "shoes", "accessory")
 
+# ── v6.35.0：LoRA 服装触发词模式（用户 2026-12-06 拍板「整套服装全让位」）──
+#
+# 场景：工作流里挂了 `Lora Loader (LoraManager)` + `TriggerWord Toggle`，
+#   那个 LoRA 训练时已经写死了她穿什么（流萤皮肤 / 遐蝶皮肤 …）。这时插件
+#   再写一遍 `white and blue gown` 就是**两份互相打架的服装描述** ——
+#   实测表现是「上身像 A 套、下身像 B 套」，或者干脆糊成一团。
+#
+# 口径（用户原话"避免服装提示词冲突"）：勾上之后**插件一个字都不写**，
+#   服装完全交给 LoRA 触发词。所以这里要清的是**全部**服装相关字段，
+#   不止 `GARMENT_FIELDS` 那六件：
+#     · `sock_color` / `cloth_color` / `cloth_mat` / `cloth_state_sfw` /
+#       `cloth_nsfw` / `n_fabric` —— 颜色材质状态，一样会跟 LoRA 抢；
+#     · `n_shoes_keep` —— 换鞋保留数量，没有服装就没有意义；
+#     · `_outfit_tags` —— 引擎自己记的"本轮服装标签"，报告与去重都用它。
+#
+# ⚠️ 这个元组**只用于清 state 字段**。成品 tag 列表另有一道
+#    `mentions_clothing()` 兜底（见 draw 出口），因为场景 / 随机 / 双人
+#    三条路径都可能绕过 state 直接往 tags 里塞衣服。
+LORA_OUTFIT_FIELDS = GARMENT_FIELDS + (
+    "sock_color", "cloth_color", "cloth_mat", "cloth_state_sfw",
+    "cloth_nsfw", "n_fabric", "n_shoes_keep", "_outfit_tags",
+)
+
 
 # ── v6.30.0：官方服装预设「最高权重」（用户 2026-11-23 13:39）────────────
 # 口径（同一次对话拍板）：官方预设**启用后**，场景自带的推荐服装一律失效 ——
@@ -3892,6 +3997,31 @@ def strip_scene_clothing(state) -> list:
             if new:
                 state["_nl_dynamic"] = (set(state.get("_nl_dynamic") or ())
                                         | {new.lower()})
+    return removed
+
+
+def apply_lora_outfit_mode(state) -> list:
+    """LoRA 服装触发词模式：把本插件写进去的服装**全部**抹掉（v6.35.0）。
+
+    返回被清掉的字段 / 片段（给报告用；空列表 = 本来就没写服装）。
+
+    两段式，缺一不可：
+      · 结构化字段（`LORA_OUTFIT_FIELDS`）—— 角色预设 / 服装库 / 随机池
+        三条路径的产物最终都落在这里；
+      · 场景自带的服装描述 —— `strip_scene_clothing()` 清 `n_extra` 的服装
+        标签与 `_scene_nl` 里的服装句，并正确处理 `_nl_dynamic` 登记。
+
+    ⚠️ 必须在**所有服装写入之后**调用（draw 的出口），不能放在抽取开头：
+        `apply_preset()` 与应用法典场景在抽取中段才写 `outfit` / `top`。
+    ⚠️ 本函数不消耗 rng，也不改任何抽取结果 —— 与 `dry_skin_filter` 同款纪律：
+        关掉时整个函数根本不会被调用，所以关闭态逐字节零漂移。
+    """
+    removed = []
+    for k in LORA_OUTFIT_FIELDS:
+        if str(state.get(k) or "").strip():
+            removed.append(k)
+        state[k] = ""
+    removed.extend(strip_scene_clothing(state))
     return removed
 
 
@@ -4353,7 +4483,8 @@ def library_outfit(lv: int = 99, item=None):
 
 
 def effective_outfit(role_trigger: str, lv: int = 99,
-                     scene_has_outfit: bool = False, pick=None):
+                     scene_has_outfit: bool = False, pick=None,
+                     lora_mode: bool = False):
     """「这个角色现在穿什么」——角色预设优先，服装库兜底。
 
     ⚠️ 判据是 `outfit_item()` **有没有启用**，不是 `outfit_for()` 返不返东西：
@@ -4371,7 +4502,13 @@ def effective_outfit(role_trigger: str, lv: int = 99,
     v6.23.0 `pick`：池化随机的解析结果（`resolve_library_pick()` 的返回）。
       `pick["on"]` 为真时走"指定那一套"；`item={}`（池空）→ 整套让路，
       **不回落** `_meta.active`。默认 `None` = 旧路径。
+    v6.35.0 `lora_mode`：LoRA 服装触发词模式。True 时**三层全部让路**并直接
+      返回空三元组 —— 服装交给工作流里的 LoRA 触发词，插件一个字都不写。
+      放在函数第一行判，连 `outfit_item()` 都不读，因此也不消耗任何 rng。
+      默认 `False` → 所有旧调用零漂移（既有测试逐字符对拍的就是这个值）。
     """
+    if lora_mode:
+        return [], [], {}
     item = outfit_item(role_trigger)
     if item:
         return _outfit_triplet(item, lv)
@@ -4398,6 +4535,12 @@ def appearance_for(role_trigger: str) -> dict:
     trig = (role_trigger or "").strip().lower()
     if not trig:
         return {}
+
+    # ⓪ 人工覆写表（v6.33.0）—— 只登记"源 HTML 写错了"的条目
+    ovr = appear_overrides()
+    o = ovr.get(role_trigger) or ovr.get(trig)
+    if o:
+        return dict(o)
 
     # ① 人工资核准的表
     a = appear().get(role_trigger) or appear().get(trig)
@@ -4499,7 +4642,8 @@ def _duo_join(parts, need: int = 2) -> str:
 
 
 def duo_outfit_text(triggers, lv: int = 99,
-                    scene_has_outfit: bool = False, pick=None) -> str:
+                    scene_has_outfit: bool = False, pick=None,
+                    lora_mode: bool = False) -> str:
     """双人时**各自**的启用服装，写成「谁穿什么」的整句（v5.0.7）。
 
     为什么必须有：`outfit_for()` 是单角色接口，而 `_collect_with_feat` 里那道
@@ -4522,7 +4666,9 @@ def duo_outfit_text(triggers, lv: int = 99,
         # 否则会出现「单人按场景穿、双人文案里还在写服装库那套」的 split-brain。
         # v6.23.0：`pick` 也必须透传 —— 三处调用点拿的必须是**同一个**解析结果，
         # 否则双人句穿 A、单人正文穿 B（设计稿不变式 2）。
-        _ex, _drop, _set = effective_outfit(t, lv, scene_has_outfit, pick)
+        # v6.35.0：LoRA 服装模式 —— 双人也一个字不写（不传就漏一处，两层穿帮）
+        _ex, _drop, _set = effective_outfit(t, lv, scene_has_outfit, pick,
+                                            lora_mode=lora_mode)
         bits = [str(x).strip() for x in (_ex or [])[:5] if str(x).strip()]
         if not bits:
             continue
@@ -4532,7 +4678,8 @@ def duo_outfit_text(triggers, lv: int = 99,
 
 
 def duo_feat_text(triggers, seed=None, lv: int = 99,
-                  scene_has_outfit: bool = False, pick=None) -> str:
+                  scene_has_outfit: bool = False, pick=None,
+                  lora_mode: bool = False) -> str:
     """双人时**各自**的角色固定特征（精灵耳 / 机械眼罩 / 羊角…），同上一套写法。
 
     与服装同一个坑：`char_feat_for()` 也是单角色接口，双人时被整块跳过，
@@ -4552,7 +4699,8 @@ def duo_feat_text(triggers, seed=None, lv: int = 99,
         # 但它必须与 `duo_outfit_text` 拿到同一套（否则排重表是另一套的，
         # 会出现"服装写了两遍"或"该排的没排"）。
         _otags = {str(x).strip().lower()
-                  for x in (effective_outfit(t, lv, scene_has_outfit, pick)[0] or [])}
+                  for x in (effective_outfit(t, lv, scene_has_outfit, pick,
+                                             lora_mode=lora_mode)[0] or [])}
         bits = [str(x).strip() for x in (_ex or [])[:6]
                 if str(x).strip() and str(x).strip().lower() not in _otags]
         if not bits:
@@ -4855,7 +5003,8 @@ def draw(level="suggestive", seed=None, *, base_prob=DEFAULT_BASE_PROB,
          role_fav_only=False, hair_follow=True, hair_picks=None,
          role_pick=True, scene_pick=False,
          dry_skin_filter=False, dry_skin_groups="", dry_skin_tags="",
-         duo_role_fill=True, pick_pool_mode="", pick_pool_ids=""):
+         duo_role_fill=True, pick_pool_mode="", pick_pool_ids="",
+         force_white_bg=False, lora_outfit_mode=False):
     """跑一次完整抽取。
 
     参数
@@ -4921,6 +5070,12 @@ def draw(level="suggestive", seed=None, *, base_prob=DEFAULT_BASE_PROB,
                      ⚠️ 用户 `forced["n_canon"]` 优先，勾选池不会覆盖它；
                         `scene_pick` 也随之让路（forced 天然压过它）。
                      ⚠️ seed >= 0 时抽哪条是确定的（可复现），seed < 0 才每次换。
+    force_white_bg : v6.33.0「强制纯白背景」总开关（面板顶部那枚高亮按钮 /
+                     节点控件 `force_white_bg`）。True = 清空六个环境字段 +
+                     场景补充标签 + 场景自然语言，只留人物与服装，
+                     并补 `white background, simple background`。
+                     优先级最高：不看权重、不看场景，见 `apply_white_bg()`。
+                     False（默认）= 一个字都不动，**零 rng 消耗**。
 
     ⚠️ 角色优先级（自上而下，先命中者胜）：
        ⓿ role_pick=False（**模式开关，压过一切** —— 勾上就是"这批不要角色"，
@@ -5104,6 +5259,14 @@ def draw(level="suggestive", seed=None, *, base_prob=DEFAULT_BASE_PROB,
 
         F = forced if force_map is None else force_map
         st, dr, nt = {}, [], []
+        # v6.35.0：LoRA 服装触发词模式整轮常量。写进 st 而不是靠闭包 ——
+        # `_collect_with_feat()` 是与 `_one_pass()` 平级的另一个嵌套函数，
+        # 读不到这里的局部变量（v5.9.0 的 `_scene_has_outfit` 踩过同一个坑）。
+        # ⚠️ **只在开启时才写这个键**：关闭态 state 必须与 v6.34.2 逐字段相同，
+        #    否则 `check_v3_outfitpick` 那类"开关关闭逐字段对拍"的零漂移断言
+        #    会挂（第一版无条件写成 False，run_all 里当场红了一条）。
+        if lora_outfit_mode:
+            st["_lora_outfit_mode"] = True
         pre = {}          # 预抽结果（v3.15.0）：字段 key → (zh, en, num)
         # v4.3.0：被调过权重的字段（≠1.0 且 >0）—— 这些字段一律必抽。
         # 全默认时是空集合，抽取路径与 v4.2.3 逐字节一致。
@@ -5115,7 +5278,10 @@ def draw(level="suggestive", seed=None, *, base_prob=DEFAULT_BASE_PROB,
         # 最后场景再把 place 改成 church，衣服已经错了）。
         # 这里在抽取开始前把"已经拍板的场景"翻成 place；未知就留空，
         # `_anchor_st()` 原样返回 state，随机路径逐字节不变（零漂移）。
-        _pinned_place = scene_place(pinned_scene_id(weights, F, locks, lv))
+        # v6.33.0：显式场景没写 place（纯体式场景）时退回**地点锁** ——
+        # 用户选了「海滩」，泳装定调就该按海滩算，不能因为姿势场景没地点而失效。
+        _pinned_place = (scene_place(pinned_scene_id(weights, F, locks, lv))
+                         or pinned_place(weights))
 
         def _anchor_st(_st):
             """服装风格判据用的 state 视图：有显式场景就换成场景自带的 place。"""
@@ -6001,7 +6167,8 @@ def draw(level="suggestive", seed=None, *, base_prob=DEFAULT_BASE_PROB,
                 _nude = state_is_nude(st) or scene_clothing_is_subject(
                     st.get("n_canon"))
                 _do = "" if _nude else duo_outfit_text(
-                    triggers, lv, bool(st.get("_scene_has_outfit")), _lib_pick)
+                    triggers, lv, bool(st.get("_scene_has_outfit")), _lib_pick,
+                    lora_mode=bool(st.get("_lora_outfit_mode")))
                 if _nude \
                         and any(outfit_item(_t) for _t in triggers[:3]) \
                         and not any("角色服装预设让路" in _n for _n in nt):
@@ -6046,7 +6213,8 @@ def draw(level="suggestive", seed=None, *, base_prob=DEFAULT_BASE_PROB,
                               "→ 共享服装字段按随机处理")
                 if appearance_follow:
                     _df = duo_feat_text(triggers, seed, lv,
-                                        bool(st.get("_scene_has_outfit")), _lib_pick)
+                                        bool(st.get("_scene_has_outfit")), _lib_pick,
+                                        lora_mode=bool(st.get("_lora_outfit_mode")))
                     if _df:
                         st["_duo_feat"] = _df
                         _dyn.add(_df.strip().lower())
@@ -6202,6 +6370,21 @@ def draw(level="suggestive", seed=None, *, base_prob=DEFAULT_BASE_PROB,
     # 若塞进词库（hair_acc 之类）会被 2000+ 角色随机抽到，等于污染全库。
     def _collect_with_feat(st):
         eb = extra_body
+        # ── v6.33.0：强制纯白背景（面板开关 / 场景自带 white_bg）────────────
+        # ⚠️ 位置是刻意的：必须排在**读 `_scene_nl` 之前**（下面第 3 行就要用它），
+        #    而且是整个流程里最后一次改 state 的机会 —— 场景填充、随机抽取、
+        #    变体拼装都已结束，「权重最高」只能落在这里。
+        # ⚠️ 幂等：多轮重试 / best-of-N 会反复进来，`apply_white_bg()` 只是重写
+        #    同样的值，不会累积。
+        if force_white_bg or st.get("_scene_white_bg"):
+            if not st.get("_white_bg"):
+                # 条目自带白底（参考图姿势）说明那句本来就是纯体式 —— 保留朝向描述；
+                # 用户手动开开关时才整段换掉（那种场景句里全是环境散文）。
+                _wb_scene = bool(st.get("_scene_white_bg"))
+                _wb_hit = apply_white_bg(
+                    st, replace_nl=not _wb_scene, keep_extra=_wb_scene)
+                if _wb_hit:
+                    st["_white_bg_cleared"] = _wb_hit
         # v4.4.0：被点名（3.0）的复杂词条补一句自然语言（见 term_hints 的说明）。
         # 与角色固定特征共用 tail_extra 通道：不过 cap、不过互斥、不进任何随机池。
         _hint = term_hint_text(st)
@@ -6239,7 +6422,8 @@ def draw(level="suggestive", seed=None, *, base_prob=DEFAULT_BASE_PROB,
             _oex, _odrop, _oset = effective_outfit(
                 st.get("role") or "", lv,
                 bool(st.get("_scene_has_outfit")),
-                st.get("_lib_pick"))
+                st.get("_lib_pick"),
+                lora_mode=bool(st.get("_lora_outfit_mode")))
             # v6.30.0（用户 2026-11-23 13:39）：官方预设启用后**最高权重** ——
             # 场景自带的推荐服装（浴衣 / 婚纱 / 校服 / 泳装 / 浴巾 / 只穿一件）
             # 一律失效。两种例外，都是「场景要的就是不穿 / 只穿那一件」：
@@ -6310,6 +6494,11 @@ def draw(level="suggestive", seed=None, *, base_prob=DEFAULT_BASE_PROB,
             # set 排在 drop 之后：同一字段既 drop 又 set 时以 set 为准
             for _k, _v in _sets.items():
                 st[_k] = _v
+        # v6.33.0：白背景的两个标签走 tail_extra —— 与场景句同一通道：
+        # 不过 cap、不过互斥、不进随机池，密度裁剪也碰不到它们。
+        if st.get("_white_bg"):
+            _wb = ", ".join(WHITE_BG_TAGS)
+            eb = (eb.strip() + ", " + _wb) if eb.strip() else _wb
         return collect(st, tail_extra=eb, body_extra=_obody)
 
     for attempt in range(8):
@@ -6465,6 +6654,29 @@ def draw(level="suggestive", seed=None, *, base_prob=DEFAULT_BASE_PROB,
     # v3.18.6：正文去掉作品 IP 名（重名角色例外）。只影响输出，
     # 不参与抽取 / 自检 / 自动修复 —— 否则同 seed 的抽取结果会变。
     out_tags = strip_role_works(tags, state)
+    # ── v6.35.0：LoRA 服装触发词模式，最后一道兜底 ─────────────────────
+    # 为什么在成品 tag 层再来一次：`effective_outfit()` 的早退只堵住
+    #   「角色预设 / 服装库 / 池化随机」三条路，**场景自带衣物**（`n_extra`
+    #   里的 `bath towel`）、**随机池直接写进 st 的 `outfit` 字段**、以及
+    #   双人整句里的「她穿什么」都不经过那个函数。要在出口一次性拦住。
+    # ⚠️ 与 `dry_skin_filter` 同一条纪律：只动成品列表，不改抽取、不改 rng，
+    #    关掉时整段不执行 ⇒ 关闭态与 v6.34.2 逐字节一致。
+    # ⚠️ 判据复用 `mentions_clothing()`（整词边界），所以 `short hair` 不会
+    #    被 `shorts` 误伤、`white blindfold` / `mole` 这类**角色特征**会留下。
+    if lora_outfit_mode:
+        _lora_fields = apply_lora_outfit_mode(state)
+        _lora_rm = [t for t in out_tags if mentions_clothing(t)]
+        if _lora_rm:
+            out_tags = [t for t in out_tags if not mentions_clothing(t)]
+        if _lora_fields or _lora_rm:
+            _show = "、".join(_lora_rm[:8]) or "、".join(_lora_fields[:8])
+            if len(_lora_rm or _lora_fields) > 8:
+                _show += "…"
+            notes.append("LoRA 服装模式：服装交由 LoRA 触发词，已让位 %d 条标签 / "
+                         "%d 个字段（%s）"
+                         % (len(_lora_rm), len(_lora_fields), _show))
+            report["notes"] = notes
+        state["_lora_outfit_removed"] = _lora_rm
     # v6.5.0：干爽过滤是**最后一步**，只动成品 tag 列表 —— 前面的抽取 / 档位 /
     # 互斥 / 报告全部一字不变，所以关闭态零漂移、开启态也不改随机序列。
     if dry_skin_filter:
@@ -6605,6 +6817,11 @@ def apply_preset(state: dict, preset_id: str, lv: int,
     # 整段消失：实测 158 条里 21 条中招（肛交→群交、单人自慰→双人）。
     # 这里把声明接到引擎：套用场景时先把人数定下来，后面的人数清空分支就不会误伤。
     sc_rec = scene_index().get(str(preset_id or "")) or {}
+    # v6.33.0：条目自带 `white_bg: true`（新增的 3 条「参考图姿势」）——
+    # 套用即强制纯白背景，真正执行点在 `_collect_with_feat`（见 apply_white_bg）。
+    # 记在 state 而不是直接清场：环境字段要到所有随机抽完才清得干净。
+    if sc_rec.get("white_bg"):
+        state["_scene_white_bg"] = True
     lock_count = str(sc_rec.get("count_lock") or "").strip()
     # ⚠️ v4.2.1：**点名的性行为压过场景的人数固定值**。
     #    实测链路：用户点名「正常位 = 3」→ 循环里人数被抬到
@@ -6776,6 +6993,116 @@ def apply_bans(state: dict, preset_id: str) -> list:
         if str(v).strip() in bans:
             state[k] = ""
             hit.append(k)
+    return hit
+
+
+# ── v6.33.0：强制纯白背景 ──────────────────────────────────────────
+#
+# 用户 2026-11-28：「UI 面板增加一个交互功能，勾选开启后强制画面为白色背景。
+# 勾选开启后权重最高。并且高亮显示提醒已开启。」
+#
+# 两条来源，同一个执行点：
+#   ① 面板上的开关（节点控件 `force_white_bg`，随工作流走，批量脚本也能用）；
+#   ② 场景条目自带的 `white_bg: true`（新增的 3 条「参考图姿势」，套用即生效）。
+#
+# 「权重最高」在实现上的含义：这一环节排在场景填充 / 随机抽取 / 变体拼装
+# 之后，**直接改写最终 state**，不看权重、不看场景：
+#   · place / prop / weather / light_fx / comp / texture_fx 六个环境字段清空；
+#   · 场景补充标签 `n_extra`（道具、雨、霓虹这类全是环境词）整段作废；
+#   · 场景自然语言（`_scene_nl`）整段换成白棚描述 —— 只清标签不改这句的话，
+#     "她坐在窗台上，城市灯海在身后"会把环境原样画回来；
+#   · 最后补上 `white background, simple background`。
+# 光线也一并清（用户选的「全清」）：白背景 + 保留 light_fx 会得到"白底打彩色
+# 霓虹"的半吊子结果，与"画面里只有人物特征与服装"的目标相反。
+WHITE_BG_TAGS = ("white background", "simple background")
+WHITE_BG_NL = ("she stands against a plain white backdrop with empty space on every side. "
+               "nothing else shares the frame with her.")
+# ⚠️ dof 也算环境：`depth of field, blurry background` 会把背景画回来
+ENV_FIELD_KEYS = ("place", "prop", "weather", "light_fx", "comp", "texture_fx", "dof")
+
+# 场景 `extra` 里的环境词兜底表（词库外的自由串，只能列一遍高频的）
+_ENV_TAG_EXTRA = frozenset("""
+background simple background white background grey background black background
+blue background dark background blurry background depth of field scenery
+sky clouds cloud sunlight moonlight neon lights city lights street light
+rain snow fog mist haze dust smoke particles sparkles puddle water reflection
+window door wall floor ceiling furniture table chair bed curtain rug carpet
+plant tree trees flowers flower grass field garden forest mountain lake river
+building buildings ruins city skyline crowd shadow cast shadow ground shadow
+""".split("\n"))
+
+
+def env_tag_set() -> set:
+    """环境类标签集合（词库的 place/prop/weather/comp/texture_fx/light_fx/dof
+    选项原文 + 高频兜底表）。`apply_white_bg()` 用它逐条剔 `n_extra`。
+
+    ⚠️ 为什么不是"整段清空 n_extra"：参考图姿势的 `extra` 里同时装着
+       `white background` 与 `arms at sides` / `profile` —— 整段清会把
+       姿势一起清掉（实测正面那条只剩"站着"）。
+    """
+    cached = _CACHE.get("_env_tags")
+    if cached is not None:
+        return cached
+    out = set(_ENV_TAG_EXTRA)
+    # ⚠️ 只收"地点 / 道具 / 天气 / 光"四类。comp 与 texture_fx 虽然也是环境
+    #    字段（整字段会被清掉），但它们的选项是**构图与画风**词
+    #    （`profile` / `symmetry` / `silhouette` / `monochrome`）——
+    #    拿它们当"环境词"会把参考图姿势的 `profile` 一起剔掉（实测踩到）。
+    for fk in ("place", "prop", "weather", "light_fx"):
+        _sec, fld = field_by_key(fk)
+        for opt in ((fld or {}).get("opts") or []):
+            for t in str(opt[1]).split(","):
+                t = t.strip().lower()
+                if t:
+                    out.add(t)
+    _CACHE["_env_tags"] = out
+    return out
+
+
+def apply_white_bg(state: dict, replace_nl: bool = True,
+                   keep_extra: bool = False) -> list:
+    """把 state 压成"纯白背景 + 只有人物"。原地改写，返回被清掉的键。
+
+    `replace_nl=False` 用于**条目自带 white_bg**（3 条参考图姿势）：它们的
+    场景句本来就只有体式、没有环境，换掉反而丢掉"朝向镜头 / 侧身"这句。
+
+    `keep_extra=True` 同理：作者手写的 `extra` 里混着 `arms at sides` /
+    `profile` 这种**体式**标签，只能按环境词表逐条剔；而随手开开关时
+    场景的 `extra` 全是环境散文（`afternoon light` / `sitting on chair`），
+    词表永远列不全，整段清掉才干净。
+
+    幂等：重复调用不会叠加任何东西（多轮重试会反复走到这里）。
+    """
+    hit = []
+    for k in ENV_FIELD_KEYS:
+        if str(state.get(k) or "").strip():
+            hit.append(k)
+        state[k] = ""
+    # 场景补充标签：作者手写白底（keep_extra）→ 逐条剔环境词；
+    # 其余情况（随手开开关）→ 整段清空，见 apply_white_bg 的说明
+    _extra = str(state.get("n_extra") or "").strip()
+    if _extra:
+        if keep_extra:
+            _env = env_tag_set()
+            _items = [t.strip() for t in _extra.split(",") if t.strip()]
+            _keep = [t for t in _items if t.lower() not in _env]
+            if _keep != _items:
+                hit.append("n_extra")
+            state["n_extra"] = ", ".join(_keep)
+        else:
+            state["n_extra"] = ""
+            hit.append("n_extra")
+    if replace_nl:
+        if str(state.get("_scene_nl") or "").strip():
+            hit.append("_scene_nl")
+        state["_scene_nl"] = WHITE_BG_NL
+    state["_white_bg"] = True
+    # 被白背景作废的"点名必现"如实记账 —— 报告里要说清，否则用户会以为
+    # 自己点的「雨天」权重 3 失效了（其实是白背景优先级更高）
+    _ft = state.get("_forced_tags") or []
+    _gone = [x for x in _ft if x[0] in set(ENV_FIELD_KEYS)]
+    if _gone:
+        state["_white_bg_overrode"] = [x[1] for x in _gone]
     return hit
 
 

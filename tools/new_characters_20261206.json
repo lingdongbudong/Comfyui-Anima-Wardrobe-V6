@@ -1,0 +1,693 @@
+{
+ "_meta": {
+  "schema": "anima-v6/character-additions@1",
+  "created": "2026-12-06",
+  "decision": "原神 6.x 至冬/愚人众线 8 人 + 星铁 1 人 + 绝区零 1 人。来源：Comfyui-K2-Editorial/presets/characters.json 的 LoRA 绑定角色，逐个用 safebooru 精确匹配确认 tag 存在（括号内为收录数）。",
+  "source": "safebooru.org（danbooru SFW 镜像）；外貌 tag 取自 LoRA 同名 .txt 触发词卡 + 该 tag 下 solo 图的词频统计（≥0.22 发/瞳，≥0.5 其它），人工剔除共现串场（columbina/sandrone 常同框，已剔 2girls 与互串 tag）",
+  "verified": "尚未真机验收。服装预设按 LoRA txt 第 4 段转 tag，未逐张核对官方立绘",
+  "tags_count": {
+   "columbina_(genshin_impact)": 6023,
+   "sandrone_(genshin_impact)": 3636,
+   "vodyanitsa_(genshin_impact)": 894,
+   "ronova_(genshin_impact)": 417,
+   "odette_(genshin_impact)": 384,
+   "vesna_(genshin_impact)": 327,
+   "nefer_(genshin_impact)": 173,
+   "rhinedottir_(genshin_impact)": 154,
+   "aha_(honkai:_star_rail)": 112,
+   "isolde_(zenless_zone_zero)": 71
+  }
+ },
+ "works": [],
+ "characters": [
+  {
+   "tag": "columbina_(genshin_impact)",
+   "name": "columbina (genshin impact)",
+   "zh": "哥伦比娅",
+   "work": "genshin impact",
+   "trigger": "columbina, genshin impact",
+   "pop": 0,
+   "hair": "black",
+   "eyes": "purple",
+   "tags": [
+    "1girl",
+    "very long hair",
+    "black hair",
+    "multicolored hair",
+    "purple hair",
+    "streaked hair",
+    "two-tone hair",
+    "hair ornament",
+    "white bow",
+    "white wings",
+    "white and blue gown",
+    "off-shoulder",
+    "crescent moon motif",
+    "gold trim",
+    "white blindfold",
+    "blue gem pendant"
+   ],
+   "src": "manual",
+   "thumb": "columbina_genshin_impact"
+  },
+  {
+   "tag": "sandrone_(genshin_impact)",
+   "name": "sandrone (genshin impact)",
+   "zh": "桑多涅",
+   "work": "genshin impact",
+   "trigger": "sandrone, genshin impact",
+   "pop": 0,
+   "hair": "brown",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "long hair",
+    "brown hair",
+    "hair bun",
+    "white bow",
+    "black ribbon",
+    "pigtail",
+    "blue eyes",
+    "maid outfit",
+    "corseted bodice",
+    "gold trim",
+    "black gloves",
+    "off shoulder"
+   ],
+   "src": "manual",
+   "thumb": "sandrone_genshin_impact"
+  },
+  {
+   "tag": "vodyanitsa_(genshin_impact)",
+   "name": "vodyanitsa (genshin impact)",
+   "zh": "沃雅妮莎",
+   "work": "genshin impact",
+   "trigger": "vodyanitsa, genshin impact",
+   "pop": 0,
+   "hair": "aqua",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "very long hair",
+    "aqua hair",
+    "multicolored hair",
+    "hair over one eye",
+    "hair ornament",
+    "hair flower",
+    "head fins",
+    "fins",
+    "white floral accessories",
+    "layered dress",
+    "translucent fabric",
+    "lace",
+    "choker",
+    "pearl necklace"
+   ],
+   "src": "manual",
+   "thumb": "vodyanitsa_genshin_impact"
+  },
+  {
+   "tag": "ronova_(genshin_impact)",
+   "name": "ronova (genshin impact)",
+   "zh": "若娜瓦",
+   "work": "genshin impact",
+   "trigger": "ronova, genshin impact",
+   "pop": 0,
+   "hair": "white",
+   "eyes": "yellow",
+   "tags": [
+    "1girl",
+    "very long hair",
+    "white hair",
+    "yellow eyes",
+    "horns",
+    "red horns",
+    "hair ornament",
+    "black and red outfit",
+    "armored dress",
+    "cape",
+    "black high heels"
+   ],
+   "src": "manual",
+   "thumb": "ronova_genshin_impact"
+  },
+  {
+   "tag": "odette_(genshin_impact)",
+   "name": "odette (genshin impact)",
+   "zh": "奥黛塔",
+   "work": "genshin impact",
+   "trigger": "odette, genshin impact",
+   "pop": 0,
+   "hair": "light blue",
+   "eyes": "purple",
+   "tags": [
+    "1girl",
+    "long hair",
+    "blue hair",
+    "white hair",
+    "purple eyes",
+    "hair ornament",
+    "crescent moon hair ornament",
+    "golden horns",
+    "feathered headpiece",
+    "white dress",
+    "layered dress",
+    "gold trim",
+    "purple gloves",
+    "golden sandals",
+    "high heels"
+   ],
+   "src": "manual",
+   "thumb": "odette_genshin_impact"
+  },
+  {
+   "tag": "vesna_(genshin_impact)",
+   "name": "vesna (genshin impact)",
+   "zh": "微斯纳",
+   "work": "genshin impact",
+   "trigger": "vesna, genshin impact",
+   "pop": 0,
+   "hair": "blonde",
+   "eyes": "aqua",
+   "tags": [
+    "1girl",
+    "very long hair",
+    "blonde hair",
+    "high ponytail",
+    "braided hair",
+    "drill hair",
+    "pointy ears",
+    "elf ears",
+    "silver circlet",
+    "white dress",
+    "layered dress",
+    "shoulder armor",
+    "translucent skirt",
+    "white stockings",
+    "thigh-high boots",
+    "high heels"
+   ],
+   "src": "manual",
+   "thumb": "vesna_genshin_impact"
+  },
+  {
+   "tag": "rhinedottir_(genshin_impact)",
+   "name": "rhinedottir (genshin impact)",
+   "zh": "莱茵多特",
+   "work": "genshin impact",
+   "trigger": "rhinedottir, genshin impact",
+   "pop": 0,
+   "hair": "blonde",
+   "eyes": "heterochromia",
+   "tags": [
+    "1girl",
+    "very long hair",
+    "blonde hair",
+    "heterochromia",
+    "blue eyes",
+    "yellow eyes",
+    "golden circlet",
+    "crown",
+    "hooded robe",
+    "white robe",
+    "gold trim",
+    "veil",
+    "golden gauntlets",
+    "gloves"
+   ],
+   "src": "manual",
+   "thumb": "rhinedottir_genshin_impact"
+  },
+  {
+   "tag": "nefer_(genshin_impact)",
+   "name": "nefer (genshin impact)",
+   "zh": "奈费尔",
+   "work": "genshin impact",
+   "trigger": "nefer, genshin impact",
+   "pop": 0,
+   "hair": "green",
+   "eyes": "green",
+   "tags": [
+    "1girl",
+    "green hair",
+    "black hair",
+    "multicolored hair",
+    "streaked hair",
+    "green eyes",
+    "pointy ears",
+    "hair between eyes",
+    "black and gold armor",
+    "green accents"
+   ],
+   "src": "manual",
+   "thumb": "nefer_genshin_impact"
+  },
+  {
+   "tag": "aha_(honkai:_star_rail)",
+   "name": "aha (honkai: star rail)",
+   "zh": "阿哈",
+   "work": "honkai: star rail",
+   "trigger": "aha, honkai: star rail",
+   "pop": 0,
+   "hair": "white",
+   "eyes": "purple",
+   "tags": [
+    "1girl",
+    "very long hair",
+    "white hair",
+    "streaked hair",
+    "purple eyes",
+    "spiky crown",
+    "red gem",
+    "red hair accessories",
+    "red dress",
+    "corset dress",
+    "red bow",
+    "white lace",
+    "heart motifs",
+    "high heels"
+   ],
+   "src": "manual",
+   "thumb": "aha_honkai_star_rail"
+  },
+  {
+   "tag": "isolde_(zenless_zone_zero)",
+   "name": "isolde (zenless zone zero)",
+   "zh": "伊索尔德",
+   "work": "zenless zone zero",
+   "trigger": "isolde, zenless zone zero",
+   "pop": 0,
+   "hair": "light green",
+   "eyes": "blue",
+   "tags": [
+    "1girl",
+    "long hair",
+    "light green hair",
+    "blue eyes",
+    "mole",
+    "hair bow",
+    "black bow",
+    "uniform",
+    "high collar",
+    "gloves",
+    "rose brooch"
+   ],
+   "src": "manual",
+   "thumb": "isolde_zenless_zone_zero"
+  }
+ ],
+ "outfits": {
+  "columbina_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白蓝长裙、丘形月纹、白羽翼、几何眼罩",
+     "level": 0,
+     "tags": [
+      "white and blue gown",
+      "white and purple robe",
+      "gold trim",
+      "off-shoulder",
+      "crescent moon motif",
+      "blue gem pendant",
+      "ribbon",
+      "silver ankle straps",
+      "white feathered wings",
+      "white geometric blindfold"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "来源：LoRA `Krea2/角色lora/原神/哥伦比亚.txt` 第 4 段。官方英译为 Columbina，中文社区有「哥伦比亚 / 哥伦比娅」两种写法，此处取官方音译。",
+     "official": true
+    }
+   ]
+  },
+  "sandrone_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 女仆装、束腰胸衣、金边红饰、黑手套",
+     "level": 0,
+     "tags": [
+      "maid outfit",
+      "corseted bodice",
+      "gold trim",
+      "red accents",
+      "black gloves",
+      "off shoulder",
+      "white thigh-high stockings"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "来源：LoRA `Krea2/角色lora/原神/桑多涅.txt` 第 4 段。",
+     "official": true
+    }
+   ]
+  },
+  "vodyanitsa_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白青层叠礼裙、半透面料、蕾丝、翼形袖、珍珠项链",
+     "level": 0,
+     "tags": [
+      "layered white and teal ceremonial gown",
+      "translucent fabric",
+      "lace details",
+      "layered ruffles",
+      "gem-encrusted bodice",
+      "flowing sleeves",
+      "choker",
+      "pearl necklace",
+      "ornate cuffs",
+      "silver high-heeled sandals"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "来源：LoRA `Krea2/角色lora/原神/沃雅妮莎.txt` 第 4 段。",
+     "official": true
+    }
+   ]
+  },
+  "ronova_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 黑红装甲、发光红纹、银边、翼状肩甲、披风",
+     "level": 0,
+     "tags": [
+      "black and red armored outfit",
+      "glowing red accents",
+      "silver trim",
+      "shoulder armor",
+      "cape",
+      "black high heels"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "来源：LoRA `Krea2/角色lora/原神/若娜瓦.txt` 第 4 段。",
+     "official": true
+    }
+   ]
+  },
+  "odette_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白紫蓝层叠礼裙、金边、羽肩、紫手套、金星形高跟",
+     "level": 0,
+     "tags": [
+      "layered white and blue gown",
+      "gold trim",
+      "feathered shoulder accents",
+      "star pattern",
+      "corset",
+      "purple gloves",
+      "golden arm cuffs",
+      "purple ribbons",
+      "gemstone details",
+      "ornate golden high-heeled sandals"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "来源：LoRA `Krea2/角色lora/原神/奥黛塔.txt` 第 4 段。",
+     "official": true
+    }
+   ]
+  },
+  "vesna_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白青金层叠甲裙、束腰、肩甲、半透裙摆、白丝、过膝靴",
+     "level": 0,
+     "tags": [
+      "ornate white and gold armor outfit",
+      "corseted bodice",
+      "shoulder armor",
+      "translucent skirt",
+      "ruffled sleeves",
+      "glowing gemstones",
+      "decorative belt",
+      "white stockings",
+      "thigh-high boots",
+      "high-heeled boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "来源：LoRA `Krea2/角色lora/原神/微斯纳.txt` 第 4 段。目录内另有 `薇斯纳.safetensors`，疑为同一角色重训版。",
+     "official": true
+    }
+   ]
+  },
+  "rhinedottir_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 白蓝兜帽仪式袍、金丝、蓝符文、胸甲、高领、金护手",
+     "level": 0,
+     "tags": [
+      "white and blue hooded ceremonial robe",
+      "gold filigree",
+      "gold trim",
+      "glowing blue runes",
+      "chestplate",
+      "high collar",
+      "ornate neckpiece",
+      "golden gauntlets",
+      "gloves"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "来源：LoRA `Krea2/角色lora/原神/莱茵多特.txt` 第 4 段（该 txt 无袜/鞋段）。",
+     "official": true
+    }
+   ]
+  },
+  "nefer_(genshin_impact)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 黑金铠甲、绿色三角纹、尖耳",
+     "level": 0,
+     "tags": [
+      "black and gold armor",
+      "green accents",
+      "pointy ears",
+      "gloves"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "无同名 .txt，服装取自 safebooru `nefer_(genshin_impact) solo` 词频 + 样张目视（黑绿短发、绿眼、黑金甲、绿色三角纹）。",
+     "official": true
+    }
+   ]
+  },
+  "aha_(honkai:_star_rail)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 红白礼裙、束腰、红蝴蝶结、白蕾丝、扑克牌纹",
+     "level": 0,
+     "tags": [
+      "red and white outfit",
+      "red dress",
+      "corset dress",
+      "red bow",
+      "red ribbon",
+      "white lace",
+      "heart motifs",
+      "playing card accessories",
+      "high heels",
+      "red boots"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "来源：LoRA `Krea2/角色lora/星穹铁道/阿哈.txt` 第 4 段。",
+     "official": true
+    }
+   ]
+  },
+  "isolde_(zenless_zone_zero)": {
+   "enabled": "default",
+   "list": [
+    {
+     "id": "default",
+     "zh": "原作 · 高领制服、玫瑰胸针、黑蝴蝶结发饰、痣",
+     "level": 0,
+     "tags": [
+      "uniform",
+      "high collar",
+      "rose brooch",
+      "black bow",
+      "gloves",
+      "mole"
+     ],
+     "fields": {},
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep"
+     ],
+     "verified": false,
+     "note": "无同名 .txt，服装取自 safebooru `isolde_(zenless_zone_zero) solo` 样例目视（高领制服、玫瑰胸针、黑蝴蝶结、眼痣）。发色取浅绿：统计 green_hair 41/71 最高，样张为浅绿长发；瞳色 blue 33 略高于 green 21。",
+     "official": true
+    }
+   ]
+  }
+ }
+}

@@ -7175,6 +7175,16 @@
        "level": 0
       },
       {
+       "zh": "特写 · 花遮一眼",
+       "en": "sc_near_bloom_over_eye",
+       "level": 0
+      },
+      {
+       "zh": "特写 · 花别耳后",
+       "en": "sc_near_bloom_behind_ear",
+       "level": 0
+      },
+      {
        "zh": "单眼极特写",
        "en": "sc_near_eye_single",
        "level": 0
@@ -7192,6 +7202,16 @@
       {
        "zh": "咬唇特写",
        "en": "sc_near_lip_bite",
+       "level": 0
+      },
+      {
+       "zh": "特写 · 花贴唇边",
+       "en": "sc_near_bloom_petal_lips",
+       "level": 0
+      },
+      {
+       "zh": "特写 · 咬花茎",
+       "en": "sc_near_bloom_stem_mouth",
        "level": 0
       },
       {
@@ -7232,6 +7252,11 @@
       {
        "zh": "手指抚唇",
        "en": "sc_near_hand_lip",
+       "level": 0
+      },
+      {
+       "zh": "特写 · 掌心接瓣",
+       "en": "sc_near_bloom_palm_petals",
        "level": 0
       },
       {
@@ -10278,6 +10303,76 @@
        "zh": "床沿 · 伸腿微屈",
        "en": "sc_sink_legs_up",
        "level": 0
+      },
+      {
+       "zh": "🧍 参考图 · 正面全身",
+       "en": "sc_pose_ref_front",
+       "level": 0
+      },
+      {
+       "zh": "🧍 参考图 · 侧面全身",
+       "en": "sc_pose_ref_side",
+       "level": 0
+      },
+      {
+       "zh": "🧍 参考图 · 背面全身",
+       "en": "sc_pose_ref_back",
+       "level": 0
+      },
+      {
+       "zh": "花丛 · 探头",
+       "en": "sc_bloom_peek_through",
+       "level": 0
+      },
+      {
+       "zh": "花 · 递向镜头",
+       "en": "sc_bloom_offer_flower",
+       "level": 0
+      },
+      {
+       "zh": "花 · 抱满怀",
+       "en": "sc_bloom_armful",
+       "level": 0
+      },
+      {
+       "zh": "花 · 编花环",
+       "en": "sc_bloom_flower_crown",
+       "level": 0
+      },
+      {
+       "zh": "花田 · 俯身摘花",
+       "en": "sc_bloom_pick_bend",
+       "level": 0
+      },
+      {
+       "zh": "花 · 落瓣仰头",
+       "en": "sc_bloom_petals_hair",
+       "level": 0
+      },
+      {
+       "zh": "花 · 闻香跪坐",
+       "en": "sc_pose_bloom_smell_seiza",
+       "level": 0
+      },
+      {
+       "zh": "花丛 · 蹲姿",
+       "en": "sc_pose_bloom_crouch_garden",
+       "level": 0
+      },
+      {
+       "zh": "花田 · 侧卧对望",
+       "en": "sc_pose_bloom_side_lie",
+       "level": 0
+      },
+      {
+       "zh": "花 · 抱花回头",
+       "en": "sc_pose_bloom_hug_bouquet_back",
+       "level": 0
+      },
+      {
+       "zh": "花 · 踮脚摘枝",
+       "en": "sc_pose_bloom_tiptoe_reach",
+       "level": 0
       }
      ]
     },
@@ -13311,6 +13406,88 @@
     "pose_risque",
     "scene_nl",
     "top"
+   ]
+  },
+  {
+   "id": "sc_bloom_armful",
+   "level": 0,
+   "fields": [
+    "emotion",
+    "light_fx",
+    "n_extra",
+    "place",
+    "pose_base",
+    "scene_nl",
+    "shot_size"
+   ]
+  },
+  {
+   "id": "sc_bloom_flower_crown",
+   "level": 0,
+   "fields": [
+    "emotion",
+    "eye_gaze",
+    "light_fx",
+    "n_extra",
+    "place",
+    "pose_base",
+    "scene_nl",
+    "shot_size"
+   ]
+  },
+  {
+   "id": "sc_bloom_offer_flower",
+   "level": 0,
+   "fields": [
+    "emotion",
+    "eye_gaze",
+    "light_fx",
+    "n_extra",
+    "place",
+    "pose_base",
+    "scene_nl",
+    "shot_size"
+   ]
+  },
+  {
+   "id": "sc_bloom_peek_through",
+   "level": 0,
+   "fields": [
+    "emotion",
+    "light_fx",
+    "n_extra",
+    "place",
+    "pose_base",
+    "scene_nl",
+    "shot_size"
+   ]
+  },
+  {
+   "id": "sc_bloom_petals_hair",
+   "level": 0,
+   "fields": [
+    "eye_gaze",
+    "n_extra",
+    "place",
+    "pose_base",
+    "scene_nl",
+    "shot_size",
+    "viewpoint",
+    "weather"
+   ]
+  },
+  {
+   "id": "sc_bloom_pick_bend",
+   "level": 0,
+   "fields": [
+    "emotion",
+    "light_fx",
+    "n_extra",
+    "place",
+    "pose_base",
+    "scene_nl",
+    "shot_size",
+    "viewpoint"
    ]
   },
   {
@@ -17973,6 +18150,66 @@
    ]
   },
   {
+   "id": "sc_near_bloom_behind_ear",
+   "level": 0,
+   "fields": [
+    "emotion",
+    "eye_gaze",
+    "n_extra",
+    "place",
+    "scene_nl",
+    "shot_size",
+    "viewpoint"
+   ]
+  },
+  {
+   "id": "sc_near_bloom_over_eye",
+   "level": 0,
+   "fields": [
+    "emotion",
+    "eye_gaze",
+    "n_extra",
+    "place",
+    "scene_nl",
+    "shot_size"
+   ]
+  },
+  {
+   "id": "sc_near_bloom_palm_petals",
+   "level": 0,
+   "fields": [
+    "emotion",
+    "n_extra",
+    "place",
+    "scene_nl",
+    "shot_size",
+    "viewpoint"
+   ]
+  },
+  {
+   "id": "sc_near_bloom_petal_lips",
+   "level": 0,
+   "fields": [
+    "emotion",
+    "n_extra",
+    "place",
+    "scene_nl",
+    "shot_size"
+   ]
+  },
+  {
+   "id": "sc_near_bloom_stem_mouth",
+   "level": 0,
+   "fields": [
+    "emotion",
+    "eye_gaze",
+    "n_extra",
+    "place",
+    "scene_nl",
+    "shot_size"
+   ]
+  },
+  {
    "id": "sc_near_collar_top",
    "level": 0,
    "fields": [
@@ -19209,6 +19446,76 @@
    ]
   },
   {
+   "id": "sc_pose_bloom_crouch_garden",
+   "level": 0,
+   "fields": [
+    "emotion",
+    "eye_gaze",
+    "n_extra",
+    "place",
+    "pose_base",
+    "scene_nl",
+    "shot_size",
+    "viewpoint"
+   ]
+  },
+  {
+   "id": "sc_pose_bloom_hug_bouquet_back",
+   "level": 0,
+   "fields": [
+    "emotion",
+    "eye_gaze",
+    "n_extra",
+    "place",
+    "pose_base",
+    "scene_nl",
+    "shot_size",
+    "viewpoint"
+   ]
+  },
+  {
+   "id": "sc_pose_bloom_side_lie",
+   "level": 0,
+   "fields": [
+    "emotion",
+    "eye_gaze",
+    "n_extra",
+    "place",
+    "pose_base",
+    "scene_nl",
+    "shot_size",
+    "viewpoint"
+   ]
+  },
+  {
+   "id": "sc_pose_bloom_smell_seiza",
+   "level": 0,
+   "fields": [
+    "emotion",
+    "eye_gaze",
+    "light_fx",
+    "n_extra",
+    "place",
+    "pose_base",
+    "scene_nl",
+    "shot_size"
+   ]
+  },
+  {
+   "id": "sc_pose_bloom_tiptoe_reach",
+   "level": 0,
+   "fields": [
+    "arms_hands",
+    "emotion",
+    "n_extra",
+    "place",
+    "pose_base",
+    "scene_nl",
+    "shot_size",
+    "viewpoint"
+   ]
+  },
+  {
    "id": "sc_pose_classroom_sit",
    "level": 0,
    "fields": [
@@ -19523,6 +19830,39 @@
     "pose_base",
     "scene_nl",
     "shoes",
+    "shot_size",
+    "viewpoint"
+   ]
+  },
+  {
+   "id": "sc_pose_ref_back",
+   "level": 0,
+   "fields": [
+    "n_extra",
+    "pose_base",
+    "scene_nl",
+    "shot_size",
+    "viewpoint"
+   ]
+  },
+  {
+   "id": "sc_pose_ref_front",
+   "level": 0,
+   "fields": [
+    "eye_gaze",
+    "n_extra",
+    "pose_base",
+    "scene_nl",
+    "shot_size"
+   ]
+  },
+  {
+   "id": "sc_pose_ref_side",
+   "level": 0,
+   "fields": [
+    "n_extra",
+    "pose_base",
+    "scene_nl",
     "shot_size",
     "viewpoint"
    ]
@@ -22949,6 +23289,6 @@
   "options": 1139,
   "roles": 222,
   "appear": 221,
-  "scenes": 782
+  "scenes": 801
  }
 }
