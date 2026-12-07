@@ -21,62 +21,49 @@
 
 ## What it is
 
-A ComfyUI custom node that assembles a complete ANIMA3 prompt body by sampling across five
-NSFW tiers — feed the output into the "global positive prompt" input of an Anima workflow.
+A ComfyUI custom node that turns prompt building into a **click-to-assemble panel**. Pick a scene
+card and it pins place, lighting, camera angle, pose and outfit into the prompt body in one go;
+pick a character and it pins hair, eyes, figure and signature traits. Everything else stays random.
 
-Fully local · zero third-party dependencies · no network access at runtime ·
-**generates prompts only, never images**.
-
-> ⚠️ **Adult content.** Tiers 3–4 contain explicit material. Every character is treated as a
-> fictional adult aged 18+. You are responsible for compliance with local law, the model's
-> terms of use, and the policy of any platform you publish to.
-
-## Nodes
-
-Four nodes under the `AnimaWardrobeV6` category:
-
-| Node | Purpose |
-| --- | --- |
-| Anima Prompt Random (V6) | main node — samples one full prompt body |
-| Anima Prompt Level Grader (V6) | judges the tier only, never rewrites |
-| Anima Prompt Merge (V6) | merges sampled output with your own text |
-| Anima Prompt Check & Repair (V6) | runs the self-check on any prompt and repairs it |
-
-The main node exposes four buttons (`⚙ open panel` · `🔁 reseed` · `🎲 reroll every queue` ·
-`🧹 clear weights`); most configuration lives in the 8-tab panel rather than on the node.
+Unlike a plain prompt generator, every field is **independently overridable** — a preset writes
+only the fields it owns and leaves the rest to the sampler, so you can lock an outfit and still
+let the scene, pose and expression vary.
 
 ## What's inside
 
-| Item | Count |
-| --- | --- |
-| Lexicon | 15 sections / 57 fields / **1,139** options, each tagged with a tier |
-| Characters | **2,432** |
-| Scene presets | **782** |
-| Outfit library | **167** sets across 11 categories |
-| Official character outfits | **2,800** across 2,434 characters (297 with more than one) |
-| Panel tabs | 8 |
+| | Count | Breakdown |
+|---|---|---|
+| **Scene presets** | **801** | sfw 269 / pose 104 / near 68 / art 153 / nsfw 107 / weapon 100 |
+| **Characters** | **2510** | across 287 works; 27 ship with a local Anima LoRA plus its trigger words |
+| **Outfit library** | **195** | cross-category, tier-gated; can be pool-random or pinned to one set |
+| **NSFW tiers** | **5** | sfw / suggestive / explicit / hardcore / extreme |
+
+Scene presets are split by aspect — **354 portrait / 349 landscape / 98 both** — because a
+720×1280 workflow crops the 349 landscape ones. A preset's tier is **derived from its content**,
+not hand-written, so it can never be drawn above what it actually describes.
+
+## Recent changes
+
+| Version | What |
+|---|---|
+| **v6.42.0** | Removed the card's 「👁 预览」 button (redundant with the new expand-preview) |
+| **v6.41.0** | Clicking an already-applied card's title again **unapplies** it |
+| **v6.40.0** | Card title row now **applies directly**; expand moved to the ▶ arrow; the old one-click apply button is gone |
+
+Full history from v3.0 — every entry records *why* it changed, the user's own words, and the
+measured numbers — lives in **[docs/CHANGELOG.md](docs/CHANGELOG.md)**.
 
 ## Install
 
-```bash
-cd ComfyUI/custom_nodes
-git clone https://github.com/lingdongbudong/Comfyui-Anima-Wardrobe-V6.git
-```
-
-No dependencies, no `requirements.txt`, no configuration. Restart ComfyUI.
-(The folder name must stay `Comfyui-Anima-Wardrobe-V6`.)
-
-Health check — no model needed:
-
-```bash
-curl --noproxy '*' http://127.0.0.1:8188/anima-wardrobe-v6/health
-```
+1. Drop the folder into `ComfyUI/custom_nodes/` — **no extra dependencies**.
+2. Restart ComfyUI.
+3. Load `workflows/Anima_V6_角色面板_miaomiaoHarem_anima12_8步.json` to see it wired up, or drag the
+   node in and connect its `text` output to the empty `text` input of your `CR Text` node.
 
 ## Usage in one line
 
-Drop **Anima Prompt Random (V6)** on the canvas, wire its `text` output into your
-CR Text node's empty `text` input, start at `nsfw_level = sfw`, then open the panel to pick
-characters, outfits, scenes or poses.
+Open the panel → pick a character → click a scene card's title (it applies) → hit Run.
+Click the title again to unapply. The ▶ arrow expands the card to show which fields it pinned.
 
 ## Language
 
