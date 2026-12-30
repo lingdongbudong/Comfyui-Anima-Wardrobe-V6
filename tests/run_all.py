@@ -64,6 +64,8 @@ def main():
         ("角色官方发型对齐基线", [PY, "tests/check_v3_charhair.py"]),
         ("角色固定特征基线（特征注入 / 零漂移）",
          [PY, "tests/check_v3_charfeat.py"]),
+        ("余接人物卡基线（官方两套 / 别名 / worn 运行时 / 零漂移）",
+         [PY, "tests/check_v3_ononoki.py"]),
         ("用户数据存储基线（预设/收藏）", [PY, "tests/check_v3_store.py"]),
         ("作品 IP 收藏基线（slug / 上限 / 隔离）",
          [PY, "tests/check_v3_workfav.py"]),

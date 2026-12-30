@@ -314,6 +314,14 @@
    "target": false
   },
   {
+   "id": "monogatari_series",
+   "en": "monogatari (series)",
+   "zh": "物语系列",
+   "count": 11,
+   "pop": 19263,
+   "target": false
+  },
+  {
    "id": "mushoku_tensei",
    "en": "mushoku tensei",
    "zh": "无职转生",
@@ -343,14 +351,6 @@
    "zh": "英雄联盟",
    "count": 10,
    "pop": 15269,
-   "target": false
-  },
-  {
-   "id": "monogatari_series",
-   "en": "monogatari (series)",
-   "zh": "物语系列",
-   "count": 10,
-   "pop": 19263,
    "target": false
   },
   {
@@ -62079,6 +62079,31 @@
     "tsaritsa (genshin impact)"
    ],
    "lora_base": "Anima"
+  },
+  {
+   "tag": "ononoki_yotsugi",
+   "name": "ononoki yotsugi",
+   "zh": "斧乃木余接",
+   "work": "monogatari (series)",
+   "trigger": "ononoki yotsugi, monogatari (series)",
+   "pop": 0,
+   "hair": "aqua",
+   "eyes": "green",
+   "tags": [
+    "aqua hair",
+    "green eyes",
+    "thick eyebrows",
+    "short eyebrows",
+    "hikimayu",
+    "pointy ears",
+    "flat chest",
+    "petite",
+    "coral orange cloth head ornament",
+    "two googly eyes on head ornament",
+    "two upright rabbit-ear cloth flaps"
+   ],
+   "src": "manual",
+   "thumb": "ononoki_yotsugi"
   }
  ]
 }

@@ -10376,6 +10376,12 @@
    "hair_tie": "half updo",
    "hair_curl": "straight hair",
    "hair_acc": "hair ribbon"
+  },
+  "ononoki_yotsugi": {
+   "hair_len": "shoulder-length hair",
+   "hair_tie": "twintails",
+   "hair_curl": "straight hair",
+   "hair_acc": "none"
   }
  }
 }

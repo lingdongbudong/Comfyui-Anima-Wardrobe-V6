@@ -5027,6 +5027,59 @@
     "hair_tie"
    ],
    "drop_reason": "头饰/冠/耳坠已由 extras 给出，hair_acc 会随机抽出兽耳、女仆头饰或第二顶冠；官方是披散长卷发，hair_tie 会随机抽成双马尾/麻花辫"
+  },
+  "ononoki_yotsugi": {
+   "note": "斧乃木余接：水蓝／青绿发、偏分刘海、短粗眉、尖耳、娇小、冷淡无口。布偶头饰本身是珊瑚橙（两只白眼、两片上扬兔耳状布瓣），不是帽子、不是黄色：经典橙裙造型时直接放在发顶；《抚物语》其ノ肆的官方动画换装为短层次水蓝bob、芥末黄罗纹针织帽，布偶作为独立第二层叠在帽顶（不是橙色针织帽）。官方常见造型为上述两套。",
+   "extras": [
+    "(coral orange cloth head ornament on top of head:1.4)",
+    "two googly eyes on head ornament",
+    "two upright rabbit-ear cloth flaps on head ornament",
+    "thick eyebrows",
+    "hikimayu",
+    "pointy ears",
+    "short eyebrows",
+    "petite"
+   ],
+   "set": {
+    "hair_bangs": "parted bangs",
+    "count": "1girl, solo"
+   },
+   "drop": [
+    "hair_bangs",
+    "skin"
+   ],
+   "drop_reason": "单人外貌对齐时，排除随机成熟外貌和肤色，固定偏分刘海。经典洋装为齐肩双马尾；撫物語动画换装为偏分短发。头顶橙色兔耳布偶始终跟随角色，戴帽时改置于帽顶。",
+   "worn": {
+    "beanie": {
+     "replace": {
+      "(coral orange cloth head ornament on top of head:1.4)": "(single coral orange cloth head ornament on top of hat:1.4)"
+     }
+    },
+    "hat": {
+     "replace": {
+      "(coral orange cloth head ornament on top of head:1.4)": "(single coral orange cloth head ornament on top of hat:1.4)"
+     }
+    },
+    "beret": {
+     "replace": {
+      "(coral orange cloth head ornament on top of head:1.4)": "(single coral orange cloth head ornament on top of hat:1.4)"
+     }
+    },
+    "cap": {
+     "replace": {
+      "(coral orange cloth head ornament on top of head:1.4)": "(single coral orange cloth head ornament on top of hat:1.4)"
+     }
+    }
+   },
+   "tail_add": [
+    "(headroom:1.35)",
+    "(negative space:1.3)",
+    "(uncropped:1.3)",
+    "full body",
+    "standing",
+    "looking at viewer"
+   ],
+   "body": true
   }
  }
 }

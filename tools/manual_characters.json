@@ -11,7 +11,8 @@
    "date a live": "约会大作战",
    "meitantei conan": "名侦探柯南",
    "witch springs": "魔女之泉",
-   "genshin impact": "原神"
+   "genshin impact": "原神",
+   "monogatari (series)": "物语系列"
   },
   "added_at": "2026-10-31",
   "source": "用户自建（2026-10-28 联网核实），2026-10-31 姓名顺序改为 danbooru 写法"
@@ -3224,6 +3225,31 @@
     "tsaritsa (genshin impact)"
    ],
    "lora_base": "Anima"
+  },
+  {
+   "tag": "ononoki_yotsugi",
+   "name": "ononoki yotsugi",
+   "zh": "斧乃木余接",
+   "work": "monogatari (series)",
+   "trigger": "ononoki yotsugi, monogatari (series)",
+   "pop": 0,
+   "hair": "aqua",
+   "eyes": "green",
+   "tags": [
+    "aqua hair",
+    "green eyes",
+    "thick eyebrows",
+    "short eyebrows",
+    "hikimayu",
+    "pointy ears",
+    "flat chest",
+    "petite",
+    "coral orange cloth head ornament",
+    "two googly eyes on head ornament",
+    "two upright rabbit-ear cloth flaps"
+   ],
+   "src": "manual",
+   "thumb": "ononoki_yotsugi"
   }
  ]
 }

@@ -4028,6 +4028,49 @@ def char_feat_for(role_trigger: str, seed=None):
     return extras, drops, sets
 
 
+def char_feat_runtime(role_trigger: str, extras, state):
+    """在单人外貌对齐后，按实际穿到的帽子细调固定特征。
+
+    `worn` / `tail_add` 是角色条目可选字段；没有这两个字段的角色原样返回。
+    只看衣帽字段（含官方服装展开的 `_outfit_tags`），不看自由场景句，避免
+    把「帽子店」之类的地点误认成戴帽。`replace` 的空值表示移除。
+    """
+    idx = _char_feat_index()
+    rec = idx.get(str(role_trigger or "").strip().lower())
+    out = list(extras or [])
+    if not isinstance(rec, dict):
+        return out
+    worn = rec.get("worn")
+    if isinstance(worn, dict):
+        fields = ("accessory", "hair_acc", "outfit", "top", "bottom", "_outfit_tags")
+        hay = ", ".join(str((state or {}).get(k) or "").lower() for k in fields)
+        for token, spec in worn.items():
+            if not isinstance(spec, dict):
+                continue
+            pat = r"(?<![a-z0-9_])" + re.escape(str(token).strip().lower()) + r"(?![a-z0-9_])"
+            if not re.search(pat, hay):
+                continue
+            rep = spec.get("replace") or {}
+            revised = []
+            for t in out:
+                if t in rep:
+                    nt = str(rep.get(t) or "").strip().lower()
+                    if nt:
+                        revised.append(nt)
+                else:
+                    revised.append(t)
+            out = revised
+            for t in spec.get("add") or []:
+                nt = str(t).strip().lower()
+                if nt and nt not in out:
+                    out.append(nt)
+    for t in rec.get("tail_add") or []:
+        nt = str(t).strip().lower()
+        if nt and nt not in out:
+            out.append(nt)
+    return out
+
+
 _OUTFIT_PATH = os.path.join(_HERE, "presets", "character_outfits.json")
 
 # 服装字段全集。预设启用时**默认全部闭麦** —— 漏一个就会出现
@@ -6677,6 +6720,7 @@ def draw(level="suggestive", seed=None, *, base_prob=DEFAULT_BASE_PROB,
         # 多人各有各的官方配件，对齐其中一个是错的（同外貌/发型对齐口径）
         if appearance_follow and int(st.get("_role_count") or 1) < 2:
             _feat, _drops, _sets = char_feat_for(st.get("role") or "", seed)
+            _feat = char_feat_runtime(st.get("role") or "", _feat, st)
             # ⚠️ char_feat 的 extras 里有 5 个角色写死了发长/束法（胡桃 twintails、
             #    拉姆雷姆 short hair、希格莉德 ponytail…）。用户用发型选择器显式指定
             #    **同一维度**时必须把 extras 里的那份剔掉，否则会同时出现两个长度标签

@@ -383,6 +383,26 @@ python tests/check_v3_chars.py --net      # 额外抽查标签在 safebooru 真�
   前者由 `count` 字段管、后者由 `figure` 字段管，重复塞进去只会让正文出现两遍。
 - 内置 2330 条角色（wardrobe / safebooru / manual）**零影响**，判据是 `src == "user"`。
 
+### 可选运行时细调：`worn` / `tail_add`（未发布，2026-12-30）
+
+内置角色在 `presets/char_feat.json` 的条目还可写两种可选字段，由
+`char_feat_runtime()` 在 `char_feat_for()` 之后处理；没有这两种字段的角色
+**原样返回、零漂移**。
+
+- `worn`：`{帽子 token: {"replace": {旧短语: 新短语}, "add": [补充短语]}}`。
+  只在单人外貌对齐时，对衣帽字段（`accessory` / `hair_acc` / `outfit` /
+  `top` / `bottom` / `_outfit_tags`，含官方服装预设展开的标签）做整词匹配；
+  `replace` 的替身写成空串即移除；`add` 去重追加。场景自由文本不参与匹配，
+  避免把"帽子店"误认作戴帽。例：斧乃木余接的橙布偶平时在发顶，实际穿到
+  `beanie` / `hat` / `beret` / `cap` 时改为「单只、在帽顶」。
+- `tail_add`：固定追加到角色特征的短语列表（去重、小写）。适合放需要
+  固定在角色尾部的构图/避裁切词，例如 `(headroom:1.35)` / `full body`。
+  它们只在该角色打开 `appearance_follow` 时生效，不写进公共词库、不影响
+  其他角色或随机池。
+
+调整这两个字段必须遵守上面的 L0 标签纪律；改完重启 ComfyUI（规则与数据
+缓存均按进程加载）。验证见 `tests/check_v3_ononoki.py`。
+
 ### 把自定义角色「并进内置库」（v5.4.3）
 
 `user_characters.json` 的 `custom` 是**覆盖层**，好处是不动产物、随时可删；

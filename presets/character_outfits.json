@@ -1,10 +1,10 @@
 {
  "_meta": {
   "schema": "anima-v5/character-outfits@1",
-  "updated_at": "2026-12-20 18:26:37",
-  "roles": 2545,
+  "updated_at": "2026-12-30 02:39:09",
+  "roles": 2546,
   "note": "角色服装预设（用户数据，不是构建产物 —— build_characters 重跑不会覆盖本文件）。\n每套 = tags（自由标签，走 extra 尾部通道，可写词库外的专属服装词）+ fields（写进对应字段）+ drop（闭麦哪些服装字段）。\n启用后该角色的服装字段全部闭麦、只出这套标签，随机抽不到别的衣服。\nlevel = 这套衣服的档位（0 = 全年龄）；引擎按它过档位闸门。\nverified = 是否经过真机实测（29B / 24 步 / 3 个种子）。\n默认 enabled 为空 = 未启用（服装仍随机）；在角色卡 👗 弹窗里手动选一套才锁定。",
-  "outfits": 2988
+  "outfits": 2990
  },
  "outfits": {
   "tifa_lockhart": {
@@ -105231,6 +105231,119 @@
      "verified": false,
      "official": true,
      "note": "来源：LoRA 官方示例（blue dress with fur trim and detached sleeves / white elbow-length gloves / bare shoulders）+ safebooru 207 帖词频（fur_trim 62% · bare_shoulders 51% · detached_collar 35% · white_gloves 24% · elbow_gloves 14% · detached_sleeves 13% · blue_sleeves 7% · fur-trimmed_sleeves 7% · brooch 19%）。⚠️ 未做真机 29B 三验收，verified=false；缩略图用 1220 平涂工作流出。"
+    }
+   ]
+  },
+  "ononoki_yotsugi": {
+   "enabled": "",
+   "list": [
+    {
+     "id": "classic_dress",
+     "zh": "官方经典洋装（双马尾·橙布偶）",
+     "level": 0,
+     "tags": [
+      "white collar",
+      "star (symbol)",
+      "orange dress",
+      "frilled dress",
+      "petticoat",
+      "puffy short sleeves",
+      "striped thighhighs",
+      "aqua thighhighs",
+      "yellow boots"
+     ],
+     "fields": {
+      "hair_len": "shoulder-length hair",
+      "hair_tie": "twintails",
+      "hair_bangs": "parted bangs",
+      "emotion": "expressionless"
+     },
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep",
+      "hair_len",
+      "hair_tie",
+      "hair_curl",
+      "hair_bangs",
+      "hair_acc",
+      "emotion"
+     ],
+     "verified": true,
+     "note": "官方经典造型（凭物语／物语系列角色页）：水蓝双马尾、偏分刘海、冷淡无表情；珊瑚橙布偶状头饰（两只凸眼、两片上扬布耳）直接位于发顶，不是帽子。白色水手式星标高领、珊瑚橙泡袖束腰上身、橙至绯红多层荷叶裙与白衬裙、水绿×炭灰横条过膝袜、亮黄短靴。",
+     "official": true
+    },
+    {
+     "id": "nademonogatari_street",
+     "zh": "抚物语 其ノ肆 官方动画造型（黄针织帽·薄荷夹克）",
+     "level": 0,
+     "tags": [
+      "(short hair:1.3)",
+      "short bob cut",
+      "spiky hair ends",
+      "messy hair",
+      "hair_down",
+      "choppy bangs",
+      "hair between eyes",
+      "yellow beanie",
+      "ribbed knit beanie",
+      "letterman jacket",
+      "aqua jacket",
+      "cream sleeves",
+      "(single small yellow star patch on left chest:1.2)",
+      "brown ribbed trim",
+      "striped trim",
+      "(plain solid white t-shirt:1.3)",
+      "(blank white shirt:1.15)",
+      "salmon pink pants",
+      "loose pants",
+      "yellow boots",
+      "full body",
+      "standing",
+      "looking at viewer",
+      "quiet autumn city sidewalk",
+      "warm morning sunlight",
+      "soft bokeh"
+     ],
+     "fields": {
+      "hair_len": "short hair",
+      "hair_bangs": "parted bangs",
+      "emotion": "expressionless"
+     },
+     "drop": [
+      "outfit",
+      "top",
+      "bottom",
+      "socks",
+      "sock_color",
+      "shoes",
+      "accessory",
+      "cloth_color",
+      "cloth_mat",
+      "cloth_state_sfw",
+      "cloth_nsfw",
+      "n_fabric",
+      "n_shoes_keep",
+      "hair_len",
+      "hair_tie",
+      "hair_curl",
+      "hair_bangs",
+      "hair_acc",
+      "emotion"
+     ],
+     "verified": true,
+     "note": "官方短发夹克动画造型：短层次水蓝bob、芥末黄罗纹针织帽在下、珊瑚橙兔耳双眼布偶独立叠在帽顶；薄荷绿校队夹克奶油袖、深棕条纹罗纹、左胸金小星、纯白T恤、鲑鱼粉宽松束脚裤、黄靴。仅在明确选择此换装时使用。末尾的秋日人行道等默认场景词组用于稳定两层帽饰与全身构图，可自行替换场景。",
+     "official": true
     }
    ]
   }
